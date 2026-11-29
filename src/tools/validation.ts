@@ -1,7 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { CallToolResult, ToolAnnotations } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
-import { withToolErrorHandling } from './utils.js';
+import { withToolErrorHandling, type ToolRecovery } from './utils.js';
 import { summarizeInputSchema } from './input-schema.js';
 
 type Issue = z.core.$ZodIssue;
@@ -88,14 +88,17 @@ export function registerValidatedTool<Schema extends z.ZodType>(
     inputSchema: Schema;
     annotations: ToolAnnotations;
     _meta?: Record<string, unknown>;
+    // Per-status recovery text; a function when it depends on the arguments.
+    recovery?: ToolRecovery | ((params: z.output<Schema>) => ToolRecovery);
   },
   handler: (params: z.output<Schema>) => Promise<CallToolResult>
 ) {
-  const { inputSchema: schema, ...toolConfig } = config;
-  const execute = withToolErrorHandling(handler, {
-    tool: name,
-    write: toolConfig.annotations.readOnlyHint === false,
-  });
+  const { inputSchema: schema, recovery, ...toolConfig } = config;
+  const context = { tool: name, write: toolConfig.annotations.readOnlyHint === false };
+  const execute = (params: z.output<Schema>) => withToolErrorHandling(handler, {
+    ...context,
+    ...(recovery ? { recovery: typeof recovery === 'function' ? recovery(params) : recovery } : {}),
+  })(params);
   // Advertise a compact input summary, but run the full parser exactly once. This
   // boundary lets us format validation failures before the SDK stringifies a
   // raw ZodError. No request reaches the API handler before parsing succeeds.

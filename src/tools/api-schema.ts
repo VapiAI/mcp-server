@@ -1,5 +1,5 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { VapiClient, VapiEnvironment } from '@vapi-ai/server-sdk';
+import { VapiClient, VapiEnvironment, VapiError } from '@vapi-ai/server-sdk';
 
 import { GetApiSchemaInputSchema } from '../schemas/index.js';
 import { createSuccessResponse, withToolErrorHandling } from './utils.js';
@@ -41,9 +41,21 @@ function loadSchemas(vapiClient: VapiClient): Promise<SchemaMap> {
       )
       .then(async (response) => {
       if (!response.ok) {
-        throw new Error(
-          `Could not load the Vapi API schema: HTTP ${response.status}`
-        );
+        // vapiClient.fetch returns non-2xx responses instead of throwing an
+        // SDK error. Attach the status and headers the shared error boundary
+        // reads (status, request ID, retry delay), but never the body.
+        throw new VapiError({
+          message: `Could not load the Vapi API schema: HTTP ${response.status}`,
+          statusCode: response.status,
+          rawResponse: {
+            headers: response.headers,
+            redirected: response.redirected,
+            status: response.status,
+            statusText: response.statusText,
+            type: response.type,
+            url: response.url,
+          },
+        });
       }
       const spec = (await response.json()) as {
         components?: { schemas?: SchemaMap };

@@ -210,6 +210,31 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
     expect(JSON.stringify(result)).not.toContain('SEEDED_SECRET');
   });
 
+  test.each<[number, string, string]>([
+    [401, 'HTTP_UNAUTHORIZED', 'Check the Vapi credentials and authorize again.'],
+    [429, 'HTTP_RATE_LIMITED', 'Wait for the indicated retry delay before trying again.'],
+  ])('keeps the status of a %i schema fetch failure', async (status, code, recovery) => {
+    nextResponse = { status };
+    const before = requests.length;
+    const result = await callTool({ name: 'get_api_schema', arguments: { search: 'call' } });
+
+    expect(requests.slice(before)).toEqual([{ method: 'GET', path: '/api-json' }]);
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toEqual({
+      error: expect.objectContaining({
+        source: 'vapi_api',
+        code,
+        status,
+        tool: 'get_api_schema',
+        outcome: 'failed',
+        recovery,
+        retryAfterMs: 7000,
+        requestId: 'req-synthetic-123',
+      }),
+    });
+    expect(JSON.stringify(result)).not.toContain('customer-secret-123');
+  });
+
   test('keeps ordinary successful MCP results successful', async () => {
     nextResponse = { status: 200 };
     const before = requests.length;

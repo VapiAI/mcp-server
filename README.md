@@ -299,6 +299,22 @@ export VAPI_TOKEN=your_test_org_token_here
 npm run test:live:mutating
 ```
 
+#### npm release candidates
+
+To stage a candidate, bump the version in `package.json` and `package-lock.json`
+and merge to `main`. After CI passes, the workflow stages the tested tarball on
+npm. Pushing a `v<version>` tag also stages a candidate if the tag matches the
+package version. A package version can be staged only once at a time.
+
+A package maintainer reviews the candidate in npm's **Staged Packages** tab and
+approves it with 2FA. Approval publishes it under `latest` for stable versions,
+`alpha` or `beta` for those prereleases, and `next` for other prereleases.
+
+To stage a version that is already on `main`, run the `ci` workflow on `main`
+with `stage_npm` enabled. GitHub Actions must be enabled for the repository, and
+the [npm trusted publisher](https://docs.npmjs.com/trusted-publishers/) for
+`VapiAI/mcp-server` and `ci.yml` must allow `npm stage publish`.
+
 #### Input validation from OpenAPI
 
 All 21 parameterized MCP tools use imported OpenAPI constraints through

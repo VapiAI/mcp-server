@@ -122,6 +122,8 @@ const clientErrorDiagnostics: ReadonlyArray<readonly [RegExp, string]> = [
   [/^(?:This area code is currently not available\.|(?:Canadian|Toll-free) area codes are not supported for Vapi free phone numbers\.)/i, 'Vapi could not provision a free number in that area code. Try another US area code.'],
 ];
 
+const availableAreaCodeHint = /^This area code is currently not available\. Hint: Try one of ([0-9]{3}(?:, [0-9]{3})*)\.$/i;
+
 function clientErrorDetails(body: unknown): string[] {
   if (!body || typeof body !== 'object') return [];
   const message = (body as { message?: unknown }).message;
@@ -129,7 +131,13 @@ function clientErrorDetails(body: unknown): string[] {
   const details = new Set<string>();
   for (const item of messages) {
     if (typeof item !== 'string') continue;
-    const diagnostic = clientErrorDiagnostics.find(([pattern]) => pattern.test(item.slice(0, 512).trim()));
+    const text = item.slice(0, 512).trim();
+    const suggestedAreaCodes = availableAreaCodeHint.exec(text)?.[1];
+    if (suggestedAreaCodes) {
+      details.add(`Vapi could not provision a free number in that area code. Suggested area codes: ${suggestedAreaCodes}.`);
+      continue;
+    }
+    const diagnostic = clientErrorDiagnostics.find(([pattern]) => pattern.test(text));
     if (diagnostic) details.add(diagnostic[1]);
   }
   return [...details].slice(0, 3);

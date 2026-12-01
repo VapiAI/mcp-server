@@ -348,6 +348,34 @@ describe('MCP tool execution compatibility', () => {
     expect(JSON.stringify(result)).not.toContain('private upstream detail');
   });
 
+  test.each(['628', '628, 650, 510'])('create_phone_number surfaces suggested area codes %s', async (areaCodes) => {
+    vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new VapiError({
+      statusCode: 400,
+      body: { message: `This area code is currently not available. Hint: Try one of ${areaCodes}.` },
+    }));
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toHaveProperty('error.outcome', 'failed');
+    expect(result.structuredContent).toHaveProperty('error.details', [
+      `Vapi could not provision a free number in that area code. Suggested area codes: ${areaCodes}.`,
+    ]);
+    expect(parseToolResponse(result).error).toContain(`Suggested area codes: ${areaCodes}.`);
+  });
+
+  test.each([
+    'This area code is currently not available. ',
+    'This area code is currently not available. Hint: Try one of 628, private upstream detail.',
+  ])('create_phone_number gives generic area code guidance when there is no valid hint: %s', async (message) => {
+    vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new VapiError({ statusCode: 400, body: { message } }));
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.structuredContent).toHaveProperty('error.details', [
+      'Vapi could not provision a free number in that area code. Try another US area code.',
+    ]);
+    expect(JSON.stringify(result)).not.toContain('private upstream detail');
+  });
+
   test('create_phone_number directs callers to check inventory after an uncertain write', async () => {
     vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new Error('Connection lost'));
     const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });

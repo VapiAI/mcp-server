@@ -7,6 +7,7 @@ import { registerAssistantTools } from '../tools/assistant.js';
 import { registerToolTools } from '../tools/tool.js';
 import { parseToolResponse } from '../utils/response.js';
 import { registerCallTools } from '../tools/call.js';
+import { registerPhoneNumberTools } from '../tools/phone-number.js';
 import { registerApiSchemaTools } from '../tools/api-schema.js';
 import { withToolErrorHandling } from '../tools/utils.js';
 
@@ -63,6 +64,7 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
     mcpServer = new McpServer({ name: 'error-test-server', version: 'test' });
     registerCallTools(mcpServer, vapi);
     registerAssistantTools(mcpServer, vapi);
+    registerPhoneNumberTools(mcpServer, vapi);
     registerToolTools(mcpServer, vapi);
     registerApiSchemaTools(mcpServer, vapi);
     mcpServer.registerTool('result_passthrough', { inputSchema: {} }, withToolErrorHandling((_args, extra) => ({
@@ -186,12 +188,14 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
 
   test.each([
     ['update_assistant', 'assistantId', '/assistant'],
+    ['update_phone_number', 'phoneNumberId', '/phone-number'],
     ['update_tool', 'toolId', '/tool'],
   ])('reports a failed prerequisite read for %s without an uncertain write', async (name, idField, route) => {
     const id = 'a01f7e8a-9511-435a-b7f6-684068039bed';
     nextResponse = { status: 503 };
     const before = requests.length;
-    const result = await callTool({ name, arguments: { [idField]: id } });
+    const args = name === 'update_phone_number' ? { phoneNumberId: id, assistantId: id } : { [idField]: id };
+    const result = await callTool({ name, arguments: args });
 
     expect(requests.slice(before)).toEqual([{ method: 'GET', path: route + '/' + id }]);
     expect(result.isError).toBe(true);

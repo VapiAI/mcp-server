@@ -57,6 +57,55 @@ liveDescribe('live Vapi create/update compatibility', () => {
     return token ? diagnostic.replaceAll(token, '[REDACTED]') : diagnostic;
   }
 
+  const phoneRoutingTest = process.env.RUN_VAPI_PHONE_ROUTING_TEST === '1' ? test : test.skip;
+  phoneRoutingTest('routes a staging phone number to another assistant and reads it back', async () => {
+    const phoneNumberId = process.env.VAPI_STAGING_PHONE_NUMBER_ID;
+    const assistantId = process.env.VAPI_STAGING_ASSISTANT_ID;
+    if (!phoneNumberId || !assistantId) {
+      throw new Error('VAPI_STAGING_PHONE_NUMBER_ID and VAPI_STAGING_ASSISTANT_ID are required for the phone routing test');
+    }
+
+    async function findListedPhoneNumber() {
+      let before: string | undefined;
+      do {
+        const response = await client!.callTool({
+          name: 'list_phone_numbers', arguments: before ? { before } : {},
+        });
+        const results = parseToolResponse(response);
+        if (!Array.isArray(results)) {
+          throw new Error('list_phone_numbers failed during the phone routing test');
+        }
+        const match = results.find(result => result.id === phoneNumberId);
+        if (match) return match;
+        const content = response.structuredContent as { pagination?: { nextBefore?: string | null } } | undefined;
+        const next = content?.pagination?.nextBefore;
+        before = next && next !== before ? next : undefined;
+      } while (before);
+      throw new Error('The staging fixture was not found in list_phone_numbers');
+    }
+
+    const original = await invoke('get_phone_number', { phoneNumberId });
+    if (!original.assistantId || original.assistantId === assistantId || original.squadId || original.workflowId) {
+      throw new Error('Use a dedicated staging number routed only to a saved assistant different from the target');
+    }
+    expect(await findListedPhoneNumber()).toMatchObject({ id: phoneNumberId, assistantId: original.assistantId });
+
+    try {
+      const updated = await invoke('update_phone_number', { phoneNumberId, assistantId });
+      expect(updated).toMatchObject({ id: phoneNumberId, assistantId });
+      expect(await findListedPhoneNumber()).toMatchObject({ id: phoneNumberId, assistantId });
+    } finally {
+      const current = await invoke('get_phone_number', { phoneNumberId });
+      if (current.assistantId === assistantId && !current.squadId && !current.workflowId) {
+        await invoke('update_phone_number', { phoneNumberId, assistantId: original.assistantId });
+      }
+      const restored = await invoke('get_phone_number', { phoneNumberId });
+      expect(restored).toMatchObject({ id: phoneNumberId, assistantId: original.assistantId });
+      expect(restored.squadId).toBeUndefined();
+      expect(restored.workflowId).toBeUndefined();
+    }
+  });
+
   test('creates, retrieves, updates, and deletes disposable resources', async () => {
     const marker = `mcpcompat${Date.now().toString(36)}${randomUUID()
       .replaceAll('-', '')

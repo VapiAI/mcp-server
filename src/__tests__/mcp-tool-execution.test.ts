@@ -75,6 +75,7 @@ const call = {
 
 const phoneNumber = {
   id: '00000000-0000-4000-8000-000000000003',
+  provider: 'vapi',
   createdAt: timestamp,
   updatedAt: timestamp,
   name: 'Compatibility Number',
@@ -131,6 +132,7 @@ const vapiOperations = {
   phoneNumbers: {
     list: jest.fn(async () => [phoneNumber]),
     get: jest.fn(async () => phoneNumber),
+    update: jest.fn(async () => ({ ...phoneNumber, assistantId: assistant.id })),
   },
   tools: {
     list: jest.fn(async () => [tool]),
@@ -283,6 +285,66 @@ describe('MCP tool execution compatibility', () => {
     const result = await invoke(name, args);
     expect(result.id).toBe(expectedId);
     expect(getOperation).toHaveBeenLastCalledWith({ id: expectedId });
+  });
+
+  test('update_phone_number changes inbound routing and list_phone_numbers reports it', async () => {
+    const previous = {
+      ...phoneNumber,
+      provider: 'twilio',
+      squadId: '00000000-0000-4000-8000-000000000005',
+      workflowId: '00000000-0000-4000-8000-000000000006',
+      twilioAuthToken: 'synthetic-twilio-secret',
+    };
+    const updated = { ...previous, assistantId: assistant.id, squadId: null, workflowId: null };
+    vapiOperations.phoneNumbers.get.mockResolvedValueOnce(previous);
+    vapiOperations.phoneNumbers.update.mockResolvedValueOnce(updated);
+    vapiOperations.phoneNumbers.list.mockResolvedValueOnce([previous]).mockResolvedValueOnce([updated]);
+
+    expect(await invoke('list_phone_numbers', {})).toEqual([expect.objectContaining({
+      id: phoneNumber.id, squadId: previous.squadId, workflowId: previous.workflowId,
+    })]);
+
+    const result = await invoke('update_phone_number', { phoneNumberId: phoneNumber.id, assistantId: assistant.id });
+    expect(vapiOperations.phoneNumbers.get).toHaveBeenLastCalledWith({ id: phoneNumber.id });
+    expect(vapiOperations.assistants.get).toHaveBeenLastCalledWith({ id: assistant.id });
+    expect(vapiOperations.phoneNumbers.update).toHaveBeenLastCalledWith({
+      id: phoneNumber.id,
+      body: { provider: 'twilio', assistantId: assistant.id, squadId: null, workflowId: null },
+    });
+    expect(result).toEqual({
+      id: phoneNumber.id, name: phoneNumber.name, createdAt: timestamp, updatedAt: timestamp,
+      phoneNumber: phoneNumber.number, status: phoneNumber.status, assistantId: assistant.id,
+    });
+    expect(await invoke('list_phone_numbers', {})).toEqual([result]);
+  });
+
+  test.each([
+    { phoneNumberId: phoneNumber.id },
+    { phoneNumberId: phoneNumber.id, assistantId: null },
+    { phoneNumberId: 'not-an-id', assistantId: assistant.id },
+    { phoneNumberId: phoneNumber.id, assistantId: assistant.id, number: '+15555550100' },
+    { phoneNumberId: phoneNumber.id, assistantId: assistant.id, squadId: assistant.id },
+  ])('update_phone_number rejects out-of-contract arguments without calling Vapi: %j', async (args) => {
+    const { get, update } = vapiOperations.phoneNumbers;
+    const reads = get.mock.calls.length;
+    const writes = update.mock.calls.length;
+    const result = await client.callTool({ name: 'update_phone_number', arguments: args });
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toHaveProperty('validationError.code', 'INVALID_ARGUMENTS');
+    expect(get).toHaveBeenCalledTimes(reads);
+    expect(update).toHaveBeenCalledTimes(writes);
+  });
+
+  test('update_phone_number leaves the route alone when the assistant cannot be found', async () => {
+    vapiOperations.assistants.get.mockRejectedValueOnce({ statusCode: 404 });
+    const update = vapiOperations.phoneNumbers.update;
+    const writes = update.mock.calls.length;
+    const result = await client.callTool({
+      name: 'update_phone_number', arguments: { phoneNumberId: phoneNumber.id, assistantId: assistant.id },
+    });
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toHaveProperty('error.code', 'HTTP_NOT_FOUND');
+    expect(update).toHaveBeenCalledTimes(writes);
   });
 
   test('create_assistant preserves schema defaults and calls Vapi', async () => {

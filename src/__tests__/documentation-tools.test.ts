@@ -29,6 +29,7 @@ const expectedToolNames = [
   'run_simulations',
   'search_skills',
   'update_assistant',
+  'update_phone_number',
   'update_tool',
 ];
 

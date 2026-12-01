@@ -180,8 +180,14 @@ include secrets or private customer data in docs questions.
 #### Phone Numbers
 | Tool | Description |
 |------|-------------|
-| `list_phone_numbers` | List phone numbers in pages of up to 10 |
+| `list_phone_numbers` | List phone numbers and their configured assistant, squad, or workflow IDs in pages of up to 10 |
 | `get_phone_number` | Get phone number details |
+| `update_phone_number` | Route an existing number's inbound calls to a saved assistant |
+
+Pass `phoneNumberId` and `assistantId` to `update_phone_number`. This replaces
+any existing assistant, squad, or workflow route. Use `list_phone_numbers` to
+verify the new `assistantId`. Claude clients can prompt for approval before the
+update. To provision a number, use the [Vapi dashboard](https://dashboard.vapi.ai/phone-numbers).
 
 #### Tools (Function Calling)
 | Tool | Description |
@@ -234,7 +240,7 @@ public content. GitHub's unauthenticated API rate limits apply.
 | `get_simulation_run` | Get run status and item summaries |
 | `get_simulation_run_item` | Get a full item including transcript and results |
 
-The catalog contains 29 tools. Simulation lists default to 50 results.
+The catalog contains 30 tools. Simulation lists default to 50 results.
 `get_simulation_run` returns the first 100 item summaries, with API pagination
 metadata in `itemsMetadata` and `itemsTruncated: true` when more items exist.
 Legacy array responses are also supported. Use `get_simulation_run_item` for
@@ -299,9 +305,19 @@ export VAPI_TOKEN=your_test_org_token_here
 npm run test:live:mutating
 ```
 
+To exercise phone routing, set `VAPI_TOKEN` to a staging org token. Set
+`VAPI_STAGING_PHONE_NUMBER_ID` to a dedicated staging number already routed to a
+saved assistant and `VAPI_STAGING_ASSISTANT_ID` to a different saved assistant in
+the same org. The test reads the route before and after the change and restores
+the original assistant during cleanup.
+
+```bash
+RUN_VAPI_PHONE_ROUTING_TEST=1 npm run test:live:mutating -- -t 'routes a staging phone number'
+```
+
 #### Input validation from OpenAPI
 
-All 21 parameterized MCP tools use imported OpenAPI constraints through
+The 22 tools with imported OpenAPI constraints use them through
 Zod's experimental `z.fromJSONSchema()`, pinned to Zod 4.6.7. This covers
 assistant names/LLMs/voices/transcribers, call schedules and customer numbers,
 lookup/update IDs, function parameters, transfer destinations, HTTP methods,

@@ -19,7 +19,7 @@ function jsonResult(data: object): CallToolResult {
 export function registerSkillTools(server: McpServer) {
   const skills = new PublicSkills();
   server.registerTool('search_skills', {
-    description: 'Find Vapi agent skills in the public VapiAI/skills repository by name, description or content. Omit query to browse. Use load_skill to read a result.',
+    description: 'Find public Vapi reference documentation by matching keywords against skill names, descriptions, and SKILL.md contents. Omit query to browse. Returns matching names, descriptions, and source URLs. Pass a returned name to load_skill to read the documentation.',
     inputSchema: {
       query: z.string().trim().max(500).default('').describe('Keywords describing the Vapi task, or empty to browse all skills.'),
       limit: z.number().int().min(1).max(30).default(10),
@@ -27,7 +27,7 @@ export function registerSkillTools(server: McpServer) {
   }, ({ query, limit }) => knowledgeResult(async () => jsonResult(await skills.search(query, limit))));
 
   server.registerTool('load_skill', {
-    description: 'Read a public Vapi skill or one of its supporting files. Start with SKILL.md, then load relevant files from the returned file list as needed. Returns instructions for this task; does not install skills or execute scripts.',
+    description: 'Read a public Vapi skill file as reference documentation for a Vapi task. Omit path to read SKILL.md, or pass a relative path from the returned files list to read a supporting file. Returns the file contents and source URL.',
     inputSchema: {
       name: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/).max(100).describe('Exact skill name from search_skills.'),
       path: z.string().min(1).max(300).default('SKILL.md').describe('File path relative to the skill directory, such as SKILL.md or references/hooks.md.'),

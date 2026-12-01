@@ -26,9 +26,9 @@ If a tool returns an authentication error, tell the user to configure a Vapi API
 
 ### 3. Build the Voice Assistant
 
-Use `search_skills` to find the relevant public Vapi workflow, then `load_skill`
-to read its instructions and any relevant supporting files from its returned
-file list.
+Use `search_skills` to find public Vapi reference documentation for the task,
+then `load_skill` to read the matching `SKILL.md` and any relevant supporting
+files from its returned file list.
 
 If the connected server does not yet expose these tools, fetch the latest
 [Prompt Guide](https://raw.githubusercontent.com/VapiAI/mcp-server/main/skill/PROMPT_GUIDE.md)
@@ -61,8 +61,8 @@ for voice assistant prompting guidance.
 - `update_tool` - Update tool
 
 ### Public Skills
-- `search_skills` - Search public Vapi skills, or browse with an empty query
-- `load_skill` - Read a skill or a supporting file without installing it
+- `search_skills` - Find public Vapi reference documentation, or browse with an empty query
+- `load_skill` - Read a skill file as reference documentation
 
 ### Simulations
 

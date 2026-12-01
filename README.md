@@ -194,20 +194,20 @@ include secrets or private customer data in docs questions.
 #### Public Skills
 | Tool | Description |
 |------|-------------|
-| `search_skills` | Search public Vapi skills by keywords; omit `query` to browse |
-| `load_skill` | Read a skill's `SKILL.md` or a supporting file |
+| `search_skills` | Find public Vapi reference documentation by keyword. Omit `query` to browse. |
+| `load_skill` | Read a skill's `SKILL.md` or a supporting file as reference documentation |
 
 For example, call `search_skills({"query":"simulations"})`, then
 `load_skill({"name":"simulations"})`. The load result includes a `files` list;
 read a supporting file with `load_skill({"name":"simulations","path":"references/example.md"})`,
-using an exact path from that list. Loading returns instructions for the current
-task; it does not install skills or run scripts.
+using an exact path from that list. Loading is a read-only lookup of the file
+contents.
 
 Skills come directly from the public [VapiAI/skills](https://github.com/VapiAI/skills)
 repository, including experimental skills. Discovery uses its GitHub tree rather
 than the proposed skills manifest. Each server caches a commit-pinned snapshot
 for five minutes, so file reads within that snapshot use the same revision. Search
-matches names, descriptions and instruction text; it returns at most `limit`
+matches names, descriptions, and `SKILL.md` contents. It returns at most `limit`
 results (default 10, maximum 30) and the total match count. `load_skill` returns
 one text file at a time, up to 512 KB, with its source URL and revision.
 

@@ -1124,7 +1124,7 @@
   },
   {
     "name": "load_skill",
-    "description": "Read a public Vapi skill or one of its supporting files. Start with SKILL.md, then load relevant files from the returned file list as needed. Returns instructions for this task; does not install skills or execute scripts.",
+    "description": "Read a public Vapi skill file as reference documentation for a Vapi task. Omit path to read SKILL.md, or pass a relative path from the returned files list to read a supporting file. Returns the file contents and source URL.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "properties": {
@@ -1244,7 +1244,7 @@
   },
   {
     "name": "search_skills",
-    "description": "Find Vapi agent skills in the public VapiAI/skills repository by name, description or content. Omit query to browse. Use load_skill to read a result.",
+    "description": "Find public Vapi reference documentation by matching keywords against skill names, descriptions, and SKILL.md contents. Omit query to browse. Returns matching names, descriptions, and source URLs. Pass a returned name to load_skill to read the documentation.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "properties": {

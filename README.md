@@ -182,17 +182,8 @@ include secrets or private customer data in docs questions.
 |------|-------------|
 | `list_phone_numbers` | List phone numbers and their configured assistant, squad, or workflow IDs in pages of up to 10 |
 | `get_phone_number` | Get phone number details |
-| `create_phone_number` | Provision a free Vapi-managed US number for inbound calls to a saved assistant |
-| `update_phone_number` | Route an existing number's inbound calls to a saved assistant |
-
-Pass `numberDesiredAreaCode` and `assistantId` to `create_phone_number`. The
-area code must be a three-digit string. Provisioning depends on availability and
-the org's plan limits. If Vapi suggests other area codes, the tool includes them
-in the error so the agent can retry with an alternative.
-
-Pass `phoneNumberId` and `assistantId` to `update_phone_number`. This replaces
-any existing assistant, squad, or workflow route. Use `list_phone_numbers` to
-verify the new `assistantId`. Claude clients can prompt for approval before the update.
+| [`create_phone_number`](src/tools/README.md#create_phone_number) | Provision a free Vapi-managed US number for inbound calls to a saved assistant |
+| [`update_phone_number`](src/tools/README.md#update_phone_number) | Route an existing number's inbound calls to a saved assistant |
 
 #### Tools (Function Calling)
 | Tool | Description |

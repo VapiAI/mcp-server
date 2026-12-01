@@ -2,9 +2,13 @@ import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, jest, test } from '@jest/globals';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { VapiClient } from '@vapi-ai/server-sdk';
 import dotenv from 'dotenv';
 import { createVapiClient } from '../client.js';
+import { registerPhoneNumberTools } from '../tools/phone-number.js';
 import { parseToolResponse } from '../utils/response.js';
 
 dotenv.config();
@@ -12,6 +16,56 @@ jest.setTimeout(60_000);
 
 const liveDescribe =
   process.env.RUN_VAPI_MUTATING_TESTS === '1' ? describe : describe.skip;
+
+const provisionTest = process.env.RUN_VAPI_MUTATING_TESTS === '1' &&
+  process.env.RUN_VAPI_PHONE_NUMBER_TESTS === '1' ? test : test.skip;
+
+provisionTest('provisions and reads back a staging Vapi phone number', async () => {
+  const token = process.env.VAPI_STAGING_TOKEN;
+  const assistantId = process.env.VAPI_STAGING_ASSISTANT_ID;
+  const numberDesiredAreaCode = process.env.VAPI_STAGING_PHONE_NUMBER_AREA_CODE;
+  if (!token || !assistantId || !numberDesiredAreaCode) {
+    throw new Error('Set VAPI_STAGING_TOKEN, VAPI_STAGING_ASSISTANT_ID and VAPI_STAGING_PHONE_NUMBER_AREA_CODE.');
+  }
+
+  const vapi = new VapiClient({ token, baseUrl: 'https://staging-api.vapi.ai' });
+  const server = new McpServer({ name: 'phone-provisioning-test-server', version: '1.0.0' });
+  registerPhoneNumberTools(server, vapi);
+  const client = new Client({ name: 'phone-provisioning-test-client', version: '1.0.0' });
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+  let createdId: string | undefined;
+
+  const invoke = async (name: string, args: Record<string, unknown> = {}) => {
+    const result = parseToolResponse(await client.callTool({ name, arguments: args }));
+    if (result?.error) throw new Error(String(result.error).replaceAll(token, '[REDACTED]'));
+    return result;
+  };
+
+  try {
+    await server.connect(serverTransport);
+    await client.connect(clientTransport);
+    const before = await invoke('list_phone_numbers');
+    const created = await invoke('create_phone_number', { assistantId, numberDesiredAreaCode });
+    expect(typeof created.id).toBe('string');
+    expect(before).not.toEqual(expect.arrayContaining([expect.objectContaining({ id: created.id })]));
+    createdId = created.id;
+    expect(created).toMatchObject({ provider: 'vapi', assistantId, phoneNumber: expect.stringMatching(/^\+1\d{10}$/) });
+    const route = { id: createdId, assistantId, phoneNumber: created.phoneNumber };
+    expect(await invoke('list_phone_numbers')).toEqual(expect.arrayContaining([expect.objectContaining(route)]));
+    expect(await invoke('get_phone_number', { phoneNumberId: createdId })).toMatchObject(route);
+  } finally {
+    try {
+      if (createdId) {
+        await vapi.phoneNumbers.delete({ id: createdId }, { maxRetries: 0 }).catch(() => {
+          throw new Error(`Could not release the staging test number ${createdId}. Check staging inventory.`);
+        });
+      }
+    } finally {
+      await client.close();
+      await server.close();
+    }
+  }
+});
 
 liveDescribe('live Vapi create/update compatibility', () => {
   let client: Client | undefined;

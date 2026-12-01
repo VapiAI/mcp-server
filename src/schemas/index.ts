@@ -235,6 +235,13 @@ export const GetCallInputSchema = z.object({
 
 // ===== Phone Number Schemas =====
 
+export const CreatePhoneNumberInputSchema = z.strictObject({
+  numberDesiredAreaCode: z.string()
+    .regex(/^[0-9]{3}$/, 'Enter a three-digit US area code.')
+    .describe('Three-digit US area code for the new number'),
+  assistantId: apiField<string>('assistantId').describe('ID of the saved assistant that should answer inbound calls'),
+});
+
 export const GetPhoneNumberInputSchema = z.object({
   phoneNumberId: apiField<string>('phoneNumberId').describe('ID of the phone number to get'),
 });

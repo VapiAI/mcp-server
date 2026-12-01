@@ -40,6 +40,11 @@ const statusCodes: Record<number, string> = {
   429: 'HTTP_RATE_LIMITED',
 };
 
+const creationRecovery: Partial<Record<string, string>> = {
+  create_call: 'Call creation outcome is unknown after one request. Check Vapi call history before retrying.',
+  create_phone_number: 'Phone number creation outcome is unknown after one request. Use list_phone_numbers to check for the new number before retrying.',
+};
+
 function readHeader(headers: unknown, name: string): string | undefined {
   if (!headers || typeof headers !== 'object') return undefined;
   const candidate = headers as { get?: (key: string) => string | null } & Record<string, unknown>;
@@ -112,6 +117,9 @@ const clientErrorDiagnostics: ReadonlyArray<readonly [RegExp, string]> = [
   [/^(?:assistant\b[^\r\n]*\bnot found\b|invalid assistant (?:id|reference)\b)/i, 'Check that the assistant reference exists in the connected account.'],
   [/^tool\b[^\r\n]*\bnot found\b/i, 'Check that the referenced tool exists in the connected account.'],
   [/^(?:missing (?:provider )?credentials?\b|(?:provider )?credentials? (?:not found|missing)\b)/i, 'Check that the required provider credential is configured in Vapi.'],
+  [/^You have reached the maximum number of free phone numbers\.?$/i, 'You have reached the maximum number of free phone numbers.'],
+  [/^You must provide a credit card payment method to create additional phone numbers\.?$/i, 'You must provide a credit card payment method to create additional phone numbers.'],
+  [/^(?:This area code is currently not available\.|(?:Canadian|Toll-free) area codes are not supported for Vapi free phone numbers\.)/i, 'Vapi could not provision a free number in that area code. Try another US area code.'],
 ];
 
 function clientErrorDetails(body: unknown): string[] {
@@ -173,14 +181,14 @@ export function createErrorResponse(error: unknown, context: ErrorResponseContex
   const outcome = write && (
     status === undefined || status === 408 || status === 429 || status >= 500
   ) ? 'uncertain' : 'failed';
-  const uncertainCall = outcome === 'uncertain' && context.tool === 'create_call';
-  const recovery = uncertainCall
-    ? 'Call creation outcome is unknown after one request. Check Vapi call history before retrying.' +
-      (status === 429 && retryAfterMs !== undefined ? ' Observe the indicated retry delay.' : '')
+  const uncertainCreationRecovery = outcome === 'uncertain' ? creationRecovery[context.tool ?? ''] : undefined;
+  const observeRetryDelay = status === 429 && retryAfterMs !== undefined ? ' Observe the indicated retry delay.' : '';
+  const recovery = uncertainCreationRecovery
+    ? uncertainCreationRecovery + observeRetryDelay
     : credentialError?.message ?? recoveryFor(status, write, retryAfterMs);
   const action = preparationError
     ? `The write was not attempted. ${recovery}`
-    : outcome === 'uncertain' && !uncertainCall
+    : outcome === 'uncertain' && !uncertainCreationRecovery
       ? `The request may have reached Vapi. ${recovery}`
       : recovery;
   const upstreamDetails = status !== undefined && status >= 400 && status < 500

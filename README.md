@@ -188,8 +188,7 @@ include secrets or private customer data in docs questions.
 Pass `numberDesiredAreaCode` and `assistantId` to `create_phone_number`. The
 area code must be a three-digit string. Provisioning depends on availability and
 the org's plan limits. If Vapi suggests other area codes, the tool includes them
-in the error so the agent can retry with an alternative. Claude clients can
-prompt for approval before provisioning.
+in the error so the agent can retry with an alternative.
 
 Pass `phoneNumberId` and `assistantId` to `update_phone_number`. This replaces
 any existing assistant, squad, or workflow route. Use `list_phone_numbers` to

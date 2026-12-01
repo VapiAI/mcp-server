@@ -154,7 +154,7 @@ describe('MCP tools/list compatibility baseline', () => {
       const toolsRequiringUserInteraction = response.tools
         .filter(tool => tool._meta?.['anthropic/requiresUserInteraction'] === true)
         .map(tool => tool.name);
-      expect(toolsRequiringUserInteraction).toEqual(['create_call', 'create_phone_number', 'update_phone_number']);
+      expect(toolsRequiringUserInteraction).toEqual(['create_call', 'update_phone_number']);
 
       // Compact discovery remains usable JSON Schema, but is intentionally
       // broader than the full validator used by the execution boundary.

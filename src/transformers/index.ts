@@ -1,5 +1,6 @@
 import { Vapi } from '@vapi-ai/server-sdk';
 import { z } from 'zod';
+import type { AssistantDefaults } from '../assistant-defaults.js';
 import {
   CreateAssistantInputSchema,
   CallInputSchema,
@@ -16,50 +17,34 @@ import { isRedactedHeader, REDACTED, ReplacementCredentialsRequiredError } from 
 // ===== Assistant Transformers =====
 
 export function transformAssistantInput(
-  input: z.infer<typeof CreateAssistantInputSchema>
+  input: z.infer<typeof CreateAssistantInputSchema>,
+  defaults?: AssistantDefaults
 ): Vapi.CreateAssistantDto {
-  const assistantDto: any = {
+  const model = input.llm ?? defaults?.model;
+  const voice = input.voice
+    ? { provider: input.voice.provider, voiceId: input.voice.voiceId, ...(input.voice.model && { model: input.voice.model }) }
+    : defaults?.voice;
+  const transcriber = input.transcriber
+    ? { provider: input.transcriber.provider, ...(input.transcriber.model && { model: input.transcriber.model }) }
+    : defaults?.transcriber;
+
+  // The API validates its current preset and the MCP validates explicit
+  // inputs against the projected OpenAPI schema before they reach this point.
+  return {
     name: input.name,
-  };
-
-  assistantDto.model = {
-    provider: input.llm.provider as any,
-    model: input.llm.model,
-  };
-
-  if (input.toolIds && input.toolIds.length > 0) {
-    assistantDto.model.toolIds = input.toolIds;
-  }
-
-  if (input.instructions) {
-    assistantDto.model.messages = [
-      {
-        role: 'system',
-        content: input.instructions,
-      },
-    ];
-  }
-
-  assistantDto.transcriber = {
-    provider: input.transcriber.provider,
-    ...(input.transcriber.model ? { model: input.transcriber.model } : {}),
-  };
-
-  assistantDto.voice = {
-    provider: input.voice.provider as any,
-    voiceId: input.voice.voiceId,
-    ...(input.voice.model ? { model: input.voice.model } : {}),
-  };
-
-  if (input.firstMessage) {
-    assistantDto.firstMessage = input.firstMessage;
-  }
-
-  if (input.firstMessageMode) {
-    assistantDto.firstMessageMode = input.firstMessageMode;
-  }
-
-  return assistantDto as Vapi.CreateAssistantDto;
+    model: model && {
+      ...model,
+      ...(input.toolIds?.length && { toolIds: input.toolIds }),
+      ...(input.instructions && { messages: [{ role: 'system', content: input.instructions }] }),
+    },
+    voice,
+    transcriber,
+    ...(defaults && !input.llm && !input.voice && !input.transcriber && {
+      metadata: { preset: defaults.preset },
+    }),
+    ...(input.firstMessage && { firstMessage: input.firstMessage }),
+    ...(input.firstMessageMode && { firstMessageMode: input.firstMessageMode }),
+  } as Vapi.CreateAssistantDto;
 }
 
 export function transformUpdateAssistantInput(

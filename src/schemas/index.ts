@@ -72,22 +72,7 @@ const LLMSchema = z.union([
   }).pipe(LLMInputSchema),
 ]);
 
-export const DEFAULT_LLM = {
-  provider: ModelProvider.OpenAI,
-  model: OpenAIModels.GPT4o,
-};
-
 export type VoiceProviderType = z.infer<typeof VoiceInputSchema>['provider'];
-
-export const DEFAULT_VOICE = {
-  provider: '11labs' as VoiceProviderType,
-  voiceId: 'sarah',
-};
-
-export const DEFAULT_TRANSCRIBER = {
-  provider: 'deepgram',
-  model: 'nova-3',
-};
 
 export const ElevenLabsVoiceIds = {
   Sarah: 'sarah',
@@ -114,16 +99,16 @@ export const CreateAssistantInputSchema = z.object({
     .default('You are a helpful assistant.')
     .describe('Instructions for the assistant'),
   llm: LLMSchema
-    .default(DEFAULT_LLM)
+    .optional()
     .describe('LLM configuration'),
   toolIds: apiField<string[]>('toolIds')
     .optional()
     .describe('IDs of tools to use with this assistant'),
   transcriber: TranscriberInputSchema
-    .default(DEFAULT_TRANSCRIBER)
+    .optional()
     .describe('Transcription configuration'),
   voice: VoiceInputSchema
-    .default(DEFAULT_VOICE)
+    .optional()
     .describe('Voice configuration'),
   firstMessage: apiField<string>('firstMessage')
     .optional()

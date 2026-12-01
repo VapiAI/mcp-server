@@ -1,6 +1,7 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { VapiClient, VapiEnvironment, VapiError } from '@vapi-ai/server-sdk';
+import { VapiClient, VapiError } from '@vapi-ai/server-sdk';
 
+import { resolveBaseUrl } from '../client.js';
 import { GetApiSchemaInputSchema } from '../schemas/index.js';
 import { createSuccessResponse, withToolErrorHandling } from './utils.js';
 import { readOnly } from './annotations.js';
@@ -11,26 +12,6 @@ type SchemaMap = Record<string, unknown>;
 // its schemas. It is fetched through the client so it comes from the same
 // API environment the other tools call.
 const schemaCache = new WeakMap<VapiClient, Promise<SchemaMap>>();
-
-type Supplier = string | (() => string | Promise<string>) | undefined;
-
-// vapiClient.fetch resolves relative paths only against an explicitly
-// configured base URL, so resolve it the way the SDK's own resource clients
-// do: baseUrl, then environment, then the default API host.
-async function resolveBaseUrl(vapiClient: VapiClient): Promise<string> {
-  const options = (
-    vapiClient as unknown as {
-      _options?: { baseUrl?: Supplier; environment?: Supplier };
-    }
-  )._options;
-  const get = async (supplier: Supplier) =>
-    typeof supplier === 'function' ? await supplier() : supplier;
-  return (
-    (await get(options?.baseUrl)) ??
-    (await get(options?.environment)) ??
-    VapiEnvironment.Default
-  );
-}
 
 function loadSchemas(vapiClient: VapiClient): Promise<SchemaMap> {
   let schemas = schemaCache.get(vapiClient);

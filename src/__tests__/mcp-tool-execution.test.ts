@@ -115,8 +115,18 @@ const apiSpec = {
   },
 };
 
+// Synthetic API-owned defaults exercise fields outside the MCP's explicit input schema.
+const assistantDefaults = {
+  model: { provider: 'openai', model: 'preset-model', reasoningEffort: 'low' },
+  voice: { provider: 'vapi', voiceId: 'preset-voice', version: '2' },
+  transcriber: { provider: 'soniox', model: 'preset-transcriber', language: 'en', languages: ['en'] },
+  preset: 'starter:1',
+};
+
 const vapiOperations = {
-  fetch: jest.fn(async () => new Response(JSON.stringify(apiSpec))),
+  fetch: jest.fn(async (url: string) => new Response(JSON.stringify(
+    url.endsWith('/assistant/create-defaults') ? assistantDefaults : apiSpec
+  ))),
   assistants: {
     list: jest.fn(async () => [assistant]),
     get: jest.fn(async () => assistant),
@@ -285,31 +295,53 @@ describe('MCP tool execution compatibility', () => {
     expect(getOperation).toHaveBeenLastCalledWith({ id: expectedId });
   });
 
-  test('create_assistant preserves schema defaults and calls Vapi', async () => {
+  test('create_assistant fills omitted components from the API with the supplied prompt and tools', async () => {
+    const toolIds = assistant.model.toolIds;
     const result = await invoke('create_assistant', {
       name: 'Compatibility Assistant',
+      instructions: 'Answer the phone.',
+      toolIds,
     });
 
     expect(result.id).toBe(assistant.id);
+    expect(vapiOperations.fetch).toHaveBeenLastCalledWith('https://api.vapi.ai/assistant/create-defaults');
     expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(
       {
         name: 'Compatibility Assistant',
         model: {
-          provider: 'openai',
-          model: 'gpt-4o',
-          messages: [{ role: 'system', content: 'You are a helpful assistant.' }],
+          ...assistantDefaults.model,
+          messages: [{ role: 'system', content: 'Answer the phone.' }],
+          toolIds,
         },
-        voice: {
-          provider: '11labs',
-          voiceId: 'sarah',
-        },
-        transcriber: {
-          provider: 'deepgram',
-          model: 'nova-3',
-        },
+        voice: assistantDefaults.voice,
+        transcriber: assistantDefaults.transcriber,
+        metadata: { preset: assistantDefaults.preset },
         firstMessage: 'Hello, how can I help you today?',
       }
     );
+  });
+
+  test('create_assistant skips preset lookup when all components are explicit', async () => {
+    const lookupCalls = vapiOperations.fetch.mock.calls.length;
+    const llm = { provider: 'openai', model: 'gpt-4o-mini' };
+    const voice = { provider: '11labs', voiceId: 'sarah' };
+    const transcriber = { provider: 'deepgram' };
+    await invoke('create_assistant', { name: 'Explicit configuration', llm, voice, transcriber });
+    expect(vapiOperations.fetch).toHaveBeenCalledTimes(lookupCalls);
+    expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(expect.objectContaining({
+      model: { ...llm, messages: [{ role: 'system', content: 'You are a helpful assistant.' }] },
+      voice,
+      transcriber,
+    }));
+  });
+
+  test('create_assistant fails before writing if the preset endpoint is unavailable', async () => {
+    vapiOperations.fetch.mockResolvedValueOnce(new Response(null, { status: 503 }));
+    const writes = vapiOperations.assistants.create.mock.calls.length;
+    const response = await client.callTool({ name: 'create_assistant', arguments: { name: 'Requires preset' } });
+    expect(response.isError).toBe(true);
+    expect(response.structuredContent).toMatchObject({ error: { status: 503, outcome: 'failed' } });
+    expect(vapiOperations.assistants.create).toHaveBeenCalledTimes(writes);
   });
 
   test('create_assistant accepts a JSON-string LLM and an explicit first message mode', async () => {
@@ -322,8 +354,13 @@ describe('MCP tool execution compatibility', () => {
     expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(
       expect.objectContaining({
         model: expect.objectContaining({ provider: 'openai', model: 'gpt-4o-mini' }),
+        voice: assistantDefaults.voice,
+        transcriber: assistantDefaults.transcriber,
         firstMessageMode: 'assistant-waits-for-user',
       })
+    );
+    expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(
+      expect.not.objectContaining({ metadata: expect.anything() })
     );
   });
 
@@ -764,6 +801,7 @@ describe('MCP tool execution compatibility', () => {
       transcriber: { provider: 'assembly-ai' },
     });
     expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(expect.objectContaining({
+      model: expect.objectContaining(assistantDefaults.model),
       voice: { provider: 'vapi', voiceId: 'Elliot' },
       transcriber: { provider: 'assembly-ai' },
     }));
@@ -850,9 +888,8 @@ describe('MCP tool execution compatibility', () => {
       referencedSchemas: ['TransferFallbackPlan'],
     });
 
-    expect(vapiOperations.fetch).toHaveBeenCalledTimes(1);
-    expect(vapiOperations.fetch).toHaveBeenCalledWith(
-      'https://api.vapi.ai/api-json'
+    expect(vapiOperations.fetch.mock.calls.filter(([url]) => url.endsWith('/api-json'))).toEqual(
+      [['https://api.vapi.ai/api-json']]
     );
   });
 

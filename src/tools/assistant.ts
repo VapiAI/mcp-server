@@ -1,7 +1,8 @@
 import { registerValidatedTool } from './validation.js';
 import { creates, readOnly, updates } from './annotations.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { VapiClient, Vapi } from '@vapi-ai/server-sdk';
+import { VapiClient } from '@vapi-ai/server-sdk';
+import { getAssistantDefaults } from '../assistant-defaults.js';
 import {
   ListInputSchema,
   CreateAssistantInputSchema,
@@ -38,14 +39,17 @@ export const registerAssistantTools = (
     {
       description:
         'Creates a saved Vapi voice agent configuration: its instructions, language model, voice, transcription settings, opening message, and callable tools. ' +
+        'Leave llm, voice, and transcriber unset to use the current dashboard preset unless the user asks for a specific provider, model, or voice. ' +
         'Reuse the returned assistant ID with create_call to start conversations. ' +
         'For optional guidance on designing the agent and planning its configuration, load the public create-assistant skill with load_skill({"name":"create-assistant"}).',
       inputSchema: CreateAssistantInputSchema,
       annotations: creates('Create Assistant'),
     },
     createToolHandler(async (data) => {
-      //   console.log('create_assistant', data);
-      const createAssistantDto = transformAssistantInput(data);
+      const defaults = data.llm && data.voice && data.transcriber
+        ? undefined
+        : await prepareWrite(() => getAssistantDefaults(vapiClient));
+      const createAssistantDto = transformAssistantInput(data, defaults);
       const assistant = await vapiClient.assistants.create(createAssistantDto);
       return transformAssistantOutput(assistant);
     })

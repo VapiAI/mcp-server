@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, test } from '@jest/globals';
 import { Ajv } from 'ajv';
 import addFormats from 'ajv-formats';
-import { DEFAULT_VOICE, DEFAULT_TRANSCRIBER } from '../schemas/index.js';
 import {
   VoiceInputSchema, TranscriberInputSchema, CreateAssistantNameSchema,
   UpdateAssistantNameSchema, LLMInputSchema, apiField, fieldContract, providerContract, providersRequiringExpandedInputs,
@@ -85,9 +84,4 @@ test.each(Object.entries(fieldCases))('%s agrees with independent JSON Schema va
   for (const input of values) {
     expect({ input, accepted: schema.safeParse(input).success }).toEqual({ input, accepted: reference(input) });
   }
-});
-
-test('MCP create defaults remain valid against the imported provider contracts', () => {
-  expect(VoiceInputSchema.parse(DEFAULT_VOICE)).toEqual(DEFAULT_VOICE);
-  expect(TranscriberInputSchema.parse(DEFAULT_TRANSCRIBER)).toEqual(DEFAULT_TRANSCRIBER);
 });

@@ -1,6 +1,19 @@
 import { z } from 'zod';
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { redactCredentials, ReplacementCredentialsRequiredError } from '../utils/credential-redaction.js';
+import {
+  isValidationStatus,
+  readVapiErrorDetails,
+  VALIDATION_DETAILS_PREFIX,
+  type ValidationIssue,
+} from '../utils/vapi-validation.js';
+import {
+  requestIdFrom,
+  retryAfterFrom,
+  safeErrorDetailsFrom,
+} from '../utils/vapi-error-response.js';
+
+export { omitValidationDetails } from '../utils/vapi-validation.js';
 
 export function createSuccessResponse(data: unknown): CallToolResult {
   const safeData = redactCredentials(data);
@@ -16,7 +29,7 @@ export function createSuccessResponse(data: unknown): CallToolResult {
 
 type ErrorResponseContext = { tool?: string; write?: boolean };
 
-type ExecutionErrorDescriptor = {
+export type ExecutionErrorDescriptor = {
   source: 'vapi_api' | 'transport' | 'unknown';
   code: string;
   status?: number;
@@ -24,6 +37,9 @@ type ExecutionErrorDescriptor = {
   outcome: 'uncertain' | 'failed';
   recovery: string;
   details?: string[];
+  /** Classifies upstream 400 and 422 results for clients and instrumentation. */
+  validation?: 'sanitized' | 'opaque';
+  validationIssues?: ValidationIssue[];
   retryAfterMs?: number;
   requestId?: string;
 };
@@ -39,36 +55,6 @@ const statusCodes: Record<number, string> = {
   422: 'HTTP_UNPROCESSABLE_ENTITY',
   429: 'HTTP_RATE_LIMITED',
 };
-
-function readHeader(headers: unknown, name: string): string | undefined {
-  if (!headers || typeof headers !== 'object') return undefined;
-  const candidate = headers as { get?: (key: string) => string | null } & Record<string, unknown>;
-  const value = typeof candidate.get === 'function'
-    ? candidate.get(name)
-    : candidate[name] ?? candidate[name.toLowerCase()];
-  return typeof value === 'string' ? value : undefined;
-}
-
-function requestIdFrom(headers: unknown): string | undefined {
-  for (const name of ['x-request-id', 'request-id', 'cf-ray']) {
-    const value = readHeader(headers, name);
-    // Correlation IDs are useful only when they cannot smuggle arbitrary text
-    // or customer data into the result.
-    if (value && value.length <= 128 && /^[A-Za-z0-9._:-]+$/.test(value)) return value;
-  }
-  return undefined;
-}
-
-function retryAfterFrom(headers: unknown): number | undefined {
-  const value = readHeader(headers, 'retry-after');
-  if (!value) return undefined;
-  const seconds = Number(value);
-  const delay = Number.isFinite(seconds) && seconds >= 0
-    ? seconds * 1000
-    : Date.parse(value) - Date.now();
-  if (!Number.isFinite(delay) || delay < 0) return undefined;
-  return Math.min(Math.round(delay), 86_400_000);
-}
 
 function recoveryFor(status: number | undefined, write: boolean, retryAfterMs?: number): string {
   if (status === 400) return 'Correct the request before trying again.';
@@ -99,32 +85,6 @@ function statusCodeFrom(error: unknown): number | undefined {
   return typeof status === 'number' && Number.isInteger(status) && status >= 100 && status <= 599
     ? status
     : undefined;
-}
-
-// Translate recognized diagnostics to fixed text. Upstream messages can
-// contain arbitrary submitted values, including credentials without a prefix.
-const clientErrorDiagnostics: ReadonlyArray<readonly [RegExp, string]> = [
-  [/^(?:assistant\.)?voice\.voiceId (?:must be one of|is invalid)\b/i, 'Check the voiceId supported by the selected voice provider.'],
-  [/^(?:assistant\.)?voice\.provider (?:must be one of|is invalid)\b/i, 'Check the supported voice providers.'],
-  [/^(?:assistant\.)?model\.model (?:must be one of|is invalid)\b/i, 'Check the model supported by the selected model provider.'],
-  [/^(?:assistant\.)?transcriber\.model (?:must be one of|is invalid)\b/i, 'Check the model supported by the selected transcriber provider.'],
-  [/^phone ?number\b[^\r\n]*\bnot found\b/i, 'The phone number was not found. Check the phoneNumberId and connected account.'],
-  [/^(?:assistant\b[^\r\n]*\bnot found\b|invalid assistant (?:id|reference)\b)/i, 'Check that the assistant reference exists in the connected account.'],
-  [/^tool\b[^\r\n]*\bnot found\b/i, 'Check that the referenced tool exists in the connected account.'],
-  [/^(?:missing (?:provider )?credentials?\b|(?:provider )?credentials? (?:not found|missing)\b)/i, 'Check that the required provider credential is configured in Vapi.'],
-];
-
-function clientErrorDetails(body: unknown): string[] {
-  if (!body || typeof body !== 'object') return [];
-  const message = (body as { message?: unknown }).message;
-  const messages = Array.isArray(message) ? message.slice(0, 10) : [message];
-  const details = new Set<string>();
-  for (const item of messages) {
-    if (typeof item !== 'string') continue;
-    const diagnostic = clientErrorDiagnostics.find(([pattern]) => pattern.test(item.slice(0, 512).trim()));
-    if (diagnostic) details.add(diagnostic[1]);
-  }
-  return [...details].slice(0, 3);
 }
 
 class WritePreparationError extends Error {
@@ -183,9 +143,8 @@ export function createErrorResponse(error: unknown, context: ErrorResponseContex
     : outcome === 'uncertain' && !uncertainCall
       ? `The request may have reached Vapi. ${recovery}`
       : recovery;
-  const upstreamDetails = status !== undefined && status >= 400 && status < 500
-    ? clientErrorDetails(details?.body)
-    : [];
+  const apiDetails = safeErrorDetailsFrom(details?.rawResponse?.headers)
+    ?? readVapiErrorDetails(status, details?.body);
   const message = context.tool
     ? status === undefined
       ? `${context.tool} failed: ${source === 'transport' ? 'Vapi could not be reached.' : 'execution failed.'} ${action}`
@@ -200,16 +159,24 @@ export function createErrorResponse(error: unknown, context: ErrorResponseContex
     ...(context.tool ? { tool: context.tool } : {}),
     outcome,
     recovery,
-    ...(upstreamDetails.length ? { details: upstreamDetails } : {}),
+    ...(apiDetails.hints.length ? { details: apiDetails.hints } : {}),
+    ...(isValidationStatus(status)
+      ? { validation: apiDetails.issues.length ? 'sanitized' : 'opaque' }
+      : {}),
+    ...(apiDetails.issues.length ? { validationIssues: apiDetails.issues } : {}),
     ...(retryAfterMs === undefined ? {} : { retryAfterMs }),
     ...(requestId ? { requestId } : {}),
   };
+  const validationText = apiDetails.issues.map(({ path, message, allowedValues }) =>
+    path + ': ' + message + (allowedValues?.length ? ' Allowed values: ' + allowedValues.join(', ') + '.' : '')
+  );
   return {
     isError: true,
     content: [
       {
         type: 'text' as const,
-        text: [message, ...upstreamDetails].join(' '),
+        text: [message, ...apiDetails.hints].join(' ') +
+          (validationText.length ? VALIDATION_DETAILS_PREFIX + validationText.join('\n') : ''),
       },
     ],
     structuredContent: { error: errorDescriptor },

@@ -1,8 +1,8 @@
-import { afterAll, beforeAll, describe, expect, test } from '@jest/globals';
+import { afterAll, beforeAll, describe, expect, jest, test } from '@jest/globals';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { VapiClient } from '@vapi-ai/server-sdk';
+import { createVapiClient } from '../client.js';
 import { registerAssistantTools } from '../tools/assistant.js';
 import { registerToolTools } from '../tools/tool.js';
 import { parseToolResponse } from '../utils/response.js';
@@ -44,17 +44,18 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
         : '[]';
       return new Response(body, {
         status: behavior?.status ?? 200,
+        statusText: 'upstream-status-canary',
         headers: {
           'content-type': 'application/json',
           'x-request-id': 'req-synthetic-123',
           'retry-after': '7',
+          'x-upstream-debug': 'upstream-header-canary',
         },
       });
     };
     baseUrl = 'https://api.vapi.test';
 
-    const vapi = new VapiClient({
-      token: 'synthetic-token',
+    const vapi = createVapiClient('synthetic-token', {
       baseUrl,
       fetch,
       maxRetries: 0,
@@ -184,6 +185,37 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
     }
   });
 
+  test('returns safe field-level validation for a rejected assistant create', async () => {
+    nextResponse = { status: 400, body: JSON.stringify({
+      message: [
+        "Voice Alex not found for provider inworld. Hot tip, you may need to update your voice's language. Available voices: Diego, Lupita, Alex, customer-secret-123",
+        'model.messages.998877.content must be a string',
+        'server.headers.private-header must be a string',
+      ],
+    }) };
+    const before = requests.length;
+    const result = await callTool({
+      name: 'create_assistant',
+      arguments: { name: 'assistant-canary', voice: { provider: 'inworld', voiceId: 'Alex' } },
+    });
+    expect(requests.slice(before)).toEqual([{ method: 'POST', path: '/assistant' }]);
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toEqual({
+      error: expect.objectContaining({
+        status: 400,
+        validation: 'sanitized',
+        validationIssues: [
+          { path: 'voice.voiceId', message: 'Voice ID was rejected.', allowedValues: ['Diego', 'Lupita'] },
+          { path: 'model.messages[].content', message: 'Must be a string.' },
+        ],
+      }),
+    });
+    expect(parseToolResponse(result)).toEqual({
+      error: expect.stringContaining('voice.voiceId: Voice ID was rejected. Allowed values: Diego, Lupita.'),
+    });
+    expect(JSON.stringify(result)).not.toMatch(/canary|Alex|customer-secret|private-header|998877/);
+  });
+
   test.each([
     ['update_assistant', 'assistantId', '/assistant'],
     ['update_tool', 'toolId', '/tool'],
@@ -233,6 +265,23 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
       }),
     });
     expect(JSON.stringify(result)).not.toContain('customer-secret-123');
+  });
+
+  test('keeps raw upstream response text and headers out of package diagnostics', async () => {
+    nextResponse = { status: 403 };
+    const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const result = await callTool({
+        name: 'get_assistant',
+        arguments: { assistantId: 'a01f7e8a-9511-435a-b7f6-684068039bed' },
+      });
+
+      expect(result.isError).toBe(true);
+      expect(log).toHaveBeenCalled();
+      expect(JSON.stringify({ result, logs: log.mock.calls })).not.toMatch(/canary|customer-secret|15555550199/);
+    } finally {
+      log.mockRestore();
+    }
   });
 
   test('keeps ordinary successful MCP results successful', async () => {

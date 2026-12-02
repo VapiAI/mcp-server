@@ -19,6 +19,7 @@ type Snapshot = {
 };
 
 const snapshot: Snapshot = JSON.parse(readFileSync(new URL('./assistant-openapi.json', import.meta.url), 'utf8'));
+export { snapshot as assistantSchemaSnapshot };
 export const requiredToolConfigurations = snapshot.requiredToolConfigurations;
 export const functionRequiresName = snapshot.functionRequiresName;
 

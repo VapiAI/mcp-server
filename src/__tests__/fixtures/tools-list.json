@@ -30,7 +30,6 @@
     "description": "Creates a saved Vapi voice agent configuration: its instructions, language model, voice, transcription settings, opening message, and callable tools. Reuse the returned assistant ID with create_call to start conversations. For optional guidance on designing the agent and planning its configuration, load the public create-assistant skill with load_skill({\"name\":\"create-assistant\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "firstMessage": {
           "default": "Hello, how can I help you today?",
@@ -136,7 +135,6 @@
     "description": "Places an outbound phone call from a saved Vapi voice assistant to a recipient, immediately or at scheduledAt. Choose the assistant, originating phone number, and destination; check that the agent's opening message and tools fit the task. Returns a call ID; use get_call to check progress. For optional guidance on call setup and scheduling, load the public create-call skill with load_skill({\"name\":\"create-call\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "assistantId": {
           "description": "ID of the assistant to use for the call",
@@ -188,7 +186,6 @@
     "description": "Creates a reusable test that pairs a scenario (what to test and how to judge it) with a personality (the simulated caller). Use the returned ID with run_simulations to test an assistant or squad. For optional guidance on test coverage and configuration, load the public simulations skill with load_skill({\"name\":\"simulations\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "name": {
           "description": "This is an optional friendly name for the simulation.",
@@ -225,7 +222,6 @@
     "description": "Creates a simulation personality: the voice-agent configuration and behavior of the simulated caller that tests a Vapi assistant. Pair its ID with a scenario in create_simulation. For optional guidance on realistic caller behavior and test design, load the public simulations skill with load_skill({\"name\":\"simulations\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "assistant": {
           "additionalProperties": true,
@@ -257,7 +253,6 @@
     "description": "Creates a test case: instructions for the simulated caller and evaluations that determine whether the assistant succeeds. Pair its ID with a personality in create_simulation. For optional guidance on observable requirements and pass/fail criteria, load the public simulations skill with load_skill({\"name\":\"simulations\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "additionalFields": {
           "additionalProperties": {},
@@ -354,7 +349,6 @@
     "description": "Groups existing simulations into a named test suite so they can be run together against an assistant or squad. Use the returned suite ID with run_simulations. For optional guidance on organizing coverage and maintaining a regression suite, load the public simulations skill with load_skill({\"name\":\"simulations\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "additionalFields": {
           "additionalProperties": {},
@@ -396,7 +390,6 @@
     "description": "Creates a reusable capability a Vapi voice assistant can invoke during a conversation, such as a custom function, HTTP API request, SMS, or call transfer. Attach the returned tool ID to an assistant with create_assistant or update_assistant. For optional guidance on choosing a tool type, configuring it, and attaching it safely, load the public create-tool skill with load_skill({\"name\":\"create-tool\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "allOf": [
         {
           "if": {
@@ -780,7 +773,6 @@
     "description": "Gets a Vapi assistant by ID",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "assistantId": {
           "description": "ID of the assistant to get",
@@ -800,7 +792,6 @@
     "description": "Gets details of a specific call",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "callId": {
           "description": "ID of the call to get",
@@ -820,7 +811,6 @@
     "description": "Gets details of a specific phone number",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "phoneNumberId": {
           "description": "ID of the phone number to get",
@@ -840,7 +830,6 @@
     "description": "Gets a simulation run with its status, item counts, and the first 100 item summaries. itemsTruncated indicates omitted items; itemsMetadata preserves API pagination metadata. Use get_simulation_run_item for an item’s transcript and call details.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "runId": {
           "format": "uuid",
@@ -858,7 +847,6 @@
     "description": "Gets one simulation run item in full, including results, call snapshots, transcript, and improvement suggestions",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "itemId": {
           "type": "string"
@@ -879,7 +867,6 @@
     "description": "Gets details of a specific tool",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "toolId": {
           "description": "ID of the tool to get",
@@ -1011,7 +998,6 @@
     "description": "Lists simulation personalities: the simulated callers (testers) used in Vapi simulations",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "limit": {
           "description": "Maximum number of results to return (default 50)",
@@ -1028,7 +1014,6 @@
     "description": "Lists simulation runs, newest first",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "limit": {
           "description": "Maximum number of results to return (default 50)",
@@ -1057,7 +1042,6 @@
     "description": "Lists simulation scenarios: the scripts testers follow and the checks that decide pass or fail",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "limit": {
           "description": "Maximum number of results to return (default 50)",
@@ -1077,7 +1061,6 @@
     "description": "Lists simulation suites: named groups of simulations",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "limit": {
           "description": "Maximum number of results to return (default 50)",
@@ -1094,7 +1077,6 @@
     "description": "Lists simulations. Each simulation pairs one scenario with one personality.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "limit": {
           "description": "Maximum number of results to return (default 50)",
@@ -1153,7 +1135,6 @@
     "description": "Starts a test run of simulations or suites against an assistant or squad to evaluate its behavior. Runs can consume credits and invoke the target's real tools unless those tools are mocked. Returns a run ID and dashboard URL; use get_simulation_run for progress and get_simulation_run_item for detailed results. For optional guidance on test targets, mocks, and run settings, load the public simulations skill with load_skill({\"name\":\"simulations\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "allOf": [
         {
           "anyOf": [
@@ -1269,7 +1250,6 @@
     "description": "Updates a saved Vapi voice agent's instructions, language model, voice, transcription settings, opening message, or attached tool IDs. Use this to refine an existing agent's configuration for future calls. For optional guidance on agent design, provider choices, and configuration, load the public create-assistant skill with load_skill({\"name\":\"create-assistant\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "assistantId": {
           "description": "ID of the assistant to update",
@@ -1378,7 +1358,6 @@
     "description": "Changes an existing reusable Vapi tool by toolId, such as its description, function endpoint, or transfer destinations. Inspect the tool with get_tool when preparing an edit. For optional guidance on safe configuration updates and assistant attachment management, load the public create-tool skill with load_skill({\"name\":\"create-tool\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
       "properties": {
         "additionalFields": {
           "additionalProperties": {},

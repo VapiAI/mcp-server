@@ -1,4 +1,4 @@
-import type { McpServer, CallToolResult, ToolAnnotations } from '@modelcontextprotocol/server';
+import type { McpServer, CallToolResult, StandardSchemaWithJSON, ToolAnnotations } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { withToolErrorHandling } from './utils.js';
 import { summarizeInputSchema } from './input-schema.js';
@@ -79,6 +79,29 @@ function optionIssue(path: PropertyKey[], values: unknown[]): FieldIssue {
   };
 }
 
+// Advertise a compact input summary, but run the full parser exactly once.
+// tools/call hands arguments through unchanged so registerValidatedTool can
+// format validation failures itself (the SDK has no hook for that); no request
+// reaches the API handler before parsing succeeds. Do not use
+// fromJsonSchema(summary) here: it would validate against the pruned schema.
+function summarizedSchema(schema: z.ZodType): StandardSchemaWithJSON<unknown> {
+  let summary: Record<string, unknown> | undefined;
+  // The SDK always requests draft-2020-12. The summary stays draft-07 for now
+  // and says so in $schema, which keeps the advertised catalog unchanged.
+  const input = () => summary ??= {
+    $schema: 'http://json-schema.org/draft-07/schema#',
+    ...summarizeInputSchema(z.toJSONSchema(schema, { io: 'input', target: 'draft-07' })),
+  };
+  return {
+    '~standard': {
+      version: 1,
+      vendor: 'vapi-mcp',
+      validate: value => ({ value }),
+      jsonSchema: { input, output: input },
+    },
+  };
+}
+
 export function registerValidatedTool<Schema extends z.ZodType>(
   server: McpServer,
   name: string,
@@ -95,16 +118,7 @@ export function registerValidatedTool<Schema extends z.ZodType>(
     tool: name,
     write: toolConfig.annotations.readOnlyHint === false,
   });
-  // Advertise a compact input summary, but run the full parser exactly once. This
-  // boundary lets us format validation failures before the SDK stringifies a
-  // raw ZodError. No request reaches the API handler before parsing succeeds.
-  // The summary is generated as draft-07, so declare that dialect; SDK v2 would
-  // otherwise label it with its own draft-2020-12 conversion target.
-  const transportSchema = z.object({}).passthrough().meta({
-    ...summarizeInputSchema(z.toJSONSchema(schema, { io: 'input', target: 'draft-07' })),
-    $schema: 'http://json-schema.org/draft-07/schema#',
-  });
-  return server.registerTool(name, { ...toolConfig, inputSchema: transportSchema }, async raw => {
+  return server.registerTool(name, { ...toolConfig, inputSchema: summarizedSchema(schema) }, async raw => {
     const parsed = await schema.safeParseAsync(raw);
     if (!parsed.success) {
       const all = validationIssues(parsed.error.issues, raw);

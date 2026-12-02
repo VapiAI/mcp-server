@@ -195,7 +195,6 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
       message: [
         "Voice Alex not found for provider inworld. Available voices: Diego, Lupita",
         'model.messages.0.content must be a string',
-        'server.headers.Authorization must be a string',
         'Authorization: Bearer upstream-secret',
       ],
       debug: 'upstream-body-canary',
@@ -214,7 +213,6 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
         validationIssues: [
           { path: '$', message: 'Voice Alex not found for provider inworld. Available voices: Diego, Lupita' },
           { path: 'model.messages.0.content', message: 'must be a string' },
-          { path: 'server.headers.Authorization', message: 'must be a string' },
           { path: '$', message: 'Authorization: [REDACTED] [REDACTED]' },
         ],
       }),
@@ -225,11 +223,38 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
     expect(JSON.stringify(result)).not.toMatch(/upstream-secret|upstream-body-canary/);
   });
 
-  test('reports a 400 without readable messages as opaque', async () => {
-    nextResponse = { status: 400, body: JSON.stringify({ error: 'Bad Request' }) };
+  test.each<[number, { error?: string; message?: string | string[] }]>([
+    [400, { error: 'Bad Request' }],
+    [400, { message: 'Bad Request.' }],
+    [422, { message: ['Unprocessable Entity', 'Validation failed'] }],
+  ])('reports an HTTP %i with only a generic message as opaque', async (status, body) => {
+    nextResponse = { status, body: JSON.stringify(body) };
     const result = await callTool({ name: 'list_calls', arguments: {} });
-    expect(result.structuredContent).toEqual({ error: expect.objectContaining({ status: 400, validation: 'opaque' }) });
+    expect(result.structuredContent).toEqual({ error: expect.objectContaining({ status, validation: 'opaque' }) });
     expect(result.structuredContent).not.toHaveProperty('error.validationIssues');
+  });
+
+  test('caps useful upstream feedback and skips repeated or oversized messages', async () => {
+    nextResponse = { status: 400, body: JSON.stringify({ message: [
+      'Bad Request',
+      'voice.voiceId Check the selected voice.',
+      'voice.voiceId Check the selected voice.',
+      'name ' + 'x'.repeat(5000),
+      'name ' + 'y'.repeat(500),
+      'firstMessage Choose a shorter opening message.',
+      'model.provider Choose a supported provider.',
+    ] }) };
+    const result = await callTool({ name: 'list_calls', arguments: {} });
+    expect(result.structuredContent).toEqual({
+      error: expect.objectContaining({ validation: 'sanitized', validationIssues: [
+        { path: 'voice.voiceId', message: 'Check the selected voice.' },
+        { path: 'name', message: 'y'.repeat(294) + '…' },
+        { path: 'firstMessage', message: 'Choose a shorter opening message.' },
+      ] }),
+    });
+    expect(parseToolResponse(result)).toEqual({
+      error: expect.not.stringContaining('Choose a supported provider.'),
+    });
   });
 
   test.each([

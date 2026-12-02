@@ -138,10 +138,16 @@ function clientErrorDetails(body: unknown): string[] {
 
 type ValidationIssue = { path: string; message: string };
 
-const MAX_UPSTREAM_MESSAGES = 10;
+const MAX_UPSTREAM_MESSAGES_TO_CHECK = 10;
+const MAX_VALIDATION_ISSUES = 3;
 const MAX_UPSTREAM_MESSAGE_LENGTH = 300;
-// Redact before truncating so a secret cut at the limit is still matched.
-const MAX_REDACTED_INPUT_LENGTH = 4096;
+const MAX_UPSTREAM_MESSAGE_INPUT_LENGTH = 4096;
+const GENERIC_VALIDATION_MESSAGES = new Set([
+  'bad request',
+  'unprocessable entity',
+  'validation failed',
+  'vapi request failed',
+]);
 
 /** Separates upstream validation text so telemetry can drop it. */
 export const VALIDATION_DETAILS_PREFIX = '\nVapi validation details:\n';
@@ -157,19 +163,24 @@ export function omitValidationDetails(message: string): string {
 function upstreamValidationIssues(body: unknown): ValidationIssue[] {
   if (!body || typeof body !== 'object') return [];
   const raw = (body as { message?: unknown }).message;
-  return (Array.isArray(raw) ? raw : [raw])
-    .filter((item): item is string => typeof item === 'string' && item.trim() !== '')
-    .slice(0, MAX_UPSTREAM_MESSAGES)
-    .map((item) => {
-      const redacted = redactErrorMessage(scrubRestoredCredentials(
-        item.slice(0, MAX_REDACTED_INPUT_LENGTH).replace(/\s+/g, ' ').trim()
-      ));
-      const text = redacted.length > MAX_UPSTREAM_MESSAGE_LENGTH
-        ? redacted.slice(0, MAX_UPSTREAM_MESSAGE_LENGTH - 1) + '…'
-        : redacted;
-      const [, path, rule] = /^([a-z][\w.\[\]-]*) (.+)$/.exec(text) ?? [];
-      return path ? { path, message: rule } : { path: '$', message: text };
-    });
+  const messages: unknown[] = Array.isArray(raw) ? raw : [raw];
+  const issues = new Map<string, ValidationIssue>();
+  for (const item of messages.slice(0, MAX_UPSTREAM_MESSAGES_TO_CHECK)) {
+    // Skip oversized input so truncation can't split a credential before redaction.
+    if (typeof item !== 'string' || item.length > MAX_UPSTREAM_MESSAGE_INPUT_LENGTH) continue;
+    const redacted = redactErrorMessage(
+      scrubRestoredCredentials(item).replace(/\s+/g, ' ').trim()
+    );
+    if (!redacted || GENERIC_VALIDATION_MESSAGES.has(redacted.toLowerCase().replace(/\.$/, ''))) continue;
+
+    const text = redacted.length > MAX_UPSTREAM_MESSAGE_LENGTH
+      ? redacted.slice(0, MAX_UPSTREAM_MESSAGE_LENGTH - 1) + '…'
+      : redacted;
+    const [, path, rule] = /^([a-z][\w.\[\]-]*) (.+)$/.exec(text) ?? [];
+    issues.set(text, path ? { path, message: rule } : { path: '$', message: text });
+    if (issues.size === MAX_VALIDATION_ISSUES) break;
+  }
+  return [...issues.values()];
 }
 
 class WritePreparationError extends Error {

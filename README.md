@@ -373,15 +373,13 @@ should correct the listed fields and retry; a validation failure never invokes
 the API handler. Tests exercise this correction loop through a real MCP client.
 
 Upstream failures retain the HTTP status and supported recovery information.
-For 400 and 422 responses, Vapi's own validation messages describe the request
-the agent just sent, so they are returned as
-`structuredContent.error.validationIssues` (at most 10, with the field path
-when the message starts with one). Each message is capped at 300 characters
-with a trailing `…` when cut. Labeled credentials, well-known key formats, and
-any stored header value an update restored on the agent's behalf are replaced
-with `[REDACTED]`.
+For 400 and 422 responses, MCP returns up to three distinct Vapi validation
+messages in `structuredContent.error.validationIssues`. A message may repeat
+an input the agent supplied if Vapi includes it. Each message is capped at
+300 characters with a trailing `…` when cut. Labeled credentials, well-known key
+formats, and stored header values restored during an update are redacted.
 The `validation` field is `sanitized` when issues are present and `opaque` when
-the response had none. Other response body fields are never returned, and
+there are no usable messages. Generic messages such as `Bad Request` are skipped. Other response body fields are never returned, and
 stderr diagnostics keep the status but drop the response body.
 
 `tools/list` advertises a compact input summary derived from the same validators:

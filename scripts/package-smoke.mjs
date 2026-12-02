@@ -42,6 +42,7 @@ const expectedToolNames = [
   'list_simulations',
   'list_tools',
   'load_skill',
+  'read_vapi',
   'run_simulations',
   'search_skills',
   'update_assistant',

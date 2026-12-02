@@ -26,9 +26,10 @@ If a tool returns an authentication error, tell the user to configure a Vapi API
 
 ### 3. Build the Voice Assistant
 
-Use `search_skills` to find the relevant public Vapi workflow, then `load_skill`
-to read its instructions and any relevant supporting files from its returned
-file list.
+Use `read_vapi` with mode `search_skills` to find a relevant workflow,
+then mode `load_skill` to read its instructions or supporting files. Use the
+docs search and fetch modes for source guidance and API schema modes for exact
+fields and types. Ask the user for facts or choices specific to their setup.
 
 If the connected server does not yet expose these tools, fetch the latest
 [Prompt Guide](https://raw.githubusercontent.com/VapiAI/mcp-server/main/skill/PROMPT_GUIDE.md)
@@ -36,8 +37,10 @@ for voice assistant prompting guidance.
 
 ## Available Tools
 
-### Documentation
-- `ask_vapi_docs` - Retrieve current documentation passages and source URLs through Fern
+### Documentation and reference
+- `read_vapi` - Choose a mode for workflows, source docs, or exact API shapes
+- `ask_vapi_docs` - Search the docs and return source passages and URLs
+- `get_api_schema` - Search OpenAPI component names or inspect an exact component
 
 ### Assistants
 - `list_assistants` - List all assistants

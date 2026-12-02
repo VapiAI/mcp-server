@@ -14,7 +14,7 @@ async function knowledgeResult(action: () => Promise<CallToolResult>): Promise<C
 
 export function registerDocsTools(server: McpServer) {
   server.registerTool('ask_vapi_docs', {
-    description: 'Ask about current Vapi documentation through the Fern docs MCP. Returns relevant documentation passages and source URLs; use them to answer the question.',
+    description: 'Compatibility entry point for existing documentation queries. For new lookups, use read_vapi with mode search_docs.',
     inputSchema: {
       question: z.string().trim().min(1).max(4000).describe('A specific question about Vapi configuration, APIs, SDKs or troubleshooting. Send no API keys or private customer data.'),
       topK: z.number().int().min(1).max(20).default(8).describe('Maximum number of relevant documentation passages.'),

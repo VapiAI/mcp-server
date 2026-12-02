@@ -1,7 +1,7 @@
 [
   {
     "name": "ask_vapi_docs",
-    "description": "Ask about current Vapi documentation through the Fern docs MCP. Returns relevant documentation passages and source URLs; use them to answer the question.",
+    "description": "Compatibility entry point for existing documentation queries. For new lookups, use read_vapi with mode search_docs.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "properties": {
@@ -759,7 +759,7 @@
   },
   {
     "name": "get_api_schema",
-    "description": "Looks up a schema in the Vapi API reference (the OpenAPI spec the Vapi SDKs are generated from). Pass `search` to find schema names, then `name` to get one schema. References to other schemas are left as \"#/components/schemas/<Name>\" and listed in referencedSchemas, so look those up next if you need them. Use it to find fields that other tools accept through additionalFields.",
+    "description": "Compatibility entry point for OpenAPI components. For new lookups, use read_vapi with mode search_api_schema or get_api_schema. Here, pass search to find names or name to get a schema and its referencedSchemas.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "properties": {
@@ -1124,7 +1124,7 @@
   },
   {
     "name": "load_skill",
-    "description": "Read a public Vapi skill or one of its supporting files. Start with SKILL.md, then load relevant files from the returned file list as needed. Returns instructions for this task; does not install skills or execute scripts.",
+    "description": "Compatibility entry point for reading public Vapi skill files. For new reads, use read_vapi with mode load_skill.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "properties": {
@@ -1144,6 +1144,87 @@
       },
       "required": [
         "name"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "read_vapi",
+    "description": "Search Vapi documentation, read guides and skills, or inspect the OpenAPI reference. Use this tool first for questions about Vapi features, configuration, APIs, and troubleshooting. Choose one mode per call. search_skills (query) finds curated workflows; load_skill (name, optional path) reads instructions or a supporting file. search_docs (query) finds ranked sources for a topic; keyword_search (query) finds exact identifiers, fields, or endpoints and can return examples. fetch_page (url) reads source Markdown. Use it when snippets lack needed details or the user asks for a page. Continue with nextOffset as needed. Cite source URLs. ask_docs (query) requests a slower AI synthesis for broad orientation. If it yields no usable evidence, use source search. search_api_schema (query) finds OpenAPI component names. Verify exact JSON fields and enum values with get_api_schema (name), following referencedSchemas for nested fields. Use docs for endpoint and usage guidance. Look up product details yourself. Ask the user only for a missing fact or choice specific to their task. Send no credentials or private customer data to knowledge sources.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "additionalQueries": {
+          "description": "Up to two extra phrases or identifiers for keyword_search.",
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "includeExcerpts": {
+          "description": "Include longer passages and available code examples with keyword_search.",
+          "type": "boolean"
+        },
+        "limit": {
+          "description": "Maximum skill matches. Defaults to 10.",
+          "maximum": 30,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "mode": {
+          "enum": [
+            "search_skills",
+            "load_skill",
+            "search_docs",
+            "keyword_search",
+            "fetch_page",
+            "ask_docs",
+            "search_api_schema",
+            "get_api_schema"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "Exact skill or OpenAPI component name.",
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "offset": {
+          "description": "For fetch_page, pass the returned nextOffset to continue reading the same URL.",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "description": "Supporting file within a skill. Defaults to SKILL.md for load_skill.",
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        },
+        "query": {
+          "description": "Topic, question, keyword, or schema name fragment. Omit to browse skills or schemas.",
+          "maxLength": 4000,
+          "type": "string"
+        },
+        "topK": {
+          "description": "Maximum docs search hits. Defaults to 8.",
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "url": {
+          "description": "Vapi docs page URL for fetch_page. Use the result URL verbatim.",
+          "maxLength": 2000,
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode"
       ],
       "type": "object"
     }
@@ -1244,7 +1325,7 @@
   },
   {
     "name": "search_skills",
-    "description": "Find Vapi agent skills in the public VapiAI/skills repository by name, description or content. Omit query to browse. Use load_skill to read a result.",
+    "description": "Compatibility entry point for public Vapi skill search. For new lookups, use read_vapi with mode search_skills.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "properties": {

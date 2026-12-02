@@ -78,6 +78,21 @@ function findSchemaNames(schemas: SchemaMap, text: string): string[] {
 
 const MAX_MATCHES = 50;
 
+export async function searchApiSchemas(vapiClient: VapiClient, search: string) {
+  const matches = findSchemaNames(await loadSchemas(vapiClient), search);
+  return { matches: matches.slice(0, MAX_MATCHES), total: matches.length };
+}
+
+export async function getApiSchema(vapiClient: VapiClient, name: string) {
+  const schemas = await loadSchemas(vapiClient);
+  const schema = Object.hasOwn(schemas, name) ? schemas[name] : undefined;
+  if (!schema) return { similar: findSchemaNames(schemas, name).slice(0, 10) };
+
+  const references = JSON.stringify(schema).matchAll(/#\/components\/schemas\/([\w.-]+)/g);
+  const referencedSchemas = [...new Set(Array.from(references, match => match[1]))];
+  return { name, schema, referencedSchemas };
+}
+
 export const registerApiSchemaTools = (
   server: McpServer,
   vapiClient: VapiClient
@@ -86,39 +101,21 @@ export const registerApiSchemaTools = (
     'get_api_schema',
     {
       description:
-        'Looks up a schema in the Vapi API reference (the OpenAPI spec the Vapi SDKs are generated from). ' +
-        'Pass `search` to find schema names, then `name` to get one schema. ' +
-        'References to other schemas are left as "#/components/schemas/<Name>" and listed in referencedSchemas, so look those up next if you need them. ' +
-        'Use it to find fields that other tools accept through additionalFields.',
+        'Compatibility entry point for OpenAPI components. For new lookups, use read_vapi with mode search_api_schema or get_api_schema. ' +
+        'Here, pass search to find names or name to get a schema and its referencedSchemas.',
       inputSchema: GetApiSchemaInputSchema.shape,
       annotations: readOnly('Get API Schema'),
     },
     withToolErrorHandling(async (data) => {
-      const schemas = await loadSchemas(vapiClient);
+      if (!data.name) return createSuccessResponse(await searchApiSchemas(vapiClient, data.search ?? ''));
+      const result = await getApiSchema(vapiClient, data.name);
+      if (!result.similar) return createSuccessResponse(result);
 
-      if (data.name) {
-        const schema = schemas[data.name];
-        if (!schema) {
-          const similar = findSchemaNames(schemas, data.name).slice(0, 10);
-          return {
-            isError: true,
-            content: [{ type: 'text', text: `No schema named ${data.name}.` +
-              (similar.length > 0 ? ` Similar names: ${similar.join(', ')}` : '') }],
-          };
-        }
-        const referencedSchemas = [
-          ...new Set(
-            Array.from(
-              JSON.stringify(schema).matchAll(/#\/components\/schemas\/([\w.-]+)/g),
-              (match) => match[1]
-            )
-          ),
-        ];
-        return createSuccessResponse({ name: data.name, schema, referencedSchemas });
-      }
-
-      const matches = findSchemaNames(schemas, data.search ?? '');
-      return createSuccessResponse({ matches: matches.slice(0, MAX_MATCHES), total: matches.length });
+      return {
+        isError: true,
+        content: [{ type: 'text', text: `No schema named ${data.name}.` +
+          (result.similar.length > 0 ? ` Similar names: ${result.similar.join(', ')}` : '') }],
+      };
     }, { tool: 'get_api_schema' })
   );
 };

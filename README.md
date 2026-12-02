@@ -144,23 +144,30 @@ To run a build from this repository instead, see [Local Development Config](#loc
 
 ### Available Tools
 
-#### Documentation
-| Tool | Description |
-|------|-------------|
-| `ask_vapi_docs` | Query the Fern docs MCP for current documentation passages and source URLs |
+#### Documentation and reference
 
-`ask_vapi_docs({"question":"How do assistant hooks work?","topK":8})` forwards to
-`searchDocs` at `https://docs.vapi.ai/_mcp/server`. The result preserves Fern's
-content, source links and error flag. This endpoint currently returns passages
-for the calling agent to synthesize, rather than a generated answer. `topK`
-defaults to 8 (maximum 20). Each request owns its MCP connection, supports caller
-cancellation, times out after 30 seconds and closes the connection afterwards.
+Use `read_vapi` to look up Vapi product details before asking the user
+for a fact or choice specific to their task. Pass one `mode` per call.
 
-This tool needs outbound HTTPS to the Fern endpoint. It makes no Vapi API calls
-and sends no Vapi credentials upstream. The server still requires `VAPI_TOKEN`
-at startup. Discovery through `tools/list` makes no network requests; upstream
-failures are returned as tool errors. No extra MCP connection is needed. Do not
-include secrets or private customer data in docs questions.
+| Mode | Use it for |
+|------|------------|
+| `search_skills` → `load_skill` | Find a workflow with `query`, then read it by `name` and optional file `path` |
+| `search_docs` | Find ranked source passages and URLs for a topic or natural-language `query` |
+| `keyword_search` | Look up a field, endpoint, or exact identifier with `query`. Add up to two `additionalQueries` and request `includeExcerpts` for longer passages and code examples. |
+| `fetch_page` | Read source Markdown from a known Vapi docs `url` or a search result URL. For a long page, pass the returned `nextOffset` as `offset` to continue. |
+| `ask_docs` | Request a slower, AI-generated overview for a broad `query`. Use source search when the answer lacks usable evidence. |
+| `search_api_schema` → `get_api_schema` | Find OpenAPI components with `query`, then inspect fields, enums, and references by exact `name` |
+
+Search evidence first and cite the returned source links. For example, call
+`read_vapi({"mode":"search_docs","query":"How do assistant hooks work?"})`
+and pass a result's URL to `fetch_page` if you need the full page.
+
+The docs modes connect to `https://docs.vapi.ai/_mcp/server` over HTTPS with a
+30-second deadline and caller cancellation. Send only public questions and URLs.
+`ask_vapi_docs` remains available for its existing `question` and `topK`
+interface. It forwards to `searchDocs` and preserves Fern's response.
+
+See the [manual MCPJam checklist](docs/mcpjam-knowledge.md) for model behavior tests.
 
 #### Assistants
 | Tool | Description |
@@ -234,7 +241,7 @@ public content. GitHub's unauthenticated API rate limits apply.
 | `get_simulation_run` | Get run status and item summaries |
 | `get_simulation_run_item` | Get a full item including transcript and results |
 
-The catalog contains 29 tools. Simulation lists default to 50 results.
+Simulation lists default to 50 results.
 `get_simulation_run` returns the first 100 item summaries, with API pagination
 metadata in `itemsMetadata` and `itemsTruncated: true` when more items exist.
 Legacy array responses are also supported. Use `get_simulation_run_item` for

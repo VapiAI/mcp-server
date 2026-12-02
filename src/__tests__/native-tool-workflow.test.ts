@@ -151,7 +151,10 @@ test.each([
 ])('rejects invalid updates before mutation', async args => {
   nativeTools[toolIds.dtmf] = { type: 'dtmf' };
   nativeTools[toolIds.endCall] = { type: 'endCall' };
-  const result = parseToolResponse(await client.callTool({ name: 'update_tool', arguments: args }));
-  expect(result.error).toBeDefined();
+  const result = await client.callTool({ name: 'update_tool', arguments: args });
+  expect(result.isError).toBe(true);
+  expect(result.structuredContent).toEqual({
+    validationError: expect.objectContaining({ code: 'INVALID_ARGUMENTS', tool: 'update_tool' }),
+  });
   expect(updateTool).not.toHaveBeenCalled();
 });

@@ -1,13 +1,14 @@
 import { validateToolUpdate, toolCreateInputContract, toolUpdateInputContract } from '../schemas/tool-openapi.js';
-import { registerValidatedTool } from './validation.js';
+import { registerValidatedTool, validationErrorResponse } from './validation.js';
 import { creates, readOnly, updates } from './annotations.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { VapiClient, Vapi } from '@vapi-ai/server-sdk';
+import { z } from 'zod';
 
 import { ListInputSchema, GetToolInputSchema, CreateToolInputSchema, UpdateToolInputSchema } from '../schemas/index.js';
 import { transformToolInput, transformUpdateToolInput, transformToolOutput } from '../transformers/index.js';
-import { createToolHandler } from './utils.js';
-import { containsRedactionMarker } from '../utils/credential-redaction.js';
+import { containsRedactionMarker, ReplacementCredentialsRequiredError } from '../utils/credential-redaction.js';
+import { createSuccessResponse, createToolHandler, prepareWrite } from './utils.js';
 import { createV1ListHandler } from './list.js';
 
 export const registerToolTools = (
@@ -70,18 +71,31 @@ export const registerToolTools = (
       advertisedInputSchema: toolUpdateInputContract,
       annotations: updates('Update Tool'),
     },
-    createToolHandler(async (data) => {
-      const existingTool = await vapiClient.tools.get({ id: data.id });
-      const body = transformUpdateToolInput(data, existingTool);
-      if (containsRedactionMarker(body)) {
-        throw new Error('Redacted display values cannot be used in an update. Supply replacement credentials for those values.');
+    async (data) => {
+      const { type, body } = await prepareWrite(async () => {
+        const existingTool = await vapiClient.tools.get({ id: data.id });
+        const body = transformUpdateToolInput(data, existingTool);
+        if (containsRedactionMarker(body)) {
+          throw new ReplacementCredentialsRequiredError(
+            'Redacted display values cannot be used in an update. Supply replacement credentials for those values.'
+          );
+        }
+        return { type: existingTool.type, body };
+      });
+
+      let updateToolDto: Record<string, unknown>;
+      try {
+        updateToolDto = validateToolUpdate(type, body);
+      } catch (error) {
+        if (error instanceof z.ZodError) return validationErrorResponse('update_tool', error, body);
+        throw error;
       }
-      const updateToolDto = validateToolUpdate(existingTool.type, body);
+
       const tool = await vapiClient.tools.update({
         id: data.id,
         body: updateToolDto as unknown as Vapi.UpdateToolsRequestBody,
       });
-      return transformToolOutput(tool);
-    })
+      return createSuccessResponse(transformToolOutput(tool));
+    }
   );
 };

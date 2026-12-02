@@ -14,7 +14,11 @@ export function createSuccessResponse(data: unknown): CallToolResult {
   };
 }
 
-type ErrorResponseContext = { tool?: string; write?: boolean };
+// Tool-specific recovery text by HTTP status, or `uncertain` for a write whose
+// outcome is unknown. It replaces the generic text for that case only.
+export type ToolRecovery = Partial<Record<number | 'uncertain', string>>;
+
+type ErrorResponseContext = { tool?: string; write?: boolean; recovery?: ToolRecovery };
 
 type ExecutionErrorDescriptor = {
   source: 'vapi_api' | 'transport' | 'unknown';
@@ -174,10 +178,13 @@ export function createErrorResponse(error: unknown, context: ErrorResponseContex
     status === undefined || status === 408 || status === 429 || status >= 500
   ) ? 'uncertain' : 'failed';
   const uncertainCall = outcome === 'uncertain' && context.tool === 'create_call';
-  const recovery = uncertainCall
+  const toolRecovery = outcome === 'uncertain'
+    ? context.recovery?.uncertain
+    : status === undefined ? undefined : context.recovery?.[status];
+  const recovery = toolRecovery ?? (uncertainCall
     ? 'Call creation outcome is unknown after one request. Check Vapi call history before retrying.' +
       (status === 429 && retryAfterMs !== undefined ? ' Observe the indicated retry delay.' : '')
-    : credentialError?.message ?? recoveryFor(status, write, retryAfterMs);
+    : credentialError?.message ?? recoveryFor(status, write, retryAfterMs));
   const action = preparationError
     ? `The write was not attempted. ${recovery}`
     : outcome === 'uncertain' && !uncertainCall

@@ -7,9 +7,9 @@ import { registerAssistantTools } from '../tools/assistant.js';
 import { registerToolTools } from '../tools/tool.js';
 import { parseToolResponse } from '../utils/response.js';
 import { registerCallTools } from '../tools/call.js';
-import { PublicSkills } from '../knowledge/skills.js';
-import { registerKnowledgeTool } from '../tools/knowledge.js';
 import { registerPhoneNumberTools } from '../tools/phone-number.js';
+import { registerKnowledgeTool } from '../tools/read-vapi/index.js';
+import { PublicSkills } from '../tools/read-vapi/modes/skills.js';
 import { withToolErrorHandling } from '../tools/utils.js';
 
 const upstreamBody = JSON.stringify({

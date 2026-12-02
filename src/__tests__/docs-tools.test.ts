@@ -2,7 +2,7 @@ import { describe, expect, jest, test } from '@jest/globals';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
-import { callVapiDocs } from '../knowledge/docs.js';
+import { callVapiDocs } from '../tools/read-vapi/modes/docs.js';
 
 describe('Fern docs MCP proxy', () => {
   test.each([false, true])('preserves Fern content, sources, structured content and upstream isError=%s', async isError => {

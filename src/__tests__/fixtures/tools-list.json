@@ -3,7 +3,7 @@
     "name": "ask_vapi_docs",
     "description": "Ask about current Vapi documentation through the Fern docs MCP. Returns relevant documentation passages and source URLs; use them to answer the question.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
         "question": {
           "description": "A specific question about Vapi configuration, APIs, SDKs or troubleshooting. Send no API keys or private customer data.",
@@ -761,7 +761,7 @@
     "name": "get_api_schema",
     "description": "Looks up a schema in the Vapi API reference (the OpenAPI spec the Vapi SDKs are generated from). Pass `search` to find schema names, then `name` to get one schema. References to other schemas are left as \"#/components/schemas/<Name>\" and listed in referencedSchemas, so look those up next if you need them. Use it to find fields that other tools accept through additionalFields.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
         "name": {
           "description": "Exact schema name to return, e.g. \"CreateTransferCallToolDTO\" or \"TransferPlan\"",
@@ -1126,7 +1126,7 @@
     "name": "load_skill",
     "description": "Read a public Vapi skill or one of its supporting files. Start with SKILL.md, then load relevant files from the returned file list as needed. Returns instructions for this task; does not install skills or execute scripts.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
         "name": {
           "description": "Exact skill name from search_skills.",
@@ -1246,7 +1246,7 @@
     "name": "search_skills",
     "description": "Find Vapi agent skills in the public VapiAI/skills repository by name, description or content. Omit query to browse. Use load_skill to read a result.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "properties": {
         "limit": {
           "default": 10,

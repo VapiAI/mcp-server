@@ -1,6 +1,5 @@
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
-import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';
+import { Client, StreamableHTTPClientTransport } from '@modelcontextprotocol/client';
+import type { Transport } from '@modelcontextprotocol/client';
 
 export const DOCS_MCP_URL = 'https://docs.vapi.ai/_mcp/server';
 
@@ -16,7 +15,7 @@ export async function askVapiDocs(
   const options = { signal: AbortSignal.any([AbortSignal.timeout(30_000), ...(signal ? [signal] : [])]), timeout: 30_000 };
   try {
     await client.connect(transport, options);
-    return await client.callTool({ name: 'searchDocs', arguments: { query: question, topK } }, undefined, options);
+    return await client.callTool({ name: 'searchDocs', arguments: { query: question, topK } }, options);
   } finally {
     await client.close().catch(() => undefined);
   }

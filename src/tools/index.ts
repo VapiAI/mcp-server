@@ -1,4 +1,4 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { McpServer } from '@modelcontextprotocol/server';
 import { VapiClient } from '@vapi-ai/server-sdk';
 
 import { registerDocsTools } from './docs.js';

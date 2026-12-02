@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, jest, test } from '@jest/globals';
 import { Ajv } from 'ajv';
+import { Ajv2020 } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server';
+import { Client } from '@modelcontextprotocol/client';
 import type { VapiClient } from '@vapi-ai/server-sdk';
 import { registerAllTools } from '../tools/index.js';
 
@@ -149,8 +149,14 @@ describe('MCP tools/list compatibility baseline', () => {
 
       // Compact discovery remains usable JSON Schema, but is intentionally
       // broader than the full validator used by the execution boundary.
-      const ajv = new Ajv({ strict: false });
-      addFormats.default(ajv);
+      // Tools registered directly advertise SDK v2's draft-2020-12 output; the
+      // summarized tools declare draft-07. Compile each with its own dialect.
+      const draft07 = new Ajv({ strict: false });
+      const draft2020 = new Ajv2020({ strict: false });
+      addFormats.default(draft07);
+      addFormats.default(draft2020);
+      const ajv = { compile: (schema: Record<string, unknown>) =>
+        (schema.$schema === 'https://json-schema.org/draft/2020-12/schema' ? draft2020 : draft07).compile(schema) };
       const id = '00000000-0000-4000-8000-000000000001';
       const validArguments: Record<string, object> = {
         create_assistant: { name: 'Catalog contract' }, update_assistant: { assistantId: id },

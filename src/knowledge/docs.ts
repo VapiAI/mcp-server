@@ -26,7 +26,3 @@ export async function callVapiDocs(
     await client.close().catch(() => undefined);
   }
 }
-
-export function askVapiDocs(question: string, topK: number, signal?: AbortSignal, transport?: Transport) {
-  return callVapiDocs({ name: 'searchDocs', arguments: { query: question, topK } }, signal, transport);
-}

@@ -137,7 +137,7 @@ export function registerKnowledgeTool(server: McpServer, vapiClient: VapiClient,
   server.registerTool(TOOL, {
     description: [
       'Search Vapi documentation, read guides and skills, or inspect the OpenAPI reference. Use this tool first for questions about Vapi features, configuration, APIs, and troubleshooting. Choose one mode per call.',
-      'search_skills (query) finds curated workflows; load_skill (name, optional path) reads instructions or a supporting file.',
+      'Use search_skills (query) for recommended workflows and practices, such as designing assistants or simulation scenarios. Use load_skill (name, optional path) to read the instructions or a supporting file.',
       'search_docs (query) finds ranked sources for a topic; keyword_search (query) finds exact identifiers, fields, or endpoints and can return examples.',
       'fetch_page (url) reads source Markdown. Use it when snippets lack needed details or the user asks for a page. Continue with nextOffset as needed. Cite source URLs.',
       'ask_docs (query) requests a slower AI synthesis for broad orientation. If it yields no usable evidence, use source search.',

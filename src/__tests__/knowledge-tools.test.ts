@@ -129,13 +129,11 @@ test('distinguishes missing sources, an MCP error, and a failed docs request', a
   expect(JSON.stringify(unavailable)).not.toContain('Do not echo');
 });
 
-test('shares public skill snapshots and OpenAPI lookup with the direct tools', async () => {
+test('reuses public skill snapshots and OpenAPI components across modes', async () => {
   const found = await knowledge({ mode: 'search_skills', query: 'simulations' });
   expect(found.structuredContent).toMatchObject({ status: 'found', revision, skills: [{ name: 'simulations' }] });
   const loaded = await knowledge({ mode: 'load_skill', name: 'simulations' });
   expect(loaded.structuredContent).toMatchObject({ status: 'found', path: 'SKILL.md', content: skillContent });
-  const directSkill = await client.callTool({ name: 'load_skill', arguments: { name: 'simulations' } });
-  expect(directSkill.structuredContent).toMatchObject({ revision, content: skillContent });
   expect(globalThis.fetch).toHaveBeenCalledTimes(3);
 
   const matches = await knowledge({ mode: 'search_api_schema', query: 'transfer' });
@@ -144,7 +142,6 @@ test('shares public skill snapshots and OpenAPI lookup with the direct tools', a
   expect(definition.structuredContent).toMatchObject({ status: 'found', schema, referencedSchemas: ['Target'] });
   expect((await knowledge({ mode: 'get_api_schema', name: 'Transfer' })).structuredContent)
     .toMatchObject({ status: 'no_evidence', similar: ['TransferPlan'] });
-  expect((await client.callTool({ name: 'get_api_schema', arguments: { name: 'TransferPlan' } })).isError).not.toBe(true);
   expect(vapiFetch).toHaveBeenCalledTimes(1);
   expect(calls).toEqual([]);
 });

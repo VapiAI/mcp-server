@@ -31,7 +31,7 @@ then mode `load_skill` to read its instructions or supporting files. Use the
 docs search and fetch modes for source guidance and API schema modes for exact
 fields and types. Ask the user for facts or choices specific to their setup.
 
-If the connected server does not yet expose these tools, fetch the latest
+For older Vapi server versions, use the latest
 [Prompt Guide](https://raw.githubusercontent.com/VapiAI/mcp-server/main/skill/PROMPT_GUIDE.md)
 for voice assistant prompting guidance.
 
@@ -39,8 +39,6 @@ for voice assistant prompting guidance.
 
 ### Documentation and reference
 - `read_vapi` - Choose a mode for workflows, source docs, or exact API shapes
-- `ask_vapi_docs` - Search the docs and return source passages and URLs
-- `get_api_schema` - Search OpenAPI component names or inspect an exact component
 
 ### Assistants
 - `list_assistants` - List all assistants
@@ -62,10 +60,6 @@ for voice assistant prompting guidance.
 - `get_tool` - Get tool details
 - `create_tool` - Create tool for API integration
 - `update_tool` - Update tool
-
-### Public Skills
-- `search_skills` - Search public Vapi skills, or browse with an empty query
-- `load_skill` - Read a skill or a supporting file without installing it
 
 ### Simulations
 

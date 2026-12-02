@@ -6,7 +6,7 @@ Run these prompts in the [MCPJam Playground](https://www.mcpjam.com/blog/how-to-
 
 From the checkout you want to test, run `npm ci` and `npm run build`, then launch `npx @mcpjam/inspector@latest`. In **Connect → Servers → Add Server**, select **STDIO** and enter `node /absolute/path/to/dist/index.js` in the command field. Under **Environment Variables**, set `VAPI_TOKEN` to `knowledge-read-smoke`. This placeholder lets the package start and its knowledge calls use public sources. When Inspector prompts to run the local command, choose **Allow on this device**.
 
-For a hosted rollout, connect to the candidate **Streamable HTTP** URL and sign in with a test account if prompted. Confirm `read_vapi` appears in the **Tools** tab. In **Playground**, select the Vapi server and start with one GPT model. Anthropic models in the native MCPJam pane currently reject the existing `create_tool` schema. Start a fresh chat for each row. Keep both turns of the clarification case in the same chat.
+For a hosted rollout, connect to the candidate **Streamable HTTP** URL and sign in with a test account if prompted. In the **Tools** tab, confirm `read_vapi` is the single tool for docs, skills, and API schema lookup. In **Playground**, select the Vapi server and start with one GPT model. Anthropic models in the native MCPJam pane currently reject the existing `create_tool` schema. Start a fresh chat for each row. Keep both turns of the clarification case in the same chat.
 
 ## Prompts and expected behavior
 

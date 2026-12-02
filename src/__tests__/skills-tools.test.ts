@@ -2,8 +2,9 @@ import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { VapiClient } from '@vapi-ai/server-sdk';
 import { PublicSkills } from '../knowledge/skills.js';
-import { registerSkillTools } from '../tools/skills.js';
+import { registerKnowledgeTool } from '../tools/knowledge.js';
 
 const revision = 'a'.repeat(40);
 const api = 'https://api.github.com/repos/VapiAI/skills';
@@ -116,38 +117,40 @@ describe('public Vapi skills', () => {
   });
 });
 
-describe('agent-visible skill tools', () => {
+describe('agent-visible skill modes', () => {
   test('discovers offline, applies defaults, loads references and returns upstream failures as tool errors', async () => {
     const fetcher = fixtureFetch();
     jest.spyOn(globalThis, 'fetch').mockImplementation(fetcher);
     const server = new McpServer({ name: 'knowledge-fixture', version: '0' });
-    registerSkillTools(server);
+    registerKnowledgeTool(server, {} as VapiClient, new PublicSkills());
     const client = new Client({ name: 'knowledge-client', version: '0' });
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     await server.connect(serverTransport);
     await client.connect(clientTransport);
+    const invoke = (mode: string, args: Record<string, unknown> = {}) =>
+      client.callTool({ name: 'read_vapi', arguments: { mode, ...args } });
     try {
       const catalog = await client.listTools();
-      expect(catalog.tools.map(tool => tool.name).sort()).toEqual(['load_skill', 'search_skills']);
+      expect(catalog.tools.map(tool => tool.name)).toEqual(['read_vapi']);
       expect(fetcher).not.toHaveBeenCalled();
       expect(catalog.tools.every(tool => tool.annotations?.readOnlyHint)).toBe(true);
-      const browse = await client.callTool({ name: 'search_skills', arguments: {} });
+      const browse = await invoke('search_skills');
       expect(browse.structuredContent).toMatchObject({ total: 2 });
-      const load = await client.callTool({ name: 'load_skill', arguments: { name: 'create-assistant' } });
+      const load = await invoke('load_skill', { name: 'create-assistant' });
       expect(load.structuredContent).toMatchObject({ path: 'SKILL.md', content: assistantSkill });
-      const reference = await client.callTool({ name: 'load_skill', arguments: { name: 'create-assistant', path: 'references/hooks.md' } });
+      const reference = await invoke('load_skill', { name: 'create-assistant', path: 'references/hooks.md' });
       expect(reference.structuredContent).toMatchObject({ content: files['create-assistant/references/hooks.md'] });
-      const unknown = await client.callTool({ name: 'load_skill', arguments: { name: 'missing' } });
+      const unknown = await invoke('load_skill', { name: 'missing' });
       expect(unknown.isError).toBe(true);
       const count = fetcher.mock.calls.length;
-      for (const [name, args] of [
+      for (const [mode, args] of [
         ['search_skills', { limit: 0 }], ['load_skill', { name: '../escape' }],
       ] as const) {
-        expect((await client.callTool({ name, arguments: args })).isError).toBe(true);
+        expect((await invoke(mode, args)).isError).toBe(true);
       }
       expect(fetcher).toHaveBeenCalledTimes(count);
       fetcher.mockRejectedValueOnce(new Error('Public skills service unavailable'));
-      const failure = await client.callTool({ name: 'load_skill', arguments: { name: 'create-assistant', path: 'scripts/example.py' } });
+      const failure = await invoke('load_skill', { name: 'create-assistant', path: 'scripts/example.py' });
       expect(failure.isError).toBe(true);
     } finally {
       await client.close();

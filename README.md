@@ -146,26 +146,9 @@ To run a build from this repository instead, see [Local Development Config](#loc
 
 #### Documentation and reference
 
-Use `read_vapi` to look up Vapi product details before asking the user
-for a fact or choice specific to their task. Pass one `mode` per call.
-
-| Mode | Use it for |
-|------|------------|
-| `search_skills` → `load_skill` | Find a workflow with `query`, then read it by `name` and optional file `path` |
-| `search_docs` | Find ranked source passages and URLs for a topic or natural-language `query` |
-| `keyword_search` | Look up a field, endpoint, or exact identifier with `query`. Add up to two `additionalQueries` and request `includeExcerpts` for longer passages and code examples. |
-| `fetch_page` | Read source Markdown from a known Vapi docs `url` or a search result URL. For a long page, pass the returned `nextOffset` as `offset` to continue. |
-| `ask_docs` | Request a slower, AI-generated overview for a broad `query`. Use source search when the answer lacks usable evidence. |
-| `search_api_schema` → `get_api_schema` | Find OpenAPI components with `query`, then inspect fields, enums, and references by exact `name` |
-
-Search evidence first and cite the returned source links. For example, call
-`read_vapi({"mode":"search_docs","query":"How do assistant hooks work?"})`
-and pass a result's URL to `fetch_page` if you need the full page.
-
-The docs modes connect to `https://docs.vapi.ai/_mcp/server` over HTTPS with a
-30-second deadline and caller cancellation. Send only public questions and URLs.
-`ask_vapi_docs` remains available for its existing `question` and `topK`
-interface. It forwards to `searchDocs` and preserves Fern's response.
+| Tool | Description |
+|------|-------------|
+| `read_vapi` | Look up Vapi workflows, source documentation, and exact API shapes |
 
 See the [manual MCPJam checklist](docs/mcpjam-knowledge.md) for model behavior tests.
 
@@ -197,32 +180,6 @@ See the [manual MCPJam checklist](docs/mcpjam-knowledge.md) for model behavior t
 | `get_tool` | Get tool details |
 | `create_tool` | Create tool for API integration |
 | `update_tool` | Update tool |
-
-#### Public Skills
-| Tool | Description |
-|------|-------------|
-| `search_skills` | Search public Vapi skills by keywords; omit `query` to browse |
-| `load_skill` | Read a skill's `SKILL.md` or a supporting file |
-
-For example, call `search_skills({"query":"simulations"})`, then
-`load_skill({"name":"simulations"})`. The load result includes a `files` list;
-read a supporting file with `load_skill({"name":"simulations","path":"references/example.md"})`,
-using an exact path from that list. Loading returns instructions for the current
-task; it does not install skills or run scripts.
-
-Skills come directly from the public [VapiAI/skills](https://github.com/VapiAI/skills)
-repository, including experimental skills. Discovery uses its GitHub tree rather
-than the proposed skills manifest. Each server caches a commit-pinned snapshot
-for five minutes, so file reads within that snapshot use the same revision. Search
-matches names, descriptions and instruction text; it returns at most `limit`
-results (default 10, maximum 30) and the total match count. `load_skill` returns
-one text file at a time, up to 512 KB, with its source URL and revision.
-
-The skills tools need outbound HTTPS to public GitHub. They make no Vapi API
-calls and send no Vapi credentials upstream. The server still requires
-`VAPI_TOKEN` at startup. Discovery through `tools/list` makes no network requests;
-upstream failures are returned as tool errors. No GitHub token is needed for this
-public content. GitHub's unauthenticated API rate limits apply.
 
 #### Simulations
 
@@ -332,8 +289,7 @@ cannot override an API constraint. Large nested assistant and structured-output
 objects have compact advertised envelopes; their full API contracts are checked
 at runtime. The shared summary projection omits long documentation and recursive
 definitions from simulation discovery. The 25-tool catalog is about 28 KB.
-No runtime schema fetch or
-`get_api_schema` tool is required.
+Runtime input validation uses the bundled schemas.
 
 Simulation aliases remain local adapters: `run_simulations` takes exactly one
 assistant/squad target and at least one simulation/suite ID, then builds the API

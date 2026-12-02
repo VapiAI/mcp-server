@@ -1,9 +1,4 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { VapiClient, VapiEnvironment, VapiError } from '@vapi-ai/server-sdk';
-
-import { GetApiSchemaInputSchema } from '../schemas/index.js';
-import { createSuccessResponse, withToolErrorHandling } from './utils.js';
-import { readOnly } from './annotations.js';
 
 type SchemaMap = Record<string, unknown>;
 
@@ -92,30 +87,3 @@ export async function getApiSchema(vapiClient: VapiClient, name: string) {
   const referencedSchemas = [...new Set(Array.from(references, match => match[1]))];
   return { name, schema, referencedSchemas };
 }
-
-export const registerApiSchemaTools = (
-  server: McpServer,
-  vapiClient: VapiClient
-) => {
-  server.registerTool(
-    'get_api_schema',
-    {
-      description:
-        'Compatibility entry point for OpenAPI components. For new lookups, use read_vapi with mode search_api_schema or get_api_schema. ' +
-        'Here, pass search to find names or name to get a schema and its referencedSchemas.',
-      inputSchema: GetApiSchemaInputSchema.shape,
-      annotations: readOnly('Get API Schema'),
-    },
-    withToolErrorHandling(async (data) => {
-      if (!data.name) return createSuccessResponse(await searchApiSchemas(vapiClient, data.search ?? ''));
-      const result = await getApiSchema(vapiClient, data.name);
-      if (!result.similar) return createSuccessResponse(result);
-
-      return {
-        isError: true,
-        content: [{ type: 'text', text: `No schema named ${data.name}.` +
-          (result.similar.length > 0 ? ` Similar names: ${result.similar.join(', ')}` : '') }],
-      };
-    }, { tool: 'get_api_schema' })
-  );
-};

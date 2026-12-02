@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, test } from '@jest/globals';
 
 const expectedToolNames = [
-  'ask_vapi_docs',
   'create_assistant',
   'create_call',
   'create_simulation',
@@ -10,7 +9,6 @@ const expectedToolNames = [
   'create_simulation_scenario',
   'create_simulation_suite',
   'create_tool',
-  'get_api_schema',
   'get_assistant',
   'get_call',
   'get_phone_number',
@@ -26,16 +24,14 @@ const expectedToolNames = [
   'list_simulation_suites',
   'list_simulations',
   'list_tools',
-  'load_skill',
   'read_vapi',
   'run_simulations',
-  'search_skills',
   'update_assistant',
   'update_tool',
 ];
 
 const toolNamePattern =
-  /`((?:create|get|list|update|run|buy|delete)_(?:assistant|assistants|call|calls|phone_number|phone_numbers|tool|tools|simulation[a-z_]*|api_schema)|search_skills|load_skill|ask_vapi_docs|read_vapi)`/g;
+  /^(?:\|\s*\[?|\s*-\s+)`([a-z]+(?:_[a-z]+)+)`/gm;
 
 function documentedToolNames(relativePath: string): string[] {
   const content = readFileSync(

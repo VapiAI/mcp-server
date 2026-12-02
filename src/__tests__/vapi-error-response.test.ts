@@ -28,14 +28,32 @@ test('retains known validation details and discards the raw error body and heade
   ]);
 });
 
-test('translates listed public DTO names into provider choices', async () => {
+test.each([
+  'must be one of these objects: ',
+  'must be one of the following values: private-value; or one of these objects: ',
+])('translates public DTO names from a voice union message (%s)', async (prefix) => {
   const fetch = withSafeVapiErrors(async () => Response.json({
-    message: 'voice must be one of these objects: InworldVoice, OpenAIVoice, private-value',
+    message: 'voice ' + prefix + 'InworldVoice, OpenAIVoice, private-value',
   }, { status: 400 }));
 
   const response = await fetch('https://api.example.test');
   expect(safeErrorDetailsFrom(response.headers)?.issues).toEqual([
     { path: 'voice.provider', message: 'Must be a supported provider.', allowedValues: ['openai', 'inworld'] },
+  ]);
+});
+
+test('a known parent path cannot expose submitted keys below it', async () => {
+  const fetch = withSafeVapiErrors(async () => Response.json({
+    message: [
+      'function.parameters.properties.private_schema_key must be an object',
+      'model.messages[9].content must be a string',
+      'model.messages[9].private_message_key must be a string',
+    ],
+  }, { status: 400 }));
+
+  const response = await fetch('https://api.example.test');
+  expect(safeErrorDetailsFrom(response.headers)?.issues).toEqual([
+    { path: 'model.messages[].content', message: 'Must be a string.' },
   ]);
 });
 

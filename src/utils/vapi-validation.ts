@@ -17,60 +17,56 @@ export interface ValidationIssue {
   allowedValues?: string[];
 }
 
-interface PublicField {
-  enum?: readonly unknown[];
-  oneOf?: readonly PublicField[];
-}
+type ApiField = (typeof assistantSchema.fields)[string];
 
-interface PublicVariant {
-  name: string;
-  properties: Readonly<Record<string, PublicField | undefined>>;
-}
+const providerSchemas = new Map([
+  ['voice', assistantSchema.voice],
+  ['model', assistantSchema.llm],
+  ['transcriber', assistantSchema.transcriber],
+]);
 
-const voiceVariants: readonly PublicVariant[] = assistantSchema.voice;
-const schemas: Record<string, readonly PublicVariant[]> = {
-  voice: voiceVariants,
-  model: assistantSchema.llm,
-  transcriber: assistantSchema.transcriber,
-};
-
-function publicValues(field: PublicField | undefined): string[] {
+function publicValues(field: ApiField | undefined): string[] {
   return [...(field?.enum ?? []), ...(field?.oneOf ?? []).flatMap(publicValues)]
     .filter((value): value is string => typeof value === 'string');
 }
 
-// Field paths come from the public API contract. Unknown property names can
-// contain submitted data, including keys inside user-controlled maps.
-const publicFields = new Map<string, Set<string>>([
-  ['name', new Set()],
-  ['firstMessage', new Set()],
-  ['firstMessageMode', new Set(publicValues(assistantSchema.fields.firstMessageMode))],
-  ['model.messages', new Set()],
-  ['model.messages[].role', new Set()],
-  ['model.messages[].content', new Set()],
-  ['model.toolIds', new Set()],
-  ['assistantId', new Set()],
-  ['phoneNumberId', new Set()],
-  ['customer.number', new Set()],
-  ['schedulePlan.earliestAt', new Set()],
-  ['type', new Set(publicValues(assistantSchema.fields.toolType))],
-  ['function.name', new Set()],
-  ['function.description', new Set()],
-  ['function.parameters', new Set()],
-  ['server.url', new Set()],
-  ['server.timeoutSeconds', new Set()],
-  ['method', new Set(publicValues(assistantSchema.fields.apiMethod))],
-  ['url', new Set()],
+// The API can embed caller-supplied map keys in error paths. Recognize only
+// complete public paths. A declared parent never makes its children safe.
+const publicPaths = new Set([
+  ...providerSchemas.keys(),
+  'name',
+  'firstMessage',
+  'firstMessageMode',
+  'model.messages',
+  'model.messages[].role',
+  'model.messages[].content',
+  'model.toolIds',
+  'assistantId',
+  'phoneNumberId',
+  'customer.number',
+  'schedulePlan.earliestAt',
+  'type',
+  'function.name',
+  'function.description',
+  'function.parameters',
+  'server.url',
+  'server.timeoutSeconds',
+  'method',
+  'url',
+]);
+const publicChoices = new Map([
+  ['firstMessageMode', publicValues(assistantSchema.fields.firstMessageMode)],
+  ['type', publicValues(assistantSchema.fields.toolType)],
+  ['method', publicValues(assistantSchema.fields.apiMethod)],
 ]);
 
-for (const [group, variants] of Object.entries(schemas)) {
-  publicFields.set(group, new Set());
+for (const [group, variants] of providerSchemas) {
   for (const { properties } of variants) {
-    for (const [name, field] of Object.entries(properties)) {
-      const path = `${group}.${name}`;
-      const values = publicFields.get(path) ?? new Set<string>();
-      for (const value of publicValues(field)) values.add(value);
-      publicFields.set(path, values);
+    for (const [key, field] of Object.entries(properties)) {
+      const path = group + '.' + key;
+      publicPaths.add(path);
+      const values = publicValues(field);
+      if (values.length) publicChoices.set(path, (publicChoices.get(path) ?? []).concat(values));
     }
   }
 }
@@ -88,65 +84,59 @@ const validationRules = new Map([
   ['should not be empty', 'Is required.'],
 ]);
 
-function matchingValues(hint: string, allowed: ReadonlySet<string>): string[] {
-  return [...new Set(hint.split(',').map((value) => value.trim()))]
-    .filter((value) => allowed.has(value))
-    .slice(0, MAX_ALLOWED_VALUES);
+function issue(path: string, message: string, values: string[] = []): ValidationIssue {
+  const allowedValues = [...new Set(values)].slice(0, MAX_ALLOWED_VALUES);
+  return { path, message, ...(allowedValues.length ? { allowedValues } : {}) };
 }
 
+function listedValues(text: string): string[] {
+  return text.split(',').map((value) => value.trim());
+}
+
+const enumPrefix = 'must be one of the following values: ';
+const unionPrefix = 'must be one of these objects: ';
+const unionSeparator = '; or one of these objects: ';
+
 function validationIssue(message: string): ValidationIssue | undefined {
-  // Some voice providers return a lookup message that includes the submitted
-  // voice ID. Keep only the field and the provider's documented choices.
+  // Upstream voice lookup errors include the rejected ID. Only the static path
+  // and published choices for that provider belong in the result.
   const voice = /^Voice (.+?) not found for provider ([a-z0-9-]+)(?:\. Hot tip, you may need to update your voice's language\. Available voices: (.+))?$/.exec(message);
   if (voice) {
-    const [, rejectedValue, providerName, choices] = voice;
-    const provider = voiceVariants.find(
-      (variant) => publicValues(variant.properties.provider).includes(providerName)
+    const [, rejectedValue, providerName, choices = ''] = voice;
+    const provider = assistantSchema.voice.find(
+      ({ properties }) => publicValues(properties.provider).includes(providerName)
     );
     if (!provider) return undefined;
-    const allowed = new Set(publicValues(provider.properties.voiceId));
-    allowed.delete(rejectedValue);
-    const allowedValues = matchingValues(choices ?? '', allowed);
-    return {
-      path: 'voice.voiceId',
-      message: 'Voice ID was rejected.',
-      ...(allowedValues.length ? { allowedValues } : {}),
-    };
+    const allowed = publicValues(provider.properties.voiceId);
+    return issue('voice.voiceId', 'Voice ID was rejected.',
+      listedValues(choices).filter((value) => value !== rejectedValue && allowed.includes(value)));
   }
 
   const fieldError = /^([\w.\[\]-]+) (.+)$/.exec(message);
   if (!fieldError) return undefined;
   const path = fieldError[1].replace(/\.\d+(?=\.|$)|\[\d+\]/g, '[]');
-  const allowed = publicFields.get(path);
-  if (!allowed) return undefined;
+  if (!publicPaths.has(path)) return undefined;
 
   const rule = fieldError[2];
-  const union = /^(?:must be one of the following values: [^;]+; or one of these objects: |must be one of these objects: )(.+)$/.exec(rule);
-  if (union && Object.hasOwn(schemas, path)) {
-    // Translate the listed DTO names to their documented provider choices.
-    const names = new Set(union[1].split(',').map((name) => name.trim()));
-    const allowedValues = schemas[path]
-      .filter(({ name }) => names.has(name))
-      .flatMap(({ properties }) => publicValues(properties.provider))
-      .slice(0, MAX_ALLOWED_VALUES);
-    return {
-      path: path + '.provider',
-      message: 'Must be a supported provider.',
-      ...(allowedValues.length ? { allowedValues } : {}),
-    };
+  const variants = providerSchemas.get(path);
+  const isEnum = rule.startsWith(enumPrefix);
+  const dtoNames = rule.startsWith(unionPrefix)
+    ? rule.slice(unionPrefix.length)
+    : isEnum ? rule.split(unionSeparator)[1] : undefined;
+  if (variants && dtoNames) {
+    const names = listedValues(dtoNames);
+    const providers = variants.filter(({ name }) => names.includes(name))
+      .flatMap(({ properties }) => publicValues(properties.provider));
+    return issue(path + '.provider', 'Must be a supported provider.', providers);
   }
-  const choices = /^must be one of the following values: (.+)$/.exec(rule);
-  if (choices) {
-    const allowedValues = matchingValues(choices[1], allowed);
-    return {
-      path,
-      message: 'Must be a supported value.',
-      ...(allowedValues.length ? { allowedValues } : {}),
-    };
+  if (isEnum && rule.length > enumPrefix.length) {
+    const allowed = publicChoices.get(path) ?? [];
+    const choices = listedValues(rule.slice(enumPrefix.length)).filter((value) => allowed.includes(value));
+    return issue(path, 'Must be a supported value.', choices);
   }
 
   const safeRule = validationRules.get(rule.replace(/\.$/, '').toLowerCase());
-  return safeRule ? { path, message: safeRule } : undefined;
+  return safeRule ? issue(path, safeRule) : undefined;
 }
 
 export function isValidationStatus(status: unknown): status is 400 | 422 {

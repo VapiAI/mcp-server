@@ -9,7 +9,6 @@ import { createSuccessResponse, type ToolRecovery } from './utils.js';
 // so every recovery text depends on the HTTP status alone.
 export const CALL_HEALTH_RECOVERY: ToolRecovery = {
   400: 'Check the arguments. If you passed a cursor, restart paging without it: a cursor works only with the filters, goal and window that produced it.',
-  401: 'The credential was refused. Over the hosted Vapi MCP server (OAuth) these tools are not available yet; use a local server with a private API key meanwhile.',
   403: "The credential's role lacks permission for this operation.",
   404: 'Not found: check the ID. A 404 also means Call Health is not enabled for this organization or assistant, or the organization is outside the US region. Saving a goal with save_goal enables it for an assistant.',
 };

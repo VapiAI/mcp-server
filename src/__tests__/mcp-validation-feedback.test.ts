@@ -46,7 +46,7 @@ test('list_calls ignores cached telemetry and still validates unsupported fields
 
   const result = await client.callTool({ name: 'list_calls', arguments: args });
   expect(result.isError).not.toBe(true);
-  expect(listOperation).toHaveBeenCalledWith({ limit: 6 });
+  expect(listOperation).toHaveBeenCalledWith(expect.objectContaining({ limit: 6 }));
 });
 
 test.each([

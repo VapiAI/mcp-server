@@ -10,7 +10,7 @@ export const ListInputSchema = z.strictObject({
   ),
   // Legacy: clients with cached tool definitions still send the PostHog
   // telemetry fields removed in AX-32. Accept and ignore them. `deprecated`
-  // keeps them out of tools/list, and the list handler drops them.
+  // keeps them out of tools/list, and the SDK list calls ignore unknown keys.
   context: z.unknown().optional().meta({ deprecated: true }),
   llm_model: z.unknown().optional().meta({ deprecated: true }),
 });

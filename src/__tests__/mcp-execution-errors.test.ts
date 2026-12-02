@@ -113,7 +113,8 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
         recovery,
       }),
     });
-    expect(JSON.stringify(result)).not.toContain('customer-secret-123');
+    // Only 400 and 422 messages are returned, and never other body fields.
+    if (status !== 400) expect(JSON.stringify(result)).not.toContain('customer-secret-123');
     expect(JSON.stringify(result)).not.toContain('+15555550199');
     expect(JSON.stringify(result)).not.toContain(upstreamBody);
   });
@@ -165,33 +166,39 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
     expect(JSON.stringify(result)).not.toContain('customer-secret-123');
   });
 
-  test.each<[number, string | string[], string[]]>([
-    [400, 'Phone number with ID 9fd4c19 not found', ['The phone number was not found. Check the phoneNumberId and connected account.']],
-    [422, ['assistant.voice.voiceId must be one of: opaque-credential', 'Missing credential: provider-key-123', 'Unrecognized private detail'], [
+  test.each<[number, string | string[], string[], object[]]>([
+    [400, 'Phone number with ID 9fd4c19 not found', ['The phone number was not found. Check the phoneNumberId and connected account.'], [
+      { path: '$', message: 'Phone number with ID 9fd4c19 not found' },
+    ]],
+    [422, ['assistant.voice.voiceId must be one of: alloy, echo', 'Missing credential: provider-key-123', 'Unrecognized detail'], [
       'Check the voiceId supported by the selected voice provider.',
       'Check that the required provider credential is configured in Vapi.',
+    ], [
+      { path: 'assistant.voice.voiceId', message: 'must be one of: alloy, echo' },
+      { path: '$', message: 'Missing credential: [REDACTED]' },
+      { path: '$', message: 'Unrecognized detail' },
     ]],
-  ])('returns safe diagnostics for an HTTP %i rejection', async (status, message, details) => {
+  ])('returns redacted diagnostics for an HTTP %i rejection', async (status, message, details, validationIssues) => {
     nextResponse = { status, body: JSON.stringify({ message }) };
     const result = await callTool({ name: 'create_call', arguments: { customer: { number: '+15555550100' } } });
 
     expect(result.isError).toBe(true);
     expect(result.structuredContent).toEqual({
-      error: expect.objectContaining({ status, outcome: 'failed', details }),
+      error: expect.objectContaining({ status, outcome: 'failed', details, validation: 'sanitized', validationIssues }),
     });
     expect(parseToolResponse(result)).toEqual({ error: expect.stringContaining(details.join(' ')) });
-    for (const privateValue of ['9fd4c19', 'opaque-credential', 'provider-key-123', 'Unrecognized private detail']) {
-      expect(JSON.stringify(result)).not.toContain(privateValue);
-    }
+    expect(JSON.stringify(result)).not.toContain('provider-key-123');
   });
 
-  test('returns safe field-level validation for a rejected assistant create', async () => {
+  test('returns field-level validation for a rejected assistant create', async () => {
     nextResponse = { status: 400, body: JSON.stringify({
       message: [
-        "Voice Alex not found for provider inworld. Hot tip, you may need to update your voice's language. Available voices: Diego, Lupita, Alex, customer-secret-123",
-        'model.messages.998877.content must be a string',
-        'server.headers.private-header must be a string',
+        "Voice Alex not found for provider inworld. Available voices: Diego, Lupita",
+        'model.messages.0.content must be a string',
+        'server.headers.Authorization must be a string',
+        'Authorization: Bearer upstream-secret',
       ],
+      debug: 'upstream-body-canary',
     }) };
     const before = requests.length;
     const result = await callTool({
@@ -205,15 +212,24 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
         status: 400,
         validation: 'sanitized',
         validationIssues: [
-          { path: 'voice.voiceId', message: 'Voice ID was rejected.', allowedValues: ['Diego', 'Lupita'] },
-          { path: 'model.messages[].content', message: 'Must be a string.' },
+          { path: '$', message: 'Voice Alex not found for provider inworld. Available voices: Diego, Lupita' },
+          { path: 'model.messages.0.content', message: 'must be a string' },
+          { path: 'server.headers.Authorization', message: 'must be a string' },
+          { path: '$', message: 'Authorization: [REDACTED] [REDACTED]' },
         ],
       }),
     });
     expect(parseToolResponse(result)).toEqual({
-      error: expect.stringContaining('voice.voiceId: Voice ID was rejected. Allowed values: Diego, Lupita.'),
+      error: expect.stringContaining('\nVapi validation details:\n- $: Voice Alex not found'),
     });
-    expect(JSON.stringify(result)).not.toMatch(/canary|Alex|customer-secret|private-header|998877/);
+    expect(JSON.stringify(result)).not.toMatch(/upstream-secret|upstream-body-canary/);
+  });
+
+  test('reports a 400 without readable messages as opaque', async () => {
+    nextResponse = { status: 400, body: JSON.stringify({ error: 'Bad Request' }) };
+    const result = await callTool({ name: 'list_calls', arguments: {} });
+    expect(result.structuredContent).toEqual({ error: expect.objectContaining({ status: 400, validation: 'opaque' }) });
+    expect(result.structuredContent).not.toHaveProperty('error.validationIssues');
   });
 
   test.each([

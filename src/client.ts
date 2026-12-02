@@ -1,5 +1,4 @@
 import { VapiClient } from '@vapi-ai/server-sdk';
-import { withSafeVapiErrors } from './utils/vapi-error-response.js';
 
 type ClientOptions = Omit<NonNullable<ConstructorParameters<typeof VapiClient>[0]>, 'token'>;
 
@@ -8,6 +7,5 @@ export const createVapiClient = (token: string, options: ClientOptions = {}): Va
   if (!token) {
     throw new Error('No Vapi token available');
   }
-  const fetcher = options.fetch ?? ((input, init) => fetch(input, init));
-  return new VapiClient({ ...options, token, fetch: withSafeVapiErrors(fetcher) });
+  return new VapiClient({ ...options, token });
 };

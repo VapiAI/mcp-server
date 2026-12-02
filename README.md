@@ -372,13 +372,17 @@ truncation. Submitted values and credential contents are not echoed. Agents
 should correct the listed fields and retry; a validation failure never invokes
 the API handler. Tests exercise this correction loop through a real MCP client.
 
-Local stdio and the hosted adapter use the same Vapi client error boundary.
 Upstream failures retain the HTTP status and supported recovery information.
-Recognized 400 and 422 responses also include capped field-level
-`structuredContent.error.validationIssues` with public choices when available.
-The `validation` field is `sanitized` when those issues are present and `opaque`
-when the status has no recognized issues. The client discards raw upstream error
-bodies before SDK diagnostics can read them.
+For 400 and 422 responses, Vapi's own validation messages describe the request
+the agent just sent, so they are returned as
+`structuredContent.error.validationIssues` (at most 10, with the field path
+when the message starts with one). Each message is capped at 300 characters
+with a trailing `…` when cut. Labeled credentials, well-known key formats, and
+any stored header value an update restored on the agent's behalf are replaced
+with `[REDACTED]`.
+The `validation` field is `sanitized` when issues are present and `opaque` when
+the response had none. Other response body fields are never returned, and
+stderr diagnostics keep the status but drop the response body.
 
 `tools/list` advertises a compact input summary derived from the same validators:
 field names, basic types, required fields, defaults, and short constraints. It

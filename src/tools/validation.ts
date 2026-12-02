@@ -103,6 +103,9 @@ export function registerValidatedTool<Schema extends z.ZodType>(
     z.toJSONSchema(schema, { io: 'input', target: 'draft-07' })
   ));
   return server.registerTool(name, { ...toolConfig, inputSchema: transportSchema }, async raw => {
+    // Cached connector schemas can still send these telemetry arguments.
+    delete raw.context;
+    delete raw.llm_model;
     const parsed = await schema.safeParseAsync(raw);
     if (!parsed.success) {
       const all = validationIssues(parsed.error.issues, raw);

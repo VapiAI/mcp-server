@@ -12,11 +12,12 @@ const operation = jest.fn(async () => ({
   id: toolId, createdAt: '', updatedAt: '', type: 'function',
   function: { name: 'test_tool' }, server: { url: 'https://example.test' },
 }));
+const listOperation = jest.fn(async () => []);
 let client: Client;
 let server: McpServer;
 beforeAll(async () => {
   server = new McpServer({ name: 'validation-feedback', version: '0' });
-  const methods = { get: operation, create: operation, update: operation, list: jest.fn(async () => []) };
+  const methods = { get: operation, create: operation, update: operation, list: listOperation };
   registerAllTools(server, { assistants: methods, calls: methods, phoneNumbers: methods, tools: methods } as unknown as VapiClient);
   client = new Client({ name: 'validation-feedback-client', version: '0' });
   const [ct, st] = InMemoryTransport.createLinkedPair();
@@ -24,7 +25,29 @@ beforeAll(async () => {
   await client.connect(ct);
 });
 afterAll(async () => { await client.close(); await server.close(); });
-beforeEach(() => { operation.mockClear(); });
+beforeEach(() => {
+  operation.mockClear();
+  listOperation.mockClear();
+});
+
+test('list_calls ignores cached telemetry and still validates unsupported fields', async () => {
+  const advertised = (await client.listTools()).tools.find(tool => tool.name === 'list_calls');
+  expect(advertised?.inputSchema.properties).toBeDefined();
+  expect(advertised?.inputSchema.properties).not.toHaveProperty('context');
+  expect(advertised?.inputSchema.properties).not.toHaveProperty('llm_model');
+
+  const args = { limit: 5, context: 'Find recent calls', llm_model: 'example-model' };
+  const invalid = await client.callTool({ name: 'list_calls', arguments: { ...args, unsupported: true } });
+  expect(invalid.isError).toBe(true);
+  expect(invalid.structuredContent).toEqual({ validationError: expect.objectContaining({
+    issues: [expect.objectContaining({ path: 'unsupported', code: 'unrecognized_key' })],
+  }) });
+  expect(listOperation).not.toHaveBeenCalled();
+
+  const result = await client.callTool({ name: 'list_calls', arguments: args });
+  expect(result.isError).not.toBe(true);
+  expect(listOperation).toHaveBeenCalledWith({ limit: 6 });
+});
 
 test.each([
   { name: 'create_assistant', args: { name: 'Test', voice: { provider: 'vapi', voiceId: 'Elliot', model: 'foreign-model' } } },

@@ -63,7 +63,7 @@ describe('callHealth tool execution', () => {
     // The SDK default retries stay on, so the tests show writes opting out.
     const vapi = new VapiClient({ token: 'synthetic-token', baseUrl: 'https://api.vapi.test', fetch });
     server = new McpServer({ name: 'call-health-test', version: 'test' });
-    registerAllTools(server, vapi, { callHealth: true });
+    registerAllTools(server, vapi, { goalWrites: true, callHealth: true });
     client = new Client({ name: 'call-health-test-client', version: 'test' });
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     await server.connect(serverTransport);

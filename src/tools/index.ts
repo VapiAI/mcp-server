@@ -10,17 +10,24 @@ import { registerToolTools } from './tool.js';
 import { registerSkillTools } from './skills.js';
 import { registerApiSchemaTools } from './api-schema.js';
 import { registerCallHealthTools } from './call-health.js';
+import { registerSaveGoalTool } from './goal.js';
+import type { CallHealthAvailability } from './call-health-availability.js';
 
-export { callHealthAvailable, resolveCallHealth } from './call-health-availability.js';
+export { callHealthAvailability, resolveCallHealth } from './call-health-availability.js';
+export type { CallHealthAvailability } from './call-health-availability.js';
 
-// options.callHealth lists the goal and Call Health issue tools. The caller
-// decides per connection, normally from callHealthAvailable with that
-// connection's credential; there is no environment default here, so one host
-// setting cannot list them on every connection it serves.
+// The API gates these two sets separately: the goal and Call Health issue
+// reads and issue triage follow enrollment (options.callHealth), and save_goal
+// follows the call-health flag (options.goalWrites). A goal write enrolls the
+// organization, so goalWrites also lists the reads: the tool list is fixed per
+// connection, and an org saving its first goal can then read it back. The
+// caller decides per connection, normally from callHealthAvailability with
+// that connection's credential; there is no environment default here, so one
+// host setting cannot list them on every connection it serves.
 export const registerAllTools = (
   server: McpServer,
   vapiClient: VapiClient,
-  options: { callHealth?: boolean } = {}
+  options: Partial<CallHealthAvailability> = {}
 ) => {
   registerDocsTools(server);
   registerAssistantTools(server, vapiClient);
@@ -30,5 +37,6 @@ export const registerAllTools = (
   registerApiSchemaTools(server, vapiClient);
   registerSkillTools(server);
   registerSimulationTools(server, vapiClient);
-  if (options.callHealth) registerCallHealthTools(server, vapiClient);
+  if (options.callHealth || options.goalWrites) registerCallHealthTools(server, vapiClient);
+  if (options.goalWrites) registerSaveGoalTool(server, vapiClient);
 };

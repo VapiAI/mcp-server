@@ -58,7 +58,7 @@ const counts = (row: GoalCounts) => ({
   unassessedCallCount: row.unassessedCallCount,
 });
 
-export const registerGoalTools = (server: McpServer, vapiClient: VapiClient) => {
+export const registerGoalReadTools = (server: McpServer, vapiClient: VapiClient) => {
   registerValidatedTool(
     server,
     'list_goals',
@@ -72,61 +72,6 @@ export const registerGoalTools = (server: McpServer, vapiClient: VapiClient) => 
       recovery: CALL_HEALTH_RECOVERY,
     },
     async (data) => createSuccessResponse(await listGoals(vapiClient, data.assistantId))
-  );
-
-  registerValidatedTool(
-    server,
-    'save_goal',
-    {
-      description:
-        'Creates or replaces a goal for an assistant. Confirm the goal text with the user first. ' +
-        'Create: omit goalId; returns the idempotency key used (as idempotency): a retry passing it as idempotencyKey with the same fields returns the same goal. ' +
-        'Replace: pass goalId, expectedGoalVersion and leaveOut from list_goals (leaveOut null removes it); both fields are replaced. ' +
-        'Saving enables Call Health for the assistant and re-scores its calls from the last 30 days; a replace also starts a fresh issue list for the goal. ' +
-        'An assistant can have at most 30 goals, and an organization at most 1,000 Call Health assistants.',
-      inputSchema: SaveGoalInputSchema,
-      annotations: saveGoalAnnotations,
-      // Both modes start paid re-scoring.
-      _meta: { 'anthropic/requiresUserInteraction': true },
-      recovery: (data) => data.goalId
-        ? {
-            ...CALL_HEALTH_RECOVERY,
-            403: "The credential's role cannot edit assistants, or goal editing is not enabled for this organization yet.",
-            404: 'The assistant was not found, or the organization is outside the US region, where goals are not available.',
-            409: 'The goal changed since expectedGoalVersion was read, or goalId does not exist. The write may already have applied: run list_goals, confirm with the user, then retry with the current goalVersion.',
-            uncertain: 'Run list_goals and compare goalVersion before retrying.',
-          }
-        : {
-            ...CALL_HEALTH_RECOVERY,
-            400: 'Check the fields. A create also fails when the assistant has 30 goals or the organization has 1,000 Call Health assistants.',
-            403: "The credential's role cannot edit assistants, or goal editing is not enabled for this organization yet.",
-            404: 'The assistant was not found, or the organization is outside the US region, where goals are not available.',
-            409: 'This idempotencyKey was already used for a different goal. Run list_goals to see what is saved; use a new key only for a new goal.',
-            uncertain: `Run list_goals to check whether the goal was saved. To retry safely, send the same fields with idempotencyKey "${data.idempotencyKey}": a repeat returns the original goal instead of adding one.`,
-          },
-    },
-    async (data) => {
-      const path = `/assistant/${segment(data.assistantId)}/goal`;
-      const leaveOut = data.leaveOut ?? null;
-      // A lost response after a committed write must not be retried by the SDK.
-      if (data.goalId) {
-        const goal = await extendedApiRequest(vapiClient, {
-          method: 'PUT',
-          path: `${path}/${segment(data.goalId)}`,
-          body: { expectedGoalVersion: data.expectedGoalVersion, succeedsWhen: data.succeedsWhen, leaveOut },
-          maxRetries: 0,
-        });
-        return createSuccessResponse({ goal, created: false });
-      }
-      const goal = await extendedApiRequest(vapiClient, {
-        method: 'POST',
-        path,
-        body: { succeedsWhen: data.succeedsWhen, ...(leaveOut === null ? {} : { leaveOut }) },
-        headers: { 'Idempotency-Key': data.idempotencyKey! },
-        maxRetries: 0,
-      });
-      return createSuccessResponse({ goal, created: true, idempotency: data.idempotencyKey });
-    }
   );
 
   registerValidatedTool(
@@ -215,6 +160,64 @@ export const registerGoalTools = (server: McpServer, vapiClient: VapiClient) => 
         issues: call.issues.map(({ id, categoryKey }) => ({ id, category: categoryKey })),
       }));
       return pagedResponse(results, { nextCursor: page.nextCursor ?? null }, { goalId: resolved.goalId });
+    }
+  );
+};
+
+// Goal writes follow the call-health flag; the reads above follow Call Health enrollment, which a write sets.
+export const registerSaveGoalTool = (server: McpServer, vapiClient: VapiClient) => {
+  registerValidatedTool(
+    server,
+    'save_goal',
+    {
+      description:
+        'Creates or replaces a goal for an assistant. Confirm the goal text with the user first. ' +
+        'Create: omit goalId; returns the idempotency key used (as idempotency): a retry passing it as idempotencyKey with the same fields returns the same goal. ' +
+        'Replace: pass goalId, expectedGoalVersion and leaveOut from list_goals (leaveOut null removes it); both fields are replaced. ' +
+        'Saving enables Call Health for the assistant and re-scores its calls from the last 30 days; a replace also starts a fresh issue list for the goal. ' +
+        'An assistant can have at most 30 goals, and an organization at most 1,000 Call Health assistants.',
+      inputSchema: SaveGoalInputSchema,
+      annotations: saveGoalAnnotations,
+      // Both modes start paid re-scoring.
+      _meta: { 'anthropic/requiresUserInteraction': true },
+      recovery: (data) => data.goalId
+        ? {
+            ...CALL_HEALTH_RECOVERY,
+            403: "The credential's role cannot edit assistants, or goal editing is not enabled for this organization yet.",
+            404: 'The assistant was not found, or the organization is outside the US region, where goals are not available.',
+            409: 'The goal changed since expectedGoalVersion was read, or goalId does not exist. The write may already have applied: run list_goals, confirm with the user, then retry with the current goalVersion.',
+            uncertain: 'Run list_goals and compare goalVersion before retrying.',
+          }
+        : {
+            ...CALL_HEALTH_RECOVERY,
+            400: 'Check the fields. A create also fails when the assistant has 30 goals or the organization has 1,000 Call Health assistants.',
+            403: "The credential's role cannot edit assistants, or goal editing is not enabled for this organization yet.",
+            404: 'The assistant was not found, or the organization is outside the US region, where goals are not available.',
+            409: 'This idempotencyKey was already used for a different goal. Run list_goals to see what is saved; use a new key only for a new goal.',
+            uncertain: `Run list_goals to check whether the goal was saved. To retry safely, send the same fields with idempotencyKey "${data.idempotencyKey}": a repeat returns the original goal instead of adding one.`,
+          },
+    },
+    async (data) => {
+      const path = `/assistant/${segment(data.assistantId)}/goal`;
+      const leaveOut = data.leaveOut ?? null;
+      // A lost response after a committed write must not be retried by the SDK.
+      if (data.goalId) {
+        const goal = await extendedApiRequest(vapiClient, {
+          method: 'PUT',
+          path: `${path}/${segment(data.goalId)}`,
+          body: { expectedGoalVersion: data.expectedGoalVersion, succeedsWhen: data.succeedsWhen, leaveOut },
+          maxRetries: 0,
+        });
+        return createSuccessResponse({ goal, created: false });
+      }
+      const goal = await extendedApiRequest(vapiClient, {
+        method: 'POST',
+        path,
+        body: { succeedsWhen: data.succeedsWhen, ...(leaveOut === null ? {} : { leaveOut }) },
+        headers: { 'Idempotency-Key': data.idempotencyKey! },
+        maxRetries: 0,
+      });
+      return createSuccessResponse({ goal, created: true, idempotency: data.idempotencyKey });
     }
   );
 };

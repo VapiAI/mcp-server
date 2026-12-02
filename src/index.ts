@@ -27,9 +27,7 @@ async function createMcpServer() {
     version: packageMetadata.version,
   });
 
-  registerAllTools(mcpServer, vapiClient, {
-    callHealth: await resolveCallHealth(vapiClient, process.env.VAPI_MCP_CALL_HEALTH),
-  });
+  registerAllTools(mcpServer, vapiClient, await resolveCallHealth(vapiClient, process.env.VAPI_MCP_CALL_HEALTH));
 
   return mcpServer;
 }

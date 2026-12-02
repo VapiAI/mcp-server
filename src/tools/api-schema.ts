@@ -1,4 +1,4 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { McpServer } from '@modelcontextprotocol/server';
 import { VapiClient, VapiEnvironment, VapiError } from '@vapi-ai/server-sdk';
 
 import { GetApiSchemaInputSchema } from '../schemas/index.js';
@@ -90,7 +90,7 @@ export const registerApiSchemaTools = (
         'Pass `search` to find schema names, then `name` to get one schema. ' +
         'References to other schemas are left as "#/components/schemas/<Name>" and listed in referencedSchemas, so look those up next if you need them. ' +
         'Use it to find fields that other tools accept through additionalFields.',
-      inputSchema: GetApiSchemaInputSchema.shape,
+      inputSchema: GetApiSchemaInputSchema,
       annotations: readOnly('Get API Schema'),
     },
     withToolErrorHandling(async (data) => {

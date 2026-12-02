@@ -1,7 +1,6 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server';
+import { Client } from '@modelcontextprotocol/client';
 import { z } from 'zod';
 import { askVapiDocs } from '../knowledge/docs.js';
 import { registerDocsTools } from '../tools/docs.js';
@@ -78,7 +77,7 @@ describe('Fern docs MCP proxy', () => {
       structuredContent: { passages: ['hook guidance'] }, isError,
     };
     const handler = jest.fn(async (_args: { query: string; topK: number }) => response);
-    upstream.registerTool('searchDocs', { inputSchema: { query: z.string(), topK: z.number().int() } }, handler);
+    upstream.registerTool('searchDocs', { inputSchema: z.object({ query: z.string(), topK: z.number().int() }) }, handler);
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     await upstream.connect(serverTransport);
     const close = jest.spyOn(clientTransport, 'close');
@@ -94,7 +93,7 @@ describe('Fern docs MCP proxy', () => {
   test('closes the upstream connection on failure and cancellation', async () => {
     const upstream = new McpServer({ name: 'fern-fixture', version: '0' });
     const controller = new AbortController();
-    upstream.registerTool('searchDocs', { inputSchema: { query: z.string(), topK: z.number() } }, async () => {
+    upstream.registerTool('searchDocs', { inputSchema: z.object({ query: z.string(), topK: z.number() }) }, async () => {
       controller.abort();
       return { content: [{ type: 'text', text: 'too late' }] };
     });

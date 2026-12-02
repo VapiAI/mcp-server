@@ -1,5 +1,4 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import type { CallToolResult, ToolAnnotations } from '@modelcontextprotocol/sdk/types.js';
+import type { McpServer, CallToolResult, ToolAnnotations } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { withToolErrorHandling } from './utils.js';
 import { summarizeInputSchema } from './input-schema.js';
@@ -99,9 +98,12 @@ export function registerValidatedTool<Schema extends z.ZodType>(
   // Advertise a compact input summary, but run the full parser exactly once. This
   // boundary lets us format validation failures before the SDK stringifies a
   // raw ZodError. No request reaches the API handler before parsing succeeds.
-  const transportSchema = z.object({}).passthrough().meta(summarizeInputSchema(
-    z.toJSONSchema(schema, { io: 'input', target: 'draft-07' })
-  ));
+  // The summary is generated as draft-07, so declare that dialect; SDK v2 would
+  // otherwise label it with its own draft-2020-12 conversion target.
+  const transportSchema = z.object({}).passthrough().meta({
+    ...summarizeInputSchema(z.toJSONSchema(schema, { io: 'input', target: 'draft-07' })),
+    $schema: 'http://json-schema.org/draft-07/schema#',
+  });
   return server.registerTool(name, { ...toolConfig, inputSchema: transportSchema }, async raw => {
     const parsed = await schema.safeParseAsync(raw);
     if (!parsed.success) {

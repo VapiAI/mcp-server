@@ -1,6 +1,6 @@
 import { registerValidatedTool } from './validation.js';
 import { readOnly } from './annotations.js';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { McpServer } from '@modelcontextprotocol/server';
 import { VapiClient } from '@vapi-ai/server-sdk';
 
 import { transformPhoneNumberOutput } from '../transformers/index.js';

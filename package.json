@@ -63,7 +63,8 @@
     "dist/**/*.d.ts.map"
   ],
   "dependencies": {
-    "@modelcontextprotocol/sdk": "1.32.2",
+    "@modelcontextprotocol/client": "2.4.0",
+    "@modelcontextprotocol/server": "2.4.0",
     "@vapi-ai/server-sdk": "^3.0.0",
     "dotenv": "^16.4.7",
     "yaml": "^2.9.1",

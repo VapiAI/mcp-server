@@ -14,6 +14,7 @@ import {
   RunSimulationsInputSchema,
 } from '../schemas/index.js';
 import { registerValidatedTool } from './validation.js';
+import { creates, readOnly } from './annotations.js';
 import { createToolHandler } from './utils.js';
 
 const DEFAULT_LIMIT = 50;
@@ -53,6 +54,7 @@ export const registerSimulationTools = (
       description:
         'Lists simulation personalities: the simulated callers (testers) used in Vapi simulations',
       inputSchema: ListSimulationResourcesInputSchema,
+      annotations: readOnly('List Simulation Personalities'),
     },
     createToolHandler(async (data) =>
       vapiClient.simulationPersonalities.personalityControllerFindAll({
@@ -66,8 +68,11 @@ export const registerSimulationTools = (
     'create_simulation_personality',
     {
       description:
-        'Creates a simulation personality: the simulated caller that talks to the assistant under test',
+        'Creates a simulation personality: the voice-agent configuration and behavior of the simulated caller that tests a Vapi assistant. ' +
+        'Pair its ID with a scenario in create_simulation. ' +
+        'For optional guidance on realistic caller behavior and test design, load the public simulations skill with load_skill({"name":"simulations"}).',
       inputSchema: CreateSimulationPersonalityInputSchema,
+      annotations: creates('Create Simulation Personality'),
     },
     createToolHandler(async (data) =>
       vapiClient.simulationPersonalities.personalityControllerCreate(
@@ -83,6 +88,7 @@ export const registerSimulationTools = (
       description:
         'Lists simulation scenarios: the scripts testers follow and the checks that decide pass or fail',
       inputSchema: ListSimulationScenariosInputSchema,
+      annotations: readOnly('List Simulation Scenarios'),
     },
     createToolHandler(async (data) =>
       vapiClient.simulationScenarios.scenarioControllerFindAll({
@@ -97,8 +103,11 @@ export const registerSimulationTools = (
     'create_simulation_scenario',
     {
       description:
-        'Creates a simulation scenario: instructions for the tester plus evaluations that decide whether the assistant passed',
+        'Creates a test case: instructions for the simulated caller and evaluations that determine whether the assistant succeeds. ' +
+        'Pair its ID with a personality in create_simulation. ' +
+        'For optional guidance on observable requirements and pass/fail criteria, load the public simulations skill with load_skill({"name":"simulations"}).',
       inputSchema: CreateSimulationScenarioInputSchema,
+      annotations: creates('Create Simulation Scenario'),
     },
     createToolHandler(async ({ additionalFields, ...data }) =>
       vapiClient.simulationScenarios.scenarioControllerCreate({
@@ -115,6 +124,7 @@ export const registerSimulationTools = (
       description:
         'Lists simulations. Each simulation pairs one scenario with one personality.',
       inputSchema: ListSimulationResourcesInputSchema,
+      annotations: readOnly('List Simulations'),
     },
     createToolHandler(async (data) =>
       vapiClient.simulations.simulationControllerFindAll({
@@ -128,8 +138,11 @@ export const registerSimulationTools = (
     'create_simulation',
     {
       description:
-        'Creates a simulation that pairs a scenario with a personality. Run it with run_simulations.',
+        'Creates a reusable test that pairs a scenario (what to test and how to judge it) with a personality (the simulated caller). ' +
+        'Use the returned ID with run_simulations to test an assistant or squad. ' +
+        'For optional guidance on test coverage and configuration, load the public simulations skill with load_skill({"name":"simulations"}).',
       inputSchema: CreateSimulationInputSchema,
+      annotations: creates('Create Simulation'),
     },
     createToolHandler(async (data) =>
       vapiClient.simulations.simulationControllerCreate(data)
@@ -142,6 +155,7 @@ export const registerSimulationTools = (
     {
       description: 'Lists simulation suites: named groups of simulations',
       inputSchema: ListSimulationResourcesInputSchema,
+      annotations: readOnly('List Simulation Suites'),
     },
     createToolHandler(async (data) =>
       vapiClient.simulationSuites.simulationSuiteControllerFindAll({
@@ -155,8 +169,11 @@ export const registerSimulationTools = (
     'create_simulation_suite',
     {
       description:
-        'Creates a simulation suite that groups simulations so they can be run together',
+        'Groups existing simulations into a named test suite so they can be run together against an assistant or squad. ' +
+        'Use the returned suite ID with run_simulations. ' +
+        'For optional guidance on organizing coverage and maintaining a regression suite, load the public simulations skill with load_skill({"name":"simulations"}).',
       inputSchema: CreateSimulationSuiteInputSchema,
+      annotations: creates('Create Simulation Suite'),
     },
     createToolHandler(async ({ additionalFields, ...data }) =>
       vapiClient.simulationSuites.simulationSuiteControllerCreate({
@@ -171,9 +188,12 @@ export const registerSimulationTools = (
     'run_simulations',
     {
       description:
-        'Starts a simulation run of simulations and/or suites against an assistant or squad. ' +
-        'Returns the run with its ID and a dashboard URL to share with the user. Check progress with get_simulation_run.',
+        'Starts a test run of simulations or suites against an assistant or squad to evaluate its behavior. ' +
+        'Runs can consume credits and invoke the target\'s real tools unless those tools are mocked. ' +
+        'Returns a run ID and dashboard URL; use get_simulation_run for progress and get_simulation_run_item for detailed results. ' +
+        'For optional guidance on test targets, mocks, and run settings, load the public simulations skill with load_skill({"name":"simulations"}).',
       inputSchema: RunSimulationsInputSchema,
+      annotations: creates('Run Simulations'),
     },
     createToolHandler(async (data) => {
       const simulations = [
@@ -209,6 +229,7 @@ export const registerSimulationTools = (
     {
       description: 'Lists simulation runs, newest first',
       inputSchema: ListSimulationRunsInputSchema,
+      annotations: readOnly('List Simulation Runs'),
     },
     createToolHandler(async (data) =>
       vapiClient.simulationRuns.simulationRunControllerFindAll({
@@ -228,6 +249,7 @@ export const registerSimulationTools = (
         'itemsTruncated indicates omitted items; itemsMetadata preserves API pagination metadata. ' +
         'Use get_simulation_run_item for an item’s transcript and call details.',
       inputSchema: GetSimulationRunInputSchema,
+      annotations: readOnly('Get Simulation Run'),
     },
     createToolHandler(async (data) => {
       const [run, response] = await Promise.all([
@@ -257,6 +279,7 @@ export const registerSimulationTools = (
       description:
         'Gets one simulation run item in full, including results, call snapshots, transcript, and improvement suggestions',
       inputSchema: GetSimulationRunItemInputSchema,
+      annotations: readOnly('Get Simulation Run Item'),
     },
     createToolHandler(async (data) =>
       vapiClient.simulationRuns.simulationRunControllerFindItem({

@@ -1,10 +1,13 @@
 import { registerValidatedTool } from './validation.js';
+import { creates, readOnly, updates } from './annotations.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { VapiClient, Vapi } from '@vapi-ai/server-sdk';
 
-import { EmptyInputSchema, GetToolInputSchema, CreateToolInputSchema, UpdateToolInputSchema } from '../schemas/index.js';
+import { ListInputSchema, GetToolInputSchema, CreateToolInputSchema, UpdateToolInputSchema } from '../schemas/index.js';
 import { transformToolInput, transformUpdateToolInput, transformToolOutput } from '../transformers/index.js';
-import { createToolHandler } from './utils.js';
+import { containsRedactionMarker, ReplacementCredentialsRequiredError } from '../utils/credential-redaction.js';
+import { createToolHandler, prepareWrite } from './utils.js';
+import { createV1ListHandler } from './list.js';
 
 export const registerToolTools = (
   server: McpServer,
@@ -14,13 +17,11 @@ export const registerToolTools = (
     server,
     'list_tools',
     {
-      description: 'Lists all Vapi tools',
-      inputSchema: EmptyInputSchema,
+      description: 'Lists up to 10 Vapi tools',
+      inputSchema: ListInputSchema,
+      annotations: readOnly('List Tools'),
     },
-    createToolHandler(async () => {
-      const tools = await vapiClient.tools.list({ limit: 10 });
-      return tools.map(transformToolOutput);
-    })
+    createV1ListHandler(request => vapiClient.tools.list(request), transformToolOutput)
   );
 
   registerValidatedTool(
@@ -29,6 +30,7 @@ export const registerToolTools = (
     {
       description: 'Gets details of a specific tool',
       inputSchema: GetToolInputSchema,
+      annotations: readOnly('Get Tool'),
     },
     createToolHandler(async (data) => {
       const tool = await vapiClient.tools.get({ id: data.toolId });
@@ -40,8 +42,12 @@ export const registerToolTools = (
     server,
     'create_tool',
     {
-      description: 'Creates a new Vapi tool',
+      description:
+        'Creates a reusable capability a Vapi voice assistant can invoke during a conversation, such as a custom function, HTTP API request, SMS, or call transfer. ' +
+        'Attach the returned tool ID to an assistant with create_assistant or update_assistant. ' +
+        'For optional guidance on choosing a tool type, configuring it, and attaching it safely, load the public create-tool skill with load_skill({"name":"create-tool"}).',
       inputSchema: CreateToolInputSchema,
+      annotations: creates('Create Tool'),
     },
     createToolHandler(async (data) => {
       const createToolDto = transformToolInput(data);
@@ -54,12 +60,24 @@ export const registerToolTools = (
     server,
     'update_tool',
     {
-      description: 'Updates an existing Vapi tool',
+      description:
+        'Changes an existing reusable Vapi tool by toolId, such as its description, function endpoint, or transfer destinations. ' +
+        'Inspect the tool with get_tool when preparing an edit. ' +
+        'For optional guidance on safe configuration updates and assistant attachment management, load the public create-tool skill with load_skill({"name":"create-tool"}).',
       inputSchema: UpdateToolInputSchema,
+      annotations: updates('Update Tool'),
     },
     createToolHandler(async (data) => {
-      const existingTool = await vapiClient.tools.get({ id: data.toolId });
-      const updateToolDto = transformUpdateToolInput(data, existingTool);
+      const updateToolDto = await prepareWrite(async () => {
+        const existingTool = await vapiClient.tools.get({ id: data.toolId });
+        const update = transformUpdateToolInput(data, existingTool);
+        if (containsRedactionMarker(update)) {
+          throw new ReplacementCredentialsRequiredError(
+            'Redacted display values cannot be used in an update. Supply replacement credentials for those values.'
+          );
+        }
+        return update;
+      });
       const tool = await vapiClient.tools.update({
         id: data.toolId,
         body: updateToolDto,

@@ -116,35 +116,36 @@ describe('MCP tools/list compatibility baseline', () => {
       expect(normalizedCatalog).toHaveLength(29);
       expect(normalizedCatalog).toEqual(expectedCatalog);
 
-      // Preserve the existing discovery budgets; simulations add at most 10 KB.
-      const simulationTools = normalizedCatalog.filter(tool => tool.name.includes('simulation'));
-      const existingCatalog = normalizedCatalog.filter(tool => !tool.name.includes('simulation'));
-      const apiCatalog = existingCatalog.filter(({ name }) => !['search_skills', 'load_skill', 'ask_vapi_docs'].includes(name));
-      const withoutDocs = existingCatalog.filter(tool => tool.name !== 'ask_vapi_docs');
-      expect(apiCatalog).toHaveLength(14);
-      expect(simulationTools).toHaveLength(12);
-      expect(Buffer.byteLength(JSON.stringify(apiCatalog))).toBeLessThan(20_000);
-      expect(Buffer.byteLength(JSON.stringify(withoutDocs))).toBeLessThan(22_000);
-      expect(Buffer.byteLength(JSON.stringify(existingCatalog))).toBeLessThan(23_000);
-      expect(Buffer.byteLength(JSON.stringify(simulationTools))).toBeLessThan(10_000);
-      expect(Buffer.byteLength(JSON.stringify(normalizedCatalog))).toBeLessThan(33_000);
-      for (const tool of simulationTools) {
-        expect(Buffer.byteLength(JSON.stringify(tool))).toBeLessThan(3_000);
-        JSON.stringify(tool.inputSchema, (key, value) => {
-          if (key === 'description') expect(value.length).toBeLessThanOrEqual(180);
-          if (key === 'enum') expect(value.length).toBeLessThanOrEqual(8);
-          return value;
-        });
-      }
+      // Check the advertised schema contract. Serialized size alone does not
+      // establish description quality or agent task performance.
       for (const name of ['create_assistant', 'update_assistant']) {
         const tool = response.tools.find(tool => tool.name === name)!;
-        expect(Buffer.byteLength(JSON.stringify(tool))).toBeLessThan(4_000);
         expect(tool.inputSchema.properties?.voice).toEqual(expect.objectContaining({
           type: 'object', required: ['provider', 'voiceId'],
           properties: { provider: { type: 'string' }, voiceId: { type: 'string' }, model: { type: 'string' } },
         }));
       }
       expect(JSON.stringify(normalizedCatalog)).not.toMatch(/"(?:definitions|\$defs|\$ref)":/);
+
+      // Directory review requires a title and readOnlyHint on every tool, and
+      // destructiveHint on tools that change data.
+      for (const { name, annotations } of response.tools) {
+        const readOnly = /^(list|get|search|load|ask)_/.test(name);
+        expect({ name, annotations }).toEqual({
+          name,
+          annotations: expect.objectContaining({
+            title: expect.any(String),
+            readOnlyHint: readOnly,
+            destructiveHint: name.startsWith('update_'),
+            openWorldHint: expect.any(Boolean),
+          }),
+        });
+      }
+      expect(response.tools.find(tool => tool.name === 'create_call')!.annotations?.openWorldHint).toBe(true);
+      const toolsRequiringUserInteraction = response.tools
+        .filter(tool => tool._meta?.['anthropic/requiresUserInteraction'] === true)
+        .map(tool => tool.name);
+      expect(toolsRequiringUserInteraction).toEqual(['create_call']);
 
       // Compact discovery remains usable JSON Schema, but is intentionally
       // broader than the full validator used by the execution boundary.

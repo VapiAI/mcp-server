@@ -296,16 +296,15 @@ describe('MCP tool execution compatibility', () => {
         name: 'Compatibility Assistant',
         model: {
           provider: 'openai',
-          model: 'gpt-4o',
+          model: 'gpt-4.1',
           messages: [{ role: 'system', content: 'You are a helpful assistant.' }],
         },
         voice: {
-          provider: '11labs',
-          voiceId: 'sarah',
+          provider: 'vapi',
+          voiceId: 'Elliot',
         },
         transcriber: {
-          provider: 'deepgram',
-          model: 'nova-3',
+          provider: 'soniox',
         },
         firstMessage: 'Hello, how can I help you today?',
       }

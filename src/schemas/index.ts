@@ -38,6 +38,7 @@ export const ModelProvider = {
 } as const;
 
 export const OpenAIModels = {
+  GPT41: 'gpt-4.1',
   GPT4o: 'gpt-4o',
   GPT4oMini: 'gpt-4o-mini',
 } as const;
@@ -74,19 +75,19 @@ const LLMSchema = z.union([
 
 export const DEFAULT_LLM = {
   provider: ModelProvider.OpenAI,
-  model: OpenAIModels.GPT4o,
+  model: OpenAIModels.GPT41,
 };
 
 export type VoiceProviderType = z.infer<typeof VoiceInputSchema>['provider'];
 
 export const DEFAULT_VOICE = {
-  provider: '11labs' as VoiceProviderType,
-  voiceId: 'sarah',
+  provider: 'vapi' as VoiceProviderType,
+  voiceId: 'Elliot',
 };
 
+// Soniox uses the API's current default model when no model is supplied.
 export const DEFAULT_TRANSCRIBER = {
-  provider: 'deepgram',
-  model: 'nova-3',
+  provider: 'soniox',
 };
 
 export const ElevenLabsVoiceIds = {

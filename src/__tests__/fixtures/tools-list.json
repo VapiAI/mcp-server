@@ -1332,6 +1332,10 @@
           "maxLength": 40,
           "type": "string"
         },
+        "replaceTranscriber": {
+          "description": "Set true to allow a provider or model switch to discard omitted stored transcriber settings after the user confirms.",
+          "type": "boolean"
+        },
         "toolIds": {
           "description": "New IDs of tools to use with this assistant",
           "items": {
@@ -1341,7 +1345,7 @@
         },
         "transcriber": {
           "additionalProperties": false,
-          "description": "With the same provider, supplied settings override stored values and omitted settings such as language carry over, even when the model changes. A Deepgram model change drops inherited keyterms when the new model is outside the Nova 3 and Flux families. The API validates model compatibility. Changing providers replaces the configuration. Supply the supported settings you want for the new provider.",
+          "description": "With the same provider and model, omitted settings carry over. Omit model to keep the current one. Changing provider or model replaces the transcriber. Before switching, inspect the current settings in the Vapi dashboard or Assistant API and check the target with get_api_schema or ask_vapi_docs. Resend supported settings you want to keep, such as language 'es' for Spanish. Ask the user before dropping unsupported settings.",
           "properties": {
             "keyterm": {
               "type": "array"

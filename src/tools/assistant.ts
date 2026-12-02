@@ -9,12 +9,13 @@ import {
   UpdateAssistantInputSchema,
 } from '../schemas/index.js';
 import {
+  isTranscriberSwitch,
   transformAssistantInput,
   transformAssistantOutput,
   transformUpdateAssistantInput,
 } from '../transformers/index.js';
 import { redactErrorMessage } from '../utils/credential-redaction.js';
-import { createToolHandler, prepareWrite } from './utils.js';
+import { createSuccessResponse, createToolHandler, prepareWrite } from './utils.js';
 import { createV1ListHandler } from './list.js';
 
 export const registerAssistantTools = (
@@ -86,20 +87,47 @@ export const registerAssistantTools = (
       inputSchema: UpdateAssistantInputSchema,
       annotations: updates('Update Assistant'),
     },
-    createToolHandler(async (data) => {
-      const assistantId = data.assistantId;
-      const updateAssistantDto = await prepareWrite(async () => {
+    async (data) => {
+      const { assistantId, transcriber, replaceTranscriber } = data;
+      const existingAssistant = await prepareWrite(async () => {
         const existingAssistant = await vapiClient.assistants.get({ id: assistantId });
         if (!existingAssistant) {
           throw new Error(`Assistant with ID ${assistantId} not found`);
         }
-        return transformUpdateAssistantInput(data, existingAssistant);
+        return existingAssistant;
       });
+      const stored = existingAssistant.transcriber;
+      if (stored && transcriber && !replaceTranscriber && isTranscriberSwitch(stored, transcriber)) {
+        const omitted = Object.entries(stored)
+          .filter(([field, value]) => field !== 'provider' && field !== 'model' &&
+            value !== undefined && !Object.hasOwn(transcriber, field))
+          .map(([field]) => field);
+        if (omitted.length) {
+          const message = `Switching the transcriber would drop these stored settings: ${omitted.join(', ')}. ` +
+            'Include the supported settings you want to keep. Ask the user before dropping other settings, then set replaceTranscriber to true if they agree.';
+          return {
+            isError: true,
+            content: [{ type: 'text' as const, text: `No assistant update was attempted. ${message}` }],
+            structuredContent: {
+              validationError: {
+                code: 'INVALID_ARGUMENTS',
+                tool: 'update_assistant',
+                issues: [{ path: 'replaceTranscriber', code: 'custom', message }],
+                truncated: false,
+              },
+            },
+          };
+        }
+      }
+
+      const updateAssistantDto = await prepareWrite(async () =>
+        transformUpdateAssistantInput(data, existingAssistant)
+      );
       const updatedAssistant = await vapiClient.assistants.update({
         ...updateAssistantDto,
         id: assistantId,
       });
-      return transformAssistantOutput(updatedAssistant);
-    })
+      return createSuccessResponse(transformAssistantOutput(updatedAssistant));
+    }
   );
 };

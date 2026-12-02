@@ -112,23 +112,12 @@ export function transformUpdateAssistantInput(
   }
 
   if (input.transcriber) {
-    // PATCH replaces transcriber as a whole, so copy settings for the same provider.
-    const patch = input.transcriber;
-    const existingTranscriber = existing?.transcriber;
-    const storedSettings = existingTranscriber?.provider === patch.provider
-      ? { ...existingTranscriber }
-      : undefined;
-
-    // The API rejects keyterms on models outside the nova-3 and flux families.
-    if (
-      storedSettings?.provider === 'deepgram' &&
-      patch.model !== undefined && patch.model !== storedSettings.model &&
-      !patch.model.includes('nova-3') && !patch.model.includes('flux')
-    ) {
-      delete storedSettings.keyterm;
-    }
-
-    updateDto.transcriber = { ...storedSettings, ...patch };
+    // PATCH replaces the whole transcriber. Preserve omitted settings for edits
+    // that keep the current provider and model.
+    const stored = existing?.transcriber;
+    updateDto.transcriber = stored && !isTranscriberSwitch(stored, input.transcriber)
+      ? { ...stored, ...input.transcriber }
+      : input.transcriber;
   }
 
   if (input.voice) {
@@ -148,6 +137,15 @@ export function transformUpdateAssistantInput(
   }
 
   return updateDto as Vapi.UpdateAssistantDto;
+}
+
+export function isTranscriberSwitch(
+  stored: Vapi.AssistantTranscriber,
+  input: NonNullable<z.infer<typeof UpdateAssistantInputSchema>['transcriber']>
+): boolean {
+  const storedModel = 'model' in stored ? stored.model : undefined;
+  return input.provider !== stored.provider ||
+    (input.model !== undefined && input.model !== storedModel);
 }
 
 export function transformAssistantOutput(

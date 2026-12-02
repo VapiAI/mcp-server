@@ -357,47 +357,57 @@ describe('MCP tool execution compatibility', () => {
     });
   });
 
-  test('update_assistant drops inherited keyterms but preserves language when switching to nova-2', async () => {
+  test('update_assistant replaces only the transcriber after confirmation', async () => {
+    const transcriber = { provider: 'deepgram', model: 'nova-2' };
     await invoke('update_assistant', {
       assistantId: assistant.id,
-      transcriber: { provider: 'deepgram', model: 'nova-2' },
+      transcriber,
+      replaceTranscriber: true,
     });
-    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
-      id: assistant.id,
-      transcriber: { provider: 'deepgram', model: 'nova-2', language: 'en', numerals: true, smartFormat: true },
-    });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({ id: assistant.id, transcriber });
   });
 
-  test.each([
-    { languagePatch: {}, expectedLanguage: 'es' },
-    { languagePatch: { language: 'en' }, expectedLanguage: 'en' },
-  ])('update_assistant switches from nova-2 to nova-3 with language $expectedLanguage', async ({
-    languagePatch,
-    expectedLanguage,
-  }) => {
+  test('update_assistant carries Spanish to a new model when supplied explicitly', async () => {
     vapiOperations.assistants.get.mockResolvedValueOnce({
       ...assistant,
       transcriber: { provider: 'deepgram', model: 'nova-2', language: 'es' },
     });
-    await invoke('update_assistant', {
-      assistantId: assistant.id,
-      transcriber: { provider: 'deepgram', model: 'nova-3', ...languagePatch },
-    });
-    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
-      id: assistant.id,
-      transcriber: { provider: 'deepgram', model: 'nova-3', language: expectedLanguage },
-    });
+    const transcriber = { provider: 'deepgram', model: 'nova-3', language: 'es' };
+    await invoke('update_assistant', { assistantId: assistant.id, transcriber });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({ id: assistant.id, transcriber });
   });
 
-  test('update_assistant keeps compatible keyterms on a model change', async () => {
+  test.each([
+    { provider: 'deepgram', model: 'nova-2' },
+    { provider: 'deepgram', model: 'nova-3-general' },
+    { provider: 'openai', model: 'gpt-4o-transcribe' },
+  ])('update_assistant blocks a sparse transcriber switch to %j', async transcriber => {
+    const callsBefore = vapiOperations.assistants.update.mock.calls.length;
+    const response = await client.callTool({
+      name: 'update_assistant',
+      arguments: { assistantId: assistant.id, name: 'Rename', transcriber },
+    });
+    expect(response.isError).toBe(true);
+    const { error } = parseToolResponse(response);
+    expect(error).toContain('language, numerals, keyterm, smartFormat');
+    expect(error).toContain('set replaceTranscriber to true');
+    expect(response.structuredContent).toMatchObject({
+      validationError: { issues: [{ path: 'replaceTranscriber' }] },
+    });
+    expect(vapiOperations.assistants.update).toHaveBeenCalledTimes(callsBefore);
+  });
+
+  test.each([
+    { provider: 'deepgram', model: 'nova-3-general' },
+    { provider: 'deepgram', model: 'nova-3-general', keyterm: ['Keep explicitly'] },
+    { provider: 'openai', model: 'gpt-4o-transcribe' },
+  ])('update_assistant forwards only the requested replacement settings for %j', async transcriber => {
     await invoke('update_assistant', {
       assistantId: assistant.id,
-      transcriber: { provider: 'deepgram', model: 'nova-3-general' },
+      transcriber,
+      replaceTranscriber: true,
     });
-    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
-      id: assistant.id,
-      transcriber: { ...assistant.transcriber, model: 'nova-3-general' },
-    });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({ id: assistant.id, transcriber });
   });
 
   test('update_assistant preserves the stored transcriber model when omitted', async () => {
@@ -408,12 +418,6 @@ describe('MCP tool execution compatibility', () => {
     expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
       id: assistant.id, transcriber: { ...assistant.transcriber, language: 'fr' },
     });
-  });
-
-  test('update_assistant changing transcriber provider drops the previous provider settings', async () => {
-    const transcriber = { provider: 'openai', model: 'gpt-4o-transcribe' };
-    await invoke('update_assistant', { assistantId: assistant.id, transcriber });
-    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({ id: assistant.id, transcriber });
   });
 
   test('invalid Deepgram fields are rejected before calling Vapi', async () => {
@@ -869,6 +873,10 @@ describe('MCP tool execution compatibility', () => {
   });
 
   test('update_assistant accepts provider configurations without models', async () => {
+    vapiOperations.assistants.get.mockResolvedValueOnce({
+      ...assistant,
+      transcriber: { provider: 'deepgram', model: 'nova-3' },
+    });
     await invoke('update_assistant', {
       assistantId: assistant.id,
       voice: { provider: 'vapi', voiceId: 'Elliot' },

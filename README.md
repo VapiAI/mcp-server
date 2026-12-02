@@ -385,13 +385,15 @@ voice, Neuphonic voice, custom transcriber, Speechmatics transcriber, and custom
 LLM. Adding their required fields needs an explicit interface extension.
 
 Deepgram transcriber inputs also support `language`, `numerals`, and `keyterm`.
-Assistant updates preserve stored transcriber settings when the provider stays
-the same, with supplied fields replacing the stored values (including `false`
-and empty arrays). Changing provider replaces the transcriber configuration.
-When changing Deepgram models, the stored language carries over unless you
-supply a different one. Stored keyterms carry over to nova-3 and flux models.
-The API can reject a model change if the resulting language or keyterms are
-incompatible with the new model. Assistant responses retain their compact summaries.
+Assistant updates preserve omitted settings when the provider and model stay the
+same, including when the model is omitted. Supplied values such as `false` and
+empty arrays override stored values. Changing the provider or model replaces
+only the transcriber configuration. Inspect the current settings in the Vapi
+dashboard or Assistant API and explicitly include any settings the target
+supports that you want to keep, such as `language: "es"` for Spanish. If the
+switch would drop stored settings, the tool lists the omitted fields and
+requires `replaceTranscriber: true` to proceed. Confirm before dropping
+unsupported settings. The API validates the resulting configuration.
 
 MCP wrappers preserve field aliases and sparse updates. URL checks and
 string-valued header maps remain explicit transport rules because the spec only

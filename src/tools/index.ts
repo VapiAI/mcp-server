@@ -11,10 +11,12 @@ import { registerSkillTools } from './skills.js';
 import { registerApiSchemaTools } from './api-schema.js';
 import { registerCallHealthTools } from './call-health.js';
 
+export { callHealthAvailable, resolveCallHealth } from './call-health-availability.js';
+
 // options.callHealth lists the goal and Call Health issue tools. The caller
-// decides per connection (the hosted server from the org's `call-health`
-// flag); there is no environment default here, so one host setting cannot
-// list them on every connection it serves.
+// decides per connection, normally from callHealthAvailable with that
+// connection's credential; there is no environment default here, so one host
+// setting cannot list them on every connection it serves.
 export const registerAllTools = (
   server: McpServer,
   vapiClient: VapiClient,

@@ -8,6 +8,11 @@ export const ListInputSchema = z.strictObject({
   before: z.string().meta({ format: 'date-time' }).pipe(z.iso.datetime({ offset: true })).optional().describe(
     'Use pagination.nextBefore to continue.'
   ),
+  // Legacy: clients with cached tool definitions still send the PostHog
+  // telemetry fields removed in AX-32. Accept and ignore them. `deprecated`
+  // keeps them out of tools/list, and the list handler drops them.
+  context: z.unknown().optional().meta({ deprecated: true }),
+  llm_model: z.unknown().optional().meta({ deprecated: true }),
 });
 
 // Only options shared by the deployed GET /call contract and server SDK v3.

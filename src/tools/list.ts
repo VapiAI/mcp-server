@@ -30,12 +30,15 @@ export function createV1ListHandler<T extends { createdAt: string }, R, Q extend
   transform: (row: T) => R,
   options: { maxPageSize?: number } = {},
 ) {
-  return async (data: Q & { before?: string }) => {
+  return async (data: Q & { before?: string; context?: unknown; llm_model?: unknown }) => {
     const pageSize = data.limit ?? PAGE_SIZE;
-    // List schemas must stay strict: every field except `before` is an SDK
-    // query field. Remove any future MCP-only fields here before forwarding.
+    // List schemas must stay strict: every field except `before` and the
+    // legacy telemetry fields is an SDK query field. Remove any future
+    // MCP-only fields here before forwarding.
     const request = { ...data, limit: pageSize + 1 };
     delete request.before;
+    delete request.context;
+    delete request.llm_model;
     // A continuation narrows the original query, even if its caller supplies
     // both the API upper bound and the MCP pagination alias.
     if (data.before && (!data.createdAtLt || Date.parse(data.before) < Date.parse(data.createdAtLt))) {

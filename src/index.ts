@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
-import { registerAllTools } from './tools/index.js';
+import { registerAllTools, resolveCallHealth } from './tools/index.js';
 import { createVapiClient } from './client.js';
 import { redactErrorMessage } from './utils/credential-redaction.js';
 
@@ -14,7 +14,7 @@ const packageMetadata = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8')
 ) as { version: string };
 
-function createMcpServer() {
+async function createMcpServer() {
   const vapiToken = process.env.VAPI_TOKEN;
   if (!vapiToken) {
     throw new Error('VAPI_TOKEN environment variable is required');
@@ -27,16 +27,14 @@ function createMcpServer() {
     version: packageMetadata.version,
   });
 
-  registerAllTools(mcpServer, vapiClient, {
-    callHealth: process.env.VAPI_MCP_CALL_HEALTH === 'true',
-  });
+  registerAllTools(mcpServer, vapiClient, await resolveCallHealth(vapiClient, process.env.VAPI_MCP_CALL_HEALTH));
 
   return mcpServer;
 }
 
 async function main() {
   try {
-    const mcpServer = createMcpServer();
+    const mcpServer = await createMcpServer();
 
     const transport = new StdioServerTransport();
     await mcpServer.connect(transport);

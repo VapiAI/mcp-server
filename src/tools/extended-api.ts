@@ -15,6 +15,8 @@ export type ExtendedApiRequest = {
   // Writes pass 0: a retried write whose first attempt committed can
   // surface as a spurious conflict, and the caller cannot tell them apart.
   maxRetries?: number;
+  // Aborts the request and the body read; the SDK timeout stops at the headers.
+  abortSignal?: AbortSignal;
 };
 
 async function bodyOf(response: Response): Promise<unknown> {
@@ -52,6 +54,7 @@ export async function extendedApiRequest<T>(
     {
       ...(request.headers ? { headers: request.headers } : {}),
       ...(request.maxRetries === undefined ? {} : { maxRetries: request.maxRetries }),
+      ...(request.abortSignal ? { abortSignal: request.abortSignal } : {}),
     }
   );
   const body = await bodyOf(response);

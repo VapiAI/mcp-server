@@ -302,11 +302,11 @@ try {
   }
 
   const invalidInput = await server.request('tools/call', {
-    name: 'get_tool', arguments: { toolId: 'not-a-uuid' },
+    name: 'get_tool', arguments: { id: 'not-a-uuid' },
   });
   const validation = invalidInput.result?.structuredContent?.validationError;
   if (invalidInput.error || invalidInput.result?.isError !== true ||
-      validation?.code !== 'INVALID_ARGUMENTS' || validation.issues?.[0]?.path !== 'toolId') {
+      validation?.code !== 'INVALID_ARGUMENTS' || validation.issues?.[0]?.path !== 'id') {
     throw new Error('Packed consumer did not return the expected field-level validation error');
   }
 

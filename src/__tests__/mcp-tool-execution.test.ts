@@ -4,6 +4,11 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { VapiClient, VapiError } from '@vapi-ai/server-sdk';
 import { registerAllTools } from '../tools/index.js';
+import {
+  transformCallOutput,
+  transformPhoneNumberOutput,
+  transformToolOutput,
+} from '../transformers/index.js';
 import { parseToolResponse } from '../utils/response.js';
 import { redactCredentials, redactErrorMessage } from '../utils/credential-redaction.js';
 
@@ -266,14 +271,14 @@ describe('MCP tool execution compatibility', () => {
       vapiOperations.assistants.get,
       assistant.id,
     ],
-    ['get_call', { callId: call.id }, vapiOperations.calls.get, call.id],
+    ['get_call', { id: call.id }, vapiOperations.calls.get, call.id],
     [
       'get_phone_number',
-      { phoneNumberId: phoneNumber.id },
+      { id: phoneNumber.id },
       vapiOperations.phoneNumbers.get,
       phoneNumber.id,
     ],
-    ['get_tool', { toolId: tool.id }, vapiOperations.tools.get, tool.id],
+    ['get_tool', { id: tool.id }, vapiOperations.tools.get, tool.id],
   ])('%s forwards its identifier and returns a transformed result', async (
     name,
     args,
@@ -283,6 +288,106 @@ describe('MCP tool execution compatibility', () => {
     const result = await invoke(name, args);
     expect(result.id).toBe(expectedId);
     expect(getOperation).toHaveBeenLastCalledWith({ id: expectedId });
+  });
+
+  test('get_call returns a compact API-shaped result by default', async () => {
+    vapiOperations.calls.get.mockResolvedValueOnce({
+      ...call,
+      schedulePlan: { earliestAt: '2026-01-02T00:00:00.000Z' },
+      transcript: 'large transcript should remain opt-in',
+      analysis: { summary: 'private note' },
+    } as never);
+
+    const result = await invoke('get_call', { id: call.id });
+
+    expect(result).toEqual(expect.objectContaining({
+      id: call.id,
+      schedulePlan: { earliestAt: '2026-01-02T00:00:00.000Z' },
+      customer: { number: '+15555550100' },
+    }));
+    expect(result.transcript).toBeUndefined();
+    expect(result.analysis).toBeUndefined();
+    expect(result.scheduledAt).toBeUndefined();
+  });
+
+  test('pages actual transcript and whole messages at the requested offset', async () => {
+    const messages = Array.from({ length: 25 }, (_, i) => ({ role: 'assistant', message: `message ${i}`, time: i }));
+    const apiCall = { ...call, artifact: { transcript: 'abcdef'.repeat(2000), messages }, messages };
+    vapiOperations.calls.get.mockResolvedValueOnce(apiCall as never);
+    const first = await invoke('get_call', { id: call.id, fields: ['artifact.transcript'], offset: 2, limit: 4 });
+    expect(first.artifact.transcript).toBe('cdef');
+    expect(first._mcp.pages[0]).toEqual(expect.objectContaining({ path: 'artifact.transcript', offset: 2, returned: 4, nextOffset: 6 }));
+    vapiOperations.calls.get.mockResolvedValueOnce(apiCall as never);
+    const page = await invoke('get_call', { id: call.id, fields: ['artifact.messages'], offset: 20, limit: 3 });
+    expect(page.artifact.messages).toEqual(messages.slice(20, 23));
+    expect(page._mcp.pages[0]).toEqual(expect.objectContaining({ path: 'artifact.messages', offset: 20, returned: 3, nextOffset: 23 }));
+    vapiOperations.calls.get.mockResolvedValueOnce(apiCall as never);
+    const top = await invoke('get_call', { id: call.id, fields: ['messages'], offset: 20 });
+    expect(top.messages).toEqual(messages.slice(20));
+    expect(top._mcp.pages[0].nextOffset).toBeNull();
+  });
+
+  test('reconstructs escaped transcript pages and reports oversized whole messages without a retry loop', async () => {
+    const transcript = '\0'.repeat(4000);
+    let result = ''; let offset: number | null = 0;
+    do {
+      vapiOperations.calls.get.mockResolvedValueOnce({ ...call, artifact: { transcript } } as never);
+      const page = await invoke('get_call', { id: call.id, fields: ['artifact.transcript'], offset });
+      expect(JSON.stringify(page).length).toBeLessThanOrEqual(16000);
+      result += page.artifact.transcript;
+      offset = page._mcp?.pages?.[0]?.nextOffset ?? null;
+    } while (offset !== null);
+    expect(result).toBe(transcript);
+    vapiOperations.calls.get.mockResolvedValueOnce({ ...call, artifact: { messages: [{ role: 'assistant', message: 'x'.repeat(20000) }] } } as never);
+    const oversized = await invoke('get_call', { id: call.id, fields: ['artifact.messages'] });
+    expect(oversized.artifact.messages).toEqual([]);
+    expect(oversized._mcp.omittedFields[0]).toEqual(expect.objectContaining({ reason: 'message-too-large', recovery: expect.stringContaining('Vapi API') }));
+    expect(oversized._mcp.pages).toBeUndefined();
+    expect(JSON.stringify(oversized).length).toBeLessThanOrEqual(16000);
+    expect(oversized._mcp.omittedFields[0].recovery).toContain('offset 1');
+    const longMessage = { role: 'assistant', message: 'z'.repeat(13000) };
+    vapiOperations.calls.get.mockResolvedValueOnce({ ...call, artifact: { messages: [longMessage] } } as never);
+    const whole = await invoke('get_call', { id: call.id, fields: ['artifact.messages'] });
+    expect(whole.artifact.messages).toEqual([longMessage]);
+    expect(JSON.stringify(whole).length).toBeLessThanOrEqual(16000);
+  });
+
+  test('returns complete ordinary details, preserves user keys, and reports unavailable fields', async () => {
+    const destinations = Array.from({ length: 25 }, (_, i) => ({ type: 'number', number: `+1555555${String(i).padStart(4, '0')}`, transferPlan: { mode: 'warm-transfer' } }));
+    const parameters = { type: 'object', properties: { password: { type: 'string' }, apiKey: { type: 'string' }, 'x.y': { type: 'number' } } };
+    const sourceTool = { ...tool, destinations, function: { ...tool.function, parameters }, server: { url: 'https://user:pass@example.test/?api_key=secret&region=us', headers: { Authorization: 'secret', 'Content-Type': 'application/json' } } };
+    vapiOperations.tools.get.mockResolvedValueOnce(sourceTool as never);
+    const details = await invoke('get_tool', { id: tool.id, fields: ['destinations', 'function.parameters', 'server', 'absent'] });
+    expect(details.destinations).toEqual(destinations);
+    expect(details.function.parameters).toEqual(parameters);
+    expect(details._mcp.unavailableFields).toEqual(['absent']);
+    expect(JSON.stringify(details)).not.toContain('user:pass');
+    expect(JSON.stringify(details)).not.toContain('api_key=secret');
+    expect(details.server.headers.Authorization).toBe('[REDACTED]');
+    vapiOperations.tools.get.mockResolvedValueOnce(sourceTool as never);
+    const userKey = await invoke('get_tool', { id: tool.id, fields: ['/function/parameters/properties/x.y'] });
+    expect(userKey.function.parameters.properties['x.y']).toEqual({ type: 'number' });
+    const settings = { region: 'us', nested: { value: 'x'.repeat(6000) } };
+    vapiOperations.phoneNumbers.get.mockResolvedValueOnce({ ...phoneNumber, providerSettings: settings } as never);
+    const number = await invoke('get_phone_number', { id: phoneNumber.id, fields: ['providerSettings'] });
+    expect(number.providerSettings).toEqual(settings);
+    expect(number._mcp).toBeUndefined();
+  });
+
+  test('does not page ordinary arrays or nested fields called transcript', async () => {
+    const analysis = { transcript: 'x'.repeat(6000) };
+    vapiOperations.calls.get.mockResolvedValueOnce({ ...call, analysis } as never);
+    const detail = await invoke('get_call', { id: call.id, fields: ['analysis.transcript'], offset: 3, limit: 5 });
+    expect(detail.analysis).toEqual(analysis);
+    expect(detail._mcp).toBeUndefined();
+    for (const resource of [{ name: 'get_tool', get: vapiOperations.tools.get, id: tool.id, source: tool, field: 'destinations', value: Array.from({ length: 80 }, () => ({ data: 'x'.repeat(300) })) }, { name: 'get_phone_number', get: vapiOperations.phoneNumbers.get, id: phoneNumber.id, source: phoneNumber, field: 'providerSettings', value: 'x'.repeat(20000) }]) {
+      resource.get.mockResolvedValueOnce({ ...resource.source, [resource.field]: resource.value } as never);
+      const result = await invoke(resource.name, { id: resource.id, fields: [resource.field] });
+      expect(result._mcp.reason).toBe('response-too-large');
+      expect(result._mcp.recovery).toContain('narrower fields');
+      expect(result._mcp.pages).toBeUndefined();
+      expect(JSON.stringify(result).length).toBeLessThanOrEqual(16000);
+    }
   });
 
   test('create_assistant preserves schema defaults and calls Vapi', async () => {
@@ -553,7 +658,7 @@ describe('MCP tool execution compatibility', () => {
 
     const response = await client.callTool({
       name: 'get_tool',
-      arguments: { toolId: tool.id },
+      arguments: { id: tool.id, fields: ['function.parameters', 'server'] },
     });
     const serialized = JSON.stringify(response);
 
@@ -604,7 +709,7 @@ describe('MCP tool execution compatibility', () => {
     vapiOperations.tools.get
       .mockResolvedValueOnce(sourceTool as any)
       .mockResolvedValueOnce(sourceTool as any);
-    await client.callTool({ name: 'get_tool', arguments: { toolId: tool.id } });
+    await client.callTool({ name: 'get_tool', arguments: { id: tool.id, fields: ['server'] } });
     await client.callTool({
       name: 'update_tool',
       arguments: { toolId: tool.id, function: { parameters: { type: 'object', properties: {} }, server: { url: 'https://example.test/new' } } },

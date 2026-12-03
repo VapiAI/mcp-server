@@ -24,3 +24,24 @@ that could safely continue within a timestamp group.
 The API accepts metadata filtering, but server SDK v3's `ListCallsRequest`
 does not expose it, so this MCP tool does not accept `metadata`. Status filtering
 is outside the v1 list contract used here.
+
+## Resource details
+
+`get_call`, `get_tool`, and `get_phone_number` return compact API-shaped fields
+by default. Pass `fields` to request up to six additional API field paths, or
+`["*"]` for all fields. Use dot paths such as `function.parameters` or JSON
+Pointer paths such as `/function/parameters/properties/a.b` for keys containing
+periods or slashes (`~1` represents `/`, and `~0` represents `~`). Missing
+fields appear in `_mcp.unavailableFields`. Credentials pass through the shared
+redaction boundary.
+
+Only `get_call` pages call history: `transcript`, `messages`,
+`artifact.transcript`, `artifact.messages`, and
+`artifact.messagesOpenAIFormatted`. Request one history field at a time;
+`offset` counts characters for transcripts and messages for message arrays.
+Use `_mcp.pages[].nextOffset` to continue. Message pages contain whole messages.
+If one message cannot fit, `_mcp.omittedFields` recommends requesting only the
+history, using the transcript, or inspecting the message through the Vapi API.
+Other fields are returned whole. If the 16,000-character serialized result would
+be exceeded, `_mcp` asks for fewer or narrower fields rather than returning a
+partial configuration.

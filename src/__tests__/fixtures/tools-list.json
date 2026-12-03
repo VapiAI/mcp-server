@@ -184,6 +184,32 @@
     }
   },
   {
+    "name": "create_phone_number",
+    "description": "Provisions a free Vapi-managed US phone number in the requested area code and routes its inbound calls to a saved assistant.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "assistantId": {
+          "description": "ID of the saved assistant that should answer inbound calls",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "numberDesiredAreaCode": {
+          "description": "Three-digit US area code for the new number",
+          "pattern": "^[0-9]{3}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "numberDesiredAreaCode",
+        "assistantId"
+      ],
+      "type": "object"
+    }
+  },
+  {
     "name": "create_simulation",
     "description": "Creates a reusable test that pairs a scenario (what to test and how to judge it) with a personality (the simulated caller). Use the returned ID with run_simulations to test an assistant or squad. For optional guidance on test coverage and configuration, load the public simulations skill with load_skill({\"name\":\"simulations\"}).",
     "inputSchema": {
@@ -992,7 +1018,7 @@
   },
   {
     "name": "list_phone_numbers",
-    "description": "Lists up to 10 Vapi phone numbers",
+    "description": "Lists up to 10 Vapi phone numbers and their configured assistant, squad, or workflow IDs",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": false,
@@ -1368,6 +1394,33 @@
         }
       },
       "required": [
+        "assistantId"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "update_phone_number",
+    "description": "Routes inbound calls on an existing Vapi phone number to a saved assistant, replacing any current assistant, squad, or workflow route.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "assistantId": {
+          "description": "ID of the saved assistant that should answer inbound calls",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "phoneNumberId": {
+          "description": "ID of the existing phone number",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "phoneNumberId",
         "assistantId"
       ],
       "type": "object"

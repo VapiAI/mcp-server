@@ -106,7 +106,6 @@ liveDescribe('live Vapi create/update compatibility', () => {
       env: {
         ...process.env,
         VAPI_TOKEN: process.env.VAPI_TOKEN,
-        VAPI_MCP_CALL_HEALTH: 'false',
       },
     });
     await client.connect(transport);

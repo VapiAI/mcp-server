@@ -6,6 +6,7 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { registerAllTools } from './tools/index.js';
 import { createVapiClient, type VapiToken } from './client.js';
 import { resolveVapiToken, runLogin, runLogout, runStatus } from './auth/commands.js';
+import { vapiApiBaseUrl } from './auth/config.js';
 import { redactErrorMessage } from './utils/credential-redaction.js';
 
 import dotenv from 'dotenv';
@@ -20,14 +21,16 @@ function createMcpServer(token: VapiToken | undefined = process.env.VAPI_TOKEN) 
     throw new Error('VAPI_TOKEN environment variable is required');
   }
 
-  const vapiClient = createVapiClient(token);
+  const vapiClient = createVapiClient(token, { baseUrl: vapiApiBaseUrl() });
 
   const mcpServer = new McpServer({
     name: 'Vapi MCP',
     version: packageMetadata.version,
   });
 
-  registerAllTools(mcpServer, vapiClient);
+  registerAllTools(mcpServer, vapiClient, {
+    callHealth: process.env.VAPI_MCP_CALL_HEALTH === 'true',
+  });
 
   return mcpServer;
 }

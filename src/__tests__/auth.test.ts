@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from '@jest/globals';
 
-import { oauthSettings } from '../auth/config.js';
+import { oauthSettings, vapiApiBaseUrl } from '../auth/config.js';
 import { codeChallengeFor } from '../auth/pkce.js';
 import { startLoopbackReceiver } from '../auth/loopback.js';
 import { login } from '../auth/login.js';
@@ -140,6 +140,28 @@ describe('oauthSettings', () => {
       'https://auth.example.com'
     );
   });
+});
+
+describe('vapiApiBaseUrl', () => {
+  test('leaves the SDK default in place without an override', () => {
+    expect(vapiApiBaseUrl({})).toBeUndefined();
+  });
+
+  test('accepts a staging origin and loopback HTTP', () => {
+    expect(vapiApiBaseUrl({ VAPI_BASE_URL: ' https://staging-api.vapi.ai/ ' })).toBe(
+      'https://staging-api.vapi.ai'
+    );
+    expect(vapiApiBaseUrl({ VAPI_BASE_URL: 'http://127.0.0.1:8487' })).toBe(
+      'http://127.0.0.1:8487'
+    );
+  });
+
+  test.each(['http://staging-api.vapi.ai', 'https://staging-api.vapi.ai/assistant', '/'])(
+    'rejects an invalid API origin (%s)',
+    (VAPI_BASE_URL) => {
+      expect(() => vapiApiBaseUrl({ VAPI_BASE_URL })).toThrow(/VAPI_BASE_URL/);
+    }
+  );
 });
 
 describe('loopback receiver', () => {

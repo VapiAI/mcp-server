@@ -148,6 +148,8 @@ npx -y @vapi-ai/mcp-server login
 
 Your browser opens to sign in and pick an organization. Start the local server without `VAPI_TOKEN` to use and refresh the saved sign-in. If set, `VAPI_TOKEN` takes precedence.
 
+Set `VAPI_BASE_URL` in the local server's environment when testing against a non-default API, such as `https://staging-api.vapi.ai` for US staging. This sets the tool request destination. `VAPI_OAUTH_AUDIENCE` is the resource requested from WorkOS and can be a different URL.
+
 - `npx -y @vapi-ai/mcp-server status` shows which credentials are in use.
 - `npx -y @vapi-ai/mcp-server logout` deletes the saved sign-in.
 
@@ -173,9 +175,9 @@ cancellation, times out after 30 seconds and closes the connection afterwards.
 
 This tool needs outbound HTTPS to the Fern endpoint. It makes no Vapi API calls
 and sends no Vapi credentials upstream. The local server requires `VAPI_TOKEN`
-or a saved sign-in at startup. Discovery through `tools/list` makes no network requests; upstream
-failures are returned as tool errors. No extra MCP connection is needed. Do not
-include secrets or private customer data in docs questions.
+or a saved sign-in at startup. Discovery through `tools/list` makes no network
+requests. Upstream failures are returned as tool errors. No extra MCP connection
+is needed. Do not include secrets or private customer data in docs questions.
 
 #### Assistants
 | Tool | Description |
@@ -254,6 +256,29 @@ The catalog contains 29 tools. Simulation lists default to 50 results.
 metadata in `itemsMetadata` and `itemsTruncated: true` when more items exist.
 Legacy array responses are also supported. Use `get_simulation_run_item` for
 the full details of a known item.
+
+#### Goals and Call Health issues
+
+These 8 tools are off by default. On a local server, set
+`VAPI_MCP_CALL_HEALTH=true` to list them. Embedders pass `{ callHealth: true }`
+as the third argument of `registerAllTools`. The hosted server does not list
+them yet.
+
+| Tool | Description |
+|------|-------------|
+| `list_goals` | List an assistant's goals and their versions |
+| `save_goal` | Create a goal, or replace one at an expected version |
+| `get_goal_performance` | Goal pass rate, eligible and excluded counts, daily series, split by assistant version |
+| `list_goal_calls` | List calls with their goal outcome and assigned issues |
+| `list_call_health_issues` | List an assistant's Call Health issues with counts and daily series |
+| `get_call_health_issue` | Get an issue's definition, counts and affected calls |
+| `update_call_health_issue` | Resolve, dismiss (with a reason) or restore an issue |
+| `get_call_goal_evaluation` | Get one call's goal outcome and its issues |
+
+Time ranges default to the last 14 days; a cursor carries its own range.
+`goalId` is optional when the assistant has exactly one goal. Call Health must be
+enabled for the assistant; saving its first goal enables it. Goals are available
+in the US region only.
 
 ### Development
 
@@ -386,6 +411,16 @@ include at most 12 issues and 8 allowed choices per issue, and indicate
 truncation. Submitted values and credential contents are not echoed. Agents
 should correct the listed fields and retry; a validation failure never invokes
 the API handler. Tests exercise this correction loop through a real MCP client.
+
+Upstream failures retain the HTTP status and supported recovery information.
+For 400 and 422 responses, MCP returns up to three distinct Vapi validation
+messages in `structuredContent.error.validationIssues`. A message may repeat
+an input the agent supplied if Vapi includes it. Each message is capped at
+300 characters with a trailing `…` when cut. Labeled credentials, well-known key
+formats, and stored header values restored during an update are redacted.
+The `validation` field is `sanitized` when issues are present and `opaque` when
+there are no usable messages. Generic messages such as `Bad Request` are skipped. Other response body fields are never returned, and
+stderr diagnostics keep the status but drop the response body.
 
 `tools/list` advertises a compact input summary derived from the same validators:
 field names, basic types, required fields, defaults, and short constraints. It

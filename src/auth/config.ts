@@ -1,8 +1,7 @@
 import { AuthError } from './errors.js';
 
-// Where `login` signs in. The production WorkOS Connect client for this
-// package is not registered yet, so there are no built-in defaults: all three
-// values must come from the environment until it is.
+// Where `login` signs in. Until production sign-in is enabled, all three
+// values come from the environment.
 export interface OAuthSettings {
   // WorkOS Connect issuer (origin only, matching the tokens' `iss`).
   issuer: string;
@@ -66,4 +65,11 @@ export function oauthSettings(
     clientId: values.clientId,
     audience: requireUrl(ENV_NAMES.audience, values.audience),
   };
+}
+
+export function vapiApiBaseUrl(
+  env: Record<string, string | undefined> = process.env
+): string | undefined {
+  const value = env.VAPI_BASE_URL?.trim();
+  return value ? requireUrl('VAPI_BASE_URL', value.replace(/\/$/, ''), { originOnly: true }) : undefined;
 }

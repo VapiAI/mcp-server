@@ -90,6 +90,7 @@ function startServer(binPath, workingDirectory) {
     env: {
       ...process.env,
       VAPI_TOKEN: 'package-smoke-test-token',
+      VAPI_MCP_CALL_HEALTH: 'false',
     },
     stdio: ['pipe', 'pipe', 'pipe'],
   });

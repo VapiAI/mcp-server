@@ -242,14 +242,10 @@ the full details of a known item.
 
 #### Goals and Call Health issues
 
-These 8 tools are listed only for organizations that may use them. `save_goal`
-is listed when the organization may write goals; the other seven when it may
-write goals or is already enrolled in Call Health. At startup a local server
-asks the API once (`GET /call-health/availability`, 5-second timeout) and lists
-each set it answers yes for; any error leaves both out. Set
-`VAPI_MCP_CALL_HEALTH=true` or `false` to list or leave out all 8 without
-asking. Embedders pass `await callHealthAvailability(vapiClient)` as the third
-argument of `registerAllTools`. The hosted server does not list them yet.
+These 8 tools are off by default. On a local server, set
+`VAPI_MCP_CALL_HEALTH=true` to list them. Embedders pass `{ callHealth: true }`
+as the third argument of `registerAllTools`. The hosted server does not list
+them yet.
 
 | Tool | Description |
 |------|-------------|

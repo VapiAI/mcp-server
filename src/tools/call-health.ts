@@ -18,7 +18,7 @@ import {
   windowQuery,
 } from './call-health-common.js';
 import { extendedApiRequest } from './extended-api.js';
-import { registerGoalReadTools } from './goal.js';
+import { registerGoalTools } from './goal.js';
 import { createSuccessResponse } from './utils.js';
 import { registerValidatedTool } from './validation.js';
 
@@ -92,7 +92,7 @@ const isStatus = (error: unknown, ...statuses: number[]) =>
   error instanceof VapiError && error.statusCode !== undefined && statuses.includes(error.statusCode);
 
 export const registerCallHealthTools = (server: McpServer, vapiClient: VapiClient) => {
-  registerGoalReadTools(server, vapiClient);
+  registerGoalTools(server, vapiClient);
 
   registerValidatedTool(
     server,

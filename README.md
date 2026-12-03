@@ -173,7 +173,7 @@ include secrets or private customer data in docs questions.
 #### Calls
 | Tool | Description |
 |------|-------------|
-| `list_calls` | List call history in pages of up to 10 |
+| [`list_calls`](src/tools/README.md#list_calls) | Filter call history; default 10, up to 100 per page |
 | `get_call` | Get call details |
 | `create_call` | Start outbound call (immediate or scheduled) |
 
@@ -239,6 +239,33 @@ The catalog contains 29 tools. Simulation lists default to 50 results.
 metadata in `itemsMetadata` and `itemsTruncated: true` when more items exist.
 Legacy array responses are also supported. Use `get_simulation_run_item` for
 the full details of a known item.
+
+#### Goals and Call Health issues
+
+These 8 tools are listed only for organizations that may use them. `save_goal`
+is listed when the organization may write goals; the other seven when it may
+write goals or is already enrolled in Call Health. At startup a local server
+asks the API once (`GET /call-health/availability`, 5-second timeout) and lists
+each set it answers yes for; any error leaves both out. Set
+`VAPI_MCP_CALL_HEALTH=true` or `false` to list or leave out all 8 without
+asking. Embedders pass `await callHealthAvailability(vapiClient)` as the third
+argument of `registerAllTools`. The hosted server does not list them yet.
+
+| Tool | Description |
+|------|-------------|
+| `list_goals` | List an assistant's goals and their versions |
+| `save_goal` | Create a goal, or replace one at an expected version |
+| `get_goal_performance` | Goal pass rate, eligible and excluded counts, daily series, split by assistant version |
+| `list_goal_calls` | List calls with their goal outcome and assigned issues |
+| `list_call_health_issues` | List an assistant's Call Health issues with counts and daily series |
+| `get_call_health_issue` | Get an issue's definition, counts and affected calls |
+| `update_call_health_issue` | Resolve, dismiss (with a reason) or restore an issue |
+| `get_call_goal_evaluation` | Get one call's goal outcome and its issues |
+
+Time ranges default to the last 14 days; a cursor carries its own range.
+`goalId` is optional when the assistant has exactly one goal. Call Health must be
+enabled for the assistant; saving its first goal enables it. Goals are available
+in the US region only.
 
 ### Development
 
@@ -371,6 +398,16 @@ include at most 12 issues and 8 allowed choices per issue, and indicate
 truncation. Submitted values and credential contents are not echoed. Agents
 should correct the listed fields and retry; a validation failure never invokes
 the API handler. Tests exercise this correction loop through a real MCP client.
+
+Upstream failures retain the HTTP status and supported recovery information.
+For 400 and 422 responses, MCP returns up to three distinct Vapi validation
+messages in `structuredContent.error.validationIssues`. A message may repeat
+an input the agent supplied if Vapi includes it. Each message is capped at
+300 characters with a trailing `…` when cut. Labeled credentials, well-known key
+formats, and stored header values restored during an update are redacted.
+The `validation` field is `sanitized` when issues are present and `opaque` when
+there are no usable messages. Generic messages such as `Bad Request` are skipped. Other response body fields are never returned, and
+stderr diagnostics keep the status but drop the response body.
 
 `tools/list` advertises a compact input summary derived from the same validators:
 field names, basic types, required fields, defaults, and short constraints. It

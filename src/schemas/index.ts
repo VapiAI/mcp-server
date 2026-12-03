@@ -8,6 +8,30 @@ export const ListInputSchema = z.strictObject({
   before: z.string().meta({ format: 'date-time' }).pipe(z.iso.datetime({ offset: true })).optional().describe(
     'Use pagination.nextBefore to continue.'
   ),
+  // Legacy: clients with cached tool definitions still send the PostHog
+  // telemetry fields removed in AX-32. Accept and ignore them. `deprecated`
+  // keeps them out of tools/list, and the SDK list calls ignore unknown keys.
+  context: z.unknown().optional().meta({ deprecated: true }),
+  llm_model: z.unknown().optional().meta({ deprecated: true }),
+});
+
+// Only options shared by the deployed GET /call contract and server SDK v3.
+// Keep one API row available for pagination lookahead (API maximum: 1000).
+export const CALL_LIST_LIMIT_MAX = 100;
+const CallListTimestamp = z.string().meta({ format: 'date-time' }).pipe(z.iso.datetime({ offset: true })).optional();
+export const ListCallsInputSchema = ListInputSchema.extend({
+  id: z.uuid().optional().describe('Filter by call ID.'),
+  assistantId: z.uuidv4().optional().describe('Filter by assistant ID.'),
+  phoneNumberId: z.uuidv4().optional().describe('Filter by phone number ID.'),
+  limit: z.number().int().min(1).max(CALL_LIST_LIMIT_MAX).optional().describe('Maximum calls per page (1–100; default 10).'),
+  createdAtGt: CallListTimestamp.describe('Created after this ISO timestamp (exclusive).'),
+  createdAtLt: CallListTimestamp.describe('Created before this ISO timestamp (exclusive); combined with before using the earlier bound.'),
+  createdAtGe: CallListTimestamp.describe('Created at or after this ISO timestamp.'),
+  createdAtLe: CallListTimestamp.describe('Created at or before this ISO timestamp.'),
+  updatedAtGt: CallListTimestamp.describe('Updated after this ISO timestamp (exclusive).'),
+  updatedAtLt: CallListTimestamp.describe('Updated before this ISO timestamp (exclusive).'),
+  updatedAtGe: CallListTimestamp.describe('Updated at or after this ISO timestamp.'),
+  updatedAtLe: CallListTimestamp.describe('Updated at or before this ISO timestamp.'),
 });
 
 // ===== Model Provider and Models =====
@@ -19,6 +43,7 @@ export const ModelProvider = {
 } as const;
 
 export const OpenAIModels = {
+  GPT41: 'gpt-4.1',
   GPT4o: 'gpt-4o',
   GPT4oMini: 'gpt-4o-mini',
 } as const;
@@ -55,19 +80,19 @@ const LLMSchema = z.union([
 
 export const DEFAULT_LLM = {
   provider: ModelProvider.OpenAI,
-  model: OpenAIModels.GPT4o,
+  model: OpenAIModels.GPT41,
 };
 
 export type VoiceProviderType = z.infer<typeof VoiceInputSchema>['provider'];
 
 export const DEFAULT_VOICE = {
-  provider: '11labs' as VoiceProviderType,
-  voiceId: 'sarah',
+  provider: 'vapi' as VoiceProviderType,
+  voiceId: 'Elliot',
 };
 
+// Soniox uses the API's current default model when no model is supplied.
 export const DEFAULT_TRANSCRIBER = {
-  provider: 'deepgram',
-  model: 'nova-3',
+  provider: 'soniox',
 };
 
 export const ElevenLabsVoiceIds = {
@@ -210,28 +235,20 @@ export const CallOutputSchema = BaseResponseSchema.extend({
   scheduledAt: z.string().optional(),
 });
 
+const detailFields = z.array(z.string().min(1).max(256)).max(6).optional();
+
 export const GetCallInputSchema = z.object({
   id: z.string().uuid().describe('Call ID'),
-  fields: z.array(z.string().regex(/^(?:\*|[A-Za-z][A-Za-z0-9]*(?:\[\d+\])?(?:\.[A-Za-z][A-Za-z0-9]*(?:\[\d+\])?)*)$/))
-    .max(6).optional()
-    .describe('Optional API field paths, such as transcript, analysis.summary, artifact.recordingUrl, messages, or messages[0].message; use * for all safe fields.'),
-  offset: z.number().int().min(0).optional()
-    .describe('Starting character or item offset; use _mcp.truncatedFields[].nextOffset.'),
-  limit: z.number().int().min(1).max(8000).optional()
-    .describe('Page size (default 4000 characters or 20 items; maximum 8000 characters or 50 items).'),
+  fields: detailFields.describe('API field paths such as artifact.transcript, artifact.messages, or analysis.summary; use * for all. JSON Pointer paths select keys containing dots or slashes.'),
+  offset: z.number().int().min(0).optional().describe('Starting character for call transcript or message index for call messages. Request one history field at a time.'),
+  limit: z.number().int().min(1).max(8000).optional().describe('Transcript characters (default 4000, max 8000) or whole messages (default 20, max 50).'),
 });
 
 // ===== Phone Number Schemas =====
 
 export const GetPhoneNumberInputSchema = z.object({
   id: z.string().uuid().describe('Phone number ID'),
-  fields: z.array(z.string().regex(/^(?:\*|[A-Za-z][A-Za-z0-9]*(?:\[\d+\])?(?:\.[A-Za-z][A-Za-z0-9]*(?:\[\d+\])?)*)$/))
-    .max(6).optional()
-    .describe('Optional API field paths for provider settings, such as provider or providerResourceId; use * for all safe fields.'),
-  offset: z.number().int().min(0).optional()
-    .describe('Starting character or item offset; use _mcp.truncatedFields[].nextOffset.'),
-  limit: z.number().int().min(1).max(8000).optional()
-    .describe('Page size (default 4000 characters or 20 items; maximum 8000 characters or 50 items).'),
+  fields: detailFields.describe('API field paths for provider settings; use * for all. JSON Pointer paths select keys containing dots or slashes.'),
 });
 
 export const PhoneNumberOutputSchema = BaseResponseSchema.extend({
@@ -250,13 +267,7 @@ export const PhoneNumberOutputSchema = BaseResponseSchema.extend({
 
 export const GetToolInputSchema = z.object({
   id: z.string().uuid().describe('Tool ID'),
-  fields: z.array(z.string().regex(/^(?:\*|[A-Za-z][A-Za-z0-9]*(?:\[\d+\])?(?:\.[A-Za-z][A-Za-z0-9]*(?:\[\d+\])?)*)$/))
-    .max(6).optional()
-    .describe('Optional API field paths, such as destinations, messages, function.parameters, or server.url; use * for all safe fields.'),
-  offset: z.number().int().min(0).optional()
-    .describe('Starting character or item offset; use _mcp.truncatedFields[].nextOffset.'),
-  limit: z.number().int().min(1).max(8000).optional()
-    .describe('Page size (default 4000 characters or 20 items; maximum 8000 characters or 50 items).'),
+  fields: detailFields.describe('API field paths such as destinations, function.parameters, or server.url; use * for all. JSON Pointer paths select keys containing dots or slashes.'),
 });
 
 const TransferCallDestinationSchema = apiField<{ type: 'number'; number: string; extension?: string; callerId?: string; description?: string }>('transferDestination', { additionalProperties: true })

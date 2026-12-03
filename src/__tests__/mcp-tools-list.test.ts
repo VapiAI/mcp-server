@@ -116,13 +116,8 @@ describe('MCP tools/list compatibility baseline', () => {
       expect(normalizedCatalog).toHaveLength(29);
       expect(normalizedCatalog).toEqual(expectedCatalog);
 
-      // Keep catalog structure stable without treating an arbitrary byte ceiling
-      // as a proxy for agent quality.
-      const simulationTools = normalizedCatalog.filter(tool => tool.name.includes('simulation'));
-      const existingCatalog = normalizedCatalog.filter(tool => !tool.name.includes('simulation'));
-      const apiCatalog = existingCatalog.filter(({ name }) => !['search_skills', 'load_skill', 'ask_vapi_docs'].includes(name));
-      expect(apiCatalog).toHaveLength(14);
-      expect(simulationTools).toHaveLength(12);
+      // Check the advertised schema contract.
+
       for (const name of ['create_assistant', 'update_assistant']) {
         const tool = response.tools.find(tool => tool.name === name)!;
         expect(tool.inputSchema.properties?.voice).toEqual(expect.objectContaining({
@@ -147,6 +142,10 @@ describe('MCP tools/list compatibility baseline', () => {
         });
       }
       expect(response.tools.find(tool => tool.name === 'create_call')!.annotations?.openWorldHint).toBe(true);
+      const toolsRequiringUserInteraction = response.tools
+        .filter(tool => tool._meta?.['anthropic/requiresUserInteraction'] === true)
+        .map(tool => tool.name);
+      expect(toolsRequiringUserInteraction).toEqual(['create_call']);
 
       // Compact discovery remains usable JSON Schema, but is intentionally
       // broader than the full validator used by the execution boundary.

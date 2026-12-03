@@ -63,6 +63,9 @@ describe('MCP tools/list compatibility baseline', () => {
         }),
       },
       phoneNumbers: {
+        create: jest.fn(() => {
+          throw new Error('Unexpected phoneNumbers.create call');
+        }),
         list: jest.fn(() => {
           throw new Error('Unexpected phoneNumbers.list call');
         }),
@@ -116,7 +119,7 @@ describe('MCP tools/list compatibility baseline', () => {
           compareStrings(left, right)
         );
 
-      expect(normalizedCatalog).toHaveLength(30);
+      expect(normalizedCatalog).toHaveLength(31);
       expect(normalizedCatalog).toEqual(expectedCatalog);
 
       // Check the advertised schema contract. Serialized size alone does not
@@ -145,6 +148,9 @@ describe('MCP tools/list compatibility baseline', () => {
         });
       }
       expect(response.tools.find(tool => tool.name === 'create_call')!.annotations?.openWorldHint).toBe(true);
+      expect(response.tools.find(tool => tool.name === 'create_phone_number')!.annotations).toMatchObject({
+        readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true,
+      });
       const toolsRequiringUserInteraction = response.tools
         .filter(tool => tool._meta?.['anthropic/requiresUserInteraction'] === true)
         .map(tool => tool.name);
@@ -159,6 +165,7 @@ describe('MCP tools/list compatibility baseline', () => {
         create_assistant: { name: 'Catalog contract' }, update_assistant: { assistantId: id },
         get_assistant: { assistantId: id }, get_call: { callId: id },
         get_phone_number: { phoneNumberId: id }, get_tool: { toolId: id },
+        create_phone_number: { numberDesiredAreaCode: '415', assistantId: id },
         update_phone_number: { phoneNumberId: id, assistantId: id },
         create_call: {}, create_tool: { type: 'apiRequest', apiRequest: { url: 'https://example.test' } },
         update_tool: { toolId: id }, load_skill: { name: 'create-assistant' },

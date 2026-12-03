@@ -130,6 +130,7 @@ const vapiOperations = {
     create: jest.fn(async () => call),
   },
   phoneNumbers: {
+    create: jest.fn(async () => ({ ...phoneNumber, assistantId: assistant.id })),
     list: jest.fn(async () => [phoneNumber]),
     get: jest.fn(async () => phoneNumber),
     update: jest.fn(async () => ({ ...phoneNumber, assistantId: assistant.id })),
@@ -285,6 +286,103 @@ describe('MCP tool execution compatibility', () => {
     const result = await invoke(name, args);
     expect(result.id).toBe(expectedId);
     expect(getOperation).toHaveBeenLastCalledWith({ id: expectedId });
+  });
+
+  const phoneNumberCreationArgs = { numberDesiredAreaCode: '415', assistantId: assistant.id };
+
+  test('create_phone_number provisions and routes a Vapi number with retries disabled', async () => {
+    const result = await invoke('create_phone_number', phoneNumberCreationArgs);
+
+    expect(vapiOperations.assistants.get).toHaveBeenLastCalledWith({ id: assistant.id });
+    expect(vapiOperations.phoneNumbers.create).toHaveBeenLastCalledWith(
+      { provider: 'vapi', ...phoneNumberCreationArgs },
+      { maxRetries: 0 }
+    );
+    expect(result).toMatchObject({
+      id: phoneNumber.id, phoneNumber: phoneNumber.number, provider: 'vapi', assistantId: assistant.id,
+    });
+  });
+
+  test.each([
+    {},
+    { assistantId: assistant.id },
+    { ...phoneNumberCreationArgs, provider: 'twilio' },
+    { ...phoneNumberCreationArgs, sipUri: 'sip:test@example.test' },
+    { ...phoneNumberCreationArgs, number: '+14155550101' },
+    { ...phoneNumberCreationArgs, numberDesiredAreaCode: '41x' },
+    { ...phoneNumberCreationArgs, numberDesiredAreaCode: '1415' },
+    { ...phoneNumberCreationArgs, assistantId: 'invalid' },
+  ])('create_phone_number rejects invalid arguments before calling Vapi: %j', async (args) => {
+    const reads = vapiOperations.assistants.get.mock.calls.length;
+    const writes = vapiOperations.phoneNumbers.create.mock.calls.length;
+    const result = await client.callTool({ name: 'create_phone_number', arguments: args });
+
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toHaveProperty('validationError.code', 'INVALID_ARGUMENTS');
+    expect(vapiOperations.assistants.get).toHaveBeenCalledTimes(reads);
+    expect(vapiOperations.phoneNumbers.create).toHaveBeenCalledTimes(writes);
+  });
+
+  test('create_phone_number requires a saved assistant before provisioning', async () => {
+    vapiOperations.assistants.get.mockRejectedValueOnce(new VapiError({ statusCode: 404 }));
+    const writes = vapiOperations.phoneNumbers.create.mock.calls.length;
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.structuredContent).toHaveProperty('error.outcome', 'failed');
+    expect(result.structuredContent).toHaveProperty('error.code', 'HTTP_NOT_FOUND');
+    expect(vapiOperations.phoneNumbers.create).toHaveBeenCalledTimes(writes);
+  });
+
+  test.each([
+    'You have reached the maximum number of free phone numbers.',
+    'You must provide a credit card payment method to create additional phone numbers.',
+  ])('create_phone_number reports the known API refusal reason: %s', async (message) => {
+    vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new VapiError({
+      statusCode: 400,
+      body: { message: [message, 'private upstream detail'] },
+    }));
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toHaveProperty('error.details', [message]);
+    expect(JSON.stringify(result)).not.toContain('private upstream detail');
+  });
+
+  test.each(['628', '628, 650, 510'])('create_phone_number surfaces suggested area codes %s', async (areaCodes) => {
+    vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new VapiError({
+      statusCode: 400,
+      body: { message: `This area code is currently not available. Hint: Try one of ${areaCodes}.` },
+    }));
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toHaveProperty('error.outcome', 'failed');
+    expect(result.structuredContent).toHaveProperty('error.details', [
+      `Vapi could not provision a free number in that area code. Suggested area codes: ${areaCodes}.`,
+    ]);
+    expect(parseToolResponse(result).error).toContain(`Suggested area codes: ${areaCodes}.`);
+  });
+
+  test.each([
+    'This area code is currently not available. ',
+    'This area code is currently not available. Hint: Try one of 628, private upstream detail.',
+  ])('create_phone_number gives generic area code guidance when there is no valid hint: %s', async (message) => {
+    vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new VapiError({ statusCode: 400, body: { message } }));
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.structuredContent).toHaveProperty('error.details', [
+      'Vapi could not provision a free number in that area code. Try another US area code.',
+    ]);
+    expect(JSON.stringify(result)).not.toContain('private upstream detail');
+  });
+
+  test('create_phone_number directs callers to check inventory after an uncertain write', async () => {
+    vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new Error('Connection lost'));
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toHaveProperty('error.outcome', 'uncertain');
+    expect(parseToolResponse(result).error).toContain('Use list_phone_numbers to check for the new number before retrying.');
   });
 
   test('update_phone_number changes inbound routing and list_phone_numbers reports it', async () => {

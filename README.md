@@ -385,15 +385,21 @@ voice, Neuphonic voice, custom transcriber, Speechmatics transcriber, and custom
 LLM. Adding their required fields needs an explicit interface extension.
 
 Deepgram transcriber inputs also support `language`, `numerals`, and `keyterm`.
-Assistant updates preserve omitted settings when the provider and model stay the
-same, including when the model is omitted. Supplied values such as `false` and
-empty arrays override stored values. Changing the provider or model replaces
-only the transcriber configuration. Inspect the current settings in the Vapi
-dashboard or Assistant API and explicitly include any settings the target
-supports that you want to keep, such as `language: "es"` for Spanish. If the
-switch would drop stored settings, the tool lists the omitted fields and
-requires `replaceTranscriber: true` to proceed. Confirm before dropping
-unsupported settings. The API validates the resulting configuration.
+`update_assistant` preserves omitted settings on the current provider and model
+when the voice ID also stays the same for voice updates. If the input allows
+omitting the model, it stays as-is for a sparse edit. Supplied values such as
+`false` and empty arrays override stored Deepgram settings.
+
+Changing a provider, model (including a version in the model ID), or voice ID
+replaces that component's configuration. Instructions, messages, and attached
+tools carry over across LLM switches. Other assistant settings can be changed
+independently. Before switching, inspect the full current configuration in the
+Vapi dashboard or Assistant API and check what the target supports with
+`get_api_schema` or `ask_vapi_docs`. Explicitly include supported settings
+`update_assistant` accepts, such as `language: "es"` on a compatible Deepgram
+model. Use the dashboard or API for settings outside the MCP input, such as
+pronunciation dictionaries or a dedicated LLM `version` field. Call out
+important settings that cannot be retained.
 
 MCP wrappers preserve field aliases and sparse updates. URL checks and
 string-valued header maps remain explicit transport rules because the spec only

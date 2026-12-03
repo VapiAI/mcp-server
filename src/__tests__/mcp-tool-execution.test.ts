@@ -356,16 +356,6 @@ describe('MCP tool execution compatibility', () => {
     });
   });
 
-  test('update_assistant replaces only the transcriber after confirmation', async () => {
-    const transcriber = { provider: 'deepgram', model: 'nova-2' };
-    await invoke('update_assistant', {
-      assistantId: assistant.id,
-      transcriber,
-      replaceTranscriber: true,
-    });
-    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({ id: assistant.id, transcriber });
-  });
-
   test('update_assistant carries Spanish to a new model when supplied explicitly', async () => {
     vapiOperations.assistants.get.mockResolvedValueOnce({
       ...assistant,
@@ -380,32 +370,9 @@ describe('MCP tool execution compatibility', () => {
     { provider: 'deepgram', model: 'nova-2' },
     { provider: 'deepgram', model: 'nova-3-general' },
     { provider: 'openai', model: 'gpt-4o-transcribe' },
-  ])('update_assistant blocks a sparse transcriber switch to %j', async transcriber => {
-    const callsBefore = vapiOperations.assistants.update.mock.calls.length;
-    const response = await client.callTool({
-      name: 'update_assistant',
-      arguments: { assistantId: assistant.id, name: 'Rename', transcriber },
-    });
-    expect(response.isError).toBe(true);
-    const { error } = parseToolResponse(response);
-    expect(error).toContain('language, numerals, keyterm, smartFormat');
-    expect(error).toContain('set replaceTranscriber to true');
-    expect(response.structuredContent).toMatchObject({
-      validationError: { issues: [{ path: 'replaceTranscriber' }] },
-    });
-    expect(vapiOperations.assistants.update).toHaveBeenCalledTimes(callsBefore);
-  });
-
-  test.each([
-    { provider: 'deepgram', model: 'nova-3-general' },
     { provider: 'deepgram', model: 'nova-3-general', keyterm: ['Keep explicitly'] },
-    { provider: 'openai', model: 'gpt-4o-transcribe' },
-  ])('update_assistant forwards only the requested replacement settings for %j', async transcriber => {
-    await invoke('update_assistant', {
-      assistantId: assistant.id,
-      transcriber,
-      replaceTranscriber: true,
-    });
+  ])('update_assistant replaces only the transcriber on a switch to %j', async transcriber => {
+    await invoke('update_assistant', { assistantId: assistant.id, transcriber });
     expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({ id: assistant.id, transcriber });
   });
 
@@ -520,20 +487,72 @@ describe('MCP tool execution compatibility', () => {
     });
   });
 
-  test('update_assistant changing provider keeps only the prompt and tools', async () => {
-    await invoke('update_assistant', {
-      assistantId: assistant.id,
-      llm: { provider: 'anthropic', model: 'claude-3-5-haiku-20241022' },
+  test.each([
+    { provider: 'anthropic', model: 'claude-3-5-haiku-20241022' },
+    { provider: 'openai', model: 'gpt-4o-2024-11-20' },
+  ])('update_assistant replaces LLM settings and preserves messages and tools when switching to %j', async llm => {
+    const messages = [...assistant.model.messages, { role: 'user' as const, content: 'Hello' }];
+    const tools = [{ type: 'endCall' as const }];
+    const toolIds = assistant.model.toolIds;
+    const toolRefs = [{ toolId: '00000000-0000-4000-8000-000000000005', version: 'v2' }];
+    vapiOperations.assistants.get.mockResolvedValueOnce({
+      ...assistant,
+      model: { ...assistant.model, messages, tools, toolRefs },
     });
 
+    await invoke('update_assistant', { assistantId: assistant.id, llm });
     expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
       id: assistant.id,
-      model: {
-        provider: 'anthropic',
-        model: 'claude-3-5-haiku-20241022',
-        toolIds: ['00000000-0000-4000-8000-000000000004'],
-        messages: [{ role: 'system', content: 'Existing prompt' }],
-      },
+      model: { ...llm, messages, tools, toolIds, toolRefs },
+    });
+  });
+
+  test('update_assistant preserves tuning for the same LLM identity', async () => {
+    await invoke('update_assistant', {
+      assistantId: assistant.id,
+      llm: { provider: assistant.model.provider, model: assistant.model.model },
+    });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
+      id: assistant.id, model: assistant.model,
+    });
+  });
+
+  test('update_assistant preserves the stored LLM model and version when the model is optional and omitted', async () => {
+    const model = { ...assistant.model, provider: 'vapi', version: '1' } satisfies NonNullable<Assistant['model']>;
+    vapiOperations.assistants.get.mockResolvedValueOnce({ ...assistant, model });
+    await invoke('update_assistant', { assistantId: assistant.id, llm: { provider: 'vapi' } });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({ id: assistant.id, model });
+  });
+
+  describe('update_assistant voice configuration', () => {
+    const storedVoice = {
+      ...assistant.voice,
+      pronunciationDictionaryLocators: [{ pronunciationDictionaryId: 'dictionary-id' }],
+    };
+
+    test.each([
+      { provider: '11labs', voiceId: 'sarah' },
+      assistant.voice,
+    ])('preserves voice settings for the same identity with %j', async voice => {
+      vapiOperations.assistants.get.mockResolvedValueOnce({ ...assistant, voice: storedVoice });
+
+      await invoke('update_assistant', { assistantId: assistant.id, voice });
+      expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
+        id: assistant.id, voice: storedVoice,
+      });
+    });
+
+    test.each([
+      { provider: 'vapi', voiceId: 'Elliot' },
+      { provider: '11labs', voiceId: 'andrea' },
+      { ...assistant.voice, model: 'eleven_flash_v2_5' },
+    ])('replaces only the voice configuration on a switch to %j', async voice => {
+      vapiOperations.assistants.get.mockResolvedValueOnce({ ...assistant, voice: storedVoice });
+
+      await invoke('update_assistant', { assistantId: assistant.id, voice });
+      expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
+        id: assistant.id, voice,
+      });
     });
   });
 

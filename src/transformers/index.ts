@@ -76,24 +76,23 @@ export function transformUpdateAssistantInput(
 
   const hasToolIds = !!input.toolIds && input.toolIds.length > 0;
   if (input.llm || hasToolIds || input.instructions) {
-    // PATCH replaces `model` as a whole, so start from the assistant's current
-    // model. Sending only the changed fields drops `provider`/`model` and the
-    // API rejects the update.
+    // The API replaces the model object. Prompts and attached tools belong to
+    // the assistant even though the API stores them under model.
     const existingModel: any = existing?.model ?? {};
-    const providerChanged =
-      !!input.llm && input.llm.provider !== existingModel.provider;
-    // Provider-specific settings may not be valid for a new provider, so only
-    // the prompt and tools carry over when the provider changes.
-    const model: any = providerChanged
+    const model: any = input.llm && changesProviderOrModel(existingModel, input.llm)
       ? {
           ...(existingModel.messages && { messages: existingModel.messages }),
           ...(existingModel.toolIds && { toolIds: existingModel.toolIds }),
+          ...(existingModel.tools && { tools: existingModel.tools }),
+          ...(existingModel.toolRefs && { toolRefs: existingModel.toolRefs }),
         }
       : { ...existingModel };
 
     if (input.llm) {
       model.provider = input.llm.provider as any;
-      model.model = input.llm.model;
+      if (input.llm.model !== undefined) {
+        model.model = input.llm.model;
+      }
     }
 
     if (hasToolIds) {
@@ -120,17 +119,17 @@ export function transformUpdateAssistantInput(
     // PATCH replaces the whole transcriber. Preserve omitted settings for edits
     // that keep the current provider and model.
     const stored = existing?.transcriber;
-    updateDto.transcriber = stored && !isTranscriberSwitch(stored, input.transcriber)
+    updateDto.transcriber = stored && !changesProviderOrModel(stored, input.transcriber)
       ? { ...stored, ...input.transcriber }
       : input.transcriber;
   }
 
   if (input.voice) {
-    updateDto.voice = {
-      provider: input.voice.provider as any,
-      voiceId: input.voice.voiceId,
-      ...(input.voice.model ? { model: input.voice.model } : {}),
-    };
+    const stored = existing?.voice;
+    updateDto.voice = stored && !changesProviderOrModel(stored, input.voice) &&
+      getAssistantVoiceId(stored) === input.voice.voiceId
+      ? { ...stored, ...input.voice }
+      : input.voice;
   }
 
   if (input.firstMessage) {
@@ -144,13 +143,12 @@ export function transformUpdateAssistantInput(
   return updateDto as Vapi.UpdateAssistantDto;
 }
 
-export function isTranscriberSwitch(
-  stored: Vapi.AssistantTranscriber,
-  input: NonNullable<z.infer<typeof UpdateAssistantInputSchema>['transcriber']>
+function changesProviderOrModel(
+  stored: { provider?: string; model?: string },
+  input: { provider: string; model?: string }
 ): boolean {
-  const storedModel = 'model' in stored ? stored.model : undefined;
   return input.provider !== stored.provider ||
-    (input.model !== undefined && input.model !== storedModel);
+    (input.model !== undefined && input.model !== stored.model);
 }
 
 export function transformAssistantOutput(

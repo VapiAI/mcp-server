@@ -172,23 +172,16 @@ export const UpdateAssistantInputSchema = z.object({
     .describe('New instructions for the assistant'),
   llm: LLMSchema
     .optional()
-    .describe('New LLM configuration'),
+    .describe('Changing provider or model replaces LLM settings. Instructions, messages, and attached tools carry over. Use the dashboard or API for tuning or a separate version field.'),
   toolIds: apiField<string[]>('toolIds')
     .optional()
     .describe('New IDs of tools to use with this assistant'),
-  replaceTranscriber: z.boolean()
-    .optional()
-    .describe('Set true to allow a provider or model switch to discard omitted stored transcriber settings after the user confirms.'),
   transcriber: TranscriberInputSchema
     .optional()
-    .describe(
-      'With the same provider and model, omitted settings carry over. Omit model to keep the current one. Changing provider or model replaces the transcriber. ' +
-      'Before switching, inspect the current settings in the Vapi dashboard or Assistant API and check the target with get_api_schema or ask_vapi_docs. ' +
-      'Resend supported settings you want to keep, such as language \'es\' for Spanish. Ask the user before dropping unsupported settings.'
-    ),
+    .describe('Changing provider or model replaces STT settings. Omit model to keep it with the same provider. For a Deepgram switch, resend supported settings such as language \'es\'.'),
   voice: VoiceInputSchema
     .optional()
-    .describe('New voice configuration'),
+    .describe('Changing provider, model, or voiceId replaces TTS settings. Omit model to keep it for the same provider and voice. Use the dashboard or API for pronunciation.'),
   firstMessage: apiField<string>('firstMessage')
     .optional()
     .describe('First message to say to the user'),

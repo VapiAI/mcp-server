@@ -138,6 +138,23 @@ For Claude Desktop, add the configuration above to the Claude Desktop configurat
 
 To run a build from this repository instead, see [Local Development Config](#local-development-config).
 
+#### Sign in with your Vapi account (preview)
+
+Set `VAPI_OAUTH_ISSUER`, `VAPI_OAUTH_CLIENT_ID` and `VAPI_OAUTH_AUDIENCE` using the values for your OAuth environment, then run:
+
+```bash
+npx -y @vapi-ai/mcp-server login
+```
+
+Your browser opens to sign in and pick an organization. Start the local server without `VAPI_TOKEN` to use and refresh the saved sign-in. If set, `VAPI_TOKEN` takes precedence.
+
+Set `VAPI_BASE_URL` in the local server's environment when testing against a non-default API, such as `https://staging-api.vapi.ai` for US staging. This sets the tool request destination. `VAPI_OAUTH_AUDIENCE` is the resource requested from WorkOS and can be a different URL.
+
+- `npx -y @vapi-ai/mcp-server status` shows which credentials are in use.
+- `npx -y @vapi-ai/mcp-server logout` deletes the saved sign-in.
+
+The default credentials file is `~/.config/vapi-mcp/credentials.json` (`%APPDATA%\vapi-mcp\credentials.json` on Windows). Set `VAPI_MCP_CREDENTIALS_FILE` on both commands and server to use a different file.
+
 ---
 
 ## Peek under the hood
@@ -157,10 +174,10 @@ defaults to 8 (maximum 20). Each request owns its MCP connection, supports calle
 cancellation, times out after 30 seconds and closes the connection afterwards.
 
 This tool needs outbound HTTPS to the Fern endpoint. It makes no Vapi API calls
-and sends no Vapi credentials upstream. The server still requires `VAPI_TOKEN`
-at startup. Discovery through `tools/list` makes no network requests; upstream
-failures are returned as tool errors. No extra MCP connection is needed. Do not
-include secrets or private customer data in docs questions.
+and sends no Vapi credentials upstream. The local server requires `VAPI_TOKEN`
+or a saved sign-in at startup. Discovery through `tools/list` makes no network
+requests. Upstream failures are returned as tool errors. No extra MCP connection
+is needed. Do not include secrets or private customer data in docs questions.
 
 #### Assistants
 | Tool | Description |

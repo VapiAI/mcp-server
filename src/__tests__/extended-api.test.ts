@@ -5,7 +5,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { VapiClient, VapiError } from '@vapi-ai/server-sdk';
 import { z } from 'zod';
 import { extendedApiRequest } from '../tools/extended-api.js';
-import { callHealthAvailability, registerAllTools, resolveCallHealth } from '../tools/index.js';
+import { registerAllTools } from '../tools/index.js';
 import { readOnly, updates } from '../tools/annotations.js';
 import { createSuccessResponse } from '../tools/utils.js';
 import { registerValidatedTool } from '../tools/validation.js';
@@ -143,8 +143,8 @@ describe('tool errors from extended routes', () => {
   });
 });
 
-describe('goal and Call Health options', () => {
-  async function listToolNames(options?: Parameters<typeof registerAllTools>[2]) {
+describe('callHealth option', () => {
+  async function listToolNames(options?: { callHealth?: boolean }) {
     const server = new McpServer({ name: 'call-health-option', version: 'test' });
     registerAllTools(server, {} as VapiClient, options);
     const client = new Client({ name: 'call-health-option-client', version: 'test' });
@@ -159,96 +159,9 @@ describe('goal and Call Health options', () => {
     }
   }
 
-  test('leaves the default catalogue unchanged when both are false or absent', async () => {
+  test('leaves the default catalogue unchanged unless callHealth is true', async () => {
     const defaults = await listToolNames();
     expect(defaults).toHaveLength(29);
-    expect(await listToolNames({ goalWrites: false, callHealth: false })).toEqual(defaults);
-  });
-});
-
-describe('callHealthAvailability', () => {
-  const NONE = { goalWrites: false, callHealth: false };
-  const AVAILABILITY_URL = 'https://api.vapi.test/call-health/availability';
-
-  test.each([
-    [{ goals: true, callHealth: true }, { goalWrites: true, callHealth: true }],
-    [{ goals: true, callHealth: false }, { goalWrites: true, callHealth: false }],
-    [{ goals: false, callHealth: true }, { goalWrites: false, callHealth: true }],
-  ])('answers %j from one GET', async (body, expected) => {
-    const { vapi, requests } = stubClient(() => json(body));
-    expect(await callHealthAvailability(vapi)).toEqual(expected);
-    expect(requests).toEqual([expect.objectContaining({ method: 'GET', url: AVAILABILITY_URL })]);
-  });
-
-  test.each([401, 404, 503])('answers false on HTTP %i and does not retry', async (status) => {
-    const { vapi, requests } = stubClient(() => json({ message: 'refused' }, status));
-    expect(await callHealthAvailability(vapi)).toEqual(NONE);
-    expect(requests).toHaveLength(1);
-  });
-
-  test.each([{ goals: 'yes', callHealth: true }, { goals: true }])('answers false for both from the malformed body %j', async (body) => {
-    const { vapi } = stubClient(() => json(body));
-    expect(await callHealthAvailability(vapi)).toEqual(NONE);
-  });
-
-  test('answers false when the request fails', async () => {
-    const { vapi } = stubClient(() => { throw new TypeError('fetch failed'); });
-    expect(await callHealthAvailability(vapi)).toEqual(NONE);
-  });
-
-  test('answers false when the API does not respond within the timeout', async () => {
-    jest.useFakeTimers();
-    try {
-      // Like a real fetch, it settles only when the SDK aborts it.
-      const fetch = (_input: RequestInfo | URL, init?: RequestInit) =>
-        new Promise<Response>((_resolve, reject) => {
-          init?.signal?.addEventListener('abort', () => reject(init.signal?.reason));
-        });
-      const vapi = new VapiClient({ token: 'synthetic-token', baseUrl: 'https://api.vapi.test/', fetch });
-      const answer = callHealthAvailability(vapi);
-      await jest.advanceTimersByTimeAsync(5_000);
-      expect(await answer).toEqual(NONE);
-    } finally {
-      jest.useRealTimers();
-    }
-  });
-
-  test('answers false when the response body stalls after the headers', async () => {
-    jest.useFakeTimers();
-    try {
-      // Like a real fetch, the body errors only when the request is aborted.
-      const fetch = async (_input: RequestInfo | URL, init?: RequestInit) => {
-        const body = new ReadableStream<Uint8Array>({
-          start(stream) {
-            stream.enqueue(new TextEncoder().encode('{"goals":'));
-            init?.signal?.addEventListener('abort', () => stream.error(init.signal?.reason));
-          },
-        });
-        return new Response(body, { status: 200, headers: { 'content-type': 'application/json' } });
-      };
-      const vapi = new VapiClient({ token: 'synthetic-token', baseUrl: 'https://api.vapi.test/', fetch });
-      const answer = callHealthAvailability(vapi);
-      await jest.advanceTimersByTimeAsync(5_000);
-      expect(await answer).toEqual(NONE);
-    } finally {
-      jest.useRealTimers();
-    }
-  });
-});
-
-describe('resolveCallHealth', () => {
-  test.each<[string, boolean]>([['true', true], ['false', false]])(
-    'VAPI_MCP_CALL_HEALTH=%s decides both without a request',
-    async (setting, expected) => {
-      const { vapi, requests } = stubClient(() => json({ goals: !expected, callHealth: !expected }));
-      expect(await resolveCallHealth(vapi, setting)).toEqual({ goalWrites: expected, callHealth: expected });
-      expect(requests).toHaveLength(0);
-    }
-  );
-
-  test('asks the API when VAPI_MCP_CALL_HEALTH is unset', async () => {
-    const { vapi, requests } = stubClient(() => json({ goals: true, callHealth: false }));
-    expect(await resolveCallHealth(vapi, undefined)).toEqual({ goalWrites: true, callHealth: false });
-    expect(requests).toHaveLength(1);
+    expect(await listToolNames({ callHealth: false })).toEqual(defaults);
   });
 });

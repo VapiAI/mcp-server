@@ -2,9 +2,13 @@ import { randomUUID } from 'node:crypto';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, jest, test } from '@jest/globals';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { VapiClient, VapiError, type Vapi } from '@vapi-ai/server-sdk';
 import dotenv from 'dotenv';
 import { createVapiClient } from '../client.js';
+import { registerPhoneNumberTools } from '../tools/phone-number.js';
 import { parseToolResponse } from '../utils/response.js';
 
 dotenv.config();
@@ -12,6 +16,77 @@ jest.setTimeout(60_000);
 
 const liveDescribe =
   process.env.RUN_VAPI_MUTATING_TESTS === '1' ? describe : describe.skip;
+
+const phoneRoutingTest = process.env.RUN_VAPI_MUTATING_TESTS === '1' &&
+  process.env.RUN_VAPI_PHONE_ROUTING_TEST === '1' ? test : test.skip;
+
+phoneRoutingTest('routes a staging phone number from a squad to an assistant and restores it', async () => {
+  const token = process.env.VAPI_STAGING_TOKEN;
+  const phoneNumberId = process.env.VAPI_STAGING_PHONE_NUMBER_ID;
+  const assistantId = process.env.VAPI_STAGING_ASSISTANT_ID;
+  if (!token || !phoneNumberId || !assistantId) {
+    throw new Error('Set VAPI_STAGING_TOKEN, VAPI_STAGING_PHONE_NUMBER_ID and VAPI_STAGING_ASSISTANT_ID.');
+  }
+
+  const vapi = new VapiClient({ token, baseUrl: 'https://staging-api.vapi.ai', maxRetries: 0, timeoutInSeconds: 8 });
+  const readRoute = () => vapi.phoneNumbers.get({ id: phoneNumberId }).catch((error: unknown) => {
+    const status = error instanceof VapiError ? error.statusCode : undefined;
+    throw new Error(`Could not read staging fixture routing${status ? ` (HTTP ${status})` : ''}.`);
+  });
+  const original = await readRoute();
+  if (!original?.provider || !original.squadId || original.assistantId || original.workflowId) {
+    throw new Error('Use a dedicated staging fixture routed only to a saved squad.');
+  }
+
+  const originalSquadId = original.squadId;
+  const isOriginalRoute = (number: Vapi.GetPhoneNumbersResponse) =>
+    number.squadId === originalSquadId && !number.assistantId && !number.workflowId;
+  const server = new McpServer({ name: 'staging-phone-routing', version: '1.0.0' });
+  registerPhoneNumberTools(server, vapi);
+  const client = new Client({ name: 'staging-phone-routing-client', version: '1.0.0' });
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+
+  try {
+    await server.connect(serverTransport);
+    await client.connect(clientTransport);
+    try {
+      const result = await client.callTool({
+        name: 'update_phone_number', arguments: { phoneNumberId, assistantId },
+      });
+      const updated = parseToolResponse(result);
+      if (result.isError) {
+        throw new Error(`Staging routing update failed: ${String(updated?.error).replaceAll(token, '[REDACTED]')}`);
+      }
+      const persisted = await readRoute();
+      for (const number of [updated, persisted]) {
+        if (number?.id !== phoneNumberId || number.assistantId !== assistantId || number.squadId || number.workflowId) {
+          throw new Error('The staging update did not leave only the requested assistant route.');
+        }
+      }
+    } finally {
+      const current = await readRoute();
+      if (!current || current.provider !== original.provider || current.workflowId ||
+        (current.assistantId && current.assistantId !== assistantId) ||
+        (current.squadId && current.squadId !== originalSquadId)) {
+        throw new Error('Staging fixture routing changed unexpectedly. Check the fixture before restoring its route.');
+      }
+      if (!isOriginalRoute(current)) {
+        const clearedAssistant = { assistantId: null } as unknown as Pick<Vapi.UpdatePhoneNumbersRequestBody, 'assistantId'>;
+        const body = { provider: original.provider, squadId: originalSquadId, ...clearedAssistant };
+        await vapi.phoneNumbers.update({ id: phoneNumberId, body }).catch(() => {
+          throw new Error('Failed to restore the original squad on the staging fixture. Check its routing.');
+        });
+      }
+      const restored = await readRoute();
+      if (!restored || !isOriginalRoute(restored)) {
+        throw new Error('Could not verify restoration of the original staging squad route.');
+      }
+    }
+  } finally {
+    await client.close();
+    await server.close();
+  }
+});
 
 liveDescribe('live Vapi create/update compatibility', () => {
   let client: Client | undefined;
@@ -57,55 +132,6 @@ liveDescribe('live Vapi create/update compatibility', () => {
     const token = process.env.VAPI_TOKEN;
     return token ? diagnostic.replaceAll(token, '[REDACTED]') : diagnostic;
   }
-
-  const phoneRoutingTest = process.env.RUN_VAPI_PHONE_ROUTING_TEST === '1' ? test : test.skip;
-  phoneRoutingTest('routes a staging phone number to another assistant and reads it back', async () => {
-    const phoneNumberId = process.env.VAPI_STAGING_PHONE_NUMBER_ID;
-    const assistantId = process.env.VAPI_STAGING_ASSISTANT_ID;
-    if (!phoneNumberId || !assistantId) {
-      throw new Error('VAPI_STAGING_PHONE_NUMBER_ID and VAPI_STAGING_ASSISTANT_ID are required for the phone routing test');
-    }
-
-    async function findListedPhoneNumber() {
-      let before: string | undefined;
-      do {
-        const response = await client!.callTool({
-          name: 'list_phone_numbers', arguments: before ? { before } : {},
-        });
-        const results = parseToolResponse(response);
-        if (!Array.isArray(results)) {
-          throw new Error('list_phone_numbers failed during the phone routing test');
-        }
-        const match = results.find(result => result.id === phoneNumberId);
-        if (match) return match;
-        const content = response.structuredContent as { pagination?: { nextBefore?: string | null } } | undefined;
-        const next = content?.pagination?.nextBefore;
-        before = next && next !== before ? next : undefined;
-      } while (before);
-      throw new Error('The staging fixture was not found in list_phone_numbers');
-    }
-
-    const original = await invoke('get_phone_number', { phoneNumberId });
-    if (!original.assistantId || original.assistantId === assistantId || original.squadId || original.workflowId) {
-      throw new Error('Use a dedicated staging number routed only to a saved assistant different from the target');
-    }
-    expect(await findListedPhoneNumber()).toMatchObject({ id: phoneNumberId, assistantId: original.assistantId });
-
-    try {
-      const updated = await invoke('update_phone_number', { phoneNumberId, assistantId });
-      expect(updated).toMatchObject({ id: phoneNumberId, assistantId });
-      expect(await findListedPhoneNumber()).toMatchObject({ id: phoneNumberId, assistantId });
-    } finally {
-      const current = await invoke('get_phone_number', { phoneNumberId });
-      if (current.assistantId === assistantId && !current.squadId && !current.workflowId) {
-        await invoke('update_phone_number', { phoneNumberId, assistantId: original.assistantId });
-      }
-      const restored = await invoke('get_phone_number', { phoneNumberId });
-      expect(restored).toMatchObject({ id: phoneNumberId, assistantId: original.assistantId });
-      expect(restored.squadId).toBeUndefined();
-      expect(restored.workflowId).toBeUndefined();
-    }
-  });
 
   test('creates, retrieves, updates, and deletes disposable resources', async () => {
     const marker = `mcpcompat${Date.now().toString(36)}${randomUUID()

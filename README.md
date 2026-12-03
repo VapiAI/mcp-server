@@ -332,11 +332,11 @@ export VAPI_TOKEN=your_test_org_token_here
 npm run test:live:mutating
 ```
 
-To exercise phone routing, set `VAPI_TOKEN` to a staging org token. Set
-`VAPI_STAGING_PHONE_NUMBER_ID` to a dedicated staging number already routed to a
-saved assistant and `VAPI_STAGING_ASSISTANT_ID` to a different saved assistant in
-the same org. The test reads the route before and after the change and restores
-the original assistant during cleanup.
+To exercise phone routing, set `VAPI_STAGING_TOKEN` to a staging API token,
+`VAPI_STAGING_PHONE_NUMBER_ID` to a dedicated staging number routed only to a
+saved squad, and `VAPI_STAGING_ASSISTANT_ID` to a saved assistant in the same org.
+The test uses `staging-api.vapi.ai`, verifies the assistant route and that the
+squad and workflow routes are clear, then restores and verifies the original squad.
 
 ```bash
 RUN_VAPI_PHONE_ROUTING_TEST=1 npm run test:live:mutating -- -t 'routes a staging phone number'

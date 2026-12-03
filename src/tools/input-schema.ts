@@ -32,7 +32,9 @@ export function summarizeInputSchema(schema: JsonSchema): JsonSchema {
     if (key === 'description' && typeof value === 'string' && value.length > 180) continue;
     if (key === 'enum' && Array.isArray(value) && value.length > 8) continue;
     if (key === 'properties') {
+      // Deprecated fields are still accepted at runtime but not advertised.
       summary.properties = Object.fromEntries(Object.entries(value as Record<string, JsonSchema>)
+        .filter(([, field]) => typeof field === 'boolean' || field.deprecated !== true)
         .map(([name, field]) => [name, typeof field === 'boolean' ? field : summarizeInputSchema(field)]));
     } else if (['oneOf', 'anyOf', 'allOf'].includes(key)) {
       // Relaxed branches can overlap, so discovery must not require exclusivity.

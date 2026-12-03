@@ -19,7 +19,6 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       release-tag: ${{ steps.candidate.outputs.release-tag }}
-      dist-tag: ${{ steps.candidate.outputs.dist-tag }}
 
     steps:
       - name: Checkout repo
@@ -31,7 +30,7 @@ jobs:
           node-version: 24.x
           cache: npm
 
-      - name: Check for a package version change on main
+      - name: Check for a stable package version change on main
         id: candidate
         if: github.event_name == 'push' && github.ref == 'refs/heads/main' && !github.event.created && !github.event.deleted
         env:
@@ -47,16 +46,9 @@ jobs:
             exit 1
           fi
 
-          case "${version%%+*}" in
-            *-alpha|*-alpha.*) dist_tag=alpha ;;
-            *-beta|*-beta.*) dist_tag=beta ;;
-            *-*)
-              echo "Skipping npm candidate for prerelease $version."
-              exit 0
-              ;;
-            *) dist_tag=latest ;;
-          esac
-          printf 'release-tag=v%s\ndist-tag=%s\n' "$version" "$dist_tag" >> "$GITHUB_OUTPUT"
+          version_without_metadata=${version%%+*}
+          [[ $version_without_metadata != *-* ]] || exit 0
+          echo "release-tag=v$version" >> "$GITHUB_OUTPUT"
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
@@ -160,7 +152,7 @@ jobs:
           echo "Verified $RELEASE_TAG at $GITHUB_SHA."
 
   stage:
-    needs: [compile, tag]
+    needs: tag
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -181,12 +173,10 @@ jobs:
           path: .release
 
       - name: Stage npm artifact for approval
-        env:
-          DIST_TAG: ${{ needs.compile.outputs.dist-tag }}
         run: |
           tarballs=(.release/*.tgz)
           if [[ ${#tarballs[@]} -ne 1 || ! -f "${tarballs[0]}" ]]; then
             echo "::error::Expected exactly one npm package tarball."
             exit 1
           fi
-          npm stage publish "${tarballs[0]}" --access public --provenance --ignore-scripts --tag "$DIST_TAG"
+          npm stage publish "${tarballs[0]}" --access public --provenance --ignore-scripts

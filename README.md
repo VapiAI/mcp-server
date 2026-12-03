@@ -344,6 +344,20 @@ releases the number after the test.
 RUN_VAPI_PHONE_NUMBER_TESTS=1 npm run test:live:mutating -- -t 'provisions and reads back a staging Vapi phone number'
 ```
 
+#### npm releases
+
+Bump the stable version in `package.json` and `package-lock.json` and merge to
+`main`. After CI passes, the workflow packs the tested commit, creates or
+verifies `v<version>` at that commit, and stages the tarball in npm's
+**Staged Packages** tab. A package maintainer approves it with 2FA to publish
+under npm's default `latest` tag. Prereleases run the usual CI checks and skip
+the release jobs. [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/)
+
+The Git tag records the candidate commit. If staging fails, rerun the original
+CI run. An existing tag at the tested commit is reused, and a conflicting tag
+stops the release. If npm reports that the version already exists, check the
+staged or published version in npm before retrying.
+
 #### Input validation from OpenAPI
 
 The 23 tools with imported OpenAPI constraints use them through

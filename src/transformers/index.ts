@@ -248,7 +248,7 @@ export function transformCallOutput(
 // ===== Phone Number Transformers =====
 
 export function transformPhoneNumberOutput(
-  phoneNumber: any
+  phoneNumber: Vapi.GetPhoneNumbersResponse
 ): z.infer<typeof PhoneNumberOutputSchema> {
   return {
     id: phoneNumber.id,
@@ -257,6 +257,9 @@ export function transformPhoneNumberOutput(
     updatedAt: phoneNumber.updatedAt,
     phoneNumber: phoneNumber.number,
     status: phoneNumber.status,
+    assistantId: phoneNumber.assistantId ?? undefined,
+    squadId: phoneNumber.squadId ?? undefined,
+    workflowId: phoneNumber.workflowId ?? undefined,
   };
 }
 

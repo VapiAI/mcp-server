@@ -245,10 +245,18 @@ export const GetPhoneNumberInputSchema = z.object({
   phoneNumberId: apiField<string>('phoneNumberId').describe('ID of the phone number to get'),
 });
 
+export const UpdatePhoneNumberInputSchema = z.strictObject({
+  phoneNumberId: apiField<string>('phoneNumberId').describe('ID of the existing phone number'),
+  assistantId: apiField<string>('assistantId').describe('ID of the saved assistant that should answer inbound calls'),
+});
+
 export const PhoneNumberOutputSchema = BaseResponseSchema.extend({
   name: z.string().optional(),
-  phoneNumber: z.string(),
-  status: z.string(),
+  phoneNumber: z.string().optional(),
+  status: z.string().optional(),
+  assistantId: z.string().optional(),
+  squadId: z.string().optional(),
+  workflowId: z.string().optional(),
   capabilities: z
     .object({
       sms: z.boolean().optional(),

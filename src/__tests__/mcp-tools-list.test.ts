@@ -69,6 +69,9 @@ describe('MCP tools/list compatibility baseline', () => {
         get: jest.fn(() => {
           throw new Error('Unexpected phoneNumbers.get call');
         }),
+        update: jest.fn(() => {
+          throw new Error('Unexpected phoneNumbers.update call');
+        }),
       },
       tools: {
         list: jest.fn(() => {
@@ -113,7 +116,7 @@ describe('MCP tools/list compatibility baseline', () => {
           compareStrings(left, right)
         );
 
-      expect(normalizedCatalog).toHaveLength(29);
+      expect(normalizedCatalog).toHaveLength(30);
       expect(normalizedCatalog).toEqual(expectedCatalog);
 
       // Check the advertised schema contract. Serialized size alone does not
@@ -145,7 +148,7 @@ describe('MCP tools/list compatibility baseline', () => {
       const toolsRequiringUserInteraction = response.tools
         .filter(tool => tool._meta?.['anthropic/requiresUserInteraction'] === true)
         .map(tool => tool.name);
-      expect(toolsRequiringUserInteraction).toEqual(['create_call']);
+      expect(toolsRequiringUserInteraction).toEqual(['create_call', 'update_phone_number']);
 
       // Compact discovery remains usable JSON Schema, but is intentionally
       // broader than the full validator used by the execution boundary.
@@ -156,6 +159,7 @@ describe('MCP tools/list compatibility baseline', () => {
         create_assistant: { name: 'Catalog contract' }, update_assistant: { assistantId: id },
         get_assistant: { assistantId: id }, get_call: { callId: id },
         get_phone_number: { phoneNumberId: id }, get_tool: { toolId: id },
+        update_phone_number: { phoneNumberId: id, assistantId: id },
         create_call: {}, create_tool: { type: 'apiRequest', apiRequest: { url: 'https://example.test' } },
         update_tool: { toolId: id }, load_skill: { name: 'create-assistant' },
         ask_vapi_docs: { question: 'How do assistant hooks work?' },

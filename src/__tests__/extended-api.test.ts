@@ -161,7 +161,7 @@ describe('callHealth option', () => {
 
   test('leaves the default catalogue unchanged unless callHealth is true', async () => {
     const defaults = await listToolNames();
-    expect(defaults).toHaveLength(29);
+    expect(defaults).toHaveLength(30);
     expect(await listToolNames({ callHealth: false })).toEqual(defaults);
   });
 });

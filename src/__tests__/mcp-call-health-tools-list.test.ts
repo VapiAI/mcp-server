@@ -53,7 +53,7 @@ describe('callHealth tools/list', () => {
       }
       // A save starts paid re-scoring, so Claude asks before each one.
       expect(tools.filter(tool => tool._meta?.['anthropic/requiresUserInteraction'] === true).map(tool => tool.name).sort())
-        .toEqual(['create_call', 'save_goal']);
+        .toEqual(['create_call', 'save_goal', 'update_phone_number']);
 
       const ajv = new Ajv({ strict: false });
       addFormats.default(ajv);

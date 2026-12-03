@@ -1,6 +1,12 @@
 import { z } from 'zod';
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
-import { redactCredentials, ReplacementCredentialsRequiredError } from '../utils/credential-redaction.js';
+import {
+  redactCredentials,
+  redactErrorMessage,
+  ReplacementCredentialsRequiredError,
+  scrubRestoredCredentials,
+  withRestoredCredentialScope,
+} from '../utils/credential-redaction.js';
 
 export function createSuccessResponse(data: unknown): CallToolResult {
   const safeData = redactCredentials(data);
@@ -20,7 +26,7 @@ export type ToolRecovery = Partial<Record<number | 'uncertain', string>>;
 
 type ErrorResponseContext = { tool?: string; write?: boolean; recovery?: ToolRecovery };
 
-type ExecutionErrorDescriptor = {
+export type ExecutionErrorDescriptor = {
   source: 'vapi_api' | 'transport' | 'unknown';
   code: string;
   status?: number;
@@ -28,6 +34,9 @@ type ExecutionErrorDescriptor = {
   outcome: 'uncertain' | 'failed';
   recovery: string;
   details?: string[];
+  /** Whether a 400 or 422 response carried field-level issues. */
+  validation?: 'sanitized' | 'opaque';
+  validationIssues?: ValidationIssue[];
   retryAfterMs?: number;
   requestId?: string;
 };
@@ -131,6 +140,53 @@ function clientErrorDetails(body: unknown): string[] {
   return [...details].slice(0, 3);
 }
 
+type ValidationIssue = { path: string; message: string };
+
+const MAX_UPSTREAM_MESSAGES_TO_CHECK = 10;
+const MAX_VALIDATION_ISSUES = 3;
+const MAX_UPSTREAM_MESSAGE_LENGTH = 300;
+const MAX_UPSTREAM_MESSAGE_INPUT_LENGTH = 4096;
+const GENERIC_VALIDATION_MESSAGES = new Set([
+  'bad request',
+  'unprocessable entity',
+  'validation failed',
+  'vapi request failed',
+]);
+
+/** Separates upstream validation text so telemetry can drop it. */
+export const VALIDATION_DETAILS_PREFIX = '\nVapi validation details:\n';
+
+export function omitValidationDetails(message: string): string {
+  return message.split(VALIDATION_DETAILS_PREFIX, 1)[0];
+}
+
+// Vapi's 400/422 messages describe the request the calling agent just sent, so
+// pass them back after removing restored and recognizable credentials.
+// Class-validator messages start with the field path; anything else applies
+// to the whole request.
+function upstreamValidationIssues(body: unknown): ValidationIssue[] {
+  if (!body || typeof body !== 'object') return [];
+  const raw = (body as { message?: unknown }).message;
+  const messages: unknown[] = Array.isArray(raw) ? raw : [raw];
+  const issues = new Map<string, ValidationIssue>();
+  for (const item of messages.slice(0, MAX_UPSTREAM_MESSAGES_TO_CHECK)) {
+    // Skip oversized input so truncation can't split a credential before redaction.
+    if (typeof item !== 'string' || item.length > MAX_UPSTREAM_MESSAGE_INPUT_LENGTH) continue;
+    const redacted = redactErrorMessage(
+      scrubRestoredCredentials(item).replace(/\s+/g, ' ').trim()
+    );
+    if (!redacted || GENERIC_VALIDATION_MESSAGES.has(redacted.toLowerCase().replace(/\.$/, ''))) continue;
+
+    const text = redacted.length > MAX_UPSTREAM_MESSAGE_LENGTH
+      ? redacted.slice(0, MAX_UPSTREAM_MESSAGE_LENGTH - 1) + '…'
+      : redacted;
+    const [, path, rule] = /^([a-z][\w.\[\]-]*) (.+)$/.exec(text) ?? [];
+    issues.set(text, path ? { path, message: rule } : { path: '$', message: text });
+    if (issues.size === MAX_VALIDATION_ISSUES) break;
+  }
+  return [...issues.values()];
+}
+
 class WritePreparationError extends Error {
   constructor(cause: unknown) {
     super('Write preparation failed.', { cause });
@@ -193,6 +249,8 @@ export function createErrorResponse(error: unknown, context: ErrorResponseContex
   const upstreamDetails = status !== undefined && status >= 400 && status < 500
     ? clientErrorDetails(details?.body)
     : [];
+  const validationStatus = status === 400 || status === 422;
+  const validationIssues = validationStatus ? upstreamValidationIssues(details?.body) : [];
   const message = context.tool
     ? status === undefined
       ? `${context.tool} failed: ${source === 'transport' ? 'Vapi could not be reached.' : 'execution failed.'} ${action}`
@@ -208,6 +266,8 @@ export function createErrorResponse(error: unknown, context: ErrorResponseContex
     outcome,
     recovery,
     ...(upstreamDetails.length ? { details: upstreamDetails } : {}),
+    ...(validationStatus ? { validation: validationIssues.length ? 'sanitized' : 'opaque' } : {}),
+    ...(validationIssues.length ? { validationIssues } : {}),
     ...(retryAfterMs === undefined ? {} : { retryAfterMs }),
     ...(requestId ? { requestId } : {}),
   };
@@ -216,7 +276,9 @@ export function createErrorResponse(error: unknown, context: ErrorResponseContex
     content: [
       {
         type: 'text' as const,
-        text: [message, ...upstreamDetails].join(' '),
+        text: [message, ...upstreamDetails].join(' ') + (validationIssues.length
+          ? VALIDATION_DETAILS_PREFIX + validationIssues.map(({ path, message }) => `- ${path}: ${message}`).join('\n')
+          : ''),
       },
     ],
     structuredContent: { error: errorDescriptor },
@@ -229,13 +291,13 @@ export function withToolErrorHandling<Args extends unknown[]>(
   handler: (...args: Args) => CallToolResult | Promise<CallToolResult>,
   context: ErrorResponseContext = {}
 ): (...args: Args) => Promise<CallToolResult> {
-  return async (...args) => {
+  return async (...args) => withRestoredCredentialScope(async () => {
     try {
       return await handler(...args);
     } catch (error) {
       return createErrorResponse(error, context);
     }
-  };
+  });
 }
 
 // Success serialization only; registration owns the execution safety boundary.

@@ -50,7 +50,10 @@ jobs:
           case "${version%%+*}" in
             *-alpha|*-alpha.*) dist_tag=alpha ;;
             *-beta|*-beta.*) dist_tag=beta ;;
-            *-*) dist_tag=next ;;
+            *-*)
+              echo "Skipping npm candidate for prerelease $version."
+              exit 0
+              ;;
             *) dist_tag=latest ;;
           esac
           printf 'release-tag=v%s\ndist-tag=%s\n' "$version" "$dist_tag" >> "$GITHUB_OUTPUT"

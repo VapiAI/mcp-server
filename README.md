@@ -347,11 +347,13 @@ RUN_VAPI_PHONE_NUMBER_TESTS=1 npm run test:live:mutating -- -t 'provisions and r
 #### npm releases
 
 Bump the version in `package.json` and `package-lock.json` and merge to `main`.
-After CI passes, the workflow packs the tested commit, creates or verifies
-`v<version>` at that commit, and stages the tarball in npm's **Staged Packages**
-tab using [npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/).
-A package maintainer approves it with 2FA to publish under `latest` for stable
-versions, `alpha` or `beta` for those prereleases, or `next` for other prereleases.
+After CI passes for a stable, `alpha`, or `beta` version bump, the workflow packs
+the tested commit, creates or verifies `v<version>` at that commit, and stages the
+tarball in npm's **Staged Packages** tab. A package maintainer approves it with
+2FA to publish under `latest`, `alpha`, or `beta`, respectively.
+[npm Trusted Publishing](https://docs.npmjs.com/trusted-publishers/) handles
+authentication. Other prereleases such as `-next` and `-rc` run the usual CI
+checks and skip the release jobs.
 
 The Git tag records the candidate commit. If staging fails, rerun the original
 CI run. An existing tag at the tested commit is reused, and a conflicting tag

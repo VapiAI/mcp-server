@@ -41,9 +41,7 @@ jobs:
           version=$(node -p "require('./package.json').version")
           previous_version=$(gh api "repos/$GITHUB_REPOSITORY/contents/package.json?ref=$BEFORE_SHA" \
             -H 'Accept: application/vnd.github.raw+json' --jq '.version')
-          if [[ $version == "$previous_version" ]]; then
-            exit 0
-          fi
+          [[ $version != "$previous_version" ]] || exit 0
           if [[ ! $version =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$ ]]; then
             echo "::error::Expected a release version in package.json."
             exit 1
@@ -55,8 +53,7 @@ jobs:
             *-*) dist_tag=next ;;
             *) dist_tag=latest ;;
           esac
-          echo "release-tag=v$version" >> "$GITHUB_OUTPUT"
-          echo "dist-tag=$dist_tag" >> "$GITHUB_OUTPUT"
+          printf 'release-tag=v%s\ndist-tag=%s\n' "$version" "$dist_tag" >> "$GITHUB_OUTPUT"
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
@@ -148,31 +145,13 @@ jobs:
         run: |
           repo="repos/$GITHUB_REPOSITORY"
           tag_ref="refs/tags/$RELEASE_TAG"
-          read_tag() {
-            gh api "$repo/git/matching-refs/tags/$RELEASE_TAG" \
-              --jq ".[] | select(.ref == \"$tag_ref\") | [.object.type, .object.sha] | @tsv"
-          }
-          tag_object=$(read_tag)
-          if [[ -z $tag_object ]]; then
-            if gh api --method POST "$repo/git/refs" -f ref="$tag_ref" -f sha="$GITHUB_SHA" --silent; then
-              echo "Created $RELEASE_TAG at $GITHUB_SHA."
-              exit 0
-            fi
-            # A concurrent run may have created the tag since the first check.
-            tag_object=$(read_tag)
+          if gh api --method POST "$repo/git/refs" -f ref="$tag_ref" -f sha="$GITHUB_SHA" --silent; then
+            exit 0
           fi
-
-          if [[ -z $tag_object ]]; then
-            echo "::error::Could not create or verify $RELEASE_TAG at $GITHUB_SHA."
-            exit 1
-          fi
-          read -r object_type object_sha <<< "$tag_object"
-          while [[ $object_type == tag ]]; do
-            tag_object=$(gh api "$repo/git/tags/$object_sha" --jq '[.object.type, .object.sha] | @tsv')
-            read -r object_type object_sha <<< "$tag_object"
-          done
-          if [[ $object_type != commit || $object_sha != "$GITHUB_SHA" ]]; then
-            echo "::error::$RELEASE_TAG points to $object_type $object_sha, expected commit $GITHUB_SHA."
+          # A retry can reuse an existing tag only when it resolves to this commit.
+          tagged_commit=$(gh api "$repo/commits/$tag_ref" --jq '.sha')
+          if [[ $tagged_commit != "$GITHUB_SHA" ]]; then
+            echo "::error::$RELEASE_TAG points to $tagged_commit, expected $GITHUB_SHA."
             exit 1
           fi
           echo "Verified $RELEASE_TAG at $GITHUB_SHA."

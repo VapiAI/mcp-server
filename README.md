@@ -399,6 +399,16 @@ truncation. Submitted values and credential contents are not echoed. Agents
 should correct the listed fields and retry; a validation failure never invokes
 the API handler. Tests exercise this correction loop through a real MCP client.
 
+Upstream failures retain the HTTP status and supported recovery information.
+For 400 and 422 responses, MCP returns up to three distinct Vapi validation
+messages in `structuredContent.error.validationIssues`. A message may repeat
+an input the agent supplied if Vapi includes it. Each message is capped at
+300 characters with a trailing `…` when cut. Labeled credentials, well-known key
+formats, and stored header values restored during an update are redacted.
+The `validation` field is `sanitized` when issues are present and `opaque` when
+there are no usable messages. Generic messages such as `Bad Request` are skipped. Other response body fields are never returned, and
+stderr diagnostics keep the status but drop the response body.
+
 `tools/list` advertises a compact input summary derived from the same validators:
 field names, basic types, required fields, defaults, and short constraints. It
 omits provider/model catalogs, lengthy API documentation, and recursive schema

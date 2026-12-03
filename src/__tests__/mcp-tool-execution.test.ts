@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, jest, test } from '@jest/globals
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { VapiClient } from '@vapi-ai/server-sdk';
+import { VapiClient, VapiError } from '@vapi-ai/server-sdk';
 import { registerAllTools } from '../tools/index.js';
 import { parseToolResponse } from '../utils/response.js';
 import { redactCredentials, redactErrorMessage } from '../utils/credential-redaction.js';
@@ -10,9 +10,9 @@ import { redactCredentials, redactErrorMessage } from '../utils/credential-redac
 const timestamp = '2026-01-01T00:00:00.000Z';
 
 test.each([
-  { nested: { password: 'a"sdk-secret\\tail' }, message: 'failed' },
-  { nested: { server: { headers: { Cookie: 'session=sdk-secret; auth=tail', 'X-Region': 'sdk-secret' } } } },
-  { url: 'https://example.test/?a%70i_key=sdk-secret&API_KEY=tail&region=us' },
+  { nested: { password: 'a"sdk-secret\\canarytail' }, message: 'failed' },
+  { nested: { server: { headers: { Cookie: 'session=sdk-secret; auth=canarytail', 'X-Region': 'sdk-secret' } } } },
+  { url: 'https://example.test/?a%70i_key=sdk-secret&API_KEY=canarytail&region=us' },
 ])('real Vapi SDK error body is redacted across MCP and stderr: %j', async (body) => {
   let attempts = 0;
   const vapi = new VapiClient({ token: 'test-token', fetch: async () => {
@@ -30,7 +30,7 @@ test.each([
     const result = await client.callTool({ name: 'get_assistant', arguments: { assistantId: '00000000-0000-4000-8000-000000000001' } });
     const output = JSON.stringify(result) + JSON.stringify(diagnostic.mock.calls);
     expect(output).not.toContain('sdk-secret');
-    expect(output).not.toContain('tail');
+    expect(output).not.toContain('canarytail');
     expect(attempts).toBe(1);
   } finally {
     diagnostic.mockRestore();
@@ -709,6 +709,44 @@ describe('MCP tool execution compatibility', () => {
     expect(vapiOperations.tools.update).toHaveBeenLastCalledWith(expect.objectContaining({
       body: expect.objectContaining({ server: expect.objectContaining({ headers: { Authorization: 'Bearer replacement-secret' } }) }),
     }));
+  });
+
+  test('a rejected update cannot echo a restored credential back to the agent', async () => {
+    vapiOperations.tools.get.mockResolvedValueOnce({
+      ...tool, server: { ...tool.server, headers: { Authorization: 'Bearer stored-bare-secret', 'X-Key': 'restored-key-value' } },
+    });
+    vapiOperations.tools.update.mockRejectedValueOnce(new VapiError({ statusCode: 400, body: { message: [
+      'Header value stored-bare-secret is not allowed',
+      'restored-key-value was rejected',
+      'server.headers must contain at most 2 entries',
+    ] } }));
+    const response = await client.callTool({ name: 'update_tool', arguments: {
+      toolId: tool.id, function: { parameters: tool.function.parameters, server: { url: tool.server.url } },
+    } });
+
+    expect(response.isError).toBe(true);
+    expect(response.structuredContent).toEqual({ error: expect.objectContaining({ validationIssues: [
+      { path: '$', message: 'Header value [REDACTED] is not allowed' },
+      { path: '$', message: '[REDACTED] was rejected' },
+      { path: 'server.headers', message: 'must contain at most 2 entries' },
+    ] }) });
+    expect(JSON.stringify(response)).not.toMatch(/stored-bare-secret|restored-key-value/);
+  });
+
+  test('upstream validation text hides known key formats and marks truncation', async () => {
+    const longEnum = 'voice.voiceId must be one of the following values: ' + Array.from({ length: 80 }, (_, i) => `voice-${i}`).join(', ');
+    vapiOperations.assistants.get.mockRejectedValueOnce(new VapiError({ statusCode: 422, body: { message: [
+      'Provider rejected key sk-proj-abcdefghijklmnop1234',
+      longEnum,
+    ] } }));
+    const response = await client.callTool({ name: 'get_assistant', arguments: { assistantId: assistant.id } });
+    const issues = (response.structuredContent as { error: { validationIssues: Array<{ path: string; message: string }> } })
+      .error.validationIssues;
+
+    expect(issues[0]).toEqual({ path: '$', message: 'Provider rejected key [REDACTED]' });
+    expect(issues[1].path).toBe('voice.voiceId');
+    expect(issues[1].message).toMatch(/^must be one of the following values: voice-0, .*…$/);
+    expect(('voice.voiceId ' + issues[1].message).length).toBe(300);
   });
 
   test('upstream error credentials are absent from MCP text and diagnostics', async () => {

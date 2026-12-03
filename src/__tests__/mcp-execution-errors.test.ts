@@ -1,8 +1,8 @@
-import { afterAll, beforeAll, describe, expect, test } from '@jest/globals';
+import { afterAll, beforeAll, describe, expect, jest, test } from '@jest/globals';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { VapiClient } from '@vapi-ai/server-sdk';
+import { createVapiClient } from '../client.js';
 import { registerAssistantTools } from '../tools/assistant.js';
 import { registerToolTools } from '../tools/tool.js';
 import { parseToolResponse } from '../utils/response.js';
@@ -44,17 +44,18 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
         : '[]';
       return new Response(body, {
         status: behavior?.status ?? 200,
+        statusText: 'upstream-status-canary',
         headers: {
           'content-type': 'application/json',
           'x-request-id': 'req-synthetic-123',
           'retry-after': '7',
+          'x-upstream-debug': 'upstream-header-canary',
         },
       });
     };
     baseUrl = 'https://api.vapi.test';
 
-    const vapi = new VapiClient({
-      token: 'synthetic-token',
+    const vapi = createVapiClient('synthetic-token', {
       baseUrl,
       fetch,
       maxRetries: 0,
@@ -112,7 +113,8 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
         recovery,
       }),
     });
-    expect(JSON.stringify(result)).not.toContain('customer-secret-123');
+    // Only 400 and 422 messages are returned, and never other body fields.
+    if (status !== 400) expect(JSON.stringify(result)).not.toContain('customer-secret-123');
     expect(JSON.stringify(result)).not.toContain('+15555550199');
     expect(JSON.stringify(result)).not.toContain(upstreamBody);
   });
@@ -164,24 +166,95 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
     expect(JSON.stringify(result)).not.toContain('customer-secret-123');
   });
 
-  test.each<[number, string | string[], string[]]>([
-    [400, 'Phone number with ID 9fd4c19 not found', ['The phone number was not found. Check the phoneNumberId and connected account.']],
-    [422, ['assistant.voice.voiceId must be one of: opaque-credential', 'Missing credential: provider-key-123', 'Unrecognized private detail'], [
+  test.each<[number, string | string[], string[], object[]]>([
+    [400, 'Phone number with ID 9fd4c19 not found', ['The phone number was not found. Check the phoneNumberId and connected account.'], [
+      { path: '$', message: 'Phone number with ID 9fd4c19 not found' },
+    ]],
+    [422, ['assistant.voice.voiceId must be one of: alloy, echo', 'Missing credential: provider-key-123', 'Unrecognized detail'], [
       'Check the voiceId supported by the selected voice provider.',
       'Check that the required provider credential is configured in Vapi.',
+    ], [
+      { path: 'assistant.voice.voiceId', message: 'must be one of: alloy, echo' },
+      { path: '$', message: 'Missing credential: [REDACTED]' },
+      { path: '$', message: 'Unrecognized detail' },
     ]],
-  ])('returns safe diagnostics for an HTTP %i rejection', async (status, message, details) => {
+  ])('returns redacted diagnostics for an HTTP %i rejection', async (status, message, details, validationIssues) => {
     nextResponse = { status, body: JSON.stringify({ message }) };
     const result = await callTool({ name: 'create_call', arguments: { customer: { number: '+15555550100' } } });
 
     expect(result.isError).toBe(true);
     expect(result.structuredContent).toEqual({
-      error: expect.objectContaining({ status, outcome: 'failed', details }),
+      error: expect.objectContaining({ status, outcome: 'failed', details, validation: 'sanitized', validationIssues }),
     });
     expect(parseToolResponse(result)).toEqual({ error: expect.stringContaining(details.join(' ')) });
-    for (const privateValue of ['9fd4c19', 'opaque-credential', 'provider-key-123', 'Unrecognized private detail']) {
-      expect(JSON.stringify(result)).not.toContain(privateValue);
-    }
+    expect(JSON.stringify(result)).not.toContain('provider-key-123');
+  });
+
+  test('returns field-level validation for a rejected assistant create', async () => {
+    nextResponse = { status: 400, body: JSON.stringify({
+      message: [
+        "Voice Alex not found for provider inworld. Available voices: Diego, Lupita",
+        'model.messages.0.content must be a string',
+        'Authorization: Bearer upstream-secret',
+      ],
+      debug: 'upstream-body-canary',
+    }) };
+    const before = requests.length;
+    const result = await callTool({
+      name: 'create_assistant',
+      arguments: { name: 'assistant-canary', voice: { provider: 'inworld', voiceId: 'Alex' } },
+    });
+    expect(requests.slice(before)).toEqual([{ method: 'POST', path: '/assistant' }]);
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toEqual({
+      error: expect.objectContaining({
+        status: 400,
+        validation: 'sanitized',
+        validationIssues: [
+          { path: '$', message: 'Voice Alex not found for provider inworld. Available voices: Diego, Lupita' },
+          { path: 'model.messages.0.content', message: 'must be a string' },
+          { path: '$', message: 'Authorization: [REDACTED] [REDACTED]' },
+        ],
+      }),
+    });
+    expect(parseToolResponse(result)).toEqual({
+      error: expect.stringContaining('\nVapi validation details:\n- $: Voice Alex not found'),
+    });
+    expect(JSON.stringify(result)).not.toMatch(/upstream-secret|upstream-body-canary/);
+  });
+
+  test.each<[number, { error?: string; message?: string | string[] }]>([
+    [400, { error: 'Bad Request' }],
+    [400, { message: 'Bad Request.' }],
+    [422, { message: ['Unprocessable Entity', 'Validation failed'] }],
+  ])('reports an HTTP %i with only a generic message as opaque', async (status, body) => {
+    nextResponse = { status, body: JSON.stringify(body) };
+    const result = await callTool({ name: 'list_calls', arguments: {} });
+    expect(result.structuredContent).toEqual({ error: expect.objectContaining({ status, validation: 'opaque' }) });
+    expect(result.structuredContent).not.toHaveProperty('error.validationIssues');
+  });
+
+  test('caps useful upstream feedback and skips repeated or oversized messages', async () => {
+    nextResponse = { status: 400, body: JSON.stringify({ message: [
+      'Bad Request',
+      'voice.voiceId Check the selected voice.',
+      'voice.voiceId Check the selected voice.',
+      'name ' + 'x'.repeat(5000),
+      'name ' + 'y'.repeat(500),
+      'firstMessage Choose a shorter opening message.',
+      'model.provider Choose a supported provider.',
+    ] }) };
+    const result = await callTool({ name: 'list_calls', arguments: {} });
+    expect(result.structuredContent).toEqual({
+      error: expect.objectContaining({ validation: 'sanitized', validationIssues: [
+        { path: 'voice.voiceId', message: 'Check the selected voice.' },
+        { path: 'name', message: 'y'.repeat(294) + '…' },
+        { path: 'firstMessage', message: 'Choose a shorter opening message.' },
+      ] }),
+    });
+    expect(parseToolResponse(result)).toEqual({
+      error: expect.not.stringContaining('Choose a supported provider.'),
+    });
   });
 
   test.each([
@@ -233,6 +306,23 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
       }),
     });
     expect(JSON.stringify(result)).not.toContain('customer-secret-123');
+  });
+
+  test('keeps raw upstream response text and headers out of package diagnostics', async () => {
+    nextResponse = { status: 403 };
+    const log = jest.spyOn(console, 'error').mockImplementation(() => {});
+    try {
+      const result = await callTool({
+        name: 'get_assistant',
+        arguments: { assistantId: 'a01f7e8a-9511-435a-b7f6-684068039bed' },
+      });
+
+      expect(result.isError).toBe(true);
+      expect(log).toHaveBeenCalled();
+      expect(JSON.stringify({ result, logs: log.mock.calls })).not.toMatch(/canary|customer-secret|15555550199/);
+    } finally {
+      log.mockRestore();
+    }
   });
 
   test('keeps ordinary successful MCP results successful', async () => {

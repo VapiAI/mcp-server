@@ -87,9 +87,9 @@ describe.each([
 
 test('create keeps MCP defaults and leaves an omitted firstMessageMode absent', () => {
   const parsed = CreateAssistantInputSchema.parse({ name: 'Schema contract' });
-  expect(parsed.llm).toEqual({ provider: 'openai', model: 'gpt-4o' });
-  expect(parsed.voice).toEqual({ provider: '11labs', voiceId: 'sarah' });
-  expect(parsed.transcriber).toEqual({ provider: 'deepgram', model: 'nova-3' });
+  expect(parsed.llm).toEqual({ provider: 'openai', model: 'gpt-4.1' });
+  expect(parsed.voice).toEqual({ provider: 'vapi', voiceId: 'Elliot' });
+  expect(parsed.transcriber).toEqual({ provider: 'soniox' });
   expect(parsed.instructions).toBe('You are a helpful assistant.');
   expect(parsed.firstMessage).toBe('Hello, how can I help you today?');
   expect(parsed).not.toHaveProperty('firstMessageMode');

@@ -1,3 +1,4 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { VapiError } from '@vapi-ai/server-sdk';
 
 // Credential names can include a vendor prefix or use camel case.
@@ -24,6 +25,35 @@ const CREDENTIAL_REFERENCE = /^credential[-_]?ids?$/i;
 // these known content-negotiation headers have their values shown by default.
 const SAFE_HEADERS = new Set(['accept', 'content-type']);
 export const REDACTED = '[REDACTED]';
+
+// Well-known key formats are secrets even without a field name. Matches
+// sk-proj-…, sk_live_…, pk_test_…, AKIA…, ghp_…, xoxb-… and JWTs.
+const KNOWN_SECRET =
+  /\b(?:(?:sk|pk|rk)[-_][A-Za-z0-9_-]{16,}|AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_\w{20,}|xox[abprs]-[A-Za-z0-9-]{10,}|eyJ[\w-]{10,}\.[\w-]{10,}\.[\w-]+)/g;
+
+// Values an update restored from storage are secrets the agent only ever saw
+// as [REDACTED]. Track them per tool call so upstream text cannot reveal them.
+const restoredCredentials = new AsyncLocalStorage<Set<string>>();
+
+export function withRestoredCredentialScope<T>(run: () => T): T {
+  return restoredCredentials.run(new Set(), run);
+}
+
+export function rememberRestoredCredential(value: unknown): void {
+  const store = restoredCredentials.getStore();
+  if (!store || (typeof value !== 'string' && typeof value !== 'number')) return;
+  // Bearer abc can be echoed as abc alone. Very short fragments are skipped so
+  // a scheme name such as Basic does not erase ordinary words.
+  const text = String(value);
+  for (const part of [text, ...text.split(/\s+/)]) {
+    if (part.length >= 4) store.add(part);
+  }
+}
+
+export function scrubRestoredCredentials(text: string): string {
+  const values = [...(restoredCredentials.getStore() ?? [])].sort((a, b) => b.length - a.length);
+  return values.reduce((result, value) => result.split(value).join(REDACTED), text);
+}
 
 /** A local update validation error with guidance safe to return to the caller. */
 export class ReplacementCredentialsRequiredError extends Error {}
@@ -117,16 +147,12 @@ export function redactErrorMessage(error: unknown): string {
       ? String(error.message)
       : String(error);
 
-  // The SDK appends the serialized body to the message. Sanitize its structure
-  // first so even arbitrary header names inside that body are covered.
-  if (error instanceof VapiError && (isRecord(error.body) || Array.isArray(error.body))) {
-    // The SDK writes Body: at the start of a line. An inline reference such as
-    // Invalid Body: missing field is ordinary message text.
+  // The SDK appends the response body to the message. Logs keep the status
+  // and drop the body; tool results read error.body directly. The SDK writes
+  // Body: at the start of a line, so an inline "Invalid Body: x" is kept.
+  if (error instanceof VapiError) {
     const bodyLabel = /(?:^|\n)Body: /.exec(message);
-    if (bodyLabel) {
-      const bodyStart = bodyLabel.index + bodyLabel[0].length;
-      message = message.slice(0, bodyStart) + JSON.stringify(redactCredentials(error.body), null, 2);
-    }
+    if (bodyLabel) message = message.slice(0, bodyLabel.index);
   }
 
   return replaceUrlCredentials(message, () => REDACTED)
@@ -137,6 +163,7 @@ export function redactErrorMessage(error: unknown): string {
     // A diagnostic can echo an auth value without its header name.
     // Bearer abc and Basic YTpi match. Token abc stays as written here.
     .replace(/\b(Bearer|Basic)\s+[^\s,;"']+/gi, `$1 ${REDACTED}`)
+    .replace(KNOWN_SECRET, REDACTED)
     .replace(INLINE_CREDENTIAL, (match, prefix: string, key: string, separator: string) =>
       isSecretField(key) ? `${prefix}${key}${separator}${REDACTED}` : match
     );

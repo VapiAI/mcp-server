@@ -17,7 +17,7 @@ type Supplier = string | (() => string | Promise<string>) | undefined;
 // vapiClient.fetch resolves relative paths only against an explicitly
 // configured base URL, so resolve it the way the SDK's own resource clients
 // do: baseUrl, then environment, then the default API host.
-async function resolveBaseUrl(vapiClient: VapiClient): Promise<string> {
+export async function resolveBaseUrl(vapiClient: VapiClient): Promise<string> {
   const options = (
     vapiClient as unknown as {
       _options?: { baseUrl?: Supplier; environment?: Supplier };

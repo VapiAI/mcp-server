@@ -11,7 +11,12 @@ import {
   CreateToolInputSchema,
   UpdateToolInputSchema,
 } from '../schemas/index.js';
-import { isRedactedHeader, REDACTED, ReplacementCredentialsRequiredError } from '../utils/credential-redaction.js';
+import {
+  isRedactedHeader,
+  REDACTED,
+  rememberRestoredCredential,
+  ReplacementCredentialsRequiredError,
+} from '../utils/credential-redaction.js';
 
 // ===== Assistant Transformers =====
 
@@ -369,6 +374,7 @@ function preserveRedactedHeaders(
     if (value === REDACTED) {
       throw new ReplacementCredentialsRequiredError('A stored header value is redacted. Supply replacement credentials for that header.');
     }
+    rememberRestoredCredential(value);
     headers.set(normalized, { name: replacement?.name ?? name, value });
   }
 

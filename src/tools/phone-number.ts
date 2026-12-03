@@ -59,6 +59,7 @@ export const registerPhoneNumberTools = (
       description: 'Provisions a free Vapi-managed US phone number in the requested area code and routes its inbound calls to a saved assistant.',
       inputSchema: CreatePhoneNumberInputSchema,
       annotations: creates('Create Free Vapi Phone Number', true),
+      recovery: { uncertain: 'Use list_phone_numbers to check for the new number before retrying.' },
     },
     createToolHandler(async ({ numberDesiredAreaCode, assistantId }) => {
       await prepareWrite(() => requireSavedAssistant(vapiClient, assistantId));

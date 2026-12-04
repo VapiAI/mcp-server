@@ -56,12 +56,12 @@ export const registerPhoneNumberTools = (
     server,
     'create_phone_number',
     {
-      description: 'Provisions a free Vapi-managed US phone number in the requested area code and routes its inbound calls to a saved assistant.',
+      description: 'Provisions a free Vapi-managed US phone number and routes its inbound calls to a saved assistant. Specify an area code if the user prefers one.',
       inputSchema: CreatePhoneNumberInputSchema,
       annotations: creates('Create Free Vapi Phone Number', true),
       recovery: { uncertain: 'Use list_phone_numbers to check for the new number before retrying.' },
     },
-    createToolHandler(async ({ numberDesiredAreaCode, assistantId }) => {
+    createToolHandler(async ({ numberDesiredAreaCode = 'any', assistantId }) => {
       await prepareWrite(() => requireSavedAssistant(vapiClient, assistantId));
       // Provisioning can succeed even when the response is lost.
       const phoneNumber = await vapiClient.phoneNumbers.create(

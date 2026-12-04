@@ -95,7 +95,7 @@ and retry. Use the item tool for full transcripts after inspecting run status.
 3. Fetch the prompt guide for best practices
 4. Ask about their business to understand context
 5. Create an assistant with a scheduling-focused prompt
-6. Route an existing number with `update_phone_number` or request a free US number with `create_phone_number` using the user's preferred area code
+6. Route an existing number with `update_phone_number` or request a free US number with `create_phone_number`. Include the user's preferred area code when they have one. For `PHONE_NUMBER_AREA_CODE_UNAVAILABLE`, confirm an alternate area code or that any available US number works before retrying.
 7. Help create calendar integration tools if needed
 
 **User:** "Make me a phone bot that answers questions about my business"

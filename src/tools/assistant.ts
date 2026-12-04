@@ -80,9 +80,11 @@ export const registerAssistantTools = (
     'update_assistant',
     {
       description:
-        'Updates a saved assistant. A provider, model/version, or voice ID change replaces that component\'s settings. ' +
-        'get_assistant shows a summary. Before switching, inspect full settings in the Vapi dashboard or API and check the target with get_api_schema or ask_vapi_docs. ' +
-        'Reapply settings this tool accepts and tell the user which important settings need the dashboard or API or would be lost.',
+        'Updates a saved assistant. A provider, model, or voice ID switch replaces that component\'s settings. ' +
+        'get_assistant shows a summary. Before switching, inspect full settings in the dashboard or Assistant API. ' +
+        'Use get_api_schema or ask_vapi_docs to verify the target supports the features and languages needed. ' +
+        'Reapply compatible settings this tool accepts. ' +
+        'Flag important settings that would be lost. Use the dashboard or API for other fields.',
       inputSchema: UpdateAssistantInputSchema,
       annotations: updates('Update Assistant'),
     },

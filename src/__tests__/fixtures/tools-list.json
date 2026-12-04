@@ -1275,7 +1275,7 @@
   },
   {
     "name": "update_assistant",
-    "description": "Updates a saved assistant. A provider, model/version, or voice ID change replaces that component's settings. get_assistant shows a summary. Before switching, inspect full settings in the Vapi dashboard or API and check the target with get_api_schema or ask_vapi_docs. Reapply settings this tool accepts and tell the user which important settings need the dashboard or API or would be lost.",
+    "description": "Updates a saved assistant. A provider, model, or voice ID switch replaces that component's settings. get_assistant shows a summary. Before switching, inspect full settings in the dashboard or Assistant API. Use get_api_schema or ask_vapi_docs to verify the target supports the features and languages needed. Reapply compatible settings this tool accepts. Flag important settings that would be lost. Use the dashboard or API for other fields.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -1325,7 +1325,7 @@
               "type": "string"
             }
           ],
-          "description": "Changing provider or model replaces LLM settings. Instructions, messages, and attached tools carry over. Use the dashboard or API for tuning or a separate version field."
+          "description": "A provider or model change replaces LLM settings. Instructions, messages, and attached tools carry over. Sparse updates keep other settings on the same provider and model."
         },
         "name": {
           "description": "New name for the assistant",
@@ -1341,7 +1341,7 @@
         },
         "transcriber": {
           "additionalProperties": false,
-          "description": "Changing provider or model replaces STT settings. Omit model to keep it with the same provider. For a Deepgram switch, resend supported settings such as language 'es'.",
+          "description": "Changing provider or model replaces transcription settings. Sparse edits on the same provider and model keep omitted settings. Check support for language, numerals, and keyterms.",
           "properties": {
             "keyterm": {
               "type": "array"
@@ -1366,7 +1366,7 @@
         },
         "voice": {
           "additionalProperties": false,
-          "description": "Changing provider, model, or voiceId replaces TTS settings. Omit model to keep it for the same provider and voice. Use the dashboard or API for pronunciation.",
+          "description": "Changing provider, model, or voice ID replaces voice settings. Sparse edits preserve omitted settings when all three stay the same. Check language and pronunciation support.",
           "properties": {
             "model": {
               "type": "string"

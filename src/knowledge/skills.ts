@@ -119,7 +119,7 @@ export class PublicSkills {
 
   async load(name: string, path: string) {
     const snapshot = await this.snapshot();
-    if (!snapshot.names.includes(name)) throw new Error(`Unknown public skill. Use search_skills to find a skill name.`);
+    if (!snapshot.names.includes(name)) throw new Error('Unknown public skill. Use read_vapi with mode search_skills to find a skill name.');
     const files = [...snapshot.files].filter(file => file.startsWith(`${name}/`) && TEXT_FILE.test(file)).map(file => file.slice(name.length + 1)).sort();
     // Exact tree membership, not URL/path normalization, bounds reads to this
     // skill and excludes traversal, URLs, symlinks and binary assets.

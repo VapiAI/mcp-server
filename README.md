@@ -144,23 +144,13 @@ To run a build from this repository instead, see [Local Development Config](#loc
 
 ### Available Tools
 
-#### Documentation
+#### Documentation and reference
+
 | Tool | Description |
 |------|-------------|
-| `ask_vapi_docs` | Query the Fern docs MCP for current documentation passages and source URLs |
+| `read_vapi` | Look up Vapi workflows, source documentation, and exact API shapes |
 
-`ask_vapi_docs({"question":"How do assistant hooks work?","topK":8})` forwards to
-`searchDocs` at `https://docs.vapi.ai/_mcp/server`. The result preserves Fern's
-content, source links and error flag. This endpoint currently returns passages
-for the calling agent to synthesize, rather than a generated answer. `topK`
-defaults to 8 (maximum 20). Each request owns its MCP connection, supports caller
-cancellation, times out after 30 seconds and closes the connection afterwards.
-
-This tool needs outbound HTTPS to the Fern endpoint. It makes no Vapi API calls
-and sends no Vapi credentials upstream. The server still requires `VAPI_TOKEN`
-at startup. Discovery through `tools/list` makes no network requests; upstream
-failures are returned as tool errors. No extra MCP connection is needed. Do not
-include secrets or private customer data in docs questions.
+See the [manual MCPJam checklist](docs/mcpjam-knowledge.md) for model behavior tests.
 
 #### Assistants
 | Tool | Description |
@@ -193,32 +183,6 @@ include secrets or private customer data in docs questions.
 | `create_tool` | Create tool for API integration |
 | `update_tool` | Update tool |
 
-#### Public Skills
-| Tool | Description |
-|------|-------------|
-| `search_skills` | Search public Vapi skills by keywords; omit `query` to browse |
-| `load_skill` | Read a skill's `SKILL.md` or a supporting file |
-
-For example, call `search_skills({"query":"simulations"})`, then
-`load_skill({"name":"simulations"})`. The load result includes a `files` list;
-read a supporting file with `load_skill({"name":"simulations","path":"references/example.md"})`,
-using an exact path from that list. Loading returns instructions for the current
-task; it does not install skills or run scripts.
-
-Skills come directly from the public [VapiAI/skills](https://github.com/VapiAI/skills)
-repository, including experimental skills. Discovery uses its GitHub tree rather
-than the proposed skills manifest. Each server caches a commit-pinned snapshot
-for five minutes, so file reads within that snapshot use the same revision. Search
-matches names, descriptions and instruction text; it returns at most `limit`
-results (default 10, maximum 30) and the total match count. `load_skill` returns
-one text file at a time, up to 512 KB, with its source URL and revision.
-
-The skills tools need outbound HTTPS to public GitHub. They make no Vapi API
-calls and send no Vapi credentials upstream. The server still requires
-`VAPI_TOKEN` at startup. Discovery through `tools/list` makes no network requests;
-upstream failures are returned as tool errors. No GitHub token is needed for this
-public content. GitHub's unauthenticated API rate limits apply.
-
 #### Simulations
 
 | Tool | Description |
@@ -236,7 +200,7 @@ public content. GitHub's unauthenticated API rate limits apply.
 | `get_simulation_run` | Get run status and item summaries |
 | `get_simulation_run_item` | Get a full item including transcript and results |
 
-The catalog contains 31 tools. Simulation lists default to 50 results.
+Simulation lists default to 50 results.
 `get_simulation_run` returns the first 100 item summaries, with API pagination
 metadata in `itemsMetadata` and `itemsTruncated: true` when more items exist.
 Legacy array responses are also supported. Use `get_simulation_run_item` for
@@ -370,8 +334,7 @@ cannot override an API constraint. Large nested assistant and structured-output
 objects have compact advertised envelopes; their full API contracts are checked
 at runtime. The shared summary projection omits long documentation and recursive
 definitions from simulation discovery. The 25-tool catalog is about 28 KB.
-No runtime schema fetch or
-`get_api_schema` tool is required.
+Runtime input validation uses the bundled schemas.
 
 Simulation aliases remain local adapters: `run_simulations` takes exactly one
 assistant/squad target and at least one simulation/suite ID, then builds the API

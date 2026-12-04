@@ -4,6 +4,7 @@ import { describe, expect, test } from '@jest/globals';
 const expectedToolNames = [
   'create_assistant',
   'create_call',
+  'create_phone_number',
   'create_simulation',
   'create_simulation_personality',
   'create_simulation_scenario',
@@ -27,7 +28,19 @@ const expectedToolNames = [
   'read_vapi',
   'run_simulations',
   'update_assistant',
+  'update_phone_number',
   'update_tool',
+];
+
+const callHealthToolNames = [
+  'get_call_goal_evaluation',
+  'get_call_health_issue',
+  'get_goal_performance',
+  'list_call_health_issues',
+  'list_goal_calls',
+  'list_goals',
+  'save_goal',
+  'update_call_health_issue',
 ];
 
 const toolNamePattern =
@@ -46,10 +59,13 @@ function documentedToolNames(relativePath: string): string[] {
 }
 
 describe('public tool documentation', () => {
-  test.each(['README.md', 'skill/SKILL.md'])(
-    '%s lists exactly the supported MCP tools',
-    (relativePath) => {
-      expect(documentedToolNames(relativePath)).toEqual(expectedToolNames);
-    }
-  );
+  test('README lists default and opt-in tools', () => {
+    expect(documentedToolNames('README.md')).toEqual(
+      [...expectedToolNames, ...callHealthToolNames].sort()
+    );
+  });
+
+  test('public skill lists the default tools', () => {
+    expect(documentedToolNames('skill/SKILL.md')).toEqual(expectedToolNames);
+  });
 });

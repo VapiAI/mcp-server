@@ -52,8 +52,10 @@ for voice assistant prompting guidance.
 - `create_call` - Start outbound call
 
 ### Phone Numbers
-- `list_phone_numbers` - List phone numbers
+- `list_phone_numbers` - List phone numbers and their configured routing IDs
 - `get_phone_number` - Get phone number details
+- `create_phone_number` - Provision a free Vapi-managed US number for a saved assistant
+- `update_phone_number` - Route an existing number's inbound calls to a saved assistant
 
 ### Tools (Function Calling)
 - `list_tools` - List custom tools
@@ -90,7 +92,7 @@ and retry. Use the item tool for full transcripts after inspecting run status.
 3. Fetch the prompt guide for best practices
 4. Ask about their business to understand context
 5. Create an assistant with a scheduling-focused prompt
-6. Help select an existing phone number, or direct the user to the Vapi dashboard to provision one
+6. Route an existing number with `update_phone_number` or request a free US number with `create_phone_number` using the user's preferred area code
 7. Help create calendar integration tools if needed
 
 **User:** "Make me a phone bot that answers questions about my business"
@@ -101,5 +103,5 @@ and retry. Use the item tool for full transcripts after inspecting run status.
 3. Ask about the business: name, services, hours, common questions
 4. Craft a system prompt following the guidelines
 5. Create the assistant
-6. Help provision or connect a phone number
+6. Attach an existing number with `update_phone_number` or use `create_phone_number` for a new free US number. Verify its `assistantId` with `list_phone_numbers`.
 7. Offer to test with a sample call

@@ -19,6 +19,7 @@ const expectedExecutableName = 'mcp-server';
 const expectedToolNames = [
   'create_assistant',
   'create_call',
+  'create_phone_number',
   'create_simulation',
   'create_simulation_personality',
   'create_simulation_scenario',
@@ -42,6 +43,7 @@ const expectedToolNames = [
   'read_vapi',
   'run_simulations',
   'update_assistant',
+  'update_phone_number',
   'update_tool',
 ];
 

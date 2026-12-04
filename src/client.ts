@@ -1,8 +1,11 @@
-import { VapiClient, Vapi } from '@vapi-ai/server-sdk';
+import { VapiClient } from '@vapi-ai/server-sdk';
 
-export const createVapiClient = (token: string): VapiClient => {
+type ClientOptions = Omit<NonNullable<ConstructorParameters<typeof VapiClient>[0]>, 'token'>;
+
+/** Build the Vapi client used by local stdio and hosted MCP adapters. */
+export const createVapiClient = (token: string, options: ClientOptions = {}): VapiClient => {
   if (!token) {
     throw new Error('No Vapi token available');
   }
-  return new VapiClient({ token });
+  return new VapiClient({ ...options, token });
 };

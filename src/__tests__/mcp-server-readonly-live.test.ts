@@ -34,7 +34,6 @@ liveDescribe('live Vapi read-only compatibility', () => {
       env: {
         ...process.env,
         VAPI_TOKEN: process.env.VAPI_TOKEN,
-        VAPI_MCP_CALL_HEALTH: 'false',
       },
     });
     await client.connect(transport);
@@ -66,7 +65,7 @@ liveDescribe('live Vapi read-only compatibility', () => {
     );
 
     const catalog = await client!.listTools();
-    expect(catalog.tools).toHaveLength(29);
+    expect(catalog.tools).toHaveLength(31);
   });
 
   test.each([

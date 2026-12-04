@@ -5,13 +5,13 @@ API request object directly; `update_tool` accepts `id` plus API update fields.
 For example, `create_tool({"type":"dtmf","sipInfoDtmfEnabled":true})` creates a
 capability the voice assistant can use during a conversation.
 
-Their advertised input definitions are generated from the same API contracts
-used at runtime. Validation fields and constraints are retained, with recursive
-and repeated schemas shared through local JSON Schema references. Documentation
-annotations and examples are omitted from these definitions and are available
-through the optional schema lookups below. When an update omits `type`, runtime
-validation uses the saved tool's type; the advertised union cannot know that
-server-side state.
+The initial catalog lists the top-level fields and required inputs for each type.
+Each variant's title is the name to pass to `get_api_schema`. For a handoff,
+use `assistantId` for a saved assistant. For a dynamic handoff with an inline
+`assistant`, look up its shape with
+`get_api_schema({"tool":"create_tool","name":"TransientAssistantDTO"})`.
+The server checks the complete configuration on every write. When an update
+omits `type`, validation uses the saved tool's type.
 
 Discover the variants supported by this MCP version with
 `get_api_schema({"tool":"create_tool"})` or `get_api_schema({"tool":"update_tool"})`.

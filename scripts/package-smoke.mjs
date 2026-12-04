@@ -20,6 +20,7 @@ const expectedToolNames = [
   'ask_vapi_docs',
   'create_assistant',
   'create_call',
+  'create_phone_number',
   'create_simulation',
   'create_simulation_personality',
   'create_simulation_scenario',
@@ -45,6 +46,7 @@ const expectedToolNames = [
   'run_simulations',
   'search_skills',
   'update_assistant',
+  'update_phone_number',
   'update_tool',
 ];
 
@@ -89,7 +91,6 @@ function startServer(binPath, workingDirectory) {
     env: {
       ...process.env,
       VAPI_TOKEN: 'package-smoke-test-token',
-      VAPI_MCP_CALL_HEALTH: 'false',
     },
     stdio: ['pipe', 'pipe', 'pipe'],
   });

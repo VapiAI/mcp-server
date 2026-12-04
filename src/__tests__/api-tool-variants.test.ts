@@ -11,7 +11,6 @@ import { CreateToolInputSchema } from '../schemas/index.js';
 import { Ajv } from 'ajv';
 import addFormats from 'ajv-formats';
 import { toolCreateInputContract, toolUpdateInputContract } from '../schemas/tool-openapi.js';
-import { toolDiscoveryContract } from '../schemas/tool-discovery.js';
 
 const ajv = new Ajv({ strict: false });
 addFormats.default(ajv);
@@ -71,44 +70,60 @@ test.each([
   { type: 'endCall', messages: [{ type: 'request-start', content: 'x'.repeat(1001) }] },
   { type: 'computer', subType: 'computer_20241022', name: 'computer' },
   { type: 'sipRequest', verb: 'GET' },
-])('advertised create schema and runtime reject the same invalid payload: %j', input => {
-  expect(advertisedCreate(input)).toBe(false);
+])('full create validation rejects invalid payload: %j', input => {
   expect(CreateToolInputSchema.safeParse(input).success).toBe(false);
 });
 
-test.each([
-  { id: 'invalid', type: 'dtmf' },
-  { id, type: 'unknown' },
-  { id, type: 'apiRequest', timeoutSeconds: 301 },
-  { id, type: 'endCall', messages: [{ type: 'request-start', content: 42 }] },
-])('advertised update schema rejects invalid typed edits: %j', input => {
-  expect(advertisedUpdate(input)).toBe(false);
-});
+test.each([{ id: 'invalid', type: 'dtmf' }, { id, type: 'unknown' }])(
+  'advertised update schema rejects an invalid id or type: %j', input => {
+    expect(advertisedUpdate(input)).toBe(false);
+  }
+);
 
-test('tools/list carries complete reusable contracts instead of workflow instructions', async () => {
+test.each(['create_tool', 'update_tool'] as const)('%s handoff advertises a working inline assistant lookup', async operation => {
   const catalog = await client.listTools();
-  const create = catalog.tools.find(tool => tool.name === 'create_tool')!;
-  const update = catalog.tools.find(tool => tool.name === 'update_tool')!;
-  expect(create.inputSchema).toMatchObject(toolCreateInputContract);
-  expect(update.inputSchema).toMatchObject(toolUpdateInputContract);
-  expect(create.inputSchema.properties?.type).toEqual({ type: 'string', enum: Object.keys(toolOperations.create_tool) });
-  expect(create.inputSchema.oneOf).toHaveLength(Object.keys(toolOperations.create_tool).length);
-  expect(create.inputSchema.definitions).toBeDefined();
+  const schema = catalog.tools.find(tool => tool.name === operation)!.inputSchema;
+  const branches = (schema.oneOf ?? schema.anyOf) as Array<{
+    title: string;
+    properties: { destinations?: { description: string } };
+  }>;
+  const handoff = branches.find(branch => branch.title === toolOperations[operation].handoff)!;
+  const hint = handoff.properties.destinations!.description;
+  expect(hint).toContain('assistantId');
+  const args = JSON.parse(hint.match(/get_api_schema\((\{[^}]+\})\)/)![1]);
+  expect(args.tool).toBe(operation);
+  const result = parseToolResponse(await client.callTool({ name: 'get_api_schema', arguments: args }));
+  expect(result.schema.properties).toHaveProperty('model');
+  expect(result.schema.properties).toHaveProperty('voice');
+  expect(fetch).not.toHaveBeenCalled();
+
+  saved = { id, type: 'handoff' };
+  const payload = {
+    type: 'handoff',
+    destinations: [
+      { type: 'assistant', assistantId: id },
+      { type: 'assistant', assistant: { name: 'Front desk' } },
+    ],
+  };
+  const argsForWrite = operation === 'create_tool' ? payload : { id, ...payload };
+  const write = await client.callTool({ name: operation, arguments: argsForWrite });
+  expect(write.isError).not.toBe(true);
+  expect(saved.destinations).toEqual(payload.destinations);
 });
 
-test('documentation stripping preserves validation and literal property names', () => {
-  const schema = toolDiscoveryContract({ type: 'object', description: 'Long docs', properties: {
-    description: { type: 'string', maxLength: 7, description: 'Field docs' },
-    nullable: { type: 'number', nullable: true, minimum: 2 },
-    choice: { type: 'string', enum: Array.from({ length: 20 }, (_, i) => String(i)) },
-  }, required: ['description'] });
-  const validate = ajv.compile(schema);
-  expect(validate({ description: 'text', nullable: null, choice: '19' })).toBe(true);
-  expect(validate({ description: 'too long text' })).toBe(false);
-  expect(validate({ description: 'text', nullable: 1 })).toBe(false);
-  expect(validate({ nullable: null })).toBe(false);
-  expect(schema).toMatchObject({ properties: { description: { type: 'string', maxLength: 7 } } });
-  expect(schema).not.toHaveProperty('description');
+test('discovery permits a nested value that full validation rejects before either write', async () => {
+  const input = { type: 'endCall', messages: [{ type: 'request-start', content: 42 }] };
+  saved = { id, type: 'endCall' };
+  for (const [operation, args, advertised, write] of [
+    ['create_tool', input, advertisedCreate, create],
+    ['update_tool', { id, ...input }, advertisedUpdate, update],
+  ] as const) {
+    expect(advertised(args)).toBe(true);
+    const callsBefore = write.mock.calls.length;
+    const result = await client.callTool({ name: operation, arguments: args });
+    expect(result.isError).toBe(true);
+    expect(write).toHaveBeenCalledTimes(callsBefore);
+  }
 });
 test('discovery lists bundled types and resolves their exact DTO and referenced examples without network', async () => {
   const catalog = parseToolResponse(await client.callTool({ name: 'get_api_schema', arguments: { tool: 'create_tool' } }));

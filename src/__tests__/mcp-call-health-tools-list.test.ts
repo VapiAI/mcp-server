@@ -20,45 +20,19 @@ const sortObjectKeys = (value: unknown): unknown => Array.isArray(value)
       .map(([key, nested]) => [key, sortObjectKeys(nested)]))
     : value;
 
-const CALL_HEALTH_TOOLS = [
-  'get_call_goal_evaluation', 'get_call_health_issue', 'get_goal_performance', 'list_call_health_issues',
-  'list_goal_calls', 'list_goals', 'update_call_health_issue',
-];
-
-async function withTools<T>(
-  options: Parameters<typeof registerAllTools>[2],
-  inspect: (tools: Awaited<ReturnType<Client['listTools']>>['tools'], fetch: jest.Mock) => T | Promise<T>
-) {
-  const fetch = jest.fn();
-  const server = new McpServer({ name: 'call-health-catalog', version: '0.0.0' });
-  registerAllTools(server, { fetch } as unknown as VapiClient, options);
-  const client = new Client({ name: 'call-health-catalog-client', version: '0.0.0' });
-  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
-  await server.connect(serverTransport);
-  await client.connect(clientTransport);
-  try {
-    return await inspect((await client.listTools()).tools, fetch);
-  } finally {
-    await client.close();
-    await server.close();
-  }
-}
-
 // The default catalogue's rules live in mcp-tools-list.test.ts, which stays
-// unchanged. This covers the goal and Call Health tools on top of it.
-describe('goal and Call Health tools/list', () => {
-  test.each([
-    [{ callHealth: true }, CALL_HEALTH_TOOLS],
-    [{ goalWrites: true }, [...CALL_HEALTH_TOOLS, 'save_goal'].sort()],
-  ])('%j adds exactly these tools', async (options, expected) => {
-    await withTools(options, tools => {
-      const defaultNames = new Set(defaultCatalog.map(tool => tool.name));
-      expect(tools.filter(tool => !defaultNames.has(tool.name)).map(tool => tool.name).sort()).toEqual(expected);
-    });
-  });
-
+// unchanged. This covers the callHealth tools on top of it.
+describe('callHealth tools/list', () => {
   test('adds 8 tools to the default catalogue without calling Vapi', async () => {
-    await withTools({ goalWrites: true, callHealth: true }, (tools, fetch) => {
+    const fetch = jest.fn();
+    const server = new McpServer({ name: 'call-health-catalog', version: '0.0.0' });
+    registerAllTools(server, { fetch } as unknown as VapiClient, { callHealth: true });
+    const client = new Client({ name: 'call-health-catalog-client', version: '0.0.0' });
+    const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+    await server.connect(serverTransport);
+    await client.connect(clientTransport);
+    try {
+      const { tools } = await client.listTools();
       expect(tools).toHaveLength(defaultCatalog.length + 8);
       const defaultNames = new Set(defaultCatalog.map(tool => tool.name));
       expect(tools.filter(tool => defaultNames.has(tool.name)).map(tool => tool.name).sort())
@@ -79,7 +53,7 @@ describe('goal and Call Health tools/list', () => {
       }
       // A save starts paid re-scoring, so Claude asks before each one.
       expect(tools.filter(tool => tool._meta?.['anthropic/requiresUserInteraction'] === true).map(tool => tool.name).sort())
-        .toEqual(['create_call', 'save_goal']);
+        .toEqual(['create_call', 'save_goal', 'update_phone_number']);
 
       const ajv = new Ajv({ strict: false });
       addFormats.default(ajv);
@@ -99,6 +73,9 @@ describe('goal and Call Health tools/list', () => {
           .toEqual({ name: tool.name, valid: true });
       }
       expect(fetch).not.toHaveBeenCalled();
-    });
+    } finally {
+      await client.close();
+      await server.close();
+    }
   });
 });

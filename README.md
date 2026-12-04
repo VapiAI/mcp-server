@@ -180,8 +180,10 @@ include secrets or private customer data in docs questions.
 #### Phone Numbers
 | Tool | Description |
 |------|-------------|
-| `list_phone_numbers` | List phone numbers in pages of up to 10 |
+| `list_phone_numbers` | List phone numbers and their configured assistant, squad, or workflow IDs in pages of up to 10 |
 | `get_phone_number` | Get phone number details |
+| [`create_phone_number`](src/tools/README.md#create_phone_number) | Provision a free Vapi-managed US number for inbound calls to a saved assistant |
+| [`update_phone_number`](src/tools/README.md#update_phone_number) | Route an existing number's inbound calls to a saved assistant |
 
 #### Tools (Function Calling)
 | Tool | Description |
@@ -236,7 +238,7 @@ public content. GitHub's unauthenticated API rate limits apply.
 | `get_simulation_run` | Get run status and item summaries |
 | `get_simulation_run_item` | Get a full item including transcript and results |
 
-The catalog contains 29 tools. Simulation lists default to 50 results.
+The catalog contains 31 tools. Simulation lists default to 50 results.
 `get_simulation_run` returns the first 100 item summaries, with API pagination
 metadata in `itemsMetadata` and `itemsTruncated: true` when more items exist.
 Legacy array responses are also supported. Use `get_simulation_run_item` for
@@ -244,14 +246,10 @@ the full details of a known item.
 
 #### Goals and Call Health issues
 
-These 8 tools are listed only for organizations that may use them. `save_goal`
-is listed when the organization may write goals; the other seven when it may
-write goals or is already enrolled in Call Health. At startup a local server
-asks the API once (`GET /call-health/availability`, 5-second timeout) and lists
-each set it answers yes for; any error leaves both out. Set
-`VAPI_MCP_CALL_HEALTH=true` or `false` to list or leave out all 8 without
-asking. Embedders pass `await callHealthAvailability(vapiClient)` as the third
-argument of `registerAllTools`. The hosted server does not list them yet.
+These 8 tools are off by default. On a local server, set
+`VAPI_MCP_CALL_HEALTH=true` to list them. Embedders pass `{ callHealth: true }`
+as the third argument of `registerAllTools`. The hosted server does not list
+them yet.
 
 | Tool | Description |
 |------|-------------|
@@ -328,9 +326,29 @@ export VAPI_TOKEN=your_test_org_token_here
 npm run test:live:mutating
 ```
 
+To exercise phone routing, set `VAPI_STAGING_TOKEN` to a staging API token,
+`VAPI_STAGING_PHONE_NUMBER_ID` to a dedicated staging number routed only to a
+saved squad, and `VAPI_STAGING_ASSISTANT_ID` to a saved assistant in the same org.
+The test uses `staging-api.vapi.ai`, verifies the assistant route and that the
+squad and workflow routes are clear, then restores and verifies the original squad.
+
+```bash
+RUN_VAPI_PHONE_ROUTING_TEST=1 npm run test:live:mutating -- -t 'routes a staging phone number'
+```
+
+To test provisioning, set `VAPI_STAGING_TOKEN` to a private staging API token,
+`VAPI_STAGING_ASSISTANT_ID` to a saved assistant in that org, and
+`VAPI_STAGING_PHONE_NUMBER_AREA_CODE` to a three-digit US area code. The test
+uses `staging-api.vapi.ai`, verifies the number and its route through MCP, and
+releases the number after the test.
+
+```bash
+RUN_VAPI_PHONE_NUMBER_TESTS=1 npm run test:live:mutating -- -t 'provisions and reads back a staging Vapi phone number'
+```
+
 #### Input validation from OpenAPI
 
-All 21 parameterized MCP tools use imported OpenAPI constraints through
+The 23 tools with imported OpenAPI constraints use them through
 Zod's experimental `z.fromJSONSchema()`, pinned to Zod 4.6.7. This covers
 assistant names/LLMs/voices/transcribers, call schedules and customer numbers,
 lookup/update IDs, function parameters, transfer destinations, HTTP methods,
@@ -399,10 +417,24 @@ truncation. Submitted values and credential contents are not echoed. Agents
 should correct the listed fields and retry; a validation failure never invokes
 the API handler. Tests exercise this correction loop through a real MCP client.
 
-`tools/list` advertises compact input summaries for assistant and simulation
-tools. The full OpenAPI-derived validators run before those API calls.
-See the [tool configuration README](src/tools/tool/README.md) for the
-`create_tool` and `update_tool` schemas.
+Upstream failures retain the HTTP status and supported recovery information.
+For 400 and 422 responses, MCP returns up to three distinct Vapi validation
+messages in `structuredContent.error.validationIssues`. A message may repeat
+an input the agent supplied if Vapi includes it. Each message is capped at
+300 characters with a trailing `…` when cut. Labeled credentials, well-known key
+formats, and stored header values restored during an update are redacted.
+The `validation` field is `sanitized` when issues are present and `opaque` when
+there are no usable messages. Generic messages such as `Bad Request` are skipped. Other response body fields are never returned, and
+stderr diagnostics keep the status but drop the response body.
+
+`tools/list` advertises a compact input summary derived from the same validators:
+field names, basic types, required fields, defaults, and short constraints. It
+omits provider/model catalogs, lengthy API documentation, and recursive schema
+definitions. The full OpenAPI-derived validator still runs before any API call;
+the advertised summary is intentionally broader. The byte limits for the complete
+`tools/list` result are 52 KiB by default and 64 KiB with Call Health enabled.
+Both include annotations and all nested schemas. See the
+[tool configuration guide](src/tools/tool/README.md) for on-demand lookups.
 
 `npm test` includes schema contract tests, independent Ajv parity cases, and
 validation-feedback tests. The existing live compatibility

@@ -63,11 +63,17 @@ describe('MCP tools/list compatibility baseline', () => {
         }),
       },
       phoneNumbers: {
+        create: jest.fn(() => {
+          throw new Error('Unexpected phoneNumbers.create call');
+        }),
         list: jest.fn(() => {
           throw new Error('Unexpected phoneNumbers.list call');
         }),
         get: jest.fn(() => {
           throw new Error('Unexpected phoneNumbers.get call');
+        }),
+        update: jest.fn(() => {
+          throw new Error('Unexpected phoneNumbers.update call');
         }),
       },
       tools: {
@@ -103,22 +109,18 @@ describe('MCP tools/list compatibility baseline', () => {
 
     try {
       const response = await client.listTools();
+      expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(52 * 1024);
       const normalizedCatalog = response.tools
         .map(({ name, description, inputSchema }) => ({
           name,
           description,
-          // Generated tool definitions are compared to the complete source
-          // contract and compiled in api-tool-variants.test.ts. Snapshot the
-          // envelope here without duplicating that generated graph in a fixture.
-          inputSchema: sortObjectKeys(['create_tool', 'update_tool'].includes(name)
-            ? Object.fromEntries(Object.entries(inputSchema).filter(([key]) => key !== 'definitions'))
-            : inputSchema),
+          inputSchema: sortObjectKeys(inputSchema),
         }))
         .sort(({ name: left }, { name: right }) =>
           compareStrings(left, right)
         );
 
-      expect(normalizedCatalog).toHaveLength(29);
+      expect(normalizedCatalog).toHaveLength(31);
       expect(normalizedCatalog).toEqual(expectedCatalog);
 
       // Check the advertised schema contract. Serialized size alone does not
@@ -130,7 +132,7 @@ describe('MCP tools/list compatibility baseline', () => {
           properties: { provider: { type: 'string' }, voiceId: { type: 'string' }, model: { type: 'string' } },
         }));
       }
-      expect(JSON.stringify(normalizedCatalog.filter(tool => !['create_tool', 'update_tool'].includes(tool.name)))).not.toMatch(/"(?:definitions|\$defs|\$ref)":/);
+      expect(JSON.stringify(response.tools)).not.toMatch(/"(?:definitions|\$defs|\$ref)":/);
 
       // Directory review requires a title and readOnlyHint on every tool, and
       // destructiveHint on tools that change data.
@@ -147,10 +149,13 @@ describe('MCP tools/list compatibility baseline', () => {
         });
       }
       expect(response.tools.find(tool => tool.name === 'create_call')!.annotations?.openWorldHint).toBe(true);
+      expect(response.tools.find(tool => tool.name === 'create_phone_number')!.annotations).toMatchObject({
+        readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true,
+      });
       const toolsRequiringUserInteraction = response.tools
         .filter(tool => tool._meta?.['anthropic/requiresUserInteraction'] === true)
         .map(tool => tool.name);
-      expect(toolsRequiringUserInteraction).toEqual(['create_call']);
+      expect(toolsRequiringUserInteraction).toEqual(['create_call', 'update_phone_number']);
 
       // Compact discovery remains usable JSON Schema, but is intentionally
       // broader than the full validator used by the execution boundary.
@@ -161,6 +166,8 @@ describe('MCP tools/list compatibility baseline', () => {
         create_assistant: { name: 'Catalog contract' }, update_assistant: { assistantId: id },
         get_assistant: { assistantId: id }, get_call: { callId: id },
         get_phone_number: { phoneNumberId: id }, get_tool: { toolId: id },
+        create_phone_number: { numberDesiredAreaCode: '415', assistantId: id },
+        update_phone_number: { phoneNumberId: id, assistantId: id },
         create_call: {}, create_tool: { type: 'apiRequest', method: 'GET', url: 'https://example.test' },
         update_tool: { id }, load_skill: { name: 'create-assistant' },
         ask_vapi_docs: { question: 'How do assistant hooks work?' },

@@ -11,7 +11,12 @@ import {
   CreateToolInputSchema,
   UpdateToolInputSchema,
 } from '../schemas/index.js';
-import { isRedactedHeader, REDACTED, ReplacementCredentialsRequiredError } from '../utils/credential-redaction.js';
+import {
+  isRedactedHeader,
+  REDACTED,
+  rememberRestoredCredential,
+  ReplacementCredentialsRequiredError,
+} from '../utils/credential-redaction.js';
 
 // ===== Assistant Transformers =====
 
@@ -243,7 +248,7 @@ export function transformCallOutput(
 // ===== Phone Number Transformers =====
 
 export function transformPhoneNumberOutput(
-  phoneNumber: any
+  phoneNumber: Vapi.GetPhoneNumbersResponse
 ): z.infer<typeof PhoneNumberOutputSchema> {
   return {
     id: phoneNumber.id,
@@ -252,6 +257,9 @@ export function transformPhoneNumberOutput(
     updatedAt: phoneNumber.updatedAt,
     phoneNumber: phoneNumber.number,
     status: phoneNumber.status,
+    assistantId: phoneNumber.assistantId ?? undefined,
+    squadId: phoneNumber.squadId ?? undefined,
+    workflowId: phoneNumber.workflowId ?? undefined,
   };
 }
 
@@ -300,6 +308,7 @@ function preserveRedactedHeaders(
     if (value === REDACTED) {
       throw new ReplacementCredentialsRequiredError('A stored header value is redacted. Supply replacement credentials for that header.');
     }
+    rememberRestoredCredential(value);
     headers.set(normalized, { name: replacement?.name ?? name, value });
   }
 

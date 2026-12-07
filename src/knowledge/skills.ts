@@ -20,6 +20,8 @@ type Snapshot = {
   contents: Map<string, Promise<string>>;
 };
 
+export class SkillLookupMiss extends Error {}
+
 // Each MCP server has its own bounded-lifetime snapshot. Rejected fetches are
 // evicted so an upstream outage doesn't poison later calls.
 export class PublicSkills {
@@ -119,11 +121,11 @@ export class PublicSkills {
 
   async load(name: string, path: string) {
     const snapshot = await this.snapshot();
-    if (!snapshot.names.includes(name)) throw new Error('Unknown public skill. Use read_vapi with mode search_skills to find a skill name.');
+    if (!snapshot.names.includes(name)) throw new SkillLookupMiss('Unknown public skill. Use read_vapi with mode search_skills to find the exact name.');
     const files = [...snapshot.files].filter(file => file.startsWith(`${name}/`) && TEXT_FILE.test(file)).map(file => file.slice(name.length + 1)).sort();
     // Exact tree membership, not URL/path normalization, bounds reads to this
     // skill and excludes traversal, URLs, symlinks and binary assets.
-    if (!files.includes(path)) throw new Error('Unknown skill file. Load SKILL.md to see the available files.');
+    if (!files.includes(path)) throw new SkillLookupMiss('Unknown skill file. Load SKILL.md to see the available files.');
     return {
       name, path, revision: snapshot.revision,
       sourceUrl: `${REPOSITORY}/blob/${snapshot.revision}/${name}/${path}`,

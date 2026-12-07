@@ -106,8 +106,8 @@ describe.each([
 });
 
 test('Deepgram fields retain the unprojected API definitions from the pinned source', () => {
-  const compact = JSON.parse(readFileSync(new URL('../schemas/assistant-openapi.json', import.meta.url), 'utf8'));
-  const full = JSON.parse(readFileSync(new URL('../schemas/simulation-openapi.json', import.meta.url), 'utf8'));
+  const compact = JSON.parse(readFileSync(new URL('../schemas/generated/assistant-openapi.json', import.meta.url), 'utf8'));
+  const full = JSON.parse(readFileSync(new URL('../schemas/generated/simulation-openapi.json', import.meta.url), 'utf8'));
   const deepgram = compact.transcriber.find((definition: { name: string }) => definition.name === 'DeepgramTranscriber');
   for (const field of ['language', 'numerals', 'keyterm']) {
     expect(deepgram.properties[field]).toEqual(full.definitions.DeepgramTranscriber.properties[field]);

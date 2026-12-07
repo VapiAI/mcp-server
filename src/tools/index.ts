@@ -9,8 +9,17 @@ import { registerSimulationTools } from './simulation.js';
 import { registerToolTools } from './tool.js';
 import { registerSkillTools } from './skills.js';
 import { registerApiSchemaTools } from './api-schema.js';
+import { registerCallHealthTools } from './call-health.js';
 
-export const registerAllTools = (server: McpServer, vapiClient: VapiClient) => {
+// options.callHealth lists the goal and Call Health issue tools. The caller
+// decides per connection (the hosted server from the org's `call-health`
+// flag); there is no environment default here, so one host setting cannot
+// list them on every connection it serves.
+export const registerAllTools = (
+  server: McpServer,
+  vapiClient: VapiClient,
+  options: { callHealth?: boolean } = {}
+) => {
   registerDocsTools(server);
   registerAssistantTools(server, vapiClient);
   registerCallTools(server, vapiClient);
@@ -19,4 +28,5 @@ export const registerAllTools = (server: McpServer, vapiClient: VapiClient) => {
   registerApiSchemaTools(server, vapiClient);
   registerSkillTools(server);
   registerSimulationTools(server, vapiClient);
+  if (options.callHealth) registerCallHealthTools(server, vapiClient);
 };

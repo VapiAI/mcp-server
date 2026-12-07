@@ -27,7 +27,9 @@ function createMcpServer() {
     version: packageMetadata.version,
   });
 
-  registerAllTools(mcpServer, vapiClient);
+  registerAllTools(mcpServer, vapiClient, {
+    callHealth: process.env.VAPI_MCP_CALL_HEALTH === 'true',
+  });
 
   return mcpServer;
 }

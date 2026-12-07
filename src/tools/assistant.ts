@@ -13,8 +13,8 @@ import {
   transformAssistantOutput,
   transformUpdateAssistantInput,
 } from '../transformers/index.js';
-import { createToolHandler } from './utils.js';
 import { redactErrorMessage } from '../utils/credential-redaction.js';
+import { createToolHandler, prepareWrite } from './utils.js';
 import { createV1ListHandler } from './list.js';
 
 export const registerAssistantTools = (
@@ -80,40 +80,28 @@ export const registerAssistantTools = (
     'update_assistant',
     {
       description:
-        'Updates a saved Vapi voice agent\'s instructions, language model, voice, transcription settings, opening message, or attached tool IDs. ' +
-        'Use this to refine an existing agent\'s configuration for future calls. ' +
-        'For optional guidance on agent design, provider choices, and configuration, load the public create-assistant skill with load_skill({"name":"create-assistant"}).',
+        'Updates a saved assistant. A provider, model, or voice ID switch replaces that component\'s settings. ' +
+        'get_assistant shows a summary. Before switching, inspect full settings in the dashboard or Assistant API. ' +
+        'Use get_api_schema or ask_vapi_docs to verify the target supports the features and languages needed. ' +
+        'Reapply compatible settings this tool accepts. ' +
+        'Flag important settings that would be lost. Use the dashboard or API for other fields.',
       inputSchema: UpdateAssistantInputSchema,
       annotations: updates('Update Assistant'),
     },
     createToolHandler(async (data) => {
       const assistantId = data.assistantId;
-      try {
-        // First check if the assistant exists
-        const existingAssistant = await vapiClient.assistants.get({
-          id: assistantId,
-        });
+      const updateAssistantDto = await prepareWrite(async () => {
+        const existingAssistant = await vapiClient.assistants.get({ id: assistantId });
         if (!existingAssistant) {
           throw new Error(`Assistant with ID ${assistantId} not found`);
         }
-
-        // Transform the update data
-        const updateAssistantDto = transformUpdateAssistantInput(
-          data,
-          existingAssistant
-        );
-
-        // Update the assistant
-        const updatedAssistant = await vapiClient.assistants.update({
-          ...updateAssistantDto,
-          id: assistantId,
-        });
-
-        return transformAssistantOutput(updatedAssistant);
-      } catch (error: any) {
-        console.error(`Error updating assistant: ${redactErrorMessage(error)}`);
-        throw error;
-      }
+        return transformUpdateAssistantInput(data, existingAssistant);
+      });
+      const updatedAssistant = await vapiClient.assistants.update({
+        ...updateAssistantDto,
+        id: assistantId,
+      });
+      return transformAssistantOutput(updatedAssistant);
     })
   );
 };

@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, jest, test } from '@jest/globals
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { VapiClient } from '@vapi-ai/server-sdk';
+import { VapiClient, VapiError } from '@vapi-ai/server-sdk';
 import { registerAllTools } from '../tools/index.js';
 import { parseToolResponse } from '../utils/response.js';
 import { redactCredentials, redactErrorMessage } from '../utils/credential-redaction.js';
@@ -10,9 +10,9 @@ import { redactCredentials, redactErrorMessage } from '../utils/credential-redac
 const timestamp = '2026-01-01T00:00:00.000Z';
 
 test.each([
-  { nested: { password: 'a"sdk-secret\\tail' }, message: 'failed' },
-  { nested: { server: { headers: { Cookie: 'session=sdk-secret; auth=tail', 'X-Region': 'sdk-secret' } } } },
-  { url: 'https://example.test/?a%70i_key=sdk-secret&API_KEY=tail&region=us' },
+  { nested: { password: 'a"sdk-secret\\canarytail' }, message: 'failed' },
+  { nested: { server: { headers: { Cookie: 'session=sdk-secret; auth=canarytail', 'X-Region': 'sdk-secret' } } } },
+  { url: 'https://example.test/?a%70i_key=sdk-secret&API_KEY=canarytail&region=us' },
 ])('real Vapi SDK error body is redacted across MCP and stderr: %j', async (body) => {
   let attempts = 0;
   const vapi = new VapiClient({ token: 'test-token', fetch: async () => {
@@ -30,7 +30,7 @@ test.each([
     const result = await client.callTool({ name: 'get_assistant', arguments: { assistantId: '00000000-0000-4000-8000-000000000001' } });
     const output = JSON.stringify(result) + JSON.stringify(diagnostic.mock.calls);
     expect(output).not.toContain('sdk-secret');
-    expect(output).not.toContain('tail');
+    expect(output).not.toContain('canarytail');
     expect(attempts).toBe(1);
   } finally {
     diagnostic.mockRestore();
@@ -41,6 +41,7 @@ test.each([
 
 const assistant = {
   id: '00000000-0000-4000-8000-000000000001',
+  orgId: '00000000-0000-4000-8000-000000000005',
   createdAt: timestamp,
   updatedAt: timestamp,
   name: 'Compatibility Assistant',
@@ -59,8 +60,14 @@ const assistant = {
   transcriber: {
     provider: 'deepgram',
     model: 'nova-3',
+    language: 'en',
+    numerals: true,
+    keyterm: ['Existing'],
+    smartFormat: true,
   },
-};
+} satisfies Assistant;
+
+type Assistant = Awaited<ReturnType<VapiClient['assistants']['get']>>;
 
 const call = {
   id: '00000000-0000-4000-8000-000000000002',
@@ -75,6 +82,7 @@ const call = {
 
 const phoneNumber = {
   id: '00000000-0000-4000-8000-000000000003',
+  provider: 'vapi',
   createdAt: timestamp,
   updatedAt: timestamp,
   name: 'Compatibility Number',
@@ -119,7 +127,7 @@ const vapiOperations = {
   fetch: jest.fn(async () => new Response(JSON.stringify(apiSpec))),
   assistants: {
     list: jest.fn(async () => [assistant]),
-    get: jest.fn(async () => assistant),
+    get: jest.fn(async (): Promise<Assistant> => assistant),
     create: jest.fn(async () => assistant),
     update: jest.fn(async () => assistant),
   },
@@ -129,8 +137,10 @@ const vapiOperations = {
     create: jest.fn(async () => call),
   },
   phoneNumbers: {
+    create: jest.fn(async () => ({ ...phoneNumber, assistantId: assistant.id })),
     list: jest.fn(async () => [phoneNumber]),
     get: jest.fn(async () => phoneNumber),
+    update: jest.fn(async () => ({ ...phoneNumber, assistantId: assistant.id })),
   },
   tools: {
     list: jest.fn(async () => [tool]),
@@ -285,6 +295,163 @@ describe('MCP tool execution compatibility', () => {
     expect(getOperation).toHaveBeenLastCalledWith({ id: expectedId });
   });
 
+  const phoneNumberCreationArgs = { numberDesiredAreaCode: '415', assistantId: assistant.id };
+
+  test('create_phone_number provisions and routes a Vapi number with retries disabled', async () => {
+    const result = await invoke('create_phone_number', phoneNumberCreationArgs);
+
+    expect(vapiOperations.assistants.get).toHaveBeenLastCalledWith({ id: assistant.id });
+    expect(vapiOperations.phoneNumbers.create).toHaveBeenLastCalledWith(
+      { provider: 'vapi', ...phoneNumberCreationArgs },
+      { maxRetries: 0 }
+    );
+    expect(result).toMatchObject({
+      id: phoneNumber.id, phoneNumber: phoneNumber.number, provider: 'vapi', assistantId: assistant.id,
+    });
+  });
+
+  test.each([
+    {},
+    { assistantId: assistant.id },
+    { ...phoneNumberCreationArgs, provider: 'twilio' },
+    { ...phoneNumberCreationArgs, sipUri: 'sip:test@example.test' },
+    { ...phoneNumberCreationArgs, number: '+14155550101' },
+    { ...phoneNumberCreationArgs, numberDesiredAreaCode: '41x' },
+    { ...phoneNumberCreationArgs, numberDesiredAreaCode: '1415' },
+    { ...phoneNumberCreationArgs, assistantId: 'invalid' },
+  ])('create_phone_number rejects invalid arguments before calling Vapi: %j', async (args) => {
+    const reads = vapiOperations.assistants.get.mock.calls.length;
+    const writes = vapiOperations.phoneNumbers.create.mock.calls.length;
+    const result = await client.callTool({ name: 'create_phone_number', arguments: args });
+
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toHaveProperty('validationError.code', 'INVALID_ARGUMENTS');
+    expect(vapiOperations.assistants.get).toHaveBeenCalledTimes(reads);
+    expect(vapiOperations.phoneNumbers.create).toHaveBeenCalledTimes(writes);
+  });
+
+  test('create_phone_number requires a saved assistant before provisioning', async () => {
+    vapiOperations.assistants.get.mockRejectedValueOnce(new VapiError({ statusCode: 404 }));
+    const writes = vapiOperations.phoneNumbers.create.mock.calls.length;
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.structuredContent).toHaveProperty('error.outcome', 'failed');
+    expect(result.structuredContent).toHaveProperty('error.code', 'HTTP_NOT_FOUND');
+    expect(vapiOperations.phoneNumbers.create).toHaveBeenCalledTimes(writes);
+  });
+
+  test.each([
+    'You have reached the maximum number of free phone numbers.',
+    'You must provide a credit card payment method to create additional phone numbers.',
+  ])('create_phone_number reports the known API refusal reason: %s', async (message) => {
+    vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new VapiError({
+      statusCode: 400,
+      body: { message: [message, 'private upstream detail'] },
+    }));
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toHaveProperty('error.details', [message]);
+    expect(JSON.stringify(result)).not.toContain('private upstream detail');
+  });
+
+  test.each(['628', '628, 650, 510'])('create_phone_number surfaces suggested area codes %s', async (areaCodes) => {
+    vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new VapiError({
+      statusCode: 400,
+      body: { message: `This area code is currently not available. Hint: Try one of ${areaCodes}.` },
+    }));
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toHaveProperty('error.outcome', 'failed');
+    expect(result.structuredContent).toHaveProperty('error.details', [
+      `Vapi could not provision a free number in that area code. Suggested area codes: ${areaCodes}.`,
+    ]);
+    expect(parseToolResponse(result).error).toContain(`Suggested area codes: ${areaCodes}.`);
+  });
+
+  test.each([
+    'This area code is currently not available. ',
+    'This area code is currently not available. Hint: Try one of 628, private upstream detail.',
+  ])('create_phone_number gives generic area code guidance when there is no valid hint: %s', async (message) => {
+    vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new VapiError({ statusCode: 400, body: { message } }));
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.structuredContent).toHaveProperty('error.details', [
+      'Vapi could not provision a free number in that area code. Try another US area code.',
+    ]);
+    expect(JSON.stringify(result)).not.toContain('private upstream detail');
+  });
+
+  test('create_phone_number directs callers to check inventory after an uncertain write', async () => {
+    vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new Error('Connection lost'));
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toHaveProperty('error.outcome', 'uncertain');
+    expect(parseToolResponse(result).error).toContain('Use list_phone_numbers to check for the new number before retrying.');
+  });
+
+  test('update_phone_number changes inbound routing and list_phone_numbers reports it', async () => {
+    const previous = {
+      ...phoneNumber,
+      provider: 'twilio',
+      squadId: '00000000-0000-4000-8000-000000000005',
+      workflowId: '00000000-0000-4000-8000-000000000006',
+      twilioAuthToken: 'synthetic-twilio-secret',
+    };
+    const updated = { ...previous, assistantId: assistant.id, squadId: null, workflowId: null };
+    vapiOperations.phoneNumbers.get.mockResolvedValueOnce(previous);
+    vapiOperations.phoneNumbers.update.mockResolvedValueOnce(updated);
+    vapiOperations.phoneNumbers.list.mockResolvedValueOnce([previous]).mockResolvedValueOnce([updated]);
+
+    expect(await invoke('list_phone_numbers', {})).toEqual([expect.objectContaining({
+      id: phoneNumber.id, squadId: previous.squadId, workflowId: previous.workflowId,
+    })]);
+
+    const result = await invoke('update_phone_number', { phoneNumberId: phoneNumber.id, assistantId: assistant.id });
+    expect(vapiOperations.phoneNumbers.get).toHaveBeenLastCalledWith({ id: phoneNumber.id });
+    expect(vapiOperations.assistants.get).toHaveBeenLastCalledWith({ id: assistant.id });
+    expect(vapiOperations.phoneNumbers.update).toHaveBeenLastCalledWith({
+      id: phoneNumber.id,
+      body: { provider: 'twilio', assistantId: assistant.id, squadId: null, workflowId: null },
+    });
+    expect(result).toEqual({
+      id: phoneNumber.id, name: phoneNumber.name, createdAt: timestamp, updatedAt: timestamp,
+      phoneNumber: phoneNumber.number, status: phoneNumber.status, assistantId: assistant.id,
+    });
+    expect(await invoke('list_phone_numbers', {})).toEqual([result]);
+  });
+
+  test.each([
+    { phoneNumberId: phoneNumber.id },
+    { phoneNumberId: phoneNumber.id, assistantId: null },
+    { phoneNumberId: 'not-an-id', assistantId: assistant.id },
+    { phoneNumberId: phoneNumber.id, assistantId: assistant.id, number: '+15555550100' },
+    { phoneNumberId: phoneNumber.id, assistantId: assistant.id, squadId: assistant.id },
+  ])('update_phone_number rejects out-of-contract arguments without calling Vapi: %j', async (args) => {
+    const { get, update } = vapiOperations.phoneNumbers;
+    const reads = get.mock.calls.length;
+    const writes = update.mock.calls.length;
+    const result = await client.callTool({ name: 'update_phone_number', arguments: args });
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toHaveProperty('validationError.code', 'INVALID_ARGUMENTS');
+    expect(get).toHaveBeenCalledTimes(reads);
+    expect(update).toHaveBeenCalledTimes(writes);
+  });
+
+  test('update_phone_number leaves the route alone when the assistant cannot be found', async () => {
+    vapiOperations.assistants.get.mockRejectedValueOnce({ statusCode: 404 });
+    const update = vapiOperations.phoneNumbers.update;
+    const writes = update.mock.calls.length;
+    const result = await client.callTool({
+      name: 'update_phone_number', arguments: { phoneNumberId: phoneNumber.id, assistantId: assistant.id },
+    });
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toHaveProperty('error.code', 'HTTP_NOT_FOUND');
+    expect(update).toHaveBeenCalledTimes(writes);
+  });
+
   test('create_assistant preserves schema defaults and calls Vapi', async () => {
     const result = await invoke('create_assistant', {
       name: 'Compatibility Assistant',
@@ -296,16 +463,15 @@ describe('MCP tool execution compatibility', () => {
         name: 'Compatibility Assistant',
         model: {
           provider: 'openai',
-          model: 'gpt-4o',
+          model: 'gpt-4.1',
           messages: [{ role: 'system', content: 'You are a helpful assistant.' }],
         },
         voice: {
-          provider: '11labs',
-          voiceId: 'sarah',
+          provider: 'vapi',
+          voiceId: 'Elliot',
         },
         transcriber: {
-          provider: 'deepgram',
-          model: 'nova-3',
+          provider: 'soniox',
         },
         firstMessage: 'Hello, how can I help you today?',
       }
@@ -325,6 +491,69 @@ describe('MCP tool execution compatibility', () => {
         firstMessageMode: 'assistant-waits-for-user',
       })
     );
+  });
+
+  test.each([
+    { provider: 'deepgram', model: 'nova-3', language: 'en' },
+    { provider: 'deepgram', model: 'nova-3', numerals: true, keyterm: ['Vapi'] },
+    { provider: 'deepgram', model: 'nova-3', numerals: false, keyterm: [] },
+  ])('create_assistant forwards Deepgram settings: %j', async transcriber => {
+    await invoke('create_assistant', { name: 'Deepgram settings', transcriber });
+    expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(expect.objectContaining({ transcriber }));
+  });
+
+  test('update_assistant preserves stored transcriber settings and applies false and empty overrides', async () => {
+    await invoke('update_assistant', {
+      assistantId: assistant.id,
+      transcriber: { provider: 'deepgram', model: 'nova-3', numerals: false, keyterm: [] },
+    });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
+      id: assistant.id,
+      transcriber: { ...assistant.transcriber, numerals: false, keyterm: [] },
+    });
+    expect(assistant.transcriber).toEqual({
+      provider: 'deepgram', model: 'nova-3', language: 'en', numerals: true, keyterm: ['Existing'], smartFormat: true,
+    });
+  });
+
+  test('update_assistant carries Spanish to a new model when supplied explicitly', async () => {
+    vapiOperations.assistants.get.mockResolvedValueOnce({
+      ...assistant,
+      transcriber: { provider: 'deepgram', model: 'nova-2', language: 'es' },
+    });
+    const transcriber = { provider: 'deepgram', model: 'nova-3', language: 'es' };
+    await invoke('update_assistant', { assistantId: assistant.id, transcriber });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({ id: assistant.id, transcriber });
+  });
+
+  test.each([
+    { provider: 'deepgram', model: 'nova-2' },
+    { provider: 'deepgram', model: 'nova-3-general' },
+    { provider: 'openai', model: 'gpt-4o-transcribe' },
+    { provider: 'deepgram', model: 'nova-3-general', keyterm: ['Keep explicitly'] },
+  ])('update_assistant replaces only the transcriber on a switch to %j', async transcriber => {
+    await invoke('update_assistant', { assistantId: assistant.id, transcriber });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({ id: assistant.id, transcriber });
+  });
+
+  test('update_assistant preserves the stored transcriber model when omitted', async () => {
+    await invoke('update_assistant', {
+      assistantId: assistant.id,
+      transcriber: { provider: 'deepgram', language: 'fr' },
+    });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
+      id: assistant.id, transcriber: { ...assistant.transcriber, language: 'fr' },
+    });
+  });
+
+  test('invalid Deepgram fields are rejected before calling Vapi', async () => {
+    const callsBefore = vapiOperations.assistants.update.mock.calls.length;
+    const response = await client.callTool({
+      name: 'update_assistant',
+      arguments: { assistantId: assistant.id, transcriber: { provider: 'deepgram', numerals: 'true' } },
+    });
+    expect(response.isError).toBe(true);
+    expect(vapiOperations.assistants.update).toHaveBeenCalledTimes(callsBefore);
   });
 
   test('create_tool validates records, preserves defaults and strips unknown fields', async () => {
@@ -418,20 +647,72 @@ describe('MCP tool execution compatibility', () => {
     });
   });
 
-  test('update_assistant changing provider keeps only the prompt and tools', async () => {
-    await invoke('update_assistant', {
-      assistantId: assistant.id,
-      llm: { provider: 'anthropic', model: 'claude-3-5-haiku-20241022' },
+  test.each([
+    { provider: 'anthropic', model: 'claude-3-5-haiku-20241022' },
+    { provider: 'openai', model: 'gpt-4o-2024-11-20' },
+  ])('update_assistant replaces LLM settings and preserves messages and tools when switching to %j', async llm => {
+    const messages = [...assistant.model.messages, { role: 'user' as const, content: 'Hello' }];
+    const tools = [{ type: 'endCall' as const }];
+    const toolIds = assistant.model.toolIds;
+    const toolRefs = [{ toolId: '00000000-0000-4000-8000-000000000005', version: 'v2' }];
+    vapiOperations.assistants.get.mockResolvedValueOnce({
+      ...assistant,
+      model: { ...assistant.model, messages, tools, toolRefs },
     });
 
+    await invoke('update_assistant', { assistantId: assistant.id, llm });
     expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
       id: assistant.id,
-      model: {
-        provider: 'anthropic',
-        model: 'claude-3-5-haiku-20241022',
-        toolIds: ['00000000-0000-4000-8000-000000000004'],
-        messages: [{ role: 'system', content: 'Existing prompt' }],
-      },
+      model: { ...llm, messages, tools, toolIds, toolRefs },
+    });
+  });
+
+  test('update_assistant preserves tuning for the same LLM identity', async () => {
+    await invoke('update_assistant', {
+      assistantId: assistant.id,
+      llm: { provider: assistant.model.provider, model: assistant.model.model },
+    });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
+      id: assistant.id, model: assistant.model,
+    });
+  });
+
+  test('update_assistant preserves the stored LLM model and version when the model is optional and omitted', async () => {
+    const model = { ...assistant.model, provider: 'vapi', version: '1' } satisfies NonNullable<Assistant['model']>;
+    vapiOperations.assistants.get.mockResolvedValueOnce({ ...assistant, model });
+    await invoke('update_assistant', { assistantId: assistant.id, llm: { provider: 'vapi' } });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({ id: assistant.id, model });
+  });
+
+  describe('update_assistant voice configuration', () => {
+    const storedVoice = {
+      ...assistant.voice,
+      pronunciationDictionaryLocators: [{ pronunciationDictionaryId: 'dictionary-id' }],
+    };
+
+    test.each([
+      { provider: '11labs', voiceId: 'sarah' },
+      assistant.voice,
+    ])('preserves voice settings for the same identity with %j', async voice => {
+      vapiOperations.assistants.get.mockResolvedValueOnce({ ...assistant, voice: storedVoice });
+
+      await invoke('update_assistant', { assistantId: assistant.id, voice });
+      expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
+        id: assistant.id, voice: storedVoice,
+      });
+    });
+
+    test.each([
+      { provider: 'vapi', voiceId: 'Elliot' },
+      { provider: '11labs', voiceId: 'andrea' },
+      { ...assistant.voice, model: 'eleven_flash_v2_5' },
+    ])('replaces only the voice configuration on a switch to %j', async voice => {
+      vapiOperations.assistants.get.mockResolvedValueOnce({ ...assistant, voice: storedVoice });
+
+      await invoke('update_assistant', { assistantId: assistant.id, voice });
+      expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
+        id: assistant.id, voice,
+      });
     });
   });
 
@@ -688,7 +969,15 @@ describe('MCP tool execution compatibility', () => {
     const response = await client.callTool({ name: 'update_tool', arguments: {
       toolId: tool.id, function: { parameters: tool.function.parameters, server: serverInput },
     } });
-    expect(JSON.stringify(response)).toContain('Supply replacement credentials');
+    expect(response.isError).toBe(true);
+    expect(response.structuredContent).toEqual({
+      error: expect.objectContaining({
+        code: 'REPLACEMENT_CREDENTIALS_REQUIRED',
+        outcome: 'failed',
+        recovery: expect.stringContaining('Supply replacement credentials'),
+      }),
+    });
+    expect(JSON.stringify(response.content)).toContain('Supply replacement credentials');
     expect(vapiOperations.tools.update).toHaveBeenCalledTimes(beforeUpdate);
   });
 
@@ -702,6 +991,44 @@ describe('MCP tool execution compatibility', () => {
     expect(vapiOperations.tools.update).toHaveBeenLastCalledWith(expect.objectContaining({
       body: expect.objectContaining({ server: expect.objectContaining({ headers: { Authorization: 'Bearer replacement-secret' } }) }),
     }));
+  });
+
+  test('a rejected update cannot echo a restored credential back to the agent', async () => {
+    vapiOperations.tools.get.mockResolvedValueOnce({
+      ...tool, server: { ...tool.server, headers: { Authorization: 'Bearer stored-bare-secret', 'X-Key': 'restored-key-value' } },
+    });
+    vapiOperations.tools.update.mockRejectedValueOnce(new VapiError({ statusCode: 400, body: { message: [
+      'Header value stored-bare-secret is not allowed',
+      'restored-key-value was rejected',
+      'server.headers must contain at most 2 entries',
+    ] } }));
+    const response = await client.callTool({ name: 'update_tool', arguments: {
+      toolId: tool.id, function: { parameters: tool.function.parameters, server: { url: tool.server.url } },
+    } });
+
+    expect(response.isError).toBe(true);
+    expect(response.structuredContent).toEqual({ error: expect.objectContaining({ validationIssues: [
+      { path: '$', message: 'Header value [REDACTED] is not allowed' },
+      { path: '$', message: '[REDACTED] was rejected' },
+      { path: 'server.headers', message: 'must contain at most 2 entries' },
+    ] }) });
+    expect(JSON.stringify(response)).not.toMatch(/stored-bare-secret|restored-key-value/);
+  });
+
+  test('upstream validation text hides known key formats and marks truncation', async () => {
+    const longEnum = 'voice.voiceId must be one of the following values: ' + Array.from({ length: 80 }, (_, i) => `voice-${i}`).join(', ');
+    vapiOperations.assistants.get.mockRejectedValueOnce(new VapiError({ statusCode: 422, body: { message: [
+      'Provider rejected key sk-proj-abcdefghijklmnop1234',
+      longEnum,
+    ] } }));
+    const response = await client.callTool({ name: 'get_assistant', arguments: { assistantId: assistant.id } });
+    const issues = (response.structuredContent as { error: { validationIssues: Array<{ path: string; message: string }> } })
+      .error.validationIssues;
+
+    expect(issues[0]).toEqual({ path: '$', message: 'Provider rejected key [REDACTED]' });
+    expect(issues[1].path).toBe('voice.voiceId');
+    expect(issues[1].message).toMatch(/^must be one of the following values: voice-0, .*…$/);
+    expect(('voice.voiceId ' + issues[1].message).length).toBe(300);
   });
 
   test('upstream error credentials are absent from MCP text and diagnostics', async () => {
@@ -728,7 +1055,7 @@ describe('MCP tool execution compatibility', () => {
       expect(logged).not.toContain('query-secret');
       expect(serialized + logged).not.toContain('cookie-one');
       expect(serialized + logged).not.toContain('cookie-two');
-      expect(serialized).toContain('[REDACTED]');
+      expect(response.isError).toBe(true);
       expect(logged).toContain('[REDACTED]');
     } finally {
       diagnostic.mockRestore();
@@ -762,6 +1089,10 @@ describe('MCP tool execution compatibility', () => {
   });
 
   test('update_assistant accepts provider configurations without models', async () => {
+    vapiOperations.assistants.get.mockResolvedValueOnce({
+      ...assistant,
+      transcriber: { provider: 'deepgram', model: 'nova-3' },
+    });
     await invoke('update_assistant', {
       assistantId: assistant.id,
       voice: { provider: 'vapi', voiceId: 'Elliot' },
@@ -779,7 +1110,7 @@ describe('MCP tool execution compatibility', () => {
       ...assistant,
       voice: { provider: 'vapi', voiceId: 'Elliot' },
       transcriber: { provider: 'assembly-ai' },
-    } as never);
+    });
     const result = await invoke('get_assistant', { assistantId: assistant.id });
     expect(result.voice).toEqual({ provider: 'vapi', voiceId: 'Elliot' });
     expect(result.transcriber).toEqual({ provider: 'assembly-ai' });
@@ -803,7 +1134,7 @@ describe('MCP tool execution compatibility', () => {
     expect(vapiOperations.assistants.create).toHaveBeenCalledTimes(callsBefore);
   });
 
-  test('returns a visible error response when Vapi rejects an operation', async () => {
+  test('returns explicit error semantics when Vapi rejects an operation', async () => {
     vapiOperations.calls.list.mockRejectedValueOnce(
       new Error('simulated Vapi failure') as never
     );
@@ -813,8 +1144,14 @@ describe('MCP tool execution compatibility', () => {
       arguments: {},
     });
 
-    expect(parseToolResponse(response)).toEqual({
-      error: 'Error: simulated Vapi failure',
+    expect(response.isError).toBe(true);
+    expect(response.structuredContent).toEqual({
+      error: expect.objectContaining({
+        source: 'unknown',
+        code: 'EXECUTION_FAILED',
+        tool: 'list_calls',
+        outcome: 'failed',
+      }),
     });
   });
 
@@ -848,10 +1185,13 @@ describe('MCP tool execution compatibility', () => {
       arguments: { name: 'Fallback' },
     });
 
-    expect(parseToolResponse(response)).toEqual({
-      error:
-        'Error: No schema named Fallback. Similar names: TransferFallbackPlan',
-    });
+    expect(response.isError).toBe(true);
+    expect(response.content).toEqual([
+      expect.objectContaining({
+        type: 'text',
+        text: expect.stringContaining('No schema named Fallback'),
+      }),
+    ]);
   });
 
   test('create_tool sends destination and additional fields it does not model', async () => {

@@ -172,16 +172,16 @@ export const UpdateAssistantInputSchema = z.object({
     .describe('New instructions for the assistant'),
   llm: LLMSchema
     .optional()
-    .describe('New LLM configuration'),
+    .describe('A provider or model change replaces LLM settings. Instructions, messages, and attached tools carry over. Sparse updates keep other settings on the same provider and model.'),
   toolIds: apiField<string[]>('toolIds')
     .optional()
     .describe('New IDs of tools to use with this assistant'),
   transcriber: TranscriberInputSchema
     .optional()
-    .describe('New transcription configuration'),
+    .describe('Changing provider or model replaces transcription settings. Sparse edits on the same provider and model keep omitted settings. Check support for language, numerals, and keyterms.'),
   voice: VoiceInputSchema
     .optional()
-    .describe('New voice configuration'),
+    .describe('Changing provider, model, or voice ID replaces voice settings. Sparse edits preserve omitted settings when all three stay the same. Check language and pronunciation support.'),
   firstMessage: apiField<string>('firstMessage')
     .optional()
     .describe('First message to say to the user'),

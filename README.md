@@ -180,8 +180,10 @@ include secrets or private customer data in docs questions.
 #### Phone Numbers
 | Tool | Description |
 |------|-------------|
-| `list_phone_numbers` | List phone numbers in pages of up to 10 |
+| `list_phone_numbers` | List phone numbers and their configured assistant, squad, or workflow IDs in pages of up to 10 |
 | `get_phone_number` | Get phone number details |
+| [`create_phone_number`](src/tools/README.md#create_phone_number) | Provision a free Vapi-managed US number for inbound calls to a saved assistant |
+| [`update_phone_number`](src/tools/README.md#update_phone_number) | Route an existing number's inbound calls to a saved assistant |
 
 #### Tools (Function Calling)
 | Tool | Description |
@@ -234,7 +236,7 @@ public content. GitHub's unauthenticated API rate limits apply.
 | `get_simulation_run` | Get run status and item summaries |
 | `get_simulation_run_item` | Get a full item including transcript and results |
 
-The catalog contains 29 tools. Simulation lists default to 50 results.
+The catalog contains 31 tools. Simulation lists default to 50 results.
 `get_simulation_run` returns the first 100 item summaries, with API pagination
 metadata in `itemsMetadata` and `itemsTruncated: true` when more items exist.
 Legacy array responses are also supported. Use `get_simulation_run_item` for
@@ -242,14 +244,10 @@ the full details of a known item.
 
 #### Goals and Call Health issues
 
-These 8 tools are listed only for organizations that may use them. `save_goal`
-is listed when the organization may write goals; the other seven when it may
-write goals or is already enrolled in Call Health. At startup a local server
-asks the API once (`GET /call-health/availability`, 5-second timeout) and lists
-each set it answers yes for; any error leaves both out. Set
-`VAPI_MCP_CALL_HEALTH=true` or `false` to list or leave out all 8 without
-asking. Embedders pass `await callHealthAvailability(vapiClient)` as the third
-argument of `registerAllTools`. The hosted server does not list them yet.
+These 8 tools are off by default. On a local server, set
+`VAPI_MCP_CALL_HEALTH=true` to list them. Embedders pass `{ callHealth: true }`
+as the third argument of `registerAllTools`. The hosted server does not list
+them yet.
 
 | Tool | Description |
 |------|-------------|
@@ -326,9 +324,29 @@ export VAPI_TOKEN=your_test_org_token_here
 npm run test:live:mutating
 ```
 
+To exercise phone routing, set `VAPI_STAGING_TOKEN` to a staging API token,
+`VAPI_STAGING_PHONE_NUMBER_ID` to a dedicated staging number routed only to a
+saved squad, and `VAPI_STAGING_ASSISTANT_ID` to a saved assistant in the same org.
+The test uses `staging-api.vapi.ai`, verifies the assistant route and that the
+squad and workflow routes are clear, then restores and verifies the original squad.
+
+```bash
+RUN_VAPI_PHONE_ROUTING_TEST=1 npm run test:live:mutating -- -t 'routes a staging phone number'
+```
+
+To test provisioning, set `VAPI_STAGING_TOKEN` to a private staging API token,
+`VAPI_STAGING_ASSISTANT_ID` to a saved assistant in that org, and
+`VAPI_STAGING_PHONE_NUMBER_AREA_CODE` to a three-digit US area code. The test
+uses `staging-api.vapi.ai`, verifies the number and its route through MCP, and
+releases the number after the test.
+
+```bash
+RUN_VAPI_PHONE_NUMBER_TESTS=1 npm run test:live:mutating -- -t 'provisions and reads back a staging Vapi phone number'
+```
+
 #### Input validation from OpenAPI
 
-All 21 parameterized MCP tools use imported OpenAPI constraints through
+The 23 tools with imported OpenAPI constraints use them through
 Zod's experimental `z.fromJSONSchema()`, pinned to Zod 4.6.7. This covers
 assistant names/LLMs/voices/transcribers, call schedules and customer numbers,
 lookup/update IDs, function parameters, transfer destinations, HTTP methods,
@@ -383,6 +401,24 @@ For the original compact assistant tools, variants requiring fields outside
 the current interface remain excluded: custom
 voice, Neuphonic voice, custom transcriber, Speechmatics transcriber, and custom
 LLM. Adding their required fields needs an explicit interface extension.
+
+Accepted transcriber settings vary by provider and may include `language`,
+`numerals`, and `keyterm`.
+`update_assistant` preserves omitted settings on the current provider and model
+when the voice ID also stays the same for voice updates. If the input allows
+omitting the model, it stays as-is for a sparse edit. Supplied values such as
+`false` and empty arrays override stored settings.
+
+Changing a provider, model (including a version in the model ID), or voice ID
+replaces that component's configuration. Instructions, messages, and attached
+tools carry over across LLM switches. Other assistant settings can be changed
+independently. Before switching, inspect the full current configuration in the
+Vapi dashboard or Assistant API and check what the target supports with
+`get_api_schema` or `ask_vapi_docs`. Explicitly include supported settings
+`update_assistant` accepts, such as `language: "es"` if the target accepts it.
+Use the dashboard or API for settings outside the MCP input, such as
+pronunciation dictionaries or a dedicated LLM `version` field. Call out
+important settings that cannot be retained.
 
 MCP wrappers preserve field aliases and sparse updates. URL checks and
 string-valued header maps remain explicit transport rules because the spec only

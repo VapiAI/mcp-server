@@ -45,3 +45,16 @@ history, using the transcript, or inspecting the message through the Vapi API.
 Other fields are returned whole. If the 16,000-character serialized result would
 be exceeded, `_mcp` asks for fewer or narrower fields rather than returning a
 partial configuration.
+
+## create_phone_number
+
+Pass `numberDesiredAreaCode` and `assistantId` to `create_phone_number`. The
+area code must be a three-digit string. Provisioning depends on availability and
+the org's plan limits. If Vapi suggests other area codes, the tool includes them
+in the error so the agent can retry with an alternative.
+
+## update_phone_number
+
+Pass `phoneNumberId` and `assistantId` to `update_phone_number`. This replaces
+any existing assistant, squad, or workflow route. Use `list_phone_numbers` to
+verify the new `assistantId`. Claude clients can prompt for approval before the update.

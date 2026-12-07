@@ -125,7 +125,12 @@ const clientErrorDiagnostics: ReadonlyArray<readonly [RegExp, string]> = [
   [/^(?:assistant\b[^\r\n]*\bnot found\b|invalid assistant (?:id|reference)\b)/i, 'Check that the assistant reference exists in the connected account.'],
   [/^tool\b[^\r\n]*\bnot found\b/i, 'Check that the referenced tool exists in the connected account.'],
   [/^(?:missing (?:provider )?credentials?\b|(?:provider )?credentials? (?:not found|missing)\b)/i, 'Check that the required provider credential is configured in Vapi.'],
+  [/^You have reached the maximum number of free phone numbers\.?$/i, 'You have reached the maximum number of free phone numbers.'],
+  [/^You must provide a credit card payment method to create additional phone numbers\.?$/i, 'You must provide a credit card payment method to create additional phone numbers.'],
+  [/^(?:This area code is currently not available\.|(?:Canadian|Toll-free) area codes are not supported for Vapi free phone numbers\.)/i, 'Vapi could not provision a free number in that area code. Try another US area code.'],
 ];
+
+const availableAreaCodeHint = /^This area code is currently not available\. Hint: Try one of ([0-9]{3}(?:, [0-9]{3})*)\.$/i;
 
 function clientErrorDetails(body: unknown): string[] {
   if (!body || typeof body !== 'object') return [];
@@ -134,7 +139,13 @@ function clientErrorDetails(body: unknown): string[] {
   const details = new Set<string>();
   for (const item of messages) {
     if (typeof item !== 'string') continue;
-    const diagnostic = clientErrorDiagnostics.find(([pattern]) => pattern.test(item.slice(0, 512).trim()));
+    const text = item.slice(0, 512).trim();
+    const suggestedAreaCodes = availableAreaCodeHint.exec(text)?.[1];
+    if (suggestedAreaCodes) {
+      details.add(`Vapi could not provision a free number in that area code. Suggested area codes: ${suggestedAreaCodes}.`);
+      continue;
+    }
+    const diagnostic = clientErrorDiagnostics.find(([pattern]) => pattern.test(text));
     if (diagnostic) details.add(diagnostic[1]);
   }
   return [...details].slice(0, 3);
@@ -249,7 +260,10 @@ export function createErrorResponse(error: unknown, context: ErrorResponseContex
   const upstreamDetails = status !== undefined && status >= 400 && status < 500
     ? clientErrorDetails(details?.body)
     : [];
-  const validationStatus = status === 400 || status === 422;
+  // Provisioning failures can include carrier diagnostics. Return only the
+  // recognized provisioning details instead of forwarding provider messages.
+  const provisioningRequest = write && context.tool === 'create_phone_number';
+  const validationStatus = !provisioningRequest && (status === 400 || status === 422);
   const validationIssues = validationStatus ? upstreamValidationIssues(details?.body) : [];
   const message = context.tool
     ? status === undefined

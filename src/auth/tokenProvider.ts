@@ -1,9 +1,6 @@
 import { notSignedIn } from './errors.js';
-import {
-  discoverAuthorizationServer,
-  requestToken,
-  type FetchLike,
-} from './oauthClient.js';
+import { refreshAuthorization } from '@modelcontextprotocol/sdk/client/auth.js';
+import { expiresAtFor, oauthClientOptions, tokenError } from './oauthClient.js';
 import {
   readCredentials,
   withCredentialsLock,
@@ -16,7 +13,7 @@ const REFRESH_MARGIN_MS = 60_000;
 
 export interface TokenProviderOptions {
   path: string;
-  fetchImpl?: FetchLike;
+  fetchImpl?: typeof fetch;
   now?: () => number;
 }
 
@@ -26,7 +23,7 @@ export interface TokenProviderOptions {
 // telling the user to run `login` again.
 export class OAuthTokenProvider {
   private readonly path: string;
-  private readonly fetchImpl: FetchLike;
+  private readonly fetchImpl: typeof fetch;
   private readonly now: () => number;
   private current?: StoredCredentials;
   private inflight?: Promise<string>;
@@ -72,26 +69,19 @@ export class OAuthTokenProvider {
         return saved.accessToken;
       }
 
-      const metadata = await discoverAuthorizationServer(saved.issuer, this.fetchImpl);
-      const tokens = await requestToken(
-        metadata.token_endpoint,
-        {
-          grant_type: 'refresh_token',
-          refresh_token: saved.refreshToken,
-          client_id: saved.clientId,
-          resource: saved.audience,
-        },
-        { fetchImpl: this.fetchImpl, now: this.now }
-      );
+      const client = await oauthClientOptions(saved, this.fetchImpl);
+      const tokens = await refreshAuthorization(saved.issuer, {
+        ...client, refreshToken: saved.refreshToken,
+      }).catch(error => tokenError(error, true));
       const next: StoredCredentials = {
         ...saved,
-        refreshToken: tokens.refreshToken ?? saved.refreshToken,
-        accessToken: tokens.accessToken,
-        accessTokenExpiresAt: tokens.expiresAt,
+        refreshToken: tokens.refresh_token ?? saved.refreshToken,
+        accessToken: tokens.access_token,
+        accessTokenExpiresAt: expiresAtFor(tokens.access_token, tokens.expires_in, this.now()),
       };
       await writeCredentials(this.path, next);
       this.current = next;
-      return tokens.accessToken;
+      return tokens.access_token;
     });
   }
 }

@@ -1,14 +1,10 @@
+import { randomUUID } from 'node:crypto';
+import { exchangeAuthorization, startAuthorization } from '@modelcontextprotocol/sdk/client/auth.js';
 import { OAUTH_SCOPES, type OAuthSettings } from './config.js';
 import { AuthError } from './errors.js';
 import { openBrowser as defaultOpenBrowser } from './browser.js';
 import { startLoopbackReceiver } from './loopback.js';
-import {
-  decodeJwtClaims,
-  discoverAuthorizationServer,
-  requestToken,
-  type FetchLike,
-} from './oauthClient.js';
-import { codeChallengeFor, createCodeVerifier, createState } from './pkce.js';
+import { decodeJwtClaims, expiresAtFor, oauthClientOptions, tokenError } from './oauthClient.js';
 import { writeCredentials, type StoredCredentials } from './store.js';
 
 const LOGIN_TIMEOUT_MS = 5 * 60_000;
@@ -18,7 +14,7 @@ export interface LoginOptions {
   path: string;
   log?: (message: string) => void;
   openBrowser?: (url: string) => void;
-  fetchImpl?: FetchLike;
+  fetchImpl?: typeof fetch;
   timeoutMs?: number;
 }
 
@@ -43,25 +39,17 @@ export async function login(options: LoginOptions): Promise<SignedInIdentity> {
   const log = options.log ?? ((message: string) => console.error(message));
   const fetchImpl = options.fetchImpl ?? fetch;
 
-  const metadata = await discoverAuthorizationServer(settings.issuer, fetchImpl);
-  const verifier = createCodeVerifier();
-  const state = createState();
+  const client = await oauthClientOptions(settings, fetchImpl);
+  const state = randomUUID();
   const receiver = await startLoopbackReceiver();
 
   let code: string;
+  let codeVerifier: string;
   try {
-    const authorizeUrl = new URL(metadata.authorization_endpoint);
-    authorizeUrl.search = new URLSearchParams({
-      response_type: 'code',
-      client_id: settings.clientId,
-      redirect_uri: receiver.redirectUri,
-      scope: OAUTH_SCOPES.join(' '),
-      state,
-      code_challenge: codeChallengeFor(verifier),
-      code_challenge_method: 'S256',
-      resource: settings.audience,
-    }).toString();
-
+    const { authorizationUrl: authorizeUrl, codeVerifier: verifier } = await startAuthorization(settings.issuer, {
+      ...client, redirectUrl: receiver.redirectUri, scope: OAUTH_SCOPES.join(' '), state,
+    });
+    codeVerifier = verifier;
     const codePromise = receiver.waitForCode(state, options.timeoutMs ?? LOGIN_TIMEOUT_MS);
     log('Opening your browser to sign in to Vapi.');
     log(`If it does not open, visit this URL:\n\n  ${authorizeUrl}\n`);
@@ -71,33 +59,24 @@ export async function login(options: LoginOptions): Promise<SignedInIdentity> {
     receiver.close();
   }
 
-  const tokens = await requestToken(
-    metadata.token_endpoint,
-    {
-      grant_type: 'authorization_code',
-      code,
-      redirect_uri: receiver.redirectUri,
-      client_id: settings.clientId,
-      code_verifier: verifier,
-      resource: settings.audience,
-    },
-    { fetchImpl }
-  );
-  if (!tokens.refreshToken) {
+  const tokens = await exchangeAuthorization(settings.issuer, {
+    ...client, authorizationCode: code, codeVerifier, redirectUri: receiver.redirectUri,
+  }).catch(error => tokenError(error));
+  if (!tokens.refresh_token) {
     throw new AuthError(
       'Vapi sign-in did not return a refresh token, so it would expire within the hour. Check that the client is allowed the offline_access scope.'
     );
   }
 
-  const identity = identityFromAccessToken(tokens.accessToken);
+  const identity = identityFromAccessToken(tokens.access_token);
   const credentials: StoredCredentials = {
     version: 1,
     issuer: settings.issuer,
     clientId: settings.clientId,
     audience: settings.audience,
-    refreshToken: tokens.refreshToken,
-    accessToken: tokens.accessToken,
-    accessTokenExpiresAt: tokens.expiresAt,
+    refreshToken: tokens.refresh_token,
+    accessToken: tokens.access_token,
+    accessTokenExpiresAt: expiresAtFor(tokens.access_token, tokens.expires_in, Date.now()),
     ...identity,
   };
   await writeCredentials(path, credentials);

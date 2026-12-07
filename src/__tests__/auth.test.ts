@@ -7,7 +7,7 @@ import { dirname, join, resolve } from 'node:path';
 import { afterEach, beforeEach, describe, expect, test } from '@jest/globals';
 
 import { oauthSettings, vapiApiBaseUrl } from '../auth/config.js';
-import { codeChallengeFor } from '../auth/pkce.js';
+import { createHash } from 'node:crypto';
 import { startLoopbackReceiver } from '../auth/loopback.js';
 import { login } from '../auth/login.js';
 import { OAuthTokenProvider } from '../auth/tokenProvider.js';
@@ -47,6 +47,7 @@ class FakeAuthServer {
           issuer: this.issuer,
           authorization_endpoint: `${this.issuer}/oauth2/authorize`,
           token_endpoint: `${this.issuer}/oauth2/token`,
+          response_types_supported: ['code'],
           code_challenge_methods_supported: ['S256'],
         });
       }
@@ -55,7 +56,7 @@ class FakeAuthServer {
         this.tokenRequests.push(form);
         if (form.get('grant_type') === 'authorization_code') {
           const challenge = this.challenges.get(form.get('code') ?? '');
-          if (!challenge || codeChallengeFor(form.get('code_verifier') ?? '') !== challenge) {
+          if (!challenge || createHash('sha256').update(form.get('code_verifier') ?? '').digest('base64url') !== challenge) {
             return json(400, { error: 'invalid_grant' });
           }
         } else if (form.get('grant_type') === 'refresh_token') {
@@ -116,14 +117,6 @@ function savedCredentials(overrides: Partial<StoredCredentials> = {}): StoredCre
     ...overrides,
   };
 }
-
-describe('PKCE', () => {
-  test('matches the RFC 7636 Appendix B example', () => {
-    expect(codeChallengeFor('dBjftJeZ4CVP-mB92K27uhbUJU1p1r_wW1gFWFOEjXk')).toBe(
-      'E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM'
-    );
-  });
-});
 
 describe('oauthSettings', () => {
   test('names every missing variable', () => {

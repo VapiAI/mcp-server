@@ -406,6 +406,24 @@ the current interface remain excluded: custom
 voice, Neuphonic voice, custom transcriber, Speechmatics transcriber, and custom
 LLM. Adding their required fields needs an explicit interface extension.
 
+Accepted transcriber settings vary by provider and may include `language`,
+`numerals`, and `keyterm`.
+`update_assistant` preserves omitted settings on the current provider and model
+when the voice ID also stays the same for voice updates. If the input allows
+omitting the model, it stays as-is for a sparse edit. Supplied values such as
+`false` and empty arrays override stored settings.
+
+Changing a provider, model (including a version in the model ID), or voice ID
+replaces that component's configuration. Instructions, messages, and attached
+tools carry over across LLM switches. Other assistant settings can be changed
+independently. Before switching, inspect the full current configuration in the
+Vapi dashboard or Assistant API and check what the target supports with
+`get_api_schema` or `ask_vapi_docs`. Explicitly include supported settings
+`update_assistant` accepts, such as `language: "es"` if the target accepts it.
+Use the dashboard or API for settings outside the MCP input, such as
+pronunciation dictionaries or a dedicated LLM `version` field. Call out
+important settings that cannot be retained.
+
 MCP adapters preserve field aliases for assistant and simulation inputs.
 Response summaries are transformed MCP representations.
 

@@ -1,7 +1,7 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import type { ToolAnnotations } from '@modelcontextprotocol/sdk/types.js';
+import type { CallToolResult, ToolAnnotations } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
-import type { ToolResponse } from './utils.js';
+import { withToolErrorHandling, type ToolRecovery } from './utils.js';
 import { summarizeInputSchema } from './input-schema.js';
 
 type Issue = z.core.$ZodIssue;
@@ -83,17 +83,29 @@ function optionIssue(path: PropertyKey[], values: unknown[]): FieldIssue {
 export function registerValidatedTool<Schema extends z.ZodType>(
   server: McpServer,
   name: string,
-  config: { description: string; inputSchema: Schema; annotations: ToolAnnotations },
-  handler: (params: z.output<Schema>) => Promise<ToolResponse>
+  config: {
+    description: string;
+    inputSchema: Schema;
+    annotations: ToolAnnotations;
+    _meta?: Record<string, unknown>;
+    // Per-status recovery text; a function when it depends on the arguments.
+    recovery?: ToolRecovery | ((params: z.output<Schema>) => ToolRecovery);
+  },
+  handler: (params: z.output<Schema>) => Promise<CallToolResult>
 ) {
-  const schema = config.inputSchema;
+  const { inputSchema: schema, recovery, ...toolConfig } = config;
+  const context = { tool: name, write: toolConfig.annotations.readOnlyHint === false };
+  const execute = (params: z.output<Schema>) => withToolErrorHandling(handler, {
+    ...context,
+    ...(recovery ? { recovery: typeof recovery === 'function' ? recovery(params) : recovery } : {}),
+  })(params);
   // Advertise a compact input summary, but run the full parser exactly once. This
   // boundary lets us format validation failures before the SDK stringifies a
   // raw ZodError. No request reaches the API handler before parsing succeeds.
   const transportSchema = z.object({}).passthrough().meta(summarizeInputSchema(
     z.toJSONSchema(schema, { io: 'input', target: 'draft-07' })
   ));
-  return server.registerTool(name, { description: config.description, inputSchema: transportSchema, annotations: config.annotations }, async raw => {
+  return server.registerTool(name, { ...toolConfig, inputSchema: transportSchema }, async raw => {
     const parsed = await schema.safeParseAsync(raw);
     if (!parsed.success) {
       const all = validationIssues(parsed.error.issues, raw);
@@ -104,6 +116,6 @@ export function registerValidatedTool<Schema extends z.ZodType>(
         structuredContent: { validationError: { code: 'INVALID_ARGUMENTS', tool: name, issues, truncated: all.length > MAX_ISSUES } },
       };
     }
-    return handler(parsed.data);
+    return execute(parsed.data);
   });
 }

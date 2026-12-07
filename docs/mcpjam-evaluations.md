@@ -1,6 +1,6 @@
 # MCPJam behavioral evaluations
 
-This suite evaluates how a model uses Vapi's complete MCP tool catalog. It starts the production `registerAllTools` registrations over MCP stdio, connects a pinned MCPJam SDK `HostRunner`, and directs the Vapi SDK to an in-memory HTTP fixture. The fixture only binds to loopback and the stdio server refuses any non-loopback fixture URL. Calls, writes, and simulation runs in this suite cannot reach Vapi production or place a real phone call.
+This suite evaluates how a model uses Vapi's complete MCP tool catalog. It builds the frozen baseline revision in a temporary directory using its locked dependencies, starts its production `registerAllTools` registrations over MCP stdio, connects a pinned MCPJam SDK `HostRunner`, and directs the Vapi SDK to an in-memory HTTP fixture. The fixture only binds to loopback and the stdio server refuses any non-loopback fixture URL. Calls, writes, and simulation runs in this suite cannot reach Vapi production or place a real phone call.
 
 The development and held-out task prompts describe outcomes without naming tools or prescribing a tool sequence. Scoring checks the fixture's final state, relevant/forbidden calls, tool arguments, validation responses, and final response. It permits optional skill or documentation retrieval and does not require them. The full catalog remains visible to each run. MCPJam traces are saved for review with each trial.
 
@@ -19,7 +19,7 @@ Each independent trial starts a fresh fixture and MCP server. Condition order al
 
 ## Frozen data and artifacts
 
-The task set and scorer are versioned in `src/evals/scenarios.ts` and `src/evals/scorer.ts`. The base catalog is the actual main registration at the frozen main revision. The candidate descriptions come from the checked-in catalog snapshot at PR #62 with the same production registrations, input schemas, annotations, validation, and transformers. The discovered catalog must match the baseline revision snapshot, and the two revision snapshots must differ only in descriptions. Full effective catalogs and hashes are saved for both conditions on each run.
+The task set and scorer are versioned in `src/evals/scenarios.ts` and `src/evals/scorer.ts`. The base catalog and execution use the actual registration and locked dependencies from the frozen main revision, built in an isolated temporary directory for each run. Preparing that directory runs `npm ci --ignore-scripts` and requires access to the package cache or npm registry. The candidate descriptions come from the checked-in catalog snapshot at PR #62 with the same production registrations, input schemas, annotations, validation, and transformers. The discovered catalog must match the baseline revision snapshot, and the two revision snapshots must differ only in descriptions. Full effective catalogs and hashes are saved for both conditions on each run.
 
 Raw model traces and manifests are written to the ignored `artifacts/mcpjam/` directory. Keep the full run artifact for 90 days in the CI artifact store or attach it to PAL-1328; preserve the concise accepted comparison summary and frozen manifest in Linear and, after review, under `evaluation/results/` in version control. No model-backed CI check runs by default, and this change does not add a required merge gate.
 

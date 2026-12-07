@@ -11,6 +11,12 @@ import {
   CreateToolInputSchema,
   UpdateToolInputSchema,
 } from '../schemas/index.js';
+import {
+  isRedactedHeader,
+  REDACTED,
+  rememberRestoredCredential,
+  ReplacementCredentialsRequiredError,
+} from '../utils/credential-redaction.js';
 
 // ===== Assistant Transformers =====
 
@@ -39,10 +45,7 @@ export function transformAssistantInput(
     ];
   }
 
-  assistantDto.transcriber = {
-    provider: input.transcriber.provider,
-    ...(input.transcriber.model ? { model: input.transcriber.model } : {}),
-  };
+  assistantDto.transcriber = { ...input.transcriber };
 
   assistantDto.voice = {
     provider: input.voice.provider as any,
@@ -73,24 +76,23 @@ export function transformUpdateAssistantInput(
 
   const hasToolIds = !!input.toolIds && input.toolIds.length > 0;
   if (input.llm || hasToolIds || input.instructions) {
-    // PATCH replaces `model` as a whole, so start from the assistant's current
-    // model. Sending only the changed fields drops `provider`/`model` and the
-    // API rejects the update.
+    // The API replaces the model object. Prompts and attached tools belong to
+    // the assistant even though the API stores them under model.
     const existingModel: any = existing?.model ?? {};
-    const providerChanged =
-      !!input.llm && input.llm.provider !== existingModel.provider;
-    // Provider-specific settings may not be valid for a new provider, so only
-    // the prompt and tools carry over when the provider changes.
-    const model: any = providerChanged
+    const model: any = input.llm && changesProviderOrModel(existingModel, input.llm)
       ? {
           ...(existingModel.messages && { messages: existingModel.messages }),
           ...(existingModel.toolIds && { toolIds: existingModel.toolIds }),
+          ...(existingModel.tools && { tools: existingModel.tools }),
+          ...(existingModel.toolRefs && { toolRefs: existingModel.toolRefs }),
         }
       : { ...existingModel };
 
     if (input.llm) {
       model.provider = input.llm.provider as any;
-      model.model = input.llm.model;
+      if (input.llm.model !== undefined) {
+        model.model = input.llm.model;
+      }
     }
 
     if (hasToolIds) {
@@ -114,18 +116,20 @@ export function transformUpdateAssistantInput(
   }
 
   if (input.transcriber) {
-    updateDto.transcriber = {
-      provider: input.transcriber.provider,
-      ...(input.transcriber.model ? { model: input.transcriber.model } : {}),
-    };
+    // PATCH replaces the whole transcriber. Preserve omitted settings for edits
+    // that keep the current provider and model.
+    const stored = existing?.transcriber;
+    updateDto.transcriber = stored && !changesProviderOrModel(stored, input.transcriber)
+      ? { ...stored, ...input.transcriber }
+      : input.transcriber;
   }
 
   if (input.voice) {
-    updateDto.voice = {
-      provider: input.voice.provider as any,
-      voiceId: input.voice.voiceId,
-      ...(input.voice.model ? { model: input.voice.model } : {}),
-    };
+    const stored = existing?.voice;
+    updateDto.voice = stored && !changesProviderOrModel(stored, input.voice) &&
+      getAssistantVoiceId(stored) === input.voice.voiceId
+      ? { ...stored, ...input.voice }
+      : input.voice;
   }
 
   if (input.firstMessage) {
@@ -137,6 +141,14 @@ export function transformUpdateAssistantInput(
   }
 
   return updateDto as Vapi.UpdateAssistantDto;
+}
+
+function changesProviderOrModel(
+  stored: { provider?: string; model?: string },
+  input: { provider: string; model?: string }
+): boolean {
+  return input.provider !== stored.provider ||
+    (input.model !== undefined && input.model !== stored.model);
 }
 
 export function transformAssistantOutput(
@@ -242,7 +254,7 @@ export function transformCallOutput(
 // ===== Phone Number Transformers =====
 
 export function transformPhoneNumberOutput(
-  phoneNumber: any
+  phoneNumber: Vapi.GetPhoneNumbersResponse
 ): z.infer<typeof PhoneNumberOutputSchema> {
   return {
     id: phoneNumber.id,
@@ -251,6 +263,9 @@ export function transformPhoneNumberOutput(
     updatedAt: phoneNumber.updatedAt,
     phoneNumber: phoneNumber.number,
     status: phoneNumber.status,
+    assistantId: phoneNumber.assistantId ?? undefined,
+    squadId: phoneNumber.squadId ?? undefined,
+    workflowId: phoneNumber.workflowId ?? undefined,
   };
 }
 
@@ -326,6 +341,53 @@ export function transformToolInput(
   return toolDto;
 }
 
+function urlOrigin(url: string): string | undefined {
+  try {
+    return new URL(url).origin;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * A PATCH that includes server.headers replaces the entire header map.
+ * get_tool displays credential values as [REDACTED], so restore the stored
+ * value when an edit omits the header or echoes the placeholder. Explicit
+ * replacements win, and reusing a stored value requires the same URL origin.
+ */
+function preserveRedactedHeaders(
+  submitted: Record<string, unknown> | null | undefined,
+  stored: Record<string, unknown> | undefined,
+  submittedUrl?: string,
+  storedUrl?: string
+): Record<string, unknown> | undefined {
+  const headers = new Map(Object.entries(submitted ?? {}).map(([name, value]) => [
+    name.toLowerCase(), { name, value },
+  ]));
+  const storedOrigin = storedUrl && urlOrigin(storedUrl);
+  const sameDestination = submittedUrl === storedUrl ||
+    (!!storedOrigin && storedOrigin !== 'null' && !!submittedUrl && urlOrigin(submittedUrl) === storedOrigin);
+
+  for (const [name, value] of Object.entries(stored ?? {})) {
+    if (!isRedactedHeader(name)) continue;
+    const normalized = name.toLowerCase();
+    const replacement = headers.get(normalized);
+    if (replacement && replacement.value !== REDACTED) continue;
+
+    if (!sameDestination) {
+      throw new ReplacementCredentialsRequiredError('Supply replacement credentials for stored headers when changing the URL origin.');
+    }
+    if (value === REDACTED) {
+      throw new ReplacementCredentialsRequiredError('A stored header value is redacted. Supply replacement credentials for that header.');
+    }
+    rememberRestoredCredential(value);
+    headers.set(normalized, { name: replacement?.name ?? name, value });
+  }
+
+  if (submitted === undefined) return undefined;
+  return Object.fromEntries([...headers.values()].map(({ name, value }) => [name, value]));
+}
+
 export function transformUpdateToolInput(
   input: z.infer<typeof UpdateToolInputSchema>,
   existing?: Vapi.GetToolsResponse
@@ -389,6 +451,19 @@ export function transformUpdateToolInput(
 
   if (input.additionalFields) {
     Object.assign(updateDto, input.additionalFields);
+  }
+
+  if (updateDto.server && typeof updateDto.server === 'object') {
+    const submittedServer = Object.hasOwn(input.additionalFields ?? {}, 'server')
+      ? input.additionalFields?.server
+      : input.function?.server;
+    const headers = preserveRedactedHeaders(
+      submittedServer?.headers, existingServer?.headers, updateDto.server.url, existingServer?.url
+    );
+    const updatedHeaders = headers ?? existingServer?.headers;
+    if (updatedHeaders !== undefined) {
+      updateDto.server = { ...updateDto.server, headers: updatedHeaders };
+    }
   }
 
   return updateDto;

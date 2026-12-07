@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, test } from '@jest/globals';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
@@ -29,7 +30,8 @@ describe('MCPJam fixture vertical slice', () => {
     await client.connect(clientTransport);
 
     const catalog = await client.listTools();
-    expect(catalog.tools).toHaveLength(29);
+    const expectedCatalog = JSON.parse(readFileSync(new URL('../__tests__/fixtures/tools-list.json', import.meta.url), 'utf8')) as unknown[];
+    expect(catalog.tools).toHaveLength(expectedCatalog.length);
     expect(catalog.tools.map(tool => tool.name)).toContain('create_assistant');
 
     const response = await client.callTool({

@@ -13,7 +13,8 @@ import {
   transformAssistantOutput,
   transformUpdateAssistantInput,
 } from '../transformers/index.js';
-import { createToolHandler } from './utils.js';
+import { redactErrorMessage } from '../utils/credential-redaction.js';
+import { createToolHandler, prepareWrite } from './utils.js';
 import { createV1ListHandler } from './list.js';
 
 export const registerAssistantTools = (
@@ -35,7 +36,10 @@ export const registerAssistantTools = (
     server,
     'create_assistant',
     {
-      description: 'Creates a new Vapi assistant',
+      description:
+        'Creates a saved Vapi voice agent configuration: its instructions, language model, voice, transcription settings, opening message, and callable tools. ' +
+        'Reuse the returned assistant ID with create_call to start conversations. ' +
+        'For optional guidance on designing the agent and planning its configuration, load the public create-assistant skill with load_skill({"name":"create-assistant"}).',
       inputSchema: CreateAssistantInputSchema,
       annotations: creates('Create Assistant'),
     },
@@ -65,7 +69,7 @@ export const registerAssistantTools = (
         }
         return transformAssistantOutput(assistant);
       } catch (error: any) {
-        console.error(`Error getting assistant: ${error.message}`);
+        console.error(`Error getting assistant: ${redactErrorMessage(error)}`);
         throw error;
       }
     })
@@ -75,38 +79,29 @@ export const registerAssistantTools = (
     server,
     'update_assistant',
     {
-      description: 'Updates an existing Vapi assistant',
+      description:
+        'Updates a saved assistant. A provider, model, or voice ID switch replaces that component\'s settings. ' +
+        'get_assistant shows a summary. Before switching, inspect full settings in the dashboard or Assistant API. ' +
+        'Use get_api_schema or ask_vapi_docs to verify the target supports the features and languages needed. ' +
+        'Reapply compatible settings this tool accepts. ' +
+        'Flag important settings that would be lost. Use the dashboard or API for other fields.',
       inputSchema: UpdateAssistantInputSchema,
       annotations: updates('Update Assistant'),
     },
     createToolHandler(async (data) => {
       const assistantId = data.assistantId;
-      try {
-        // First check if the assistant exists
-        const existingAssistant = await vapiClient.assistants.get({
-          id: assistantId,
-        });
+      const updateAssistantDto = await prepareWrite(async () => {
+        const existingAssistant = await vapiClient.assistants.get({ id: assistantId });
         if (!existingAssistant) {
           throw new Error(`Assistant with ID ${assistantId} not found`);
         }
-
-        // Transform the update data
-        const updateAssistantDto = transformUpdateAssistantInput(
-          data,
-          existingAssistant
-        );
-
-        // Update the assistant
-        const updatedAssistant = await vapiClient.assistants.update({
-          ...updateAssistantDto,
-          id: assistantId,
-        });
-
-        return transformAssistantOutput(updatedAssistant);
-      } catch (error: any) {
-        console.error(`Error updating assistant: ${error.message}`);
-        throw error;
-      }
+        return transformUpdateAssistantInput(data, existingAssistant);
+      });
+      const updatedAssistant = await vapiClient.assistants.update({
+        ...updateAssistantDto,
+        id: assistantId,
+      });
+      return transformAssistantOutput(updatedAssistant);
     })
   );
 };

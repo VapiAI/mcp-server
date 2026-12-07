@@ -1,8 +1,8 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { VapiClient, VapiEnvironment } from '@vapi-ai/server-sdk';
+import { VapiClient, VapiEnvironment, VapiError } from '@vapi-ai/server-sdk';
 
 import { GetApiSchemaInputSchema } from '../schemas/index.js';
-import { createToolHandler } from './utils.js';
+import { createSuccessResponse, withToolErrorHandling } from './utils.js';
 import { readOnly } from './annotations.js';
 
 type SchemaMap = Record<string, unknown>;
@@ -17,7 +17,7 @@ type Supplier = string | (() => string | Promise<string>) | undefined;
 // vapiClient.fetch resolves relative paths only against an explicitly
 // configured base URL, so resolve it the way the SDK's own resource clients
 // do: baseUrl, then environment, then the default API host.
-async function resolveBaseUrl(vapiClient: VapiClient): Promise<string> {
+export async function resolveBaseUrl(vapiClient: VapiClient): Promise<string> {
   const options = (
     vapiClient as unknown as {
       _options?: { baseUrl?: Supplier; environment?: Supplier };
@@ -41,9 +41,21 @@ function loadSchemas(vapiClient: VapiClient): Promise<SchemaMap> {
       )
       .then(async (response) => {
       if (!response.ok) {
-        throw new Error(
-          `Could not load the Vapi API schema: HTTP ${response.status}`
-        );
+        // vapiClient.fetch returns non-2xx responses instead of throwing an
+        // SDK error. Attach the status and headers the shared error boundary
+        // reads (status, request ID, retry delay), but never the body.
+        throw new VapiError({
+          message: `Could not load the Vapi API schema: HTTP ${response.status}`,
+          statusCode: response.status,
+          rawResponse: {
+            headers: response.headers,
+            redirected: response.redirected,
+            status: response.status,
+            statusText: response.statusText,
+            type: response.type,
+            url: response.url,
+          },
+        });
       }
       const spec = (await response.json()) as {
         components?: { schemas?: SchemaMap };
@@ -81,17 +93,18 @@ export const registerApiSchemaTools = (
       inputSchema: GetApiSchemaInputSchema.shape,
       annotations: readOnly('Get API Schema'),
     },
-    createToolHandler(async (data) => {
+    withToolErrorHandling(async (data) => {
       const schemas = await loadSchemas(vapiClient);
 
       if (data.name) {
         const schema = schemas[data.name];
         if (!schema) {
           const similar = findSchemaNames(schemas, data.name).slice(0, 10);
-          throw new Error(
-            `No schema named ${data.name}.` +
-              (similar.length > 0 ? ` Similar names: ${similar.join(', ')}` : '')
-          );
+          return {
+            isError: true,
+            content: [{ type: 'text', text: `No schema named ${data.name}.` +
+              (similar.length > 0 ? ` Similar names: ${similar.join(', ')}` : '') }],
+          };
         }
         const referencedSchemas = [
           ...new Set(
@@ -101,11 +114,11 @@ export const registerApiSchemaTools = (
             )
           ),
         ];
-        return { name: data.name, schema, referencedSchemas };
+        return createSuccessResponse({ name: data.name, schema, referencedSchemas });
       }
 
       const matches = findSchemaNames(schemas, data.search ?? '');
-      return { matches: matches.slice(0, MAX_MATCHES), total: matches.length };
-    })
+      return createSuccessResponse({ matches: matches.slice(0, MAX_MATCHES), total: matches.length });
+    }, { tool: 'get_api_schema' })
   );
 };

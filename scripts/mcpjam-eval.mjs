@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 import { createHash, randomUUID } from 'node:crypto';
-import { mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile, copyFile } from 'node:fs/promises';
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { readFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
@@ -73,12 +75,23 @@ const manifest = {
 
 await mkdir(runDir, { recursive: true });
 
+// Preserve the frozen registration and dependency graph even after main evolves.
+const historicalRoot = mkdtempSync(path.join(tmpdir(), 'mcpjam-baseline-'));
+process.once('exit', () => rmSync(historicalRoot, { recursive: true, force: true }));
+const archive = execFileSync('git', ['archive', refs.baseline], { cwd: root, maxBuffer: 32 * 1024 * 1024 });
+execFileSync('tar', ['-x', '-C', historicalRoot], { input: archive });
+await mkdir(path.join(historicalRoot, 'src/evals'), { recursive: true });
+await copyFile(path.join(root, 'src/evals/stdio-server.ts'), path.join(historicalRoot, 'src/evals/stdio-server.ts'));
+execFileSync('npm', ['ci', '--ignore-scripts', '--prefer-offline'], { cwd: historicalRoot, stdio: 'inherit' });
+execFileSync('npm', ['run', 'build'], { cwd: historicalRoot, stdio: 'inherit' });
+const historicalServer = path.join(historicalRoot, 'dist/evals/stdio-server.js');
+
 // Verify the real registration before checking credentials or starting any model trial.
 const preflightFixture = await startFixtureApi();
 const preflightManager = new MCPClientManager();
 try {
   await preflightManager.connectToServer('vapi-fixture', {
-    command: process.execPath, args: [path.join(root, 'dist/evals/stdio-server.js')], cwd: root,
+    command: process.execPath, args: [historicalServer], cwd: historicalRoot,
     env: { PATH: process.env.PATH ?? '', VAPI_TOKEN: 'fixture-only', MCP_EVAL_FIXTURE_URL: preflightFixture.url }, stderr: 'inherit',
   });
   const listed = await preflightManager.listTools('vapi-fixture');
@@ -118,8 +131,8 @@ if (!Number.isInteger(trials) || trials < (phase === 'compare' ? 2 : 1)) {
           try {
             await manager.connectToServer('vapi-fixture', {
               command: process.execPath,
-              args: [path.join(root, 'dist/evals/stdio-server.js')],
-              cwd: root,
+              args: [historicalServer],
+              cwd: historicalRoot,
               env: { PATH: process.env.PATH ?? '', VAPI_TOKEN: 'fixture-only', MCP_EVAL_FIXTURE_URL: fixture.url },
               stderr: 'inherit',
             });

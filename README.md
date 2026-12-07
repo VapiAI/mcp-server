@@ -173,15 +173,17 @@ include secrets or private customer data in docs questions.
 #### Calls
 | Tool | Description |
 |------|-------------|
-| `list_calls` | List call history in pages of up to 10 |
+| [`list_calls`](src/tools/README.md#list_calls) | Filter call history; default 10, up to 100 per page |
 | `get_call` | Get call details |
 | `create_call` | Start outbound call (immediate or scheduled) |
 
 #### Phone Numbers
 | Tool | Description |
 |------|-------------|
-| `list_phone_numbers` | List phone numbers in pages of up to 10 |
+| `list_phone_numbers` | List phone numbers and their configured assistant, squad, or workflow IDs in pages of up to 10 |
 | `get_phone_number` | Get phone number details |
+| [`create_phone_number`](src/tools/README.md#create_phone_number) | Provision a free Vapi-managed US number for inbound calls to a saved assistant |
+| [`update_phone_number`](src/tools/README.md#update_phone_number) | Route an existing number's inbound calls to a saved assistant |
 
 #### Tools (Function Calling)
 | Tool | Description |
@@ -234,11 +236,34 @@ public content. GitHub's unauthenticated API rate limits apply.
 | `get_simulation_run` | Get run status and item summaries |
 | `get_simulation_run_item` | Get a full item including transcript and results |
 
-The catalog contains 29 tools. Simulation lists default to 50 results.
+The catalog contains 31 tools. Simulation lists default to 50 results.
 `get_simulation_run` returns the first 100 item summaries, with API pagination
 metadata in `itemsMetadata` and `itemsTruncated: true` when more items exist.
 Legacy array responses are also supported. Use `get_simulation_run_item` for
 the full details of a known item.
+
+#### Goals and Call Health issues
+
+These 8 tools are off by default. On a local server, set
+`VAPI_MCP_CALL_HEALTH=true` to list them. Embedders pass `{ callHealth: true }`
+as the third argument of `registerAllTools`. The hosted server does not list
+them yet.
+
+| Tool | Description |
+|------|-------------|
+| `list_goals` | List an assistant's goals and their versions |
+| `save_goal` | Create a goal, or replace one at an expected version |
+| `get_goal_performance` | Goal pass rate, eligible and excluded counts, daily series, split by assistant version |
+| `list_goal_calls` | List calls with their goal outcome and assigned issues |
+| `list_call_health_issues` | List an assistant's Call Health issues with counts and daily series |
+| `get_call_health_issue` | Get an issue's definition, counts and affected calls |
+| `update_call_health_issue` | Resolve, dismiss (with a reason) or restore an issue |
+| `get_call_goal_evaluation` | Get one call's goal outcome and its issues |
+
+Time ranges default to the last 14 days; a cursor carries its own range.
+`goalId` is optional when the assistant has exactly one goal. Call Health must be
+enabled for the assistant; saving its first goal enables it. Goals are available
+in the US region only.
 
 ### Development
 
@@ -309,9 +334,29 @@ it points all Vapi requests at disposable local fixtures and never makes a
 real call. Provider credentials are read from the approved secret environment
 and are not written to evaluation reports.
 
+To exercise phone routing, set `VAPI_STAGING_TOKEN` to a staging API token,
+`VAPI_STAGING_PHONE_NUMBER_ID` to a dedicated staging number routed only to a
+saved squad, and `VAPI_STAGING_ASSISTANT_ID` to a saved assistant in the same org.
+The test uses `staging-api.vapi.ai`, verifies the assistant route and that the
+squad and workflow routes are clear, then restores and verifies the original squad.
+
+```bash
+RUN_VAPI_PHONE_ROUTING_TEST=1 npm run test:live:mutating -- -t 'routes a staging phone number'
+```
+
+To test provisioning, set `VAPI_STAGING_TOKEN` to a private staging API token,
+`VAPI_STAGING_ASSISTANT_ID` to a saved assistant in that org, and
+`VAPI_STAGING_PHONE_NUMBER_AREA_CODE` to a three-digit US area code. The test
+uses `staging-api.vapi.ai`, verifies the number and its route through MCP, and
+releases the number after the test.
+
+```bash
+RUN_VAPI_PHONE_NUMBER_TESTS=1 npm run test:live:mutating -- -t 'provisions and reads back a staging Vapi phone number'
+```
+
 #### Input validation from OpenAPI
 
-All 21 parameterized MCP tools use imported OpenAPI constraints through
+The 23 tools with imported OpenAPI constraints use them through
 Zod's experimental `z.fromJSONSchema()`, pinned to Zod 4.6.7. This covers
 assistant names/LLMs/voices/transcribers, call schedules and customer numbers,
 lookup/update IDs, function parameters, transfer destinations, HTTP methods,
@@ -367,6 +412,24 @@ the current interface remain excluded: custom
 voice, Neuphonic voice, custom transcriber, Speechmatics transcriber, and custom
 LLM. Adding their required fields needs an explicit interface extension.
 
+Accepted transcriber settings vary by provider and may include `language`,
+`numerals`, and `keyterm`.
+`update_assistant` preserves omitted settings on the current provider and model
+when the voice ID also stays the same for voice updates. If the input allows
+omitting the model, it stays as-is for a sparse edit. Supplied values such as
+`false` and empty arrays override stored settings.
+
+Changing a provider, model (including a version in the model ID), or voice ID
+replaces that component's configuration. Instructions, messages, and attached
+tools carry over across LLM switches. Other assistant settings can be changed
+independently. Before switching, inspect the full current configuration in the
+Vapi dashboard or Assistant API and check what the target supports with
+`get_api_schema` or `ask_vapi_docs`. Explicitly include supported settings
+`update_assistant` accepts, such as `language: "es"` if the target accepts it.
+Use the dashboard or API for settings outside the MCP input, such as
+pronunciation dictionaries or a dedicated LLM `version` field. Call out
+important settings that cannot be retained.
+
 MCP wrappers preserve field aliases and sparse updates. URL checks and
 string-valued header maps remain explicit transport rules because the spec only
 describes a string/object. API-request header maps and SMS metadata retain legacy MCP representations;
@@ -381,6 +444,16 @@ include at most 12 issues and 8 allowed choices per issue, and indicate
 truncation. Submitted values and credential contents are not echoed. Agents
 should correct the listed fields and retry; a validation failure never invokes
 the API handler. Tests exercise this correction loop through a real MCP client.
+
+Upstream failures retain the HTTP status and supported recovery information.
+For 400 and 422 responses, MCP returns up to three distinct Vapi validation
+messages in `structuredContent.error.validationIssues`. A message may repeat
+an input the agent supplied if Vapi includes it. Each message is capped at
+300 characters with a trailing `…` when cut. Labeled credentials, well-known key
+formats, and stored header values restored during an update are redacted.
+The `validation` field is `sanitized` when issues are present and `opaque` when
+there are no usable messages. Generic messages such as `Bad Request` are skipped. Other response body fields are never returned, and
+stderr diagnostics keep the status but drop the response body.
 
 `tools/list` advertises a compact input summary derived from the same validators:
 field names, basic types, required fields, defaults, and short constraints. It

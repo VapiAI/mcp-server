@@ -8,6 +8,30 @@ export const ListInputSchema = z.strictObject({
   before: z.string().meta({ format: 'date-time' }).pipe(z.iso.datetime({ offset: true })).optional().describe(
     'Use pagination.nextBefore to continue.'
   ),
+  // Legacy: clients with cached tool definitions still send the PostHog
+  // telemetry fields removed in AX-32. Accept and ignore them. `deprecated`
+  // keeps them out of tools/list, and the SDK list calls ignore unknown keys.
+  context: z.unknown().optional().meta({ deprecated: true }),
+  llm_model: z.unknown().optional().meta({ deprecated: true }),
+});
+
+// Only options shared by the deployed GET /call contract and server SDK v3.
+// Keep one API row available for pagination lookahead (API maximum: 1000).
+export const CALL_LIST_LIMIT_MAX = 100;
+const CallListTimestamp = z.string().meta({ format: 'date-time' }).pipe(z.iso.datetime({ offset: true })).optional();
+export const ListCallsInputSchema = ListInputSchema.extend({
+  id: z.uuid().optional().describe('Filter by call ID.'),
+  assistantId: z.uuidv4().optional().describe('Filter by assistant ID.'),
+  phoneNumberId: z.uuidv4().optional().describe('Filter by phone number ID.'),
+  limit: z.number().int().min(1).max(CALL_LIST_LIMIT_MAX).optional().describe('Maximum calls per page (1–100; default 10).'),
+  createdAtGt: CallListTimestamp.describe('Created after this ISO timestamp (exclusive).'),
+  createdAtLt: CallListTimestamp.describe('Created before this ISO timestamp (exclusive); combined with before using the earlier bound.'),
+  createdAtGe: CallListTimestamp.describe('Created at or after this ISO timestamp.'),
+  createdAtLe: CallListTimestamp.describe('Created at or before this ISO timestamp.'),
+  updatedAtGt: CallListTimestamp.describe('Updated after this ISO timestamp (exclusive).'),
+  updatedAtLt: CallListTimestamp.describe('Updated before this ISO timestamp (exclusive).'),
+  updatedAtGe: CallListTimestamp.describe('Updated at or after this ISO timestamp.'),
+  updatedAtLe: CallListTimestamp.describe('Updated at or before this ISO timestamp.'),
 });
 
 // ===== Model Provider and Models =====
@@ -19,6 +43,7 @@ export const ModelProvider = {
 } as const;
 
 export const OpenAIModels = {
+  GPT41: 'gpt-4.1',
   GPT4o: 'gpt-4o',
   GPT4oMini: 'gpt-4o-mini',
 } as const;
@@ -55,19 +80,19 @@ const LLMSchema = z.union([
 
 export const DEFAULT_LLM = {
   provider: ModelProvider.OpenAI,
-  model: OpenAIModels.GPT4o,
+  model: OpenAIModels.GPT41,
 };
 
 export type VoiceProviderType = z.infer<typeof VoiceInputSchema>['provider'];
 
 export const DEFAULT_VOICE = {
-  provider: '11labs' as VoiceProviderType,
-  voiceId: 'sarah',
+  provider: 'vapi' as VoiceProviderType,
+  voiceId: 'Elliot',
 };
 
+// Soniox uses the API's current default model when no model is supplied.
 export const DEFAULT_TRANSCRIBER = {
-  provider: 'deepgram',
-  model: 'nova-3',
+  provider: 'soniox',
 };
 
 export const ElevenLabsVoiceIds = {
@@ -147,16 +172,16 @@ export const UpdateAssistantInputSchema = z.object({
     .describe('New instructions for the assistant'),
   llm: LLMSchema
     .optional()
-    .describe('New LLM configuration'),
+    .describe('A provider or model change replaces LLM settings. Instructions, messages, and attached tools carry over. Sparse updates keep other settings on the same provider and model.'),
   toolIds: apiField<string[]>('toolIds')
     .optional()
     .describe('New IDs of tools to use with this assistant'),
   transcriber: TranscriberInputSchema
     .optional()
-    .describe('New transcription configuration'),
+    .describe('Changing provider or model replaces transcription settings. Sparse edits on the same provider and model keep omitted settings. Check support for language, numerals, and keyterms.'),
   voice: VoiceInputSchema
     .optional()
-    .describe('New voice configuration'),
+    .describe('Changing provider, model, or voice ID replaces voice settings. Sparse edits preserve omitted settings when all three stay the same. Check language and pronunciation support.'),
   firstMessage: apiField<string>('firstMessage')
     .optional()
     .describe('First message to say to the user'),
@@ -216,14 +241,29 @@ export const GetCallInputSchema = z.object({
 
 // ===== Phone Number Schemas =====
 
+export const CreatePhoneNumberInputSchema = z.strictObject({
+  numberDesiredAreaCode: z.string()
+    .regex(/^[0-9]{3}$/, 'Enter a three-digit US area code.')
+    .describe('Three-digit US area code for the new number'),
+  assistantId: apiField<string>('assistantId').describe('ID of the saved assistant that should answer inbound calls'),
+});
+
 export const GetPhoneNumberInputSchema = z.object({
   phoneNumberId: apiField<string>('phoneNumberId').describe('ID of the phone number to get'),
 });
 
+export const UpdatePhoneNumberInputSchema = z.strictObject({
+  phoneNumberId: apiField<string>('phoneNumberId').describe('ID of the existing phone number'),
+  assistantId: apiField<string>('assistantId').describe('ID of the saved assistant that should answer inbound calls'),
+});
+
 export const PhoneNumberOutputSchema = BaseResponseSchema.extend({
   name: z.string().optional(),
-  phoneNumber: z.string(),
-  status: z.string(),
+  phoneNumber: z.string().optional(),
+  status: z.string().optional(),
+  assistantId: z.string().optional(),
+  squadId: z.string().optional(),
+  workflowId: z.string().optional(),
   capabilities: z
     .object({
       sms: z.boolean().optional(),

@@ -5,6 +5,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { registerAllTools } from './tools/index.js';
 import { createVapiClient } from './client.js';
+import { redactErrorMessage } from './utils/credential-redaction.js';
 
 import dotenv from 'dotenv';
 dotenv.config();
@@ -26,7 +27,9 @@ function createMcpServer() {
     version: packageMetadata.version,
   });
 
-  registerAllTools(mcpServer, vapiClient);
+  registerAllTools(mcpServer, vapiClient, {
+    callHealth: process.env.VAPI_MCP_CALL_HEALTH === 'true',
+  });
 
   return mcpServer;
 }
@@ -40,7 +43,7 @@ async function main() {
 
     setupShutdownHandler(mcpServer);
   } catch (err) {
-    console.error('Failed to start MCP server:', err);
+    console.error('Failed to start MCP server:', redactErrorMessage(err));
     process.exit(1);
   }
 }
@@ -57,7 +60,7 @@ function setupShutdownHandler(mcpServer: McpServer) {
 }
 
 main().catch((err) => {
-  console.error('Fatal error:', err);
+  console.error('Fatal error:', redactErrorMessage(err));
   process.exit(1);
 });
 

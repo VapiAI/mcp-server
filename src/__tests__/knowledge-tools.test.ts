@@ -83,8 +83,8 @@ test('fetches the exact docs result URL and preserves Markdown and the canonical
   docsResponse = { content: [{ type: 'text', text: markdown }], structuredContent: { url: page } };
   const fetched = await knowledge({ mode: 'fetch_page', url: `${page}#settings` });
   expect(calls).toEqual([{ name: 'fetchPage', arguments: { path: `${page}#settings` } }]);
-  expect(fetched.structuredContent).toEqual({ mode: 'fetch_page', status: 'found', sourceUrl: page, offset: 0 });
-  expect(fetched.content).toEqual([{ type: 'text', text: expect.stringContaining(`\n\n${markdown}`) }]);
+  expect(fetched.structuredContent).toEqual({ mode: 'fetch_page', status: 'found', sourceUrl: page, offset: 0, markdown });
+  expect(fetched.content).toEqual([{ type: 'text', text: JSON.stringify(fetched.structuredContent) }]);
 });
 
 test('reads a long page in bounded chunks without dropping or breaking characters', async () => {
@@ -94,12 +94,7 @@ test('reads a long page in bounded chunks without dropping or breaking character
   expect(first.structuredContent).toMatchObject({ offset: 0, nextOffset: 7_999 });
   const second = await knowledge({ mode: 'fetch_page', url: page, offset: first.structuredContent?.nextOffset });
   expect(second.structuredContent).not.toHaveProperty('nextOffset');
-  const chunks = [first, second].map(page => {
-    const block = page.content[0];
-    expect(block.type).toBe('text');
-    return block.type === 'text' ? block.text.slice(block.text.indexOf('\n\n') + 2) : '';
-  });
-  expect(chunks.join('')).toBe(markdown);
+  expect([first.structuredContent?.markdown, second.structuredContent?.markdown].join('')).toBe(markdown);
   expect(calls.every(call => !Object.hasOwn(call.arguments, 'offset'))).toBe(true);
 });
 
@@ -113,6 +108,18 @@ test('uses synthesis only when requested and distinguishes source-backed answers
   const sourced = await knowledge({ mode: 'ask_docs', query: 'Describe transfers' });
   expect(calls.map(call => call.name)).toEqual(['askDocs', 'askDocs']);
   expect(sourced.structuredContent).toEqual({ mode: 'ask_docs', status: 'found', answer, sourceUrls: [page], truncated: false });
+});
+
+test('preserves trailing citation footnotes when a sourced answer exceeds the response limit', async () => {
+  const citation = `[^1]: ${page}`;
+  const text = `Use the transfer guide.[^1]\n\n${'Evidence. '.repeat(2_000)}\n\n${citation}`;
+  docsResponse = { content: [{ type: 'text', text }] };
+  const sourced = await knowledge({ mode: 'ask_docs', query: 'Describe transfers' });
+  expect(sourced.structuredContent).toMatchObject({ status: 'found', sourceUrls: [page], truncated: true });
+  const answer = sourced.structuredContent?.answer as string;
+  expect(answer.startsWith('Use the transfer guide.[^1]')).toBe(true);
+  expect(answer.endsWith(citation)).toBe(true);
+  expect(answer.length).toBeLessThanOrEqual(16_000);
 });
 
 test('distinguishes missing sources, an MCP error, and a failed docs request', async () => {

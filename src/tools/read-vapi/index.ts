@@ -7,7 +7,7 @@ import { readOnly } from '../annotations.js';
 import { withToolErrorHandling } from '../utils.js';
 import { getApiSchema, searchApiSchemas } from './modes/api-schema.js';
 import { callVapiDocs, DOCS_MCP_URL, type DocsRequest } from './modes/docs.js';
-import type { PublicSkills } from './modes/skills.js';
+import { SkillLookupMiss, type PublicSkills } from './modes/skills.js';
 
 const TOOL = 'read_vapi';
 const DOCS_ORIGIN = new URL(DOCS_MCP_URL).origin;
@@ -68,11 +68,31 @@ const KnowledgeInput = z.strictObject({ mode: z.enum(modes), ...inputFields }).s
   }
 });
 
-function result(mode: Mode, status: 'found' | 'no_evidence', data: Record<string, unknown>, markdown?: string): CallToolResult {
+function result(mode: Mode, status: 'found' | 'no_evidence', data: Record<string, unknown>): CallToolResult {
   const structuredContent = redactCredentials({ mode, status, ...data });
-  const metadata = JSON.stringify(structuredContent);
-  const text = markdown === undefined ? metadata : `${metadata}\n\n${redactCredentials(markdown)}`;
-  return { content: [{ type: 'text', text }], structuredContent };
+  return { content: [{ type: 'text', text: JSON.stringify(structuredContent) }], structuredContent };
+}
+
+const sourceNames = { fern_docs: 'Vapi docs', public_skills: 'Public skills' };
+
+function sourceError(mode: Mode, source: keyof typeof sourceNames, code: string, recovery: string): CallToolResult {
+  const error = { tool: TOOL, source, code, outcome: 'failed', recovery };
+  return {
+    isError: true,
+    content: [{ type: 'text', text: `${sourceNames[source]} request failed (${code}). ${recovery}` }],
+    structuredContent: { mode, error },
+  };
+}
+
+function boundDocsAnswer(text: string): string {
+  if (text.length <= MAX_ANSWER_CHARS) return text;
+  const footnoteDefinitions = /^\[\^[^\]\r\n]+\]:[^\r\n]+/gm;
+  const footnotes = text.match(footnoteDefinitions)?.join('\n') ?? '';
+  const footer = footnotes && footnotes.length + 2 < MAX_ANSWER_CHARS ? `\n\n${footnotes}` : '';
+  const body = text.replace(footnoteDefinitions, '');
+  // Oversized footnotes remain available as sourceUrls. Remove their markers from the excerpt.
+  const excerpt = footer ? body : body.replace(/\[\^[^\]\r\n]+\]/g, '');
+  return excerpt.slice(0, MAX_ANSWER_CHARS - footer.length).trimEnd() + footer;
 }
 
 const docsRecovery = {
@@ -84,14 +104,7 @@ const docsRecovery = {
 
 async function readDocs(mode: Mode, request: DocsRequest, signal: AbortSignal, offset = 0): Promise<CallToolResult> {
   const recovery = docsRecovery[request.name];
-  function docsError(code: string): CallToolResult {
-    const error = { tool: TOOL, source: 'fern_docs', code, outcome: 'failed', recovery };
-    return {
-      isError: true,
-      content: [{ type: 'text', text: `Vapi docs request failed (${code}). ${recovery}` }],
-      structuredContent: { mode, error },
-    };
-  }
+  const docsError = (code: string) => sourceError(mode, 'fern_docs', code, recovery);
 
   let response: CallToolResult;
   try {
@@ -122,14 +135,13 @@ async function readDocs(mode: Mode, request: DocsRequest, signal: AbortSignal, o
     const end = offset + PAGE_CHARS;
     const nextOffset = /[\uD800-\uDBFF]/.test(text[end - 1] ?? '') ? end - 1 : end;
     const markdown = text.slice(offset, nextOffset);
-    return result(mode, 'found', { sourceUrl, offset, ...(nextOffset < text.length ? { nextOffset } : {}) }, markdown);
+    return result(mode, 'found', { sourceUrl, offset, markdown, ...(nextOffset < text.length ? { nextOffset } : {}) });
   }
 
   // Ask Fern failures can also be plain text. Require a docs citation rather than matching refusal wording.
-  const bounded = text.slice(0, MAX_ANSWER_CHARS);
-  const sourceUrls = [...new Set((bounded.match(/https:\/\/docs\.vapi\.ai\/[^\s<>"')\]]+/g) ?? []).filter(isDocsUrl))];
+  const sourceUrls = [...new Set((text.match(/https:\/\/docs\.vapi\.ai\/[^\s<>"')\]]+/g) ?? []).filter(isDocsUrl))];
   return sourceUrls.length
-    ? result(mode, 'found', { answer: bounded, sourceUrls, truncated: bounded.length < text.length })
+    ? result(mode, 'found', { answer: boundDocsAnswer(text), sourceUrls, truncated: text.length > MAX_ANSWER_CHARS })
     : result(mode, 'no_evidence', { recovery });
 }
 
@@ -150,12 +162,17 @@ export function registerKnowledgeTool(server: McpServer, vapiClient: VapiClient,
     // Mode validation above establishes which optional discovery fields are required for dispatch.
     const { mode, query = '', name, path = 'SKILL.md', url, offset, limit = 10, topK = 8, additionalQueries, includeExcerpts } = input;
     switch (mode) {
-      case 'search_skills': {
-        const data = await skills.search(query, limit);
-        return data.total ? result(mode, 'found', data) : result(mode, 'no_evidence', { ...data, recovery: 'Try a broader skill query or search_docs.' });
+      case 'search_skills':
+      case 'load_skill': {
+        try {
+          if (mode === 'load_skill') return result(mode, 'found', await skills.load(name!, path));
+          const data = await skills.search(query, limit);
+          return data.total ? result(mode, 'found', data) : result(mode, 'no_evidence', { ...data, recovery: 'Try a broader skill query or search_docs.' });
+        } catch (error) {
+          if (error instanceof SkillLookupMiss) return result(mode, 'no_evidence', { recovery: error.message });
+          return sourceError(mode, 'public_skills', 'SKILLS_REQUEST_FAILED', 'Try again later or use search_docs.');
+        }
       }
-      case 'load_skill':
-        return result(mode, 'found', await skills.load(name!, path));
       case 'search_docs':
         return readDocs(mode, { name: 'searchDocs', arguments: { query, topK } }, signal);
       case 'keyword_search':

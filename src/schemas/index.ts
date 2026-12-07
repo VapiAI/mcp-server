@@ -172,16 +172,16 @@ export const UpdateAssistantInputSchema = z.object({
     .describe('New instructions for the assistant'),
   llm: LLMSchema
     .optional()
-    .describe('New LLM configuration'),
+    .describe('A provider or model change replaces LLM settings. Instructions, messages, and attached tools carry over. Sparse updates keep other settings on the same provider and model.'),
   toolIds: apiField<string[]>('toolIds')
     .optional()
     .describe('New IDs of tools to use with this assistant'),
   transcriber: TranscriberInputSchema
     .optional()
-    .describe('New transcription configuration'),
+    .describe('Changing provider or model replaces transcription settings. Sparse edits on the same provider and model keep omitted settings. Check support for language, numerals, and keyterms.'),
   voice: VoiceInputSchema
     .optional()
-    .describe('New voice configuration'),
+    .describe('Changing provider, model, or voice ID replaces voice settings. Sparse edits preserve omitted settings when all three stay the same. Check language and pronunciation support.'),
   firstMessage: apiField<string>('firstMessage')
     .optional()
     .describe('First message to say to the user'),
@@ -246,15 +246,30 @@ export const GetCallInputSchema = z.object({
 
 // ===== Phone Number Schemas =====
 
+export const CreatePhoneNumberInputSchema = z.strictObject({
+  numberDesiredAreaCode: z.string()
+    .regex(/^[0-9]{3}$/, 'Enter a three-digit US area code.')
+    .describe('Three-digit US area code for the new number'),
+  assistantId: apiField<string>('assistantId').describe('ID of the saved assistant that should answer inbound calls'),
+});
+
 export const GetPhoneNumberInputSchema = z.object({
   id: z.string().uuid().describe('Phone number ID'),
   fields: detailFields.describe('API field paths for provider settings; use * for all. JSON Pointer paths select keys containing dots or slashes.'),
 });
 
+export const UpdatePhoneNumberInputSchema = z.strictObject({
+  phoneNumberId: apiField<string>('phoneNumberId').describe('ID of the existing phone number'),
+  assistantId: apiField<string>('assistantId').describe('ID of the saved assistant that should answer inbound calls'),
+});
+
 export const PhoneNumberOutputSchema = BaseResponseSchema.extend({
   name: z.string().optional(),
-  phoneNumber: z.string(),
-  status: z.string(),
+  phoneNumber: z.string().optional(),
+  status: z.string().optional(),
+  assistantId: z.string().optional(),
+  squadId: z.string().optional(),
+  workflowId: z.string().optional(),
   capabilities: z
     .object({
       sms: z.boolean().optional(),

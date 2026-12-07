@@ -29,7 +29,6 @@ function startServer() {
     env: {
       ...process.env,
       VAPI_TOKEN: 'stdio-compat-test-token',
-      VAPI_MCP_CALL_HEALTH: 'false',
     },
     stdio: ['pipe', 'pipe', 'pipe'],
   }) as ChildProcessWithoutNullStreams;

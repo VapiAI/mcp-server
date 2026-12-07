@@ -92,8 +92,17 @@
           "additionalProperties": false,
           "description": "Transcription configuration",
           "properties": {
+            "keyterm": {
+              "type": "array"
+            },
+            "language": {
+              "type": "string"
+            },
             "model": {
               "type": "string"
+            },
+            "numerals": {
+              "type": "boolean"
             },
             "provider": {
               "type": "string"
@@ -180,6 +189,32 @@
           "type": "string"
         }
       },
+      "type": "object"
+    }
+  },
+  {
+    "name": "create_phone_number",
+    "description": "Provisions a free Vapi-managed US phone number in the requested area code and routes its inbound calls to a saved assistant.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "assistantId": {
+          "description": "ID of the saved assistant that should answer inbound calls",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "numberDesiredAreaCode": {
+          "description": "Three-digit US area code for the new number",
+          "pattern": "^[0-9]{3}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "numberDesiredAreaCode",
+        "assistantId"
+      ],
       "type": "object"
     }
   },
@@ -1034,7 +1069,7 @@
   },
   {
     "name": "list_phone_numbers",
-    "description": "Lists up to 10 Vapi phone numbers",
+    "description": "Lists up to 10 Vapi phone numbers and their configured assistant, squad, or workflow IDs",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": false,
@@ -1308,7 +1343,7 @@
   },
   {
     "name": "update_assistant",
-    "description": "Updates a saved Vapi voice agent's instructions, language model, voice, transcription settings, opening message, or attached tool IDs. Use this to refine an existing agent's configuration for future calls. For optional guidance on agent design, provider choices, and configuration, load the public create-assistant skill with load_skill({\"name\":\"create-assistant\"}).",
+    "description": "Updates a saved assistant. A provider, model, or voice ID switch replaces that component's settings. get_assistant shows a summary. Before switching, inspect full settings in the dashboard or Assistant API. Use get_api_schema or ask_vapi_docs to verify the target supports the features and languages needed. Reapply compatible settings this tool accepts. Flag important settings that would be lost. Use the dashboard or API for other fields.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -1358,7 +1393,7 @@
               "type": "string"
             }
           ],
-          "description": "New LLM configuration"
+          "description": "A provider or model change replaces LLM settings. Instructions, messages, and attached tools carry over. Sparse updates keep other settings on the same provider and model."
         },
         "name": {
           "description": "New name for the assistant",
@@ -1374,10 +1409,19 @@
         },
         "transcriber": {
           "additionalProperties": false,
-          "description": "New transcription configuration",
+          "description": "Changing provider or model replaces transcription settings. Sparse edits on the same provider and model keep omitted settings. Check support for language, numerals, and keyterms.",
           "properties": {
+            "keyterm": {
+              "type": "array"
+            },
+            "language": {
+              "type": "string"
+            },
             "model": {
               "type": "string"
+            },
+            "numerals": {
+              "type": "boolean"
             },
             "provider": {
               "type": "string"
@@ -1390,7 +1434,7 @@
         },
         "voice": {
           "additionalProperties": false,
-          "description": "New voice configuration",
+          "description": "Changing provider, model, or voice ID replaces voice settings. Sparse edits preserve omitted settings when all three stay the same. Check language and pronunciation support.",
           "properties": {
             "model": {
               "type": "string"
@@ -1410,6 +1454,33 @@
         }
       },
       "required": [
+        "assistantId"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "update_phone_number",
+    "description": "Routes inbound calls on an existing Vapi phone number to a saved assistant, replacing any current assistant, squad, or workflow route.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "assistantId": {
+          "description": "ID of the saved assistant that should answer inbound calls",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "phoneNumberId": {
+          "description": "ID of the existing phone number",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "phoneNumberId",
         "assistantId"
       ],
       "type": "object"

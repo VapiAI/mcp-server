@@ -1,11 +1,13 @@
 # Input validation from OpenAPI
 
-Vapi API tool inputs use imported OpenAPI constraints through
+Most Vapi API tools validate input with imported OpenAPI constraints through
 Zod's experimental `z.fromJSONSchema()`, pinned to Zod 4.6.7. This covers
 assistant names/LLMs/voices/transcribers, call schedules and customer numbers,
 lookup/update IDs, function parameters, transfer destinations, HTTP methods,
-timeouts and retry plans, plus all 12 simulation tools. The four original list
-tools have local empty input schemas.
+timeouts and retry plans, plus all 12 simulation tools. The four default list
+tools use local schemas for pagination, with additional filters for `list_calls`.
+Goal and Call Health tools use local schemas for routes outside the public
+OpenAPI spec.
 
 `src/schemas/assistant-openapi.json` is the compact projection for the original
 tool surfaces (the filename is retained from the initial assistant cutover). It
@@ -95,8 +97,8 @@ an input the agent supplied if Vapi includes it. Each message is capped at
 formats, and stored header values restored during an update are redacted.
 The `validation` field is `sanitized` when issues are present and `opaque` when
 there are no usable messages. The error handler skips generic messages such as
-`Bad Request`, returns only the supported response fields, and records the status
-in stderr diagnostics.
+`Bad Request` and omits the other upstream response body fields from the tool
+error.
 
 `tools/list` advertises a compact input summary derived from the same validators:
 field names, basic types, required fields, defaults, and short constraints. It

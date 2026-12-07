@@ -160,8 +160,11 @@ export const AssistantOutputSchema = BaseResponseSchema.extend({
   toolIds: z.array(z.string()).optional(),
 });
 
+const detailFields = z.array(z.string().min(1).max(256)).max(6).optional();
+
 export const GetAssistantInputSchema = z.object({
   assistantId: apiField<string>('assistantId').describe('ID of the assistant to get'),
+  fields: detailFields.describe('Saved API paths: model.messages for the prompt, model.temperature, model.maxTokens, or artifactPlan.structuredOutputIds. Use * for all fields.'),
 });
 
 export const UpdateAssistantInputSchema = z.object({
@@ -234,8 +237,6 @@ export const CallOutputSchema = BaseResponseSchema.extend({
     .optional(),
   scheduledAt: z.string().optional(),
 });
-
-const detailFields = z.array(z.string().min(1).max(256)).max(6).optional();
 
 export const GetCallInputSchema = z.object({
   id: z.string().uuid().describe('Call ID'),

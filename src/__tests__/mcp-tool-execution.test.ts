@@ -126,7 +126,7 @@ const vapiOperations = {
     list: jest.fn(async () => [assistant]),
     get: jest.fn(async () => assistant),
     create: jest.fn(async () => assistant),
-    update: jest.fn(async () => assistant),
+    update: jest.fn(async (_request: Partial<typeof assistant>) => assistant),
   },
   calls: {
     list: jest.fn(async () => [call]),
@@ -922,6 +922,49 @@ describe('MCP tool execution compatibility', () => {
       voice: { provider: 'vapi', voiceId: 'Elliot' },
       transcriber: { provider: 'assembly-ai' },
     });
+  });
+
+  test('reads and verifies a prompt edit alongside saved settings and structured outputs', async () => {
+    const followup = { role: 'assistant', content: 'Welcome back' };
+    const messages = [{ role: 'system', content: 'Reply in one day.' }, followup];
+    const settings = { temperature: 0, maxTokens: 320 };
+    const artifactPlan = { structuredOutputIds: [tool.id] };
+    const saved = { ...assistant, model: { ...assistant.model, ...settings, messages }, artifactPlan };
+    const reads = { assistantId: assistant.id, fields: [
+      'model.messages', 'model.temperature', 'model.maxTokens', 'artifactPlan.structuredOutputIds',
+    ] };
+    vapiOperations.assistants.get.mockResolvedValueOnce(saved);
+    const before = await invoke('get_assistant', reads);
+    expect(before).toEqual({ id: assistant.id, name: assistant.name, model: { ...settings, messages }, artifactPlan });
+
+    const instructions = before.model.messages[0].content.replace('one day', 'two days');
+    vapiOperations.assistants.get.mockResolvedValueOnce(saved);
+    await invoke('update_assistant', { assistantId: assistant.id, instructions });
+    const [patch] = vapiOperations.assistants.update.mock.lastCall!;
+    vapiOperations.assistants.get.mockResolvedValueOnce({ ...saved, ...patch });
+    const after = await invoke('get_assistant', reads);
+    expect(after).toEqual({
+      ...before,
+      model: { ...settings, messages: [{ role: 'system', content: 'Reply in two days.' }, followup] },
+    });
+  });
+
+  test.each([['model.apiKey', '/model/maxTokens', 'voice.language'], ['*']])(
+    'keeps saved model secrets masked for field selection starting with %s', async (...fields: string[]) => {
+      const saved = { ...assistant, model: { ...assistant.model, apiKey: 'synthetic-secret', maxTokens: 400 } };
+      vapiOperations.assistants.get.mockResolvedValueOnce(saved);
+      const result = await invoke('get_assistant', { assistantId: assistant.id, fields });
+      expect(result.model).toMatchObject({ maxTokens: 400, apiKey: '[REDACTED]' });
+      expect(JSON.stringify(result)).not.toContain('synthetic-secret');
+      if (fields.includes('voice.language')) expect(result._mcp.unavailableFields).toEqual(['voice.language']);
+    }
+  );
+
+  test('asks for a narrower selection when an assistant prompt exceeds the response limit', async () => {
+    const model = { ...assistant.model, messages: [{ role: 'system', content: 'x'.repeat(17_000) }] };
+    vapiOperations.assistants.get.mockResolvedValueOnce({ ...assistant, model });
+    const result = await invoke('get_assistant', { assistantId: assistant.id, fields: ['model.messages'] });
+    expect(result).toEqual({ _mcp: { reason: 'response-too-large', recovery: expect.stringContaining('narrower') } });
   });
 
   test('get_assistant returns absent models without inventing values', async () => {

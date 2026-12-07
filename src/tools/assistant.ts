@@ -15,6 +15,7 @@ import {
 } from '../transformers/index.js';
 import { redactErrorMessage } from '../utils/credential-redaction.js';
 import { createToolHandler, prepareWrite } from './utils.js';
+import { selectResourceDetails } from './resource-details.js';
 import { createV1ListHandler } from './list.js';
 
 export const registerAssistantTools = (
@@ -55,17 +56,19 @@ export const registerAssistantTools = (
     server,
     'get_assistant',
     {
-      description: 'Gets a Vapi assistant by ID',
+      description: 'Gets a compact assistant summary. Request fields to read the saved prompt, model settings, or attachments and verify an edit.',
       inputSchema: GetAssistantInputSchema,
       annotations: readOnly('Get Assistant'),
     },
     createToolHandler(async (data) => {
-      //   console.log('get_assistant', data);
       const assistantId = data.assistantId;
       try {
         const assistant = await vapiClient.assistants.get({ id: assistantId });
         if (!assistant) {
           throw new Error(`Assistant with ID ${assistantId} not found`);
+        }
+        if (data.fields?.length) {
+          return selectResourceDetails(assistant as unknown as Record<string, unknown>, ['id', 'name'], data);
         }
         return transformAssistantOutput(assistant);
       } catch (error: any) {

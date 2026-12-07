@@ -777,7 +777,7 @@
   },
   {
     "name": "get_assistant",
-    "description": "Gets a Vapi assistant by ID",
+    "description": "Gets a compact assistant summary. Request fields to read the saved prompt, model settings, or attachments and verify an edit.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -787,6 +787,16 @@
           "format": "uuid",
           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
           "type": "string"
+        },
+        "fields": {
+          "description": "Saved API paths: model.messages for the prompt, model.temperature, model.maxTokens, or artifactPlan.structuredOutputIds. Use * for all fields.",
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
         }
       },
       "required": [

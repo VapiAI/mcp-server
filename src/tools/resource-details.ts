@@ -95,7 +95,10 @@ export function selectResourceDetails(
     ...(omitted.length ? { omittedFields: omitted } : {}),
   };
   if (JSON.stringify(output).length > MAX_RESPONSE_CHARS) {
-    return { _mcp: { reason: 'response-too-large', recovery: 'Request fewer or narrower fields. For call history, request only transcript or messages and use a smaller page limit.' } };
+    const recovery = callHistory
+      ? 'Request fewer or narrower fields. For call history, request only transcript or messages and use a smaller page limit.'
+      : 'Request fewer or narrower fields. If one field alone is too large, retrieve it using the Vapi API.';
+    return { _mcp: { reason: 'response-too-large', recovery } };
   }
   return output;
 }

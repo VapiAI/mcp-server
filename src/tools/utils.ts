@@ -130,12 +130,18 @@ const clientErrorDiagnostics: ReadonlyArray<readonly [RegExp, string]> = [
   [/^(?:This area code is currently not available\.|(?:Canadian|Toll-free) area codes are not supported for Vapi free phone numbers\.)/i, 'Vapi could not provision a free number in that area code. Try another US area code.'],
 ];
 
-const availableAreaCodeHint = /^This area code is currently not available\. Hint: Try one of ([0-9]{3}(?:, [0-9]{3})*)\.$/i;
+const areaCodeUnavailable = 'PHONE_NUMBER_AREA_CODE_UNAVAILABLE';
+const availableAreaCodeHint = /^This area code is currently not available\. Hint: Try one of ([0-9]{3}(?:, [0-9]{3}){0,2})\.$/i;
+
+function areaCodeHintDetail(message: string): string | undefined {
+  const codes = availableAreaCodeHint.exec(message)?.[1];
+  return codes && `Vapi could not provision a free number in that area code. Suggested area codes: ${codes}.`;
+}
 
 function phoneNumberAvailabilityError(body: unknown) {
   if (!body || typeof body !== 'object' || !('code' in body)) return undefined;
   switch (body.code) {
-    case 'PHONE_NUMBER_AREA_CODE_UNAVAILABLE':
+    case areaCodeUnavailable:
       return {
         code: body.code,
         recovery: 'Confirm another US area code with the user, or omit the area code if any available US number works for them.',
@@ -156,15 +162,28 @@ function clientErrorDetails(body: unknown): string[] {
   for (const item of messages) {
     if (typeof item !== 'string') continue;
     const text = item.slice(0, 512).trim();
-    const suggestedAreaCodes = availableAreaCodeHint.exec(text)?.[1];
-    if (suggestedAreaCodes) {
-      details.add(`Vapi could not provision a free number in that area code. Suggested area codes: ${suggestedAreaCodes}.`);
+    const hint = areaCodeHintDetail(text);
+    if (hint) {
+      details.add(hint);
       continue;
     }
     const diagnostic = clientErrorDiagnostics.find(([pattern]) => pattern.test(text));
     if (diagnostic) details.add(diagnostic[1]);
   }
   return [...details].slice(0, 3);
+}
+
+function phoneNumberProvisioningDetails(body: unknown, code: string | undefined): string[] {
+  // Older APIs return message-only failures. For typed failures, the known
+  // area-code error is the only one that can carry an inventory hint.
+  if (!body || typeof body !== 'object' || !('code' in body)) {
+    return clientErrorDetails(body);
+  }
+  if (code !== areaCodeUnavailable || !('message' in body) || typeof body.message !== 'string') {
+    return [];
+  }
+  const hint = areaCodeHintDetail(body.message);
+  return hint ? [hint] : [];
 }
 
 type ValidationIssue = { path: string; message: string };
@@ -279,9 +298,12 @@ export function createErrorResponse(error: unknown, context: ErrorResponseContex
     : outcome === 'uncertain' && !uncertainCall
       ? `The request may have reached Vapi. ${recovery}`
       : recovery;
-  const upstreamDetails = status !== undefined && status >= 400 && status < 500
-    ? clientErrorDetails(details?.body)
-    : [];
+  let upstreamDetails: string[] = [];
+  if (status !== undefined && status >= 400 && status < 500) {
+    upstreamDetails = provisioningRequest
+      ? phoneNumberProvisioningDetails(details?.body, availabilityError?.code)
+      : clientErrorDetails(details?.body);
+  }
   // Provisioning failures can include carrier diagnostics. Return only the
   // recognized provisioning details instead of forwarding provider messages.
   const validationStatus = !provisioningRequest && (status === 400 || status === 422);

@@ -401,12 +401,41 @@ describe('MCP tool execution compatibility', () => {
   test('create_phone_number screens unknown upstream codes', async () => {
     vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new VapiError({
       statusCode: 400,
-      body: { code: 'unsafe upstream code', message: 'private upstream detail' },
+      body: {
+        code: 'unsafe upstream code',
+        message: 'This area code is currently not available. Hint: Try one of 628.',
+        debug: 'private upstream detail',
+      },
     }));
     const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
 
     expect(result.structuredContent).toHaveProperty('error.code', 'HTTP_BAD_REQUEST');
-    expect(JSON.stringify(result)).not.toMatch(/unsafe upstream code|private upstream detail/);
+    expect(result.structuredContent).not.toHaveProperty('error.details');
+    expect(JSON.stringify(result)).not.toMatch(/unsafe upstream code|private upstream detail|628/);
+  });
+
+  test.each([
+    ['628, 650, 510', true],
+    ['628, 650, 510, 415', false],
+    ['628, private upstream detail', false],
+  ])('create_phone_number validates the area-code hint %s on a typed failure', async (areaCodes, valid) => {
+    vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new VapiError({
+      statusCode: 400,
+      body: {
+        code: 'PHONE_NUMBER_AREA_CODE_UNAVAILABLE',
+        message: `This area code is currently not available. Hint: Try one of ${areaCodes}.`,
+      },
+    }));
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.structuredContent).toHaveProperty('error.code', 'PHONE_NUMBER_AREA_CODE_UNAVAILABLE');
+    const text = parseToolResponse(result).error;
+    if (valid) {
+      expect(text).toContain(`Suggested area codes: ${areaCodes}.`);
+    } else {
+      expect(text).not.toContain('Suggested area codes');
+    }
+    expect(text).not.toContain('private upstream detail');
   });
 
   test.each([

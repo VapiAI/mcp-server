@@ -239,7 +239,7 @@ export const CallOutputSchema = BaseResponseSchema.extend({
 });
 
 export const GetCallInputSchema = z.object({
-  id: z.string().uuid().describe('Call ID'),
+  callId: z.string().uuid().describe('Call ID'),
   fields: detailFields.describe('API field paths such as artifact.transcript, artifact.messages, or analysis.summary; use * for all. JSON Pointer paths select keys containing dots or slashes.'),
   offset: z.number().int().min(0).optional().describe('Starting character for call transcript or message index for call messages. Request one history field at a time.'),
   limit: z.number().int().min(1).max(8000).optional().describe('Transcript characters (default 4000, max 8000) or whole messages (default 20, max 50).'),
@@ -255,7 +255,7 @@ export const CreatePhoneNumberInputSchema = z.strictObject({
 });
 
 export const GetPhoneNumberInputSchema = z.object({
-  id: z.string().uuid().describe('Phone number ID'),
+  phoneNumberId: z.string().uuid().describe('Phone number ID'),
   fields: detailFields.describe('API field paths for provider settings; use * for all. JSON Pointer paths select keys containing dots or slashes.'),
 });
 
@@ -282,7 +282,7 @@ export const PhoneNumberOutputSchema = BaseResponseSchema.extend({
 // ===== Tool Schemas =====
 
 export const GetToolInputSchema = z.object({
-  id: z.string().uuid().describe('Tool ID'),
+  toolId: z.string().uuid().describe('Tool ID'),
   fields: detailFields.describe('API field paths such as destinations, function.parameters, or server.url; use * for all. JSON Pointer paths select keys containing dots or slashes.'),
 });
 

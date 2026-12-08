@@ -34,7 +34,7 @@ export const registerToolTools = (
       annotations: readOnly('Get Tool'),
     },
     createToolHandler(async (data) => {
-      const tool = await vapiClient.tools.get({ id: data.id });
+      const tool = await vapiClient.tools.get({ id: data.toolId });
       return selectResourceDetails(
         tool as unknown as Record<string, unknown>,
         ['id', 'createdAt', 'updatedAt', 'type', 'function.name'],

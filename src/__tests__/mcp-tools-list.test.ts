@@ -5,6 +5,8 @@ import addFormats from 'ajv-formats';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { ToolListChangedNotificationSchema } from '@modelcontextprotocol/sdk/types.js';
+import { z } from 'zod';
 import type { VapiClient } from '@vapi-ai/server-sdk';
 import { registerAllTools } from '../tools/index.js';
 
@@ -108,6 +110,7 @@ describe('MCP tools/list compatibility baseline', () => {
     await client.connect(clientTransport);
 
     try {
+      expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
       const response = await client.listTools();
       const normalizedCatalog = response.tools
         .map(({ name, description, inputSchema }) => ({
@@ -163,8 +166,8 @@ describe('MCP tools/list compatibility baseline', () => {
       const id = '00000000-0000-4000-8000-000000000001';
       const validArguments: Record<string, object> = {
         create_assistant: { name: 'Catalog contract' }, update_assistant: { assistantId: id },
-        get_assistant: { assistantId: id }, get_call: { id },
-        get_phone_number: { id }, get_tool: { id },
+        get_assistant: { assistantId: id }, get_call: { callId: id },
+        get_phone_number: { phoneNumberId: id }, get_tool: { toolId: id },
         create_phone_number: { numberDesiredAreaCode: '415', assistantId: id },
         update_phone_number: { phoneNumberId: id, assistantId: id },
         create_call: {}, create_tool: { type: 'apiRequest', apiRequest: { url: 'https://example.test' } },
@@ -201,4 +204,30 @@ describe('MCP tools/list compatibility baseline', () => {
       await server.close();
     }
   });
+});
+
+test('connected clients are notified when a registered tool schema changes', async () => {
+  const server = new McpServer({ name: 'tool-change-test', version: '1' });
+  const tool = server.registerTool('schema_probe', {
+    inputSchema: { value: z.string().describe('Initial description') },
+  }, async () => ({ content: [{ type: 'text', text: 'ok' }] }));
+  const client = new Client({ name: 'tool-change-client', version: '1' });
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+  await server.connect(serverTransport);
+  await client.connect(clientTransport);
+  try {
+    expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
+    const initial = await client.listTools();
+    expect(initial.tools[0].inputSchema.properties?.value).toEqual(expect.objectContaining({ description: 'Initial description' }));
+    const notification = new Promise<void>(resolve => {
+      client.setNotificationHandler(ToolListChangedNotificationSchema, () => resolve());
+    });
+    tool.update({ paramsSchema: { value: z.string().describe('Updated description') } });
+    await notification;
+    const updated = await client.listTools();
+    expect(updated.tools[0].inputSchema.properties?.value).toEqual(expect.objectContaining({ description: 'Updated description' }));
+  } finally {
+    await client.close();
+    await server.close();
+  }
 });

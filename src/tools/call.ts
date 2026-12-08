@@ -62,7 +62,7 @@ export const registerCallTools = (
       annotations: readOnly('Get Call'),
     },
     createToolHandler(async (data) => {
-      const call = await vapiClient.calls.get({ id: data.id });
+      const call = await vapiClient.calls.get({ id: data.callId });
       return selectResourceDetails(
         call as unknown as Record<string, unknown>,
         ['id', 'createdAt', 'updatedAt', 'status', 'endedReason', 'assistantId', 'phoneNumberId', 'customer.number', 'schedulePlan'],

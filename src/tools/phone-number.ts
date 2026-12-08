@@ -46,7 +46,7 @@ export const registerPhoneNumberTools = (
     },
     createToolHandler(async (data) => {
       const phoneNumber = await vapiClient.phoneNumbers.get({
-        id: data.id,
+        id: data.phoneNumberId,
       });
       return selectResourceDetails(
         phoneNumber as unknown as Record<string, unknown>,

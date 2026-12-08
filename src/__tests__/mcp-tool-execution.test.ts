@@ -950,6 +950,49 @@ describe('MCP tool execution compatibility', () => {
     }));
   });
 
+  describe('tool server credential references', () => {
+    const originalCredentialId = 'aa000000-0000-4000-8000-000000000001';
+    const newCredentialId = 'aa000000-0000-4000-8000-000000000002';
+    const crossOrigin = 'https://other.example.test/tools';
+
+    beforeEach(() => {
+      const server = { ...tool.server, credentialId: originalCredentialId, timeoutSeconds: 20 };
+      vapiOperations.tools.get.mockResolvedValueOnce({ ...tool, server });
+    });
+
+    test.each([undefined, originalCredentialId.toUpperCase(), '[REDACTED]', ''])(
+      'rejects cross-origin edits that lack a replacement credential (%s)',
+      async credentialId => {
+        const beforeUpdate = vapiOperations.tools.update.mock.calls.length;
+        const result = await client.callTool({
+          name: 'update_tool',
+          arguments: { id: tool.id, server: { url: crossOrigin, credentialId } },
+        });
+        expect(result.isError).toBe(true);
+        expect(result.structuredContent).toEqual({
+          error: expect.objectContaining({ code: 'REPLACEMENT_CREDENTIALS_REQUIRED', outcome: 'failed' }),
+        });
+        expect(vapiOperations.tools.update).toHaveBeenCalledTimes(beforeUpdate);
+      }
+    );
+
+    test.each([
+      { url: 'https://example.test/other-path', actual: originalCredentialId },
+      { url: crossOrigin, credentialId: newCredentialId, actual: newCredentialId },
+      { url: crossOrigin, credentialId: null, actual: undefined },
+    ])('writes only the intended server credential for %j', async ({ url, credentialId, actual }) => {
+      const result = await client.callTool({
+        name: 'update_tool',
+        arguments: { id: tool.id, server: { url, credentialId } },
+      });
+      expect(result.isError).not.toBe(true);
+      expect(vapiOperations.tools.update).toHaveBeenLastCalledWith({
+        id: tool.id,
+        body: { server: { ...tool.server, url, timeoutSeconds: 20, ...(actual ? { credentialId: actual } : {}) } },
+      });
+    });
+  });
+
   test('a rejected update cannot echo a restored credential back to the agent', async () => {
     vapiOperations.tools.get.mockResolvedValueOnce({
       ...tool, server: { ...tool.server, headers: { Authorization: 'Bearer stored-bare-secret', 'X-Key': 'restored-key-value' } },

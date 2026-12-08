@@ -28,4 +28,7 @@ command.
 Legacy MCP wrappers and `additionalFields` are no
 longer translated; supply the API payload directly. Sparse edits to `function`
 and `server` preserve existing object fields; explicitly supplied nested values
-such as `parameters` or `headers` replace those values.
+such as `parameters` or `headers` replace those values. When changing a
+server's URL origin, supply a different `server.credentialId` or set it to
+`null` to remove the stored credential. A same-origin edit preserves an
+omitted credential ID.

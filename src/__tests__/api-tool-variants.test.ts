@@ -95,6 +95,9 @@ test.each(['create_tool', 'update_tool'] as const)('%s handoff advertises a work
   const result = parseToolResponse(await client.callTool({ name: 'get_api_schema', arguments: args }));
   expect(result.schema.properties).toHaveProperty('model');
   expect(result.schema.properties).toHaveProperty('voice');
+  expect(result.schema.properties.credentials.items.discriminator.mapping['google.calendar.oauth2-authorization'])
+    .toBe('#/components/schemas/CreateGoogleCalendarOAuth2AuthorizationCredentialDTO');
+  expect(result.referencedSchemas).toContain('CreateGoogleCalendarOAuth2AuthorizationCredentialDTO');
   expect(fetch).not.toHaveBeenCalled();
 
   saved = { id, type: 'handoff' };
@@ -136,6 +139,13 @@ test('discovery lists bundled types and resolves their exact DTO and referenced 
   const nested = parseToolResponse(await client.callTool({ name: 'get_api_schema', arguments: { tool: 'create_tool', name: 'ToolRejectionPlan' } }));
   expect(nested.schema.properties.conditions.examples.length).toBeGreaterThan(0);
   expect(fetch).not.toHaveBeenCalled();
+});
+test('bundled discovery masks credential example values and retains their schema', async () => {
+  const result = parseToolResponse(await client.callTool({
+    name: 'get_api_schema',
+    arguments: { tool: 'create_tool', name: 'CreateInworldCredentialDTO' },
+  }));
+  expect(result.schema.properties.apiKey).toMatchObject({ type: 'string', example: '[REDACTED]' });
 });
 test('every progressively disclosed worked request validates against the bundled API', () => {
   for (const examples of Object.values(toolExamples)) for (const example of examples) {

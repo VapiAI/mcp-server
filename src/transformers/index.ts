@@ -283,6 +283,12 @@ function urlOrigin(url: string): string | undefined {
   }
 }
 
+function sameServerDestination(submittedUrl?: string, storedUrl?: string): boolean {
+  if (submittedUrl === storedUrl) return true;
+  const storedOrigin = storedUrl && urlOrigin(storedUrl);
+  return !!storedOrigin && storedOrigin !== 'null' && !!submittedUrl && urlOrigin(submittedUrl) === storedOrigin;
+}
+
 /**
  * A PATCH that includes server.headers replaces the entire header map.
  * get_tool displays credential values as [REDACTED], so restore the stored
@@ -292,16 +298,11 @@ function urlOrigin(url: string): string | undefined {
 function preserveRedactedHeaders(
   submitted: Record<string, unknown> | undefined,
   stored: Record<string, unknown> | undefined,
-  submittedUrl?: string,
-  storedUrl?: string
+  sameDestination: boolean
 ): Record<string, unknown> | undefined {
   const headers = new Map(Object.entries(submitted ?? {}).map(([name, value]) => [
     name.toLowerCase(), { name, value },
   ]));
-  const storedOrigin = storedUrl && urlOrigin(storedUrl);
-  const sameDestination = submittedUrl === storedUrl ||
-    (!!storedOrigin && storedOrigin !== 'null' && !!submittedUrl && urlOrigin(submittedUrl) === storedOrigin);
-
   for (const [name, value] of Object.entries(stored ?? {})) {
     if (!isRedactedHeader(name)) continue;
     const normalized = name.toLowerCase();
@@ -337,12 +338,24 @@ export function transformUpdateToolInput(
 
   const submittedServer = input.server;
   if (submittedServer && typeof submittedServer === 'object' && !Array.isArray(submittedServer)) {
-    const { headers } = submittedServer as { headers?: unknown };
-    const server = body.server as { url?: string; headers?: Record<string, unknown> };
+    const { headers, credentialId } = submittedServer as { headers?: unknown; credentialId?: unknown };
+    const server = body.server as { url?: string; headers?: Record<string, unknown>; credentialId?: unknown };
     const stored = existing && 'server' in existing ? existing.server : undefined;
+    const sameDestination = sameServerDestination(server.url, stored?.url);
+    const replacementId = typeof credentialId === 'string' ? credentialId.trim().toLowerCase() : '';
+    if (credentialId === REDACTED || (stored?.credentialId && !sameDestination && credentialId !== null &&
+      (!replacementId || replacementId === stored.credentialId.trim().toLowerCase()))) {
+      throw new ReplacementCredentialsRequiredError(
+        'Supply a different server.credentialId when changing the URL origin, or set server.credentialId to null to remove it.'
+      );
+    }
+    // The API replaces the server object, and its credentialId field must be a string if present.
+    if (credentialId === null) delete server.credentialId;
+    if (credentialId === undefined && stored?.credentialId !== undefined) server.credentialId = stored.credentialId;
+
     if (headers === undefined || (headers && typeof headers === 'object' && !Array.isArray(headers))) {
       const preserved = preserveRedactedHeaders(
-        headers as Record<string, unknown> | undefined, stored?.headers, server.url, stored?.url
+        headers as Record<string, unknown> | undefined, stored?.headers, sameDestination
       );
       if (preserved !== undefined) server.headers = preserved;
     }

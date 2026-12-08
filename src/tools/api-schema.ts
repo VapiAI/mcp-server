@@ -4,6 +4,7 @@ import { VapiClient, VapiEnvironment, VapiError } from '@vapi-ai/server-sdk';
 import { GetApiSchemaInputSchema } from '../schemas/index.js';
 import { createSuccessResponse, withToolErrorHandling } from './utils.js';
 import { readOnly } from './annotations.js';
+import { redactCredentials, redactSchemaExamples } from '../utils/credential-redaction.js';
 import { toolOperations, toolDefinitions, toolSchemaSource, toolExamples } from '../schemas/tool-openapi.js';
 
 type SchemaMap = Record<string, unknown>;
@@ -125,12 +126,19 @@ export const registerApiSchemaTools = (
             )
           ),
         ];
-        return createSuccessResponse({
-          name: data.name,
-          schema,
-          referencedSchemas,
-          ...(data.tool ? { source: toolSchemaSource, examples: toolExamples[data.name] ?? [] } : {}),
-        });
+        const result = { name: data.name, schema, referencedSchemas };
+        if (!data.tool) return createSuccessResponse(result);
+        return {
+          content: [{
+            type: 'text',
+            text: JSON.stringify({
+              ...result,
+              schema: redactSchemaExamples(schema),
+              source: toolSchemaSource,
+              examples: redactCredentials(toolExamples[data.name] ?? []),
+            }),
+          }],
+        };
       }
 
       const matches = findSchemaNames(schemas, data.search ?? '');

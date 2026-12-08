@@ -163,8 +163,8 @@ describe('MCP tools/list compatibility baseline', () => {
       const id = '00000000-0000-4000-8000-000000000001';
       const validArguments: Record<string, object> = {
         create_assistant: { name: 'Catalog contract' }, update_assistant: { assistantId: id },
-        get_assistant: { assistantId: id }, get_call: { id },
-        get_phone_number: { id }, get_tool: { id },
+        get_assistant: { assistantId: id }, get_call: { callId: id },
+        get_phone_number: { phoneNumberId: id }, get_tool: { toolId: id },
         create_phone_number: { numberDesiredAreaCode: '415', assistantId: id },
         update_phone_number: { phoneNumberId: id, assistantId: id },
         create_call: {}, create_tool: { type: 'apiRequest', apiRequest: { url: 'https://example.test' } },

@@ -837,6 +837,12 @@
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
       "properties": {
+        "callId": {
+          "description": "Call ID",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
         "fields": {
           "description": "API field paths such as artifact.transcript, artifact.messages, or analysis.summary; use * for all. JSON Pointer paths select keys containing dots or slashes.",
           "items": {
@@ -846,12 +852,6 @@
           },
           "maxItems": 6,
           "type": "array"
-        },
-        "id": {
-          "description": "Call ID",
-          "format": "uuid",
-          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-          "type": "string"
         },
         "limit": {
           "description": "Transcript characters (default 4000, max 8000) or whole messages (default 20, max 50).",
@@ -867,7 +867,7 @@
         }
       },
       "required": [
-        "id"
+        "callId"
       ],
       "type": "object"
     }
@@ -889,7 +889,7 @@
           "maxItems": 6,
           "type": "array"
         },
-        "id": {
+        "phoneNumberId": {
           "description": "Phone number ID",
           "format": "uuid",
           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
@@ -897,7 +897,7 @@
         }
       },
       "required": [
-        "id"
+        "phoneNumberId"
       ],
       "type": "object"
     }
@@ -958,7 +958,7 @@
           "maxItems": 6,
           "type": "array"
         },
-        "id": {
+        "toolId": {
           "description": "Tool ID",
           "format": "uuid",
           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
@@ -966,7 +966,7 @@
         }
       },
       "required": [
-        "id"
+        "toolId"
       ],
       "type": "object"
     }

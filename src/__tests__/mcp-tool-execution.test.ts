@@ -556,46 +556,10 @@ describe('MCP tool execution compatibility', () => {
     expect(vapiOperations.assistants.update).toHaveBeenCalledTimes(callsBefore);
   });
 
-  test('create_tool validates records, preserves defaults and strips unknown fields', async () => {
-    const parameters = {
-      type: 'object',
-      properties: {
-        city: { type: 'string', description: 'Destination city' },
-        options: { type: 'object', properties: { units: { type: 'string' } } },
-      },
-      required: ['city'],
-    };
-    await invoke('create_tool', {
-      type: 'apiRequest',
-      apiRequest: {
-        url: 'https://example.test/weather',
-        headers: { 'X-Region': 'us' },
-        body: { ...parameters, unknownField: 'stripped' },
-        backoffPlan: {},
-        unknownField: 'stripped',
-      },
-    });
-
-    expect(vapiOperations.tools.create).toHaveBeenLastCalledWith({
-      type: 'apiRequest',
-      url: 'https://example.test/weather',
-      method: 'POST',
-      timeoutSeconds: 20,
-      headers: { 'X-Region': 'us' },
-      body: parameters,
-      backoffPlan: { type: 'fixed', maxRetries: 3, baseDelaySeconds: 1 },
-    });
-
-    const callsBefore = vapiOperations.tools.create.mock.calls.length;
-    const response = await client.callTool({
-      name: 'create_tool',
-      arguments: {
-        type: 'apiRequest',
-        apiRequest: { url: 'https://example.test/weather', headers: { 'X-Region': 42 } },
-      },
-    });
-    expect(response.isError).toBe(true);
-    expect(vapiOperations.tools.create).toHaveBeenCalledTimes(callsBefore);
+  test('create_tool forwards API payloads without MCP defaults', async () => {
+    const input = { type: 'apiRequest', method: 'GET', url: 'https://example.test/weather', body: { type: 'object', properties: { city: { type: 'string' } } } };
+    await invoke('create_tool', input);
+    expect(vapiOperations.tools.create).toHaveBeenLastCalledWith(input);
   });
 
   test('update_assistant preserves the identifier and update payload', async () => {
@@ -736,10 +700,8 @@ describe('MCP tool execution compatibility', () => {
       type: 'apiRequest',
       name: 'compatibility_tool',
       description: 'Compatibility tool',
-      apiRequest: {
-        url: 'https://example.test/tools',
-        method: 'GET',
-      },
+      url: 'https://example.test/tools',
+      method: 'GET',
     });
 
     expect(result.id).toBe(tool.id);
@@ -754,8 +716,8 @@ describe('MCP tool execution compatibility', () => {
 
   test('update_tool preserves the identifier and update payload', async () => {
     const result = await invoke('update_tool', {
-      toolId: tool.id,
-      name: 'updated_compatibility_tool',
+      id: tool.id,
+      function: { name: 'updated_compatibility_tool' },
     });
 
     expect(result.id).toBe(tool.id);
@@ -769,8 +731,8 @@ describe('MCP tool execution compatibility', () => {
 
   test('update_tool with only a description keeps the function name', async () => {
     await invoke('update_tool', {
-      toolId: tool.id,
-      description: 'Updated description',
+      id: tool.id,
+      function: { description: 'Updated description' },
     });
 
     expect(vapiOperations.tools.get).toHaveBeenLastCalledWith({ id: tool.id });
@@ -784,11 +746,9 @@ describe('MCP tool execution compatibility', () => {
 
   test('update_tool with new parameters keeps the existing server headers', async () => {
     await invoke('update_tool', {
-      toolId: tool.id,
-      function: {
-        parameters: { type: 'object', properties: { a: { type: 'string' } } },
-        server: { url: 'https://example.test/v2' },
-      },
+      id: tool.id,
+      function: { parameters: { type: 'object', properties: { a: { type: 'string' } } } },
+      server: { url: 'https://example.test/v2' },
     });
 
     expect(vapiOperations.tools.update).toHaveBeenLastCalledWith({
@@ -889,13 +849,12 @@ describe('MCP tool execution compatibility', () => {
     await client.callTool({ name: 'get_tool', arguments: { toolId: tool.id } });
     await client.callTool({
       name: 'update_tool',
-      arguments: { toolId: tool.id, function: { parameters: { type: 'object', properties: {} }, server: { url: 'https://example.test/new' } } },
+      arguments: { id: tool.id, server: { url: 'https://example.test/new' } },
     });
 
     expect(vapiOperations.tools.update).toHaveBeenLastCalledWith({
       id: tool.id,
       body: {
-        function: tool.function,
         server: { ...sourceTool.server, url: 'https://example.test/new' },
       },
     });
@@ -914,15 +873,13 @@ describe('MCP tool execution compatibility', () => {
     const description = 'The status message can literally say [REDACTED].';
 
     await client.callTool({ name: 'update_tool', arguments: {
-      toolId: tool.id, description,
-      function: {
-        parameters: tool.function.parameters,
-        server: {
-          url: tool.server.url,
-          headers: {
-            ...(echoMarker ? { authorization: '[REDACTED]' } : {}),
-            'Content-Type': 'text/plain',
-          },
+      id: tool.id,
+      function: { description },
+      server: {
+        url: tool.server.url,
+        headers: {
+          ...(echoMarker ? { authorization: '[REDACTED]' } : {}),
+          'Content-Type': 'text/plain',
         },
       },
     } });
@@ -948,8 +905,8 @@ describe('MCP tool execution compatibility', () => {
       ...tool, server: { ...tool.server, headers: { 'X-Custom': 'stored-secret' } },
     });
     await client.callTool({ name: 'update_tool', arguments: {
-      toolId: tool.id,
-      additionalFields: { server: { url: tool.server.url, timeoutSeconds: 15 } },
+      id: tool.id,
+      server: { url: tool.server.url, timeoutSeconds: 15 },
     } });
     expect(vapiOperations.tools.update).toHaveBeenLastCalledWith({
       id: tool.id,
@@ -967,7 +924,7 @@ describe('MCP tool execution compatibility', () => {
     });
     const beforeUpdate = vapiOperations.tools.update.mock.calls.length;
     const response = await client.callTool({ name: 'update_tool', arguments: {
-      toolId: tool.id, function: { parameters: tool.function.parameters, server: serverInput },
+      id: tool.id, server: serverInput,
     } });
     expect(response.isError).toBe(true);
     expect(response.structuredContent).toEqual({
@@ -986,11 +943,54 @@ describe('MCP tool execution compatibility', () => {
       ...tool, server: { ...tool.server, headers: { authorization: 'Bearer stored-secret' } },
     });
     await client.callTool({ name: 'update_tool', arguments: {
-      toolId: tool.id, function: { parameters: tool.function.parameters, server: { url: 'https://other.example.test/tools', headers: { Authorization: 'Bearer replacement-secret' } } },
+      id: tool.id, server: { url: 'https://other.example.test/tools', headers: { Authorization: 'Bearer replacement-secret' } },
     } });
     expect(vapiOperations.tools.update).toHaveBeenLastCalledWith(expect.objectContaining({
       body: expect.objectContaining({ server: expect.objectContaining({ headers: { Authorization: 'Bearer replacement-secret' } }) }),
     }));
+  });
+
+  describe('tool server credential references', () => {
+    const originalCredentialId = 'aa000000-0000-4000-8000-000000000001';
+    const newCredentialId = 'aa000000-0000-4000-8000-000000000002';
+    const crossOrigin = 'https://other.example.test/tools';
+
+    beforeEach(() => {
+      const server = { ...tool.server, credentialId: originalCredentialId, timeoutSeconds: 20 };
+      vapiOperations.tools.get.mockResolvedValueOnce({ ...tool, server });
+    });
+
+    test.each([undefined, originalCredentialId.toUpperCase(), '[REDACTED]', ''])(
+      'rejects cross-origin edits that lack a replacement credential (%s)',
+      async credentialId => {
+        const beforeUpdate = vapiOperations.tools.update.mock.calls.length;
+        const result = await client.callTool({
+          name: 'update_tool',
+          arguments: { id: tool.id, server: { url: crossOrigin, credentialId } },
+        });
+        expect(result.isError).toBe(true);
+        expect(result.structuredContent).toEqual({
+          error: expect.objectContaining({ code: 'REPLACEMENT_CREDENTIALS_REQUIRED', outcome: 'failed' }),
+        });
+        expect(vapiOperations.tools.update).toHaveBeenCalledTimes(beforeUpdate);
+      }
+    );
+
+    test.each([
+      { url: 'https://example.test/other-path', actual: originalCredentialId },
+      { url: crossOrigin, credentialId: newCredentialId, actual: newCredentialId },
+      { url: crossOrigin, credentialId: null, actual: undefined },
+    ])('writes only the intended server credential for %j', async ({ url, credentialId, actual }) => {
+      const result = await client.callTool({
+        name: 'update_tool',
+        arguments: { id: tool.id, server: { url, credentialId } },
+      });
+      expect(result.isError).not.toBe(true);
+      expect(vapiOperations.tools.update).toHaveBeenLastCalledWith({
+        id: tool.id,
+        body: { server: { ...tool.server, url, timeoutSeconds: 20, ...(actual ? { credentialId: actual } : {}) } },
+      });
+    });
   });
 
   test('a rejected update cannot echo a restored credential back to the agent', async () => {
@@ -1003,7 +1003,7 @@ describe('MCP tool execution compatibility', () => {
       'server.headers must contain at most 2 entries',
     ] } }));
     const response = await client.callTool({ name: 'update_tool', arguments: {
-      toolId: tool.id, function: { parameters: tool.function.parameters, server: { url: tool.server.url } },
+      id: tool.id, function: { parameters: tool.function.parameters }, server: { url: tool.server.url },
     } });
 
     expect(response.isError).toBe(true);
@@ -1194,48 +1194,15 @@ describe('MCP tool execution compatibility', () => {
     ]);
   });
 
-  test('create_tool sends destination and additional fields it does not model', async () => {
-    await invoke('create_tool', {
-      type: 'transferCall',
-      name: 'transfer_to_sales',
-      transferCall: {
-        destinations: [
-          {
-            type: 'number',
-            number: '+15555550102',
-            transferPlan: { mode: 'warm-transfer-say-summary' },
-          },
-        ],
-      },
-      additionalFields: {
-        messages: [{ type: 'request-start', content: 'Transferring you now' }],
-      },
-    });
-
-    expect(vapiOperations.tools.create).toHaveBeenLastCalledWith({
-      type: 'transferCall',
-      function: { name: 'transfer_to_sales' },
-      destinations: [
-        {
-          type: 'number',
-          number: '+15555550102',
-          transferPlan: { mode: 'warm-transfer-say-summary' },
-        },
-      ],
-      messages: [{ type: 'request-start', content: 'Transferring you now' }],
-    });
+  test('create_tool sends API destinations and messages unchanged', async () => {
+    const input = { type: 'transferCall', destinations: [{ type: 'number', number: '+15555550102', transferPlan: { mode: 'warm-transfer-say-summary' } }], messages: [{ type: 'request-start', content: 'Transferring you now' }] };
+    await invoke('create_tool', input);
+    expect(vapiOperations.tools.create).toHaveBeenLastCalledWith(input);
   });
 
-  test('update_tool sends additional fields as given', async () => {
-    await invoke('update_tool', {
-      toolId: tool.id,
-      additionalFields: { rejectionPlan: { conditions: [] } },
-    });
-
-    expect(vapiOperations.tools.update).toHaveBeenLastCalledWith({
-      id: tool.id,
-      body: { rejectionPlan: { conditions: [] } },
-    });
+  test('update_tool sends API rejectionPlan directly', async () => {
+    await invoke('update_tool', { id: tool.id, rejectionPlan: { conditions: [] } });
+    expect(vapiOperations.tools.update).toHaveBeenLastCalledWith({ id: tool.id, body: { rejectionPlan: { conditions: [] } } });
   });
 
 });

@@ -17,6 +17,7 @@ const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const npmCommand = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 const expectedExecutableName = 'mcp-server';
 const expectedToolNames = [
+  'ask_vapi_docs',
   'create_assistant',
   'create_call',
   'create_phone_number',
@@ -25,6 +26,7 @@ const expectedToolNames = [
   'create_simulation_scenario',
   'create_simulation_suite',
   'create_tool',
+  'get_api_schema',
   'get_assistant',
   'get_call',
   'get_phone_number',
@@ -40,8 +42,10 @@ const expectedToolNames = [
   'list_simulation_suites',
   'list_simulations',
   'list_tools',
+  'load_skill',
   'read_vapi',
   'run_simulations',
+  'search_skills',
   'update_assistant',
   'update_phone_number',
   'update_tool',
@@ -88,6 +92,7 @@ function startServer(binPath, workingDirectory) {
     env: {
       ...process.env,
       VAPI_TOKEN: 'package-smoke-test-token',
+      VAPI_MCP_LEGACY_KNOWLEDGE_TOOLS: 'true',
     },
     stdio: ['pipe', 'pipe', 'pipe'],
   });

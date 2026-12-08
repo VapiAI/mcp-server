@@ -229,6 +229,19 @@ Time ranges default to the last 14 days; a cursor carries its own range.
 enabled for the assistant; saving its first goal enables it. Goals are available
 in the US region only.
 
+#### Deprecated knowledge tools
+
+Existing connections can keep calling these tools during the migration. Use `read_vapi` for new workflows.
+
+| Tool | Replacement mode |
+| --- | --- |
+| `ask_vapi_docs` | `search_docs` |
+| `get_api_schema` | `search_api_schema` or `get_api_schema` |
+| `load_skill` | `load_skill` |
+| `search_skills` | `search_skills` |
+
+For a local connection with only `read_vapi` for knowledge, set `VAPI_MCP_LEGACY_KNOWLEDGE_TOOLS=false` in the server environment and reconnect. Embedders can pass `{ legacyKnowledgeTools: false }` to `registerAllTools`, for example on a separate endpoint. To change a running server's catalog, call the returned `setLegacyKnowledgeToolsEnabled` function. The SDK emits `notifications/tools/list_changed` to connected clients so those that handle it can refresh.
+
 ### Development
 
 ```bash

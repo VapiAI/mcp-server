@@ -1,5 +1,31 @@
 [
   {
+    "name": "ask_vapi_docs",
+    "description": "Deprecated. Use read_vapi with mode search_docs for Vapi documentation passages and source URLs.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "question": {
+          "description": "A specific question about Vapi configuration, APIs, SDKs or troubleshooting. Send no API keys or private customer data.",
+          "maxLength": 4000,
+          "minLength": 1,
+          "type": "string"
+        },
+        "topK": {
+          "default": 8,
+          "description": "Maximum number of relevant documentation passages.",
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "type": "object"
+    }
+  },
+  {
     "name": "create_assistant",
     "description": "Creates a saved Vapi voice agent configuration: its instructions, language model, voice, transcription settings, opening message, and callable tools. Reuse the returned assistant ID with create_call to start conversations. For optional guidance on designing the agent and planning its configuration, load the public create-assistant skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"create-assistant\"}).",
     "inputSchema": {
@@ -767,6 +793,24 @@
     }
   },
   {
+    "name": "get_api_schema",
+    "description": "Deprecated. Use read_vapi with mode search_api_schema to find names or get_api_schema to read one schema.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "name": {
+          "description": "Exact schema name to return, e.g. \"CreateTransferCallToolDTO\" or \"TransferPlan\"",
+          "type": "string"
+        },
+        "search": {
+          "description": "Case-insensitive text to find schema names, e.g. \"transfer\". Used when name is not given.",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
     "name": "get_assistant",
     "description": "Gets a Vapi assistant by ID",
     "inputSchema": {
@@ -1114,6 +1158,32 @@
     }
   },
   {
+    "name": "load_skill",
+    "description": "Deprecated. Use read_vapi with mode load_skill to read a public skill or supporting file.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "name": {
+          "description": "Exact skill name from search_skills.",
+          "maxLength": 100,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "type": "string"
+        },
+        "path": {
+          "default": "SKILL.md",
+          "description": "File path relative to the skill directory, such as SKILL.md or references/hooks.md.",
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    }
+  },
+  {
     "name": "read_vapi",
     "description": "Search Vapi documentation, read guides and skills, or inspect the OpenAPI reference. Use this tool first for questions about Vapi features, configuration, APIs, and troubleshooting. Choose one mode per call. Use search_skills (query) for recommended workflows and practices, such as designing assistants or simulation scenarios. Use load_skill (name, optional path) to read the instructions or a supporting file. search_docs (query) finds ranked sources for a topic; keyword_search (query) finds exact identifiers, fields, or endpoints and can return examples. fetch_page (url) reads source Markdown. Use it when snippets lack needed details or the user asks for a page. Continue with nextOffset as needed. Cite source URLs. ask_docs (query) requests a slower AI synthesis for broad orientation. If it yields no usable evidence, use source search. search_api_schema (query) finds OpenAPI component names. Verify exact JSON fields and enum values with get_api_schema (name), following referencedSchemas for nested fields. Use docs for endpoint and usage guidance. Look up product details yourself. Ask the user only for a missing fact or choice specific to their task. Send no credentials or private customer data to knowledge sources.",
     "inputSchema": {
@@ -1282,6 +1352,28 @@
             "vapi.websocket",
             "vapi.webchat"
           ],
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "name": "search_skills",
+    "description": "Deprecated. Use read_vapi with mode search_skills to find public Vapi skills.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "properties": {
+        "limit": {
+          "default": 10,
+          "maximum": 30,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "query": {
+          "default": "",
+          "description": "Keywords describing the Vapi task, or empty to browse all skills.",
+          "maxLength": 500,
           "type": "string"
         }
       },

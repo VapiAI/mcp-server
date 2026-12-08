@@ -35,7 +35,7 @@ For older Vapi server versions, use the latest
 [Prompt Guide](https://raw.githubusercontent.com/VapiAI/mcp-server/main/skill/PROMPT_GUIDE.md)
 for voice assistant prompting guidance.
 
-## Available Tools
+## Recommended Tools
 
 ### Documentation and reference
 - `read_vapi` - Choose a mode for workflows, source docs, or exact API shapes

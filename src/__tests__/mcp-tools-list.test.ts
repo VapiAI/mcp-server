@@ -119,7 +119,7 @@ describe('MCP tools/list compatibility baseline', () => {
           compareStrings(left, right)
         );
 
-      expect(normalizedCatalog).toHaveLength(28);
+      expect(normalizedCatalog).toHaveLength(32);
       expect(normalizedCatalog).toEqual(expectedCatalog);
 
       // Check the advertised schema contract. Serialized size alone does not
@@ -136,7 +136,7 @@ describe('MCP tools/list compatibility baseline', () => {
       // Directory review requires a title and readOnlyHint on every tool, and
       // destructiveHint on tools that change data.
       for (const { name, annotations } of response.tools) {
-        const readOnly = /^(list|get|read)_/.test(name);
+        const readOnly = /^(list|get|read|ask|search|load)_/.test(name);
         expect({ name, annotations }).toEqual({
           name,
           annotations: expect.objectContaining({
@@ -170,6 +170,8 @@ describe('MCP tools/list compatibility baseline', () => {
         create_call: {}, create_tool: { type: 'apiRequest', apiRequest: { url: 'https://example.test' } },
         update_tool: { toolId: id },
         read_vapi: { mode: 'search_docs', query: 'How do assistant hooks work?' },
+        ask_vapi_docs: { question: 'How do assistant hooks work?' },
+        load_skill: { name: 'create-assistant' },
         create_simulation: { scenarioId: id, personalityId: id },
         create_simulation_personality: { name: 'Tester', assistant: {} },
         create_simulation_scenario: { name: 'Test', instructions: 'Ask for help', evaluations: [] },

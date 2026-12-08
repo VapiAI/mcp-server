@@ -110,6 +110,7 @@ describe('MCP tools/list compatibility baseline', () => {
     await client.connect(clientTransport);
 
     try {
+      expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
       const response = await client.listTools();
       const normalizedCatalog = response.tools
         .map(({ name, description, inputSchema }) => ({

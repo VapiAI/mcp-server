@@ -4,9 +4,7 @@ import { readFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { registerAllTools } from './tools/index.js';
-import { createVapiClient, type VapiToken } from './client.js';
-import { resolveVapiToken, runLogin, runLogout, runStatus } from './auth/commands.js';
-import { vapiApiBaseUrl } from './auth/config.js';
+import { createVapiClient } from './client.js';
 import { redactErrorMessage } from './utils/credential-redaction.js';
 
 import dotenv from 'dotenv';
@@ -16,12 +14,13 @@ const packageMetadata = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8')
 ) as { version: string };
 
-function createMcpServer(token: VapiToken | undefined = process.env.VAPI_TOKEN) {
-  if (!token) {
+function createMcpServer() {
+  const vapiToken = process.env.VAPI_TOKEN;
+  if (!vapiToken) {
     throw new Error('VAPI_TOKEN environment variable is required');
   }
 
-  const vapiClient = createVapiClient(token, { baseUrl: vapiApiBaseUrl() });
+  const vapiClient = createVapiClient(vapiToken);
 
   const mcpServer = new McpServer({
     name: 'Vapi MCP',
@@ -35,9 +34,9 @@ function createMcpServer(token: VapiToken | undefined = process.env.VAPI_TOKEN) 
   return mcpServer;
 }
 
-async function serve() {
+async function main() {
   try {
-    const mcpServer = createMcpServer(await resolveVapiToken());
+    const mcpServer = createMcpServer();
 
     const transport = new StdioServerTransport();
     await mcpServer.connect(transport);
@@ -45,26 +44,6 @@ async function serve() {
     setupShutdownHandler(mcpServer);
   } catch (err) {
     console.error('Failed to start MCP server:', redactErrorMessage(err));
-    process.exit(1);
-  }
-}
-
-const COMMANDS: Record<string, () => Promise<void>> = {
-  login: runLogin,
-  logout: runLogout,
-  status: runStatus,
-};
-
-async function main() {
-  // Anything other than a known command starts the server, as before.
-  const command = COMMANDS[process.argv[2] ?? ''];
-  if (!command) {
-    return serve();
-  }
-  try {
-    await command();
-  } catch (err) {
-    console.error(redactErrorMessage(err));
     process.exit(1);
   }
 }

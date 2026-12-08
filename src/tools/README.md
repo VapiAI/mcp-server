@@ -24,3 +24,16 @@ that could safely continue within a timestamp group.
 The API accepts metadata filtering, but server SDK v3's `ListCallsRequest`
 does not expose it, so this MCP tool does not accept `metadata`. Status filtering
 is outside the v1 list contract used here.
+
+## create_phone_number
+
+Pass `numberDesiredAreaCode` and `assistantId` to `create_phone_number`. The
+area code must be a three-digit string. Provisioning depends on availability and
+the org's plan limits. If Vapi suggests other area codes, the tool includes them
+in the error so the agent can retry with an alternative.
+
+## update_phone_number
+
+Pass `phoneNumberId` and `assistantId` to `update_phone_number`. This replaces
+any existing assistant, squad, or workflow route. Use `list_phone_numbers` to
+verify the new `assistantId`. Claude clients can prompt for approval before the update.

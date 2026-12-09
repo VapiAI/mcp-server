@@ -56,7 +56,7 @@ export const registerAssistantTools = (
     server,
     'get_assistant',
     {
-      description: 'Gets a compact assistant summary. Request fields to read the saved prompt, model settings, or attachments and verify an edit.',
+      description: 'Gets a Vapi assistant by ID',
       inputSchema: GetAssistantInputSchema,
       annotations: readOnly('Get Assistant'),
     },
@@ -68,7 +68,7 @@ export const registerAssistantTools = (
           throw new Error(`Assistant with ID ${assistantId} not found`);
         }
         if (data.fields?.length) {
-          return selectResourceDetails(assistant as unknown as Record<string, unknown>, ['id', 'name'], data);
+          return selectResourceDetails(assistant, ['id', 'name', ...data.fields]);
         }
         return transformAssistantOutput(assistant);
       } catch (error: any) {

@@ -57,18 +57,15 @@ export const registerCallTools = (
     server,
     'get_call',
     {
-      description: 'Returns an API-shaped call summary. Use fields to load optional details; _mcp reports missing or truncated data.',
+      description: 'Gets details of a specific call',
       inputSchema: GetCallInputSchema,
       annotations: readOnly('Get Call'),
     },
     createToolHandler(async (data) => {
       const call = await vapiClient.calls.get({ id: data.callId });
-      return selectResourceDetails(
-        call as unknown as Record<string, unknown>,
-        ['id', 'createdAt', 'updatedAt', 'status', 'endedReason', 'assistantId', 'phoneNumberId', 'customer.number', 'schedulePlan'],
-        data,
-        true
-      );
+      return data.fields?.length
+        ? selectResourceDetails(call, data.fields)
+        : transformCallOutput(call);
     })
   );
 };

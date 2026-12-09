@@ -428,173 +428,40 @@
   },
   {
     "name": "create_tool",
-    "description": "Creates a reusable capability a Vapi voice assistant can invoke during a conversation, such as a custom function, HTTP API request, SMS, or call transfer. Attach the returned tool ID to an assistant with create_assistant or update_assistant. For optional guidance on choosing a tool type, configuring it, and attaching it safely, load the public create-tool skill with load_skill({\"name\":\"create-tool\"}).",
+    "description": "Creates a reusable capability a Vapi voice assistant can invoke during a conversation to act on external systems or change the state of a call. Pass API fields directly, without MCP wrappers or additionalFields. For optional detailed documentation and worked examples, use get_api_schema({\"tool\":\"create_tool\"}) and request a returned schema name. Attach the returned tool ID to an assistant with create_assistant or update_assistant. For optional guidance on choosing a tool type, configuring it, and attaching it safely, load the public create-tool skill with load_skill({\"name\":\"create-tool\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
-      "allOf": [
+      "oneOf": [
         {
-          "if": {
-            "properties": {
-              "type": {
-                "const": "apiRequest"
-              }
-            },
-            "required": [
-              "type"
-            ]
-          },
-          "then": {
-            "required": [
-              "apiRequest"
-            ]
-          }
-        },
-        {
-          "if": {
-            "anyOf": [
-              {
-                "required": [
-                  "function"
-                ]
-              },
-              {
-                "properties": {
-                  "description": {
-                    "minLength": 1
-                  }
-                },
-                "required": [
-                  "description"
-                ]
-              }
-            ],
-            "properties": {
-              "type": {
-                "const": "function"
-              }
-            },
-            "required": [
-              "type"
-            ]
-          },
-          "then": {
-            "required": [
-              "name"
-            ]
-          }
-        }
-      ],
-      "properties": {
-        "additionalFields": {
-          "additionalProperties": {},
-          "propertyNames": {
-            "type": "string"
-          },
-          "type": "object"
-        },
-        "apiRequest": {
-          "description": "API Request tool configuration - for HTTP API integration",
           "properties": {
             "backoffPlan": {
-              "description": "Retry configuration for failed API requests",
-              "properties": {
-                "baseDelaySeconds": {
-                  "default": 1,
-                  "description": "Base delay between retries in seconds",
-                  "maximum": 10,
-                  "minimum": 0,
-                  "type": "number"
-                },
-                "maxRetries": {
-                  "default": 3,
-                  "description": "Maximum number of retries",
-                  "maximum": 10,
-                  "minimum": 0,
-                  "type": "number"
-                },
-                "type": {
-                  "default": "fixed",
-                  "description": "This is the type of backoff plan to use. Defaults to fixed.\n\n@default fixed",
-                  "enum": [
-                    "fixed",
-                    "exponential"
-                  ],
-                  "type": "string"
-                }
-              },
+              "description": "Schema: BackoffPlan.",
               "type": "object"
             },
             "body": {
-              "description": "Body schema for the API request in JSON Schema format",
-              "properties": {
-                "description": {
-                  "description": "This is the description to help the model understand what it needs to output.",
-                  "type": "string"
-                },
-                "enum": {
-                  "description": "This array specifies the allowed values that can be used to restrict the output of the model.",
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                "format": {
-                  "type": "string"
-                },
-                "items": {},
-                "pattern": {
-                  "type": "string"
-                },
-                "properties": {
-                  "additionalProperties": {
-                    "allOf": [
-                      {}
-                    ]
-                  },
-                  "description": "This is required if the type is \"object\". This specifies the properties of the object. This is a map of property names to JsonSchema objects.",
-                  "properties": {},
-                  "type": "object"
-                },
-                "required": {
-                  "description": "This is a list of properties that are required.\n\nThis only makes sense if the type is \"object\".",
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                "title": {
-                  "description": "This is the title of the schema.",
-                  "type": "string"
-                },
-                "type": {
-                  "enum": [
-                    "string",
-                    "number",
-                    "integer",
-                    "boolean",
-                    "array",
-                    "object"
-                  ],
-                  "type": "string"
-                }
-              },
-              "required": [
-                "type"
-              ],
+              "description": "Schema: JsonSchema.",
               "type": "object"
+            },
+            "credentialId": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "encryptedPaths": {
+              "items": {},
+              "type": "array"
             },
             "headers": {
-              "additionalProperties": {
-                "type": "string"
-              },
-              "description": "Headers to send with the request (key-value pairs)",
-              "properties": {},
+              "description": "Schema: JsonSchema.",
               "type": "object"
             },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
             "method": {
-              "default": "POST",
-              "description": "HTTP method for the API request",
               "enum": [
                 "POST",
                 "GET",
@@ -604,186 +471,726 @@
               ],
               "type": "string"
             },
+            "name": {
+              "type": "string"
+            },
+            "parameters": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
             "timeoutSeconds": {
-              "default": 20,
-              "description": "Request timeout in seconds",
               "maximum": 300,
               "minimum": 1,
               "type": "number"
             },
-            "url": {
-              "description": "URL to make the API request to",
-              "format": "uri",
+            "type": {
+              "enum": [
+                "apiRequest"
+              ],
               "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "variableExtractionPlan": {
+              "description": "Schema: VariableExtractionPlan.",
+              "type": "object"
             }
           },
           "required": [
+            "type",
+            "method",
             "url"
           ],
-          "type": "object"
+          "title": "CreateApiRequestToolDTO"
         },
-        "description": {
-          "description": "Description of what the function/tool does",
-          "type": "string"
-        },
-        "function": {
-          "description": "Custom function tool configuration - for custom server-side functions",
+        {
           "properties": {
-            "parameters": {
-              "description": "JSON schema for function parameters",
-              "properties": {
-                "properties": {
-                  "additionalProperties": {},
-                  "properties": {},
-                  "type": "object"
-                },
-                "required": {
-                  "description": "This specifies the properties that are required by the function.",
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                "type": {
-                  "const": "object",
-                  "description": "This must be set to 'object'. It instructs the model to return a JSON object containing the function call properties.",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "type",
-                "properties"
-              ],
+            "async": {
+              "type": "boolean"
+            },
+            "code": {
+              "type": "string"
+            },
+            "credentialId": {
+              "type": "string"
+            },
+            "environmentVariables": {
+              "items": {},
+              "type": "array"
+            },
+            "function": {
+              "description": "Schema: OpenAIFunction.",
+              "type": "object"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
               "type": "object"
             },
             "server": {
-              "description": "Server configuration with URL where the function will be called",
-              "properties": {
-                "headers": {
-                  "additionalProperties": {
-                    "type": "string"
-                  },
-                  "description": "Headers to send with the request",
-                  "properties": {},
-                  "type": "object"
-                },
-                "url": {
-                  "description": "Server URL where the function will be called",
-                  "format": "uri",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "url"
+              "description": "Schema: Server.",
+              "type": "object"
+            },
+            "timeoutSeconds": {
+              "maximum": 30,
+              "minimum": 1,
+              "type": "number"
+            },
+            "type": {
+              "enum": [
+                "code"
               ],
+              "type": "string"
+            },
+            "variableExtractionPlan": {
+              "description": "Schema: VariableExtractionPlan.",
               "type": "object"
             }
           },
           "required": [
-            "parameters",
-            "server"
+            "type",
+            "code"
           ],
-          "type": "object"
+          "title": "CreateCodeToolDTO"
         },
-        "name": {
-          "description": "Name of the function/tool",
-          "maxLength": 64,
-          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
-          "type": "string"
-        },
-        "sms": {
-          "description": "SMS tool configuration - to send text messages",
+        {
           "properties": {
-            "metadata": {
-              "description": "SMS configuration metadata",
-              "properties": {
-                "from": {
-                  "description": "Phone number to send SMS from (e.g., \"+15551234567\"). It must be a twilio number in E.164 format.",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "from"
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "sipInfoDtmfEnabled": {
+              "type": "boolean"
+            },
+            "type": {
+              "enum": [
+                "dtmf"
               ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateDtmfToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "endCall"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateEndCallToolDTO"
+        },
+        {
+          "properties": {
+            "async": {
+              "type": "boolean"
+            },
+            "function": {
+              "description": "Schema: OpenAIFunction.",
+              "type": "object"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "parameters": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "server": {
+              "description": "Schema: Server.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "function"
+              ],
+              "type": "string"
+            },
+            "variableExtractionPlan": {
+              "description": "Schema: VariableExtractionPlan.",
               "type": "object"
             }
           },
           "required": [
-            "metadata"
+            "type"
           ],
-          "type": "object"
+          "title": "CreateFunctionToolDTO"
         },
-        "transferCall": {
-          "description": "Transfer call tool configuration - to transfer calls to destinations",
+        {
           "properties": {
             "destinations": {
-              "description": "Array of possible transfer destinations",
+              "items": {},
+              "type": "array"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "transferCall"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateTransferCallToolDTO"
+        },
+        {
+          "properties": {
+            "defaultResult": {
+              "type": "string"
+            },
+            "destinations": {
+              "description": "For an assistant destination, use assistantId for a saved assistant or assistantName for a squad member. For a dynamic handoff, put the inline object in assistant. Look up get_api_schema({\"tool\":\"create_tool\",\"name\":\"TransientAssistantDTO\"}). For a squad, use squadId or supply squad using CreateSquadDTO.",
               "items": {
-                "additionalProperties": {},
-                "description": "Transfer destination. Other TransferDestinationNumber fields, such as transferPlan and message, are sent as given (see get_api_schema).",
-                "properties": {
-                  "callerId": {
-                    "maxLength": 40,
-                    "type": "string"
-                  },
-                  "description": {
-                    "description": "This is the description of the destination, used by the AI to choose when and how to transfer the call.",
-                    "type": "string"
-                  },
-                  "extension": {
-                    "description": "This is the extension to dial after transferring the call to the `number`.",
-                    "maxLength": 10,
-                    "minLength": 1,
-                    "type": "string"
-                  },
-                  "number": {
-                    "description": "This is the phone number to transfer the call to.",
-                    "maxLength": 40,
-                    "minLength": 3,
-                    "type": "string"
-                  },
-                  "type": {
-                    "const": "number",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "type",
-                  "number"
-                ],
                 "type": "object"
               },
               "type": "array"
+            },
+            "function": {
+              "description": "Schema: OpenAIFunction.",
+              "type": "object"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "handoff"
+              ],
+              "type": "string"
             }
           },
           "required": [
-            "destinations"
+            "type"
           ],
-          "type": "object"
+          "title": "CreateHandoffToolDTO"
         },
-        "type": {
-          "anyOf": [
-            {
-              "const": "sms",
-              "description": "The type of tool. \"sms\" for Twilio SMS sending tool.",
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "name": {
+              "enum": [
+                "bash"
+              ],
               "type": "string"
             },
-            {
-              "const": "transferCall",
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "server": {
+              "description": "Schema: Server.",
+              "type": "object"
+            },
+            "subType": {
+              "enum": [
+                "bash_20241022"
+              ],
               "type": "string"
             },
-            {
-              "const": "function",
-              "description": "The type of tool. \"function\" for Function tool.",
-              "type": "string"
-            },
-            {
-              "const": "apiRequest",
-              "description": "The type of tool. \"apiRequest\" for API request tool.",
+            "type": {
+              "enum": [
+                "bash"
+              ],
               "type": "string"
             }
+          },
+          "required": [
+            "type",
+            "subType",
+            "name"
           ],
-          "description": "Type of the tool to create"
+          "title": "CreateBashToolDTO"
+        },
+        {
+          "properties": {
+            "displayHeightPx": {
+              "type": "number"
+            },
+            "displayNumber": {
+              "type": "number"
+            },
+            "displayWidthPx": {
+              "type": "number"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "name": {
+              "enum": [
+                "computer"
+              ],
+              "type": "string"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "server": {
+              "description": "Schema: Server.",
+              "type": "object"
+            },
+            "subType": {
+              "enum": [
+                "computer_20241022"
+              ],
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "computer"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "subType",
+            "name",
+            "displayWidthPx",
+            "displayHeightPx"
+          ],
+          "title": "CreateComputerToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "name": {
+              "enum": [
+                "str_replace_editor"
+              ],
+              "type": "string"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "server": {
+              "description": "Schema: Server.",
+              "type": "object"
+            },
+            "subType": {
+              "enum": [
+                "text_editor_20241022"
+              ],
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "textEditor"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "subType",
+            "name"
+          ],
+          "title": "CreateTextEditorToolDTO"
+        },
+        {
+          "properties": {
+            "knowledgeBases": {
+              "items": {},
+              "type": "array"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "query"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateQueryToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "google.calendar.event.create"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateGoogleCalendarCreateEventToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "google.sheets.row.append"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateGoogleSheetsRowAppendToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "google.calendar.availability.check"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateGoogleCalendarCheckAvailabilityToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "slack.message.send"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateSlackSendMessageToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "sms"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateSmsToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "metadata": {
+              "description": "Schema: McpToolMetadata.",
+              "type": "object"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "server": {
+              "description": "Schema: Server.",
+              "type": "object"
+            },
+            "toolMessages": {
+              "items": {},
+              "type": "array"
+            },
+            "type": {
+              "enum": [
+                "mcp"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateMcpToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "gohighlevel.calendar.availability.check"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateGoHighLevelCalendarAvailabilityToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "gohighlevel.calendar.event.create"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateGoHighLevelCalendarEventCreateToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "gohighlevel.contact.create"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateGoHighLevelContactCreateToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "gohighlevel.contact.get"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateGoHighLevelContactGetToolDTO"
+        },
+        {
+          "properties": {
+            "body": {},
+            "headers": {
+              "description": "Schema: JsonSchema.",
+              "type": "object"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "sipRequest"
+              ],
+              "type": "string"
+            },
+            "verb": {
+              "enum": [
+                "INFO",
+                "MESSAGE",
+                "NOTIFY"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "verb"
+          ],
+          "title": "CreateSipRequestToolDTO"
+        },
+        {
+          "properties": {
+            "beepDetectionEnabled": {
+              "type": "boolean"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "voicemail"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "title": "CreateVoicemailToolDTO"
+        }
+      ],
+      "properties": {
+        "type": {
+          "description": "Look up a variant or nested field with get_api_schema({\"tool\":\"create_tool\",\"name\":\"<schema name>\"}). Each variant's title is its schema name.",
+          "enum": [
+            "apiRequest",
+            "code",
+            "dtmf",
+            "endCall",
+            "function",
+            "transferCall",
+            "handoff",
+            "bash",
+            "computer",
+            "textEditor",
+            "query",
+            "google.calendar.event.create",
+            "google.sheets.row.append",
+            "google.calendar.availability.check",
+            "slack.message.send",
+            "sms",
+            "mcp",
+            "gohighlevel.calendar.availability.check",
+            "gohighlevel.calendar.event.create",
+            "gohighlevel.contact.create",
+            "gohighlevel.contact.get",
+            "sipRequest",
+            "voicemail"
+          ],
+          "type": "string"
         }
       },
       "required": [
@@ -794,7 +1201,7 @@
   },
   {
     "name": "get_api_schema",
-    "description": "Looks up a schema in the Vapi API reference (the OpenAPI spec the Vapi SDKs are generated from). Pass `search` to find schema names, then `name` to get one schema. References to other schemas are left as \"#/components/schemas/<Name>\" and listed in referencedSchemas, so look those up next if you need them. Use it to find fields that other tools accept through additionalFields.",
+    "description": "Looks up a schema in the Vapi API reference (the OpenAPI spec the Vapi SDKs are generated from). Pass `search` to find schema names, then `name` to get one schema. References to other schemas are left as \"#/components/schemas/<Name>\" and listed in referencedSchemas, so look those up next if you need them. For the exact tool configuration contracts accepted by this MCP version, pass tool=\"create_tool\" or \"update_tool\". Without name, that returns supported types and their schema names; with name, it returns that bundled schema, including published examples. Follow referencedSchemas with the same tool argument. Other lookups use the live API schema.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "properties": {
@@ -805,6 +1212,14 @@
         "search": {
           "description": "Case-insensitive text to find schema names, e.g. \"transfer\". Used when name is not given.",
           "type": "string"
+        },
+        "tool": {
+          "description": "Discover bundled accepted tool types, or look up a named bundled schema and its examples",
+          "enum": [
+            "create_tool",
+            "update_tool"
+          ],
+          "type": "string"
         }
       },
       "type": "object"
@@ -812,7 +1227,7 @@
   },
   {
     "name": "get_assistant",
-    "description": "Gets a compact assistant summary. Request fields to read the saved prompt, model settings, or attachments and verify an edit.",
+    "description": "Gets a Vapi assistant by ID",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -824,7 +1239,7 @@
           "type": "string"
         },
         "fields": {
-          "description": "Saved API paths: model.messages for the prompt, model.temperature, model.maxTokens, or artifactPlan.structuredOutputIds. Use * for all fields.",
+          "description": "Saved API paths, e.g. model.messages, model.maxTokens, or * for all.",
           "items": {
             "maxLength": 256,
             "minLength": 1,
@@ -842,19 +1257,19 @@
   },
   {
     "name": "get_call",
-    "description": "Returns an API-shaped call summary. Use fields to load optional details; _mcp reports missing or truncated data.",
+    "description": "Gets details of a specific call",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
       "properties": {
         "callId": {
-          "description": "Call ID",
+          "description": "ID of the call to get",
           "format": "uuid",
           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
           "type": "string"
         },
         "fields": {
-          "description": "API field paths such as artifact.transcript, artifact.messages, or analysis.summary; use * for all. JSON Pointer paths select keys containing dots or slashes.",
+          "description": "API paths, e.g. artifact.transcript, artifact.messages, or * for all.",
           "items": {
             "maxLength": 256,
             "minLength": 1,
@@ -862,18 +1277,6 @@
           },
           "maxItems": 6,
           "type": "array"
-        },
-        "limit": {
-          "description": "Transcript characters (default 4000, max 8000) or whole messages (default 20, max 50).",
-          "maximum": 8000,
-          "minimum": 1,
-          "type": "integer"
-        },
-        "offset": {
-          "description": "Starting character for call transcript or message index for call messages. Request one history field at a time.",
-          "maximum": 9007199254740991,
-          "minimum": 0,
-          "type": "integer"
         }
       },
       "required": [
@@ -884,13 +1287,13 @@
   },
   {
     "name": "get_phone_number",
-    "description": "Returns API-shaped phone number details. Use fields to load provider configuration.",
+    "description": "Gets details of a specific phone number",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
       "properties": {
         "fields": {
-          "description": "API field paths for provider settings; use * for all. JSON Pointer paths select keys containing dots or slashes.",
+          "description": "Provider field paths or * for all.",
           "items": {
             "maxLength": 256,
             "minLength": 1,
@@ -900,7 +1303,7 @@
           "type": "array"
         },
         "phoneNumberId": {
-          "description": "Phone number ID",
+          "description": "ID of the phone number to get",
           "format": "uuid",
           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
           "type": "string"
@@ -953,13 +1356,13 @@
   },
   {
     "name": "get_tool",
-    "description": "Returns API-shaped tool details. Use fields to load additional configuration.",
+    "description": "Gets details of a specific tool",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
       "properties": {
         "fields": {
-          "description": "API field paths such as destinations, function.parameters, or server.url; use * for all. JSON Pointer paths select keys containing dots or slashes.",
+          "description": "API paths, e.g. destinations, function.parameters, or * for all.",
           "items": {
             "maxLength": 256,
             "minLength": 1,
@@ -969,7 +1372,7 @@
           "type": "array"
         },
         "toolId": {
-          "description": "Tool ID",
+          "description": "ID of the tool to get",
           "format": "uuid",
           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
           "type": "string"
@@ -1498,120 +1901,40 @@
   },
   {
     "name": "update_tool",
-    "description": "Changes an existing reusable Vapi tool by toolId, such as its description, function endpoint, or transfer destinations. Inspect the tool with get_tool when preparing an edit. For optional guidance on safe configuration updates and assistant attachment management, load the public create-tool skill with load_skill({\"name\":\"create-tool\"}).",
+    "description": "Changes an existing reusable Vapi tool by id to configure actions on external systems or changes to call state. Inspect the tool with get_tool when preparing an edit. Pass id plus API update fields directly. Type, if given, must match the existing tool. Optional detailed documentation is available with get_api_schema({\"tool\":\"update_tool\"}). For optional guidance on safe configuration updates and assistant attachment management, load the public create-tool skill with load_skill({\"name\":\"create-tool\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
-      "properties": {
-        "additionalFields": {
-          "additionalProperties": {},
-          "propertyNames": {
-            "type": "string"
-          },
-          "type": "object"
-        },
-        "apiRequest": {
-          "description": "API Request tool configuration - for HTTP API integration",
+      "anyOf": [
+        {
           "properties": {
             "backoffPlan": {
-              "description": "Retry configuration for failed API requests",
-              "properties": {
-                "baseDelaySeconds": {
-                  "default": 1,
-                  "description": "Base delay between retries in seconds",
-                  "maximum": 10,
-                  "minimum": 0,
-                  "type": "number"
-                },
-                "maxRetries": {
-                  "default": 3,
-                  "description": "Maximum number of retries",
-                  "maximum": 10,
-                  "minimum": 0,
-                  "type": "number"
-                },
-                "type": {
-                  "default": "fixed",
-                  "description": "This is the type of backoff plan to use. Defaults to fixed.\n\n@default fixed",
-                  "enum": [
-                    "fixed",
-                    "exponential"
-                  ],
-                  "type": "string"
-                }
-              },
+              "description": "Schema: BackoffPlan.",
               "type": "object"
             },
             "body": {
-              "description": "Body schema for the API request in JSON Schema format",
-              "properties": {
-                "description": {
-                  "description": "This is the description to help the model understand what it needs to output.",
-                  "type": "string"
-                },
-                "enum": {
-                  "description": "This array specifies the allowed values that can be used to restrict the output of the model.",
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                "format": {
-                  "type": "string"
-                },
-                "items": {},
-                "pattern": {
-                  "type": "string"
-                },
-                "properties": {
-                  "additionalProperties": {
-                    "allOf": [
-                      {}
-                    ]
-                  },
-                  "description": "This is required if the type is \"object\". This specifies the properties of the object. This is a map of property names to JsonSchema objects.",
-                  "properties": {},
-                  "type": "object"
-                },
-                "required": {
-                  "description": "This is a list of properties that are required.\n\nThis only makes sense if the type is \"object\".",
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                "title": {
-                  "description": "This is the title of the schema.",
-                  "type": "string"
-                },
-                "type": {
-                  "enum": [
-                    "string",
-                    "number",
-                    "integer",
-                    "boolean",
-                    "array",
-                    "object"
-                  ],
-                  "type": "string"
-                }
-              },
-              "required": [
-                "type"
-              ],
+              "description": "Schema: JsonSchema.",
               "type": "object"
+            },
+            "credentialId": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "encryptedPaths": {
+              "items": {},
+              "type": "array"
             },
             "headers": {
-              "additionalProperties": {
-                "type": "string"
-              },
-              "description": "Headers to send with the request (key-value pairs)",
-              "properties": {},
+              "description": "Schema: JsonSchema.",
               "type": "object"
             },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
             "method": {
-              "default": "POST",
-              "description": "HTTP method for the API request",
               "enum": [
                 "POST",
                 "GET",
@@ -1621,172 +1944,688 @@
               ],
               "type": "string"
             },
+            "name": {
+              "type": "string"
+            },
+            "parameters": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
             "timeoutSeconds": {
-              "default": 20,
-              "description": "Request timeout in seconds",
               "maximum": 300,
               "minimum": 1,
               "type": "number"
             },
-            "url": {
-              "description": "URL to make the API request to",
-              "format": "uri",
+            "type": {
+              "enum": [
+                "apiRequest"
+              ],
               "type": "string"
+            },
+            "url": {
+              "type": "string"
+            },
+            "variableExtractionPlan": {
+              "description": "Schema: VariableExtractionPlan.",
+              "type": "object"
             }
           },
-          "required": [
-            "url"
-          ],
-          "type": "object"
+          "title": "UpdateApiRequestToolDTO"
         },
-        "description": {
-          "description": "Description of what the function/tool does",
-          "type": "string"
-        },
-        "function": {
-          "description": "Custom function tool configuration - for custom server-side functions",
+        {
           "properties": {
-            "parameters": {
-              "description": "JSON schema for function parameters",
-              "properties": {
-                "properties": {
-                  "additionalProperties": {},
-                  "properties": {},
-                  "type": "object"
-                },
-                "required": {
-                  "description": "This specifies the properties that are required by the function.",
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array"
-                },
-                "type": {
-                  "const": "object",
-                  "description": "This must be set to 'object'. It instructs the model to return a JSON object containing the function call properties.",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "type",
-                "properties"
-              ],
+            "async": {
+              "type": "boolean"
+            },
+            "code": {
+              "type": "string"
+            },
+            "credentialId": {
+              "type": "string"
+            },
+            "environmentVariables": {
+              "items": {},
+              "type": "array"
+            },
+            "function": {
+              "description": "Schema: OpenAIFunction.",
+              "type": "object"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
               "type": "object"
             },
             "server": {
-              "description": "Server configuration with URL where the function will be called",
-              "properties": {
-                "headers": {
-                  "additionalProperties": {
-                    "type": "string"
-                  },
-                  "description": "Headers to send with the request",
-                  "properties": {},
-                  "type": "object"
-                },
-                "url": {
-                  "description": "Server URL where the function will be called",
-                  "format": "uri",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "url"
+              "description": "Schema: Server.",
+              "type": "object"
+            },
+            "timeoutSeconds": {
+              "maximum": 30,
+              "minimum": 1,
+              "type": "number"
+            },
+            "type": {
+              "enum": [
+                "code"
               ],
+              "type": "string"
+            },
+            "variableExtractionPlan": {
+              "description": "Schema: VariableExtractionPlan.",
               "type": "object"
             }
           },
-          "required": [
-            "parameters",
-            "server"
-          ],
-          "type": "object"
+          "title": "UpdateCodeToolDTO"
         },
-        "name": {
-          "description": "Name of the function/tool",
-          "maxLength": 64,
-          "pattern": "^[a-zA-Z0-9_-]{1,64}$",
-          "type": "string"
-        },
-        "sms": {
-          "description": "SMS tool configuration - to send text messages",
+        {
           "properties": {
-            "metadata": {
-              "description": "SMS configuration metadata",
-              "properties": {
-                "from": {
-                  "description": "Phone number to send SMS from (e.g., \"+15551234567\"). It must be a twilio number in E.164 format.",
-                  "type": "string"
-                }
-              },
-              "required": [
-                "from"
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "sipInfoDtmfEnabled": {
+              "type": "boolean"
+            },
+            "type": {
+              "enum": [
+                "dtmf"
               ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateDtmfToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "endCall"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateEndCallToolDTO"
+        },
+        {
+          "properties": {
+            "async": {
+              "type": "boolean"
+            },
+            "function": {
+              "description": "Schema: OpenAIFunction.",
+              "type": "object"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "parameters": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "server": {
+              "description": "Schema: Server.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "function"
+              ],
+              "type": "string"
+            },
+            "variableExtractionPlan": {
+              "description": "Schema: VariableExtractionPlan.",
               "type": "object"
             }
           },
-          "required": [
-            "metadata"
-          ],
-          "type": "object"
+          "title": "UpdateFunctionToolDTO"
         },
-        "toolId": {
-          "description": "ID of the tool to update",
-          "format": "uuid",
-          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
-          "type": "string"
+        {
+          "properties": {
+            "function": {
+              "description": "Schema: KnowledgeBaseToolFunction.",
+              "type": "object"
+            },
+            "knowledgeBaseId": {
+              "anyOf": [
+                {
+                  "format": "uuid",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "knowledgeBase"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateKnowledgeBaseToolDTO"
         },
-        "transferCall": {
-          "description": "Transfer call tool configuration - to transfer calls to destinations",
+        {
           "properties": {
             "destinations": {
-              "description": "Array of possible transfer destinations",
+              "items": {},
+              "type": "array"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "transferCall"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateTransferCallToolDTO"
+        },
+        {
+          "properties": {
+            "defaultResult": {
+              "type": "string"
+            },
+            "destinations": {
+              "description": "For an assistant destination, use assistantId for a saved assistant or assistantName for a squad member. For a dynamic handoff, put the inline object in assistant. Look up get_api_schema({\"tool\":\"update_tool\",\"name\":\"TransientAssistantDTO\"}). For a squad, use squadId or supply squad using CreateSquadDTO.",
               "items": {
-                "additionalProperties": {},
-                "description": "Transfer destination. Other TransferDestinationNumber fields, such as transferPlan and message, are sent as given (see get_api_schema).",
-                "properties": {
-                  "callerId": {
-                    "maxLength": 40,
-                    "type": "string"
-                  },
-                  "description": {
-                    "description": "This is the description of the destination, used by the AI to choose when and how to transfer the call.",
-                    "type": "string"
-                  },
-                  "extension": {
-                    "description": "This is the extension to dial after transferring the call to the `number`.",
-                    "maxLength": 10,
-                    "minLength": 1,
-                    "type": "string"
-                  },
-                  "number": {
-                    "description": "This is the phone number to transfer the call to.",
-                    "maxLength": 40,
-                    "minLength": 3,
-                    "type": "string"
-                  },
-                  "type": {
-                    "const": "number",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "type",
-                  "number"
-                ],
                 "type": "object"
               },
               "type": "array"
+            },
+            "function": {
+              "description": "Schema: OpenAIFunction.",
+              "type": "object"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "handoff"
+              ],
+              "type": "string"
             }
           },
-          "required": [
-            "destinations"
+          "title": "UpdateHandoffToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "name": {
+              "enum": [
+                "bash"
+              ],
+              "type": "string"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "server": {
+              "description": "Schema: Server.",
+              "type": "object"
+            },
+            "subType": {
+              "enum": [
+                "bash_20241022"
+              ],
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "bash"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateBashToolDTO"
+        },
+        {
+          "properties": {
+            "displayHeightPx": {
+              "type": "number"
+            },
+            "displayNumber": {
+              "type": "number"
+            },
+            "displayWidthPx": {
+              "type": "number"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "name": {
+              "enum": [
+                "computer"
+              ],
+              "type": "string"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "server": {
+              "description": "Schema: Server.",
+              "type": "object"
+            },
+            "subType": {
+              "enum": [
+                "computer_20241022"
+              ],
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "computer"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateComputerToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "name": {
+              "enum": [
+                "str_replace_editor"
+              ],
+              "type": "string"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "server": {
+              "description": "Schema: Server.",
+              "type": "object"
+            },
+            "subType": {
+              "enum": [
+                "text_editor_20241022"
+              ],
+              "type": "string"
+            },
+            "type": {
+              "enum": [
+                "textEditor"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateTextEditorToolDTO"
+        },
+        {
+          "properties": {
+            "knowledgeBases": {
+              "items": {},
+              "type": "array"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "query"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateQueryToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "google.calendar.event.create"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateGoogleCalendarCreateEventToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "google.sheets.row.append"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateGoogleSheetsRowAppendToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "google.calendar.availability.check"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateGoogleCalendarCheckAvailabilityToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "slack.message.send"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateSlackSendMessageToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "sms"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateSmsToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "metadata": {
+              "description": "Schema: McpToolMetadata.",
+              "type": "object"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "server": {
+              "description": "Schema: Server.",
+              "type": "object"
+            },
+            "toolMessages": {
+              "items": {},
+              "type": "array"
+            },
+            "type": {
+              "enum": [
+                "mcp"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateMcpToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "gohighlevel.calendar.availability.check"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateGoHighLevelCalendarAvailabilityToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "gohighlevel.calendar.event.create"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateGoHighLevelCalendarEventCreateToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "gohighlevel.contact.create"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateGoHighLevelContactCreateToolDTO"
+        },
+        {
+          "properties": {
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "gohighlevel.contact.get"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateGoHighLevelContactGetToolDTO"
+        },
+        {
+          "properties": {
+            "body": {},
+            "headers": {
+              "description": "Schema: JsonSchema.",
+              "type": "object"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "sipRequest"
+              ],
+              "type": "string"
+            },
+            "verb": {
+              "enum": [
+                "INFO",
+                "MESSAGE",
+                "NOTIFY"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateSipRequestToolDTO"
+        },
+        {
+          "properties": {
+            "beepDetectionEnabled": {
+              "type": "boolean"
+            },
+            "messages": {
+              "items": {},
+              "type": "array"
+            },
+            "rejectionPlan": {
+              "description": "Schema: ToolRejectionPlan.",
+              "type": "object"
+            },
+            "type": {
+              "enum": [
+                "voicemail"
+              ],
+              "type": "string"
+            }
+          },
+          "title": "UpdateVoicemailToolDTO"
+        }
+      ],
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "type": {
+          "description": "Look up a variant or nested field with get_api_schema({\"tool\":\"update_tool\",\"name\":\"<schema name>\"}). Each variant's title is its schema name.",
+          "enum": [
+            "apiRequest",
+            "code",
+            "dtmf",
+            "endCall",
+            "function",
+            "knowledgeBase",
+            "transferCall",
+            "handoff",
+            "bash",
+            "computer",
+            "textEditor",
+            "query",
+            "google.calendar.event.create",
+            "google.sheets.row.append",
+            "google.calendar.availability.check",
+            "slack.message.send",
+            "sms",
+            "mcp",
+            "gohighlevel.calendar.availability.check",
+            "gohighlevel.calendar.event.create",
+            "gohighlevel.contact.create",
+            "gohighlevel.contact.get",
+            "sipRequest",
+            "voicemail"
           ],
-          "type": "object"
+          "type": "string"
         }
       },
       "required": [
-        "toolId"
+        "id"
       ],
       "type": "object"
     }

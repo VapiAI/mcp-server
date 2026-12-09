@@ -143,6 +143,28 @@ export function redactCredentials<T>(value: T): T {
   ) as T;
 }
 
+/** Redact example values in a bundled schema while preserving the public contract. */
+export function redactSchemaExamples(schema: unknown, property?: string): unknown {
+  if (Array.isArray(schema)) return schema.map(item => redactSchemaExamples(item, property));
+  if (!isRecord(schema)) return redactCredentials(schema);
+
+  return Object.fromEntries(Object.entries(schema).map(([key, item]) => {
+    if (key === 'properties' && isRecord(item)) {
+      return [key, Object.fromEntries(Object.entries(item).map(([name, child]) =>
+        [name, redactSchemaExamples(child, name)]
+      ))];
+    }
+    if (key === 'example' || key === 'examples' || key === 'default') {
+      // Carry the property name into example values, such as a scalar apiKey example.
+      const redact = (example: unknown) => property && typeof example !== 'boolean' && example !== null
+        ? redactCredentials({ [property]: example })[property]
+        : redactCredentials(example);
+      return [key, key === 'examples' && Array.isArray(item) ? item.map(redact) : redact(item)];
+    }
+    return [key, redactSchemaExamples(item, property)];
+  }));
+}
+
 /**
  * Upstream exceptions can include configuration values. Mask them before
  * formatting a public MCP error or writing it to stderr.

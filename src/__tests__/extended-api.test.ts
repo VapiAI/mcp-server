@@ -152,7 +152,11 @@ describe('callHealth option', () => {
     await server.connect(serverTransport);
     await client.connect(clientTransport);
     try {
-      return (await client.listTools()).tools.map(tool => tool.name).sort();
+      const response = await client.listTools();
+      if (options?.callHealth) {
+        expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(64 * 1024);
+      }
+      return response.tools.map(tool => tool.name).sort();
     } finally {
       await client.close();
       await server.close();
@@ -163,5 +167,6 @@ describe('callHealth option', () => {
     const defaults = await listToolNames();
     expect(defaults).toHaveLength(31);
     expect(await listToolNames({ callHealth: false })).toEqual(defaults);
+    expect(await listToolNames({ callHealth: true })).toHaveLength(defaults.length + 8);
   });
 });

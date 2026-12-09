@@ -1,13 +1,15 @@
 import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import type { CallToolResult, ToolAnnotations } from '@modelcontextprotocol/sdk/types.js';
+import type { RequestHandlerExtra } from '@modelcontextprotocol/sdk/shared/protocol.js';
+import type { CallToolResult, ServerNotification, ServerRequest, ToolAnnotations } from '@modelcontextprotocol/sdk/types.js';
 import { z } from 'zod';
 import { withToolErrorHandling, type ToolRecovery } from './utils.js';
 import { summarizeInputSchema } from './input-schema.js';
-import { deprecateTool, withDeprecationNotice, type ToolDeprecation } from './versioning.js';
+import { appendText, deprecateTool, DEPRECATED_PREFIX, isDeprecatedParameter, withDeprecationNotice, type ToolDeprecation } from './versioning.js';
+import type { RemovedParameter } from './removed-tools.js';
 
 type Issue = z.core.$ZodIssue;
 type FieldIssue = {
-  path: string; code: string; message: string; allowedValues?: unknown[];
+  path: string; code: string; message: string; allowedValues?: unknown[]; replacement?: string;
   allowedValuesTruncated?: boolean;
   expected?: string; minimum?: number; maximum?: number; format?: string;
 };
@@ -82,7 +84,10 @@ function optionIssue(path: PropertyKey[], values: unknown[]): FieldIssue {
 }
 
 export function validationErrorResponse(name: string, error: z.ZodError, input: unknown): CallToolResult {
-  const all = validationIssues(error.issues, input);
+  return validationIssuesResponse(name, validationIssues(error.issues, input));
+}
+
+function validationIssuesResponse(name: string, all: FieldIssue[]): CallToolResult {
   const issues = all.slice(0, MAX_ISSUES);
   return {
     isError: true,
@@ -91,6 +96,27 @@ export function validationErrorResponse(name: string, error: z.ZodError, input: 
   };
 }
 
+// Arguments a host adds to every tool. The hosted server's PostHog integration
+// advertised `context` (until AX-32) and `llm_model` on every tool, and clients
+// with those definitions still send them. Every tool accepts and drops them
+// before validation, so they never reach a handler or the Vapi API.
+export const HOST_ARGUMENTS: readonly string[] = ['context', 'llm_model'];
+
+export type ToolExtra = RequestHandlerExtra<ServerRequest, ServerNotification>;
+
+function removedParameterIssue(key: string, { removedOn, replacement, migration }: RemovedParameter): FieldIssue {
+  return {
+    path: key, code: 'removed_parameter',
+    message: `Removed on ${removedOn}. ${replacement ? `Use ${replacement} instead.` : 'Omit it.'}${migration ? ` ${migration}` : ''}`,
+    ...(replacement ? { replacement } : {}),
+  };
+}
+
+// Unknown-parameter policy: MCP never silently drops an argument. Tool input
+// objects are strict, so an unknown top-level argument fails validation and
+// is named in the error. Tools whose top level is an open Vapi API payload
+// (create_tool, update_tool) forward unknown fields to the API's own
+// validation instead. Removed parameters fail with their replacement.
 export function registerValidatedTool<Schema extends z.ZodType>(
   server: McpServer,
   name: string,
@@ -106,26 +132,55 @@ export function registerValidatedTool<Schema extends z.ZodType>(
     // tool, register the new name, then register the old name with the same
     // schema and handler and `deprecated: { replacement: '<new name>', ... }`.
     deprecated?: ToolDeprecation;
+    // Parameters removed after their deprecation window. A call that still
+    // passes one fails and names its replacement instead of ignoring it.
+    removedParameters?: Readonly<Record<string, RemovedParameter>>;
   },
-  handler: (params: z.output<Schema>) => Promise<CallToolResult>
+  handler: (params: z.output<Schema>, extra: ToolExtra) => Promise<CallToolResult>
 ) {
-  const { inputSchema: schema, advertisedInputSchema, recovery, deprecated, ...baseConfig } = config;
+  const { inputSchema: schema, advertisedInputSchema, recovery, deprecated, removedParameters = {}, ...baseConfig } = config;
   const toolConfig = deprecated ? deprecateTool(name, baseConfig, deprecated) : baseConfig;
   const context = { tool: name, write: toolConfig.annotations.readOnlyHint === false };
-  const execute = (params: z.output<Schema>) => withToolErrorHandling(handler, {
+  const execute = (params: z.output<Schema>, extra: ToolExtra) => withToolErrorHandling(handler, {
     ...context,
     ...(recovery ? { recovery: typeof recovery === 'function' ? recovery(params) : recovery } : {}),
-  })(params);
+  })(params, extra);
+  const inputContract = z.toJSONSchema(schema, { io: 'input', target: 'draft-07' });
+  const parameters = Object.entries(inputContract.properties ?? {});
+  const removed = Object.keys(removedParameters);
+  const stillDeclared = removed.filter(key => parameters.some(([parameter]) => parameter === key));
+  if (stillDeclared.length) throw new Error(`${name}: removed parameters are still in the input schema: ${stillDeclared.join(', ')}.`);
+  // Open API payloads (create_tool) report unknown keys from the API contract instead.
+  const closed = inputContract.additionalProperties === false;
+  const accepted = parameters.filter(([, field]) => typeof field === 'boolean' || field.deprecated !== true || isDeprecatedParameter(field))
+    .map(([parameter]) => parameter);
+  // "DEPRECATED: use x instead." becomes "parameter y is deprecated: use x instead."
+  const deprecatedParameters = parameters.flatMap(([parameter, field]) => isDeprecatedParameter(field)
+    ? [[parameter, `Warning: parameter ${parameter} is deprecated: ${(field as { description: string }).description
+      .slice(DEPRECATED_PREFIX.length).trim().match(/^.*?\.(?=\s|$)/)?.[0]}`] as const]
+    : []);
   // Advertise the supplied contract or a compact summary and parse inputs once. This
   // boundary lets us format validation failures before the SDK stringifies a
   // raw ZodError. No request reaches the API handler before parsing succeeds.
-  const transportSchema = z.object({}).passthrough().meta(advertisedInputSchema ?? summarizeInputSchema(
-    z.toJSONSchema(schema, { io: 'input', target: 'draft-07' })
-  ));
-  const callback = async (raw: Record<string, unknown>) => {
-    const parsed = await schema.safeParseAsync(raw);
-    if (!parsed.success) return validationErrorResponse(name, parsed.error, raw);
-    return execute(parsed.data);
+  const transportSchema = z.object({}).passthrough().meta(advertisedInputSchema ?? summarizeInputSchema(inputContract));
+  const callback = async (raw: Record<string, unknown>, extra: ToolExtra) => {
+    const args = { ...raw };
+    for (const key of HOST_ARGUMENTS) delete args[key];
+    const removedIssues = removed.filter(key => key in args).map(key => {
+      delete args[key];
+      return removedParameterIssue(key, removedParameters[key]);
+    });
+    const parsed = await schema.safeParseAsync(args);
+    if (removedIssues.length || !parsed.success) {
+      const issues = parsed.success ? [] : validationIssues(parsed.error.issues, args).map(issue =>
+        closed && issue.code === 'unrecognized_key' && issue.path in args
+          ? { ...issue, message: `${name} has no such parameter; remove it. Accepted parameters: ${accepted.join(', ') || 'none'}.` }
+          : issue);
+      return validationIssuesResponse(name, [...removedIssues, ...issues]);
+    }
+    const result = await execute(parsed.data, extra);
+    return deprecatedParameters.filter(([parameter]) => parameter in args)
+      .reduce((current, [, warning]) => appendText(current, warning), result);
   };
   return server.registerTool(name, { ...toolConfig, inputSchema: transportSchema },
     deprecated ? withDeprecationNotice(name, callback, deprecated) : callback);

@@ -13,6 +13,16 @@ export type RemovedTool = {
   migration: string;
 };
 
+/** A tool parameter removed after its deprecation window; declared on the tool's registration. */
+export type RemovedParameter = {
+  /** YYYY-MM-DD of the release that removed the parameter. */
+  removedOn: string;
+  /** Parameter to send instead, if there is one. */
+  replacement?: string;
+  /** Optional extra guidance, such as how the replacement's value differs. */
+  migration?: string;
+};
+
 // Tombstones for removed tools. Clients with a stale tool list, permission
 // allowlists and scripts keep calling a name after it is gone, so the name
 // returns guidance instead of a bare "not found". Add an entry when a tool is

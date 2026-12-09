@@ -1227,7 +1227,7 @@
   },
   {
     "name": "get_assistant",
-    "description": "Gets a Vapi assistant by ID",
+    "description": "Assistant summary. Request omitted settings via fields, e.g. model.messages, model.maxTokens, or artifactPlan.structuredOutputIds.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -1237,6 +1237,16 @@
           "format": "uuid",
           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
           "type": "string"
+        },
+        "fields": {
+          "description": "API field paths or * for all.",
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
         }
       },
       "required": [

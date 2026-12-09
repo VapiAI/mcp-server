@@ -126,6 +126,12 @@ export function redactCredentials<T>(value: T): T {
         )];
       }
 
+      // The numeric model token limit is a setting. Keep the normal masking
+      // rules for credentials alongside it, including on a projected model.
+      if (key === 'model' && isRecord(item) && typeof item.maxTokens === 'number') {
+        return [key, { ...redactCredentials(item), maxTokens: item.maxTokens }];
+      }
+
       // JSON Schema property names are contract labels. Object schemas may omit type.
       if (
         key === 'properties' &&

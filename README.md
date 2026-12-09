@@ -277,6 +277,28 @@ npm run test:live:mutating
 
 See the [OpenAPI validation guide](docs/openapi-validation.md) for schema snapshots and maintenance, and [repository documentation conventions](AGENTS.md#documentation) when adding tool docs.
 
+#### Deprecating and renaming tools
+
+Tool names and parameters are public API, so never rename or remove one in
+place. Mark it deprecated first, for at least 90 days, with the helpers in
+`src/tools/versioning.ts`:
+
+- **Deprecated tool:** pass `deprecated: { since, removeAfter, replacement?, reason? }`
+  to `registerValidatedTool` (dates are `YYYY-MM-DD`, at least 90 days
+  apart). The description starts with
+  `DEPRECATED: use <replacement> instead. Removed after <removeAfter>.`, the
+  definition's `_meta["ai.vapi/deprecated"]` carries the same fields, and every
+  result ends with one line naming the replacement. Calls still succeed.
+  Tools registered directly with the SDK use `deprecateTool` and
+  `withDeprecationNotice`.
+- **Renamed tool:** register the new name, then register the old name with the
+  same schema and handler and `deprecated: { replacement: '<new name>', ... }`.
+- **Deprecated parameter:** wrap the field in
+  `deprecateParameter(field, { replacement })`. Its description starts with
+  `DEPRECATED: use <replacement> instead.` and its JSON Schema has
+  `deprecated: true`. It stays in `tools/list` until it is removed, unlike
+  deprecated Vapi API fields, which are not advertised.
+
 ---
 
 ## References

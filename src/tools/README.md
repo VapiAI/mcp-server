@@ -36,7 +36,10 @@ fields appear in `_mcp.unavailableFields`. Credentials pass through the shared
 redaction boundary.
 
 Use `artifact.transcript` or `artifact.messages` to read call history. Each
-requested field is returned in full, including strings and arrays.
+requested field is returned in full, including strings and arrays. To reduce
+context use, request only the fields you need. Claude Code
+[saves large successful results to a local file](https://code.claude.com/docs/en/mcp#mcp-output-limits-and-warnings)
+and gives the agent the path to read.
 
 ## create_phone_number
 

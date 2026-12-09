@@ -31,7 +31,7 @@ export const registerToolTools = (
     server,
     'get_tool',
     {
-      description: 'Gets details of a specific tool',
+      description: 'Tool summary. Request omitted settings via fields, e.g. destinations or messages.',
       inputSchema: GetToolInputSchema,
       annotations: readOnly('Get Tool'),
     },

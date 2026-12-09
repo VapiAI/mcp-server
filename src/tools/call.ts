@@ -57,7 +57,7 @@ export const registerCallTools = (
     server,
     'get_call',
     {
-      description: 'Gets details of a specific call',
+      description: 'Call summary. Request omitted detail via fields, e.g. artifact.transcript, artifact.messages, or analysis.',
       inputSchema: GetCallInputSchema,
       annotations: readOnly('Get Call'),
     },

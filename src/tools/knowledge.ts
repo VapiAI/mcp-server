@@ -6,7 +6,7 @@ import { callVapiDocs, DOCS_MCP_URL, type DocsRequest } from '../knowledge/docs.
 import { SkillLookupMiss, type PublicSkills } from '../knowledge/skills.js';
 import { redactCredentials } from '../utils/credential-redaction.js';
 import { readOnly } from './annotations.js';
-import { getApiSchema, searchApiSchemas } from './api-schema.js';
+import { getApiSchema, listToolSchemas, searchApiSchemas } from './api-schema.js';
 import { withToolErrorHandling } from './utils.js';
 
 const TOOL = 'read_vapi';
@@ -38,6 +38,7 @@ const inputFields = {
   limit: z.number().int().min(1).max(30).optional().describe('Maximum skill matches. Defaults to 10.'),
   topK: z.number().int().min(1).max(20).optional().describe('Maximum docs search hits. Defaults to 8.'),
   additionalQueries: z.array(z.string().trim().min(1).max(200)).max(2).optional().describe('Up to two extra phrases or identifiers for keyword_search.'),
+  tool: z.enum(['create_tool', 'update_tool']).optional().describe('Use the bundled schema for this tool operation.'),
   includeExcerpts: z.boolean().optional().describe('Include longer passages and available code examples with keyword_search.'),
 };
 
@@ -49,8 +50,8 @@ const modeFields: Record<Mode, { required: readonly Field[]; optional?: readonly
   keyword_search: { required: ['query'], optional: ['topK', 'additionalQueries', 'includeExcerpts'] },
   fetch_page: { required: ['url'], optional: ['offset'] },
   ask_docs: { required: ['query'] },
-  search_api_schema: { required: [], optional: ['query'] },
-  get_api_schema: { required: ['name'] },
+  search_api_schema: { required: [], optional: ['query', 'tool'] },
+  get_api_schema: { required: ['name'], optional: ['tool'] },
 };
 
 const KnowledgeInput = z.strictObject({ mode: z.enum(modes), ...inputFields }).superRefine((input, ctx) => {
@@ -68,8 +69,13 @@ const KnowledgeInput = z.strictObject({ mode: z.enum(modes), ...inputFields }).s
   }
 });
 
-function result(mode: Mode, status: 'found' | 'no_evidence', data: Record<string, unknown>): CallToolResult {
-  const structuredContent = redactCredentials({ mode, status, ...data });
+function result(mode: Mode, status: 'found' | 'no_evidence', data: Record<string, unknown>, bundledSchema?: unknown): CallToolResult {
+  const structuredContent = {
+    ...redactCredentials({ mode, status, ...data }),
+    // The bundled schema has already had its examples redacted. Preserve its
+    // public discriminator mapping, whose keys can resemble credential names.
+    ...(bundledSchema === undefined ? {} : { schema: bundledSchema }),
+  };
   return { content: [{ type: 'text', text: JSON.stringify(structuredContent) }], structuredContent };
 }
 
@@ -153,14 +159,14 @@ export function registerKnowledgeTool(server: McpServer, vapiClient: VapiClient,
       'search_docs (query) finds ranked sources for a topic; keyword_search (query) finds exact identifiers, fields, or endpoints and can return examples.',
       'fetch_page (url) reads source Markdown. Use it when snippets lack needed details or the user asks for a page. Continue with nextOffset as needed. Cite source URLs.',
       'ask_docs (query) requests a slower AI synthesis for broad orientation. If it yields no usable evidence, use source search.',
-      'search_api_schema (query) finds OpenAPI component names. Verify exact JSON fields and enum values with get_api_schema (name), following referencedSchemas for nested fields. Use docs for endpoint and usage guidance.',
+      'search_api_schema (query) finds OpenAPI components. Use get_api_schema (name) for fields and enums. Pass tool=create_tool or update_tool for bundled configuration contracts, and reuse tool when following referencedSchemas. Use docs for endpoint guidance.',
       'Look up product details yourself. Ask the user only for a missing fact or choice specific to their task. Send no credentials or private customer data to knowledge sources.',
     ].join(' '),
     inputSchema: KnowledgeInput,
     annotations: readOnly('Read Vapi', true),
   }, withToolErrorHandling(async (input: z.output<typeof KnowledgeInput>, { signal }: { signal: AbortSignal }) => {
     // Mode validation above establishes which optional discovery fields are required for dispatch.
-    const { mode, query = '', name, path = 'SKILL.md', url, offset, limit = 10, topK = 8, additionalQueries, includeExcerpts } = input;
+    const { mode, query = '', name, path = 'SKILL.md', url, offset, limit = 10, topK = 8, additionalQueries, includeExcerpts, tool } = input;
     switch (mode) {
       case 'search_skills':
       case 'load_skill': {
@@ -182,12 +188,13 @@ export function registerKnowledgeTool(server: McpServer, vapiClient: VapiClient,
       case 'ask_docs':
         return readDocs(mode, { name: 'askDocs', arguments: { query } }, signal);
       case 'search_api_schema': {
-        const data = await searchApiSchemas(vapiClient, query);
+        if (tool && !query) return result(mode, 'found', listToolSchemas(tool));
+        const data = await searchApiSchemas(vapiClient, query, tool);
         return data.total ? result(mode, 'found', data) : result(mode, 'no_evidence', { ...data, recovery: 'Try a shorter component name fragment or keyword_search.' });
       }
       case 'get_api_schema': {
-        const data = await getApiSchema(vapiClient, name!);
-        return data.similar ? result(mode, 'no_evidence', { ...data, recovery: 'Use search_api_schema to find an exact component name.' }) : result(mode, 'found', data);
+        const data = await getApiSchema(vapiClient, name!, tool);
+        return 'name' in data ? result(mode, 'found', data, tool ? data.schema : undefined) : result(mode, 'no_evidence', { ...data, recovery: 'Use search_api_schema to find an exact component name.' });
       }
     }
   }, { tool: TOOL }));

@@ -1,12 +1,14 @@
-import { registerValidatedTool } from './validation.js';
+import { validateToolUpdate, toolCreateInputContract, toolUpdateInputContract } from '../schemas/tool-openapi.js';
+import { registerValidatedTool, validationErrorResponse } from './validation.js';
 import { creates, readOnly, updates } from './annotations.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { VapiClient, Vapi } from '@vapi-ai/server-sdk';
+import { z } from 'zod';
 
 import { ListInputSchema, GetToolInputSchema, CreateToolInputSchema, UpdateToolInputSchema } from '../schemas/index.js';
 import { transformToolInput, transformUpdateToolInput, transformToolOutput } from '../transformers/index.js';
 import { containsRedactionMarker, ReplacementCredentialsRequiredError } from '../utils/credential-redaction.js';
-import { createToolHandler, prepareWrite } from './utils.js';
+import { createSuccessResponse, createToolHandler, prepareWrite } from './utils.js';
 import { createV1ListHandler } from './list.js';
 import { selectResourceDetails } from './resource-details.js';
 
@@ -29,17 +31,15 @@ export const registerToolTools = (
     server,
     'get_tool',
     {
-      description: 'Returns API-shaped tool details. Use fields to load additional configuration.',
+      description: 'Gets details of a specific tool',
       inputSchema: GetToolInputSchema,
       annotations: readOnly('Get Tool'),
     },
     createToolHandler(async (data) => {
       const tool = await vapiClient.tools.get({ id: data.toolId });
-      return selectResourceDetails(
-        tool as unknown as Record<string, unknown>,
-        ['id', 'createdAt', 'updatedAt', 'type', 'function.name'],
-        data
-      );
+      return data.fields?.length
+        ? selectResourceDetails(tool, data.fields)
+        : transformToolOutput(tool);
     })
   );
 
@@ -48,10 +48,11 @@ export const registerToolTools = (
     'create_tool',
     {
       description:
-        'Creates a reusable capability a Vapi voice assistant can invoke during a conversation, such as a custom function, HTTP API request, SMS, or call transfer. ' +
-        'Attach the returned tool ID to an assistant with create_assistant or update_assistant. ' +
+        'Creates a reusable capability a Vapi voice assistant can invoke during a conversation to act on external systems or change the state of a call. ' +
+        'Pass API fields directly, without MCP wrappers or additionalFields. For optional detailed documentation and worked examples, use get_api_schema({"tool":"create_tool"}) and request a returned schema name. Attach the returned tool ID to an assistant with create_assistant or update_assistant. ' +
         'For optional guidance on choosing a tool type, configuring it, and attaching it safely, load the public create-tool skill with load_skill({"name":"create-tool"}).',
       inputSchema: CreateToolInputSchema,
+      advertisedInputSchema: toolCreateInputContract,
       annotations: creates('Create Tool'),
     },
     createToolHandler(async (data) => {
@@ -66,28 +67,38 @@ export const registerToolTools = (
     'update_tool',
     {
       description:
-        'Changes an existing reusable Vapi tool by toolId, such as its description, function endpoint, or transfer destinations. ' +
-        'Inspect the tool with get_tool when preparing an edit. ' +
+        'Changes an existing reusable Vapi tool by id to configure actions on external systems or changes to call state. ' +
+        'Inspect the tool with get_tool when preparing an edit. Pass id plus API update fields directly. Type, if given, must match the existing tool. Optional detailed documentation is available with get_api_schema({"tool":"update_tool"}). ' +
         'For optional guidance on safe configuration updates and assistant attachment management, load the public create-tool skill with load_skill({"name":"create-tool"}).',
       inputSchema: UpdateToolInputSchema,
+      advertisedInputSchema: toolUpdateInputContract,
       annotations: updates('Update Tool'),
     },
-    createToolHandler(async (data) => {
-      const updateToolDto = await prepareWrite(async () => {
-        const existingTool = await vapiClient.tools.get({ id: data.toolId });
-        const update = transformUpdateToolInput(data, existingTool);
-        if (containsRedactionMarker(update)) {
+    async (data) => {
+      const { type, body } = await prepareWrite(async () => {
+        const existingTool = await vapiClient.tools.get({ id: data.id });
+        const body = transformUpdateToolInput(data, existingTool);
+        if (containsRedactionMarker(body)) {
           throw new ReplacementCredentialsRequiredError(
             'Redacted display values cannot be used in an update. Supply replacement credentials for those values.'
           );
         }
-        return update;
+        return { type: existingTool.type, body };
       });
+
+      let updateToolDto: Record<string, unknown>;
+      try {
+        updateToolDto = validateToolUpdate(type, body);
+      } catch (error) {
+        if (error instanceof z.ZodError) return validationErrorResponse('update_tool', error, body);
+        throw error;
+      }
+
       const tool = await vapiClient.tools.update({
-        id: data.toolId,
-        body: updateToolDto,
+        id: data.id,
+        body: updateToolDto as unknown as Vapi.UpdateToolsRequestBody,
       });
-      return transformToolOutput(tool);
-    })
+      return createSuccessResponse(transformToolOutput(tool));
+    }
   );
 };

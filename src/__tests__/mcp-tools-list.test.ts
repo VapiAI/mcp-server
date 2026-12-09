@@ -112,6 +112,7 @@ describe('MCP tools/list compatibility baseline', () => {
     try {
       expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
       const response = await client.listTools();
+      expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(52 * 1024);
       const normalizedCatalog = response.tools
         .map(({ name, description, inputSchema }) => ({
           name,
@@ -125,8 +126,8 @@ describe('MCP tools/list compatibility baseline', () => {
       expect(normalizedCatalog).toHaveLength(31);
       expect(normalizedCatalog).toEqual(expectedCatalog);
 
-      // Check the advertised schema contract.
-
+      // Check the advertised schema contract. Serialized size alone does not
+      // establish description quality or agent task performance.
       for (const name of ['create_assistant', 'update_assistant']) {
         const tool = response.tools.find(tool => tool.name === name)!;
         expect(tool.inputSchema.properties?.voice).toEqual(expect.objectContaining({
@@ -134,7 +135,7 @@ describe('MCP tools/list compatibility baseline', () => {
           properties: { provider: { type: 'string' }, voiceId: { type: 'string' }, model: { type: 'string' } },
         }));
       }
-      expect(JSON.stringify(normalizedCatalog)).not.toMatch(/"(?:definitions|\$defs|\$ref)":/);
+      expect(JSON.stringify(response.tools)).not.toMatch(/"(?:definitions|\$defs|\$ref)":/);
 
       // Directory review requires a title and readOnlyHint on every tool, and
       // destructiveHint on tools that change data.
@@ -170,8 +171,8 @@ describe('MCP tools/list compatibility baseline', () => {
         get_phone_number: { phoneNumberId: id }, get_tool: { toolId: id },
         create_phone_number: { numberDesiredAreaCode: '415', assistantId: id },
         update_phone_number: { phoneNumberId: id, assistantId: id },
-        create_call: {}, create_tool: { type: 'apiRequest', apiRequest: { url: 'https://example.test' } },
-        update_tool: { toolId: id }, load_skill: { name: 'create-assistant' },
+        create_call: {}, create_tool: { type: 'apiRequest', method: 'GET', url: 'https://example.test' },
+        update_tool: { id }, load_skill: { name: 'create-assistant' },
         ask_vapi_docs: { question: 'How do assistant hooks work?' },
         create_simulation: { scenarioId: id, personalityId: id },
         create_simulation_personality: { name: 'Tester', assistant: {} },
@@ -185,7 +186,7 @@ describe('MCP tools/list compatibility baseline', () => {
       }
       const createTool = ajv.compile(response.tools.find(tool => tool.name === 'create_tool')!.inputSchema);
       expect(createTool({ type: 'apiRequest' })).toBe(false);
-      expect(createTool({ type: 'function', description: 'A definition without a name' })).toBe(false);
+      expect(createTool({ type: 'function', function: { name: 'weather' } })).toBe(true);
       expect(createTool({ type: 'function', description: '' })).toBe(true);
 
       const invocationCount = Object.values(vapiOperations).reduce(

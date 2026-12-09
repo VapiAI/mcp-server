@@ -40,7 +40,7 @@ export const registerPhoneNumberTools = (
     server,
     'get_phone_number',
     {
-      description: 'Returns API-shaped phone number details. Use fields to load provider configuration.',
+      description: 'Gets details of a specific phone number',
       inputSchema: GetPhoneNumberInputSchema,
       annotations: readOnly('Get Phone Number'),
     },
@@ -48,11 +48,9 @@ export const registerPhoneNumberTools = (
       const phoneNumber = await vapiClient.phoneNumbers.get({
         id: data.phoneNumberId,
       });
-      return selectResourceDetails(
-        phoneNumber as unknown as Record<string, unknown>,
-        ['id', 'createdAt', 'updatedAt', 'name', 'number', 'status', 'provider', 'assistantId', 'providerResourceId'],
-        data
-      );
+      return data.fields?.length
+        ? selectResourceDetails(phoneNumber, data.fields)
+        : transformPhoneNumberOutput(phoneNumber);
     })
   );
 

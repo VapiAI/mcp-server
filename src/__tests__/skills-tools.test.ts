@@ -3,8 +3,8 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import type { VapiClient } from '@vapi-ai/server-sdk';
-import { PublicSkills } from '../knowledge/skills.js';
-import { registerKnowledgeTool } from '../tools/knowledge.js';
+import { registerKnowledgeTool } from '../tools/read-vapi/index.js';
+import { PublicSkills } from '../tools/read-vapi/modes/skills.js';
 
 const revision = 'a'.repeat(40);
 const api = 'https://api.github.com/repos/VapiAI/skills';

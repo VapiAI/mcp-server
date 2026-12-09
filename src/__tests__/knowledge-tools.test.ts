@@ -4,7 +4,7 @@ import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { ToolListChangedNotificationSchema, type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import type { VapiClient } from '@vapi-ai/server-sdk';
-import { DOCS_MCP_URL } from '../knowledge/docs.js';
+import { DOCS_MCP_URL } from '../tools/read-vapi/modes/docs.js';
 import { registerAllTools } from '../tools/index.js';
 
 const page = 'https://docs.vapi.ai/calls/assistant-based-warm-transfer';

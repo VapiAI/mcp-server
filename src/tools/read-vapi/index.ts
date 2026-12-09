@@ -2,12 +2,12 @@ import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { ErrorCode, McpError, type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import type { VapiClient } from '@vapi-ai/server-sdk';
 import { z } from 'zod';
-import { callVapiDocs, DOCS_MCP_URL, type DocsRequest } from '../knowledge/docs.js';
-import { SkillLookupMiss, type PublicSkills } from '../knowledge/skills.js';
-import { redactCredentials } from '../utils/credential-redaction.js';
-import { readOnly } from './annotations.js';
-import { getApiSchema, listToolSchemas, searchApiSchemas } from './api-schema.js';
-import { withToolErrorHandling } from './utils.js';
+import { redactCredentials } from '../../utils/credential-redaction.js';
+import { readOnly } from '../annotations.js';
+import { withToolErrorHandling } from '../utils.js';
+import { getApiSchema, listToolSchemas, searchApiSchemas } from './modes/api-schema.js';
+import { callVapiDocs, DOCS_MCP_URL, type DocsRequest } from './modes/docs.js';
+import { SkillLookupMiss, type PublicSkills } from './modes/skills.js';
 
 const TOOL = 'read_vapi';
 const DOCS_ORIGIN = new URL(DOCS_MCP_URL).origin;

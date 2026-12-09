@@ -277,6 +277,36 @@ npm run test:live:mutating
 
 See the [OpenAPI validation guide](docs/openapi-validation.md) for schema snapshots and maintenance, and [repository documentation conventions](AGENTS.md#documentation) when adding tool docs.
 
+### Tool changes and versioning
+
+Tool names, parameters and response contracts are public API. Clients rely on
+them in permission allowlists (such as `mcp__vapi__create_call`), saved prompts,
+skills and scripts, and MCP has no per-tool version. So every release records
+its tool changes in [CHANGELOG.md](CHANGELOG.md), under a "Tool changes"
+section, and the package version says whether any of them can break a client.
+
+**Breaking changes** are:
+
+- removing or renaming a tool or a parameter;
+- making an optional parameter required;
+- narrowing the values a parameter accepts;
+- changing what a parameter means;
+- removing, renaming or changing the type or meaning of a response field clients
+  already rely on, or otherwise changing the response incompatibly.
+
+Adding a tool, adding an optional parameter or loosening a constraint is not
+breaking.
+
+**Version bumps:** while the package is below 1.0, a release with a breaking
+change bumps the minor version (0.4.x to 0.5.0) and other releases bump the
+patch version. From 1.0 on, a breaking change bumps the major version.
+
+Breaking changes go through deprecation first. A rename ships as a new tool or
+parameter with the old name delegating to it and marked deprecated. A
+deprecation lasts at least 90 days from the release that first marks it, and
+is listed in the changelog both when it starts and when the old name is
+removed.
+
 ---
 
 ## References

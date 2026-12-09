@@ -194,7 +194,7 @@
   },
   {
     "name": "create_phone_number",
-    "description": "Provisions a free Vapi-managed US phone number in the requested area code and routes its inbound calls to a saved assistant.",
+    "description": "Provisions a free Vapi-managed US phone number and routes its inbound calls to a saved assistant. Specify an area code if the user prefers one.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": false,
@@ -206,13 +206,12 @@
           "type": "string"
         },
         "numberDesiredAreaCode": {
-          "description": "Three-digit US area code for the new number",
-          "pattern": "^[0-9]{3}$",
+          "description": "Three-digit US area code. Omit or use \"any\" when the user has no area-code preference.",
+          "pattern": "^(?:[0-9]{3}|any)$",
           "type": "string"
         }
       },
       "required": [
-        "numberDesiredAreaCode",
         "assistantId"
       ],
       "type": "object"

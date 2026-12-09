@@ -311,8 +311,22 @@ describe('MCP tool execution compatibility', () => {
   });
 
   test.each([
-    {},
     { assistantId: assistant.id },
+    { numberDesiredAreaCode: 'any', assistantId: assistant.id },
+  ])('create_phone_number provisions any available number for %j', async (args) => {
+    const writes = vapiOperations.phoneNumbers.create.mock.calls.length;
+    const result = await invoke('create_phone_number', args);
+
+    expect(vapiOperations.phoneNumbers.create).toHaveBeenCalledTimes(writes + 1);
+    expect(vapiOperations.phoneNumbers.create).toHaveBeenLastCalledWith(
+      { provider: 'vapi', numberDesiredAreaCode: 'any', assistantId: assistant.id },
+      { maxRetries: 0 }
+    );
+    expect(result).toMatchObject({ phoneNumber: phoneNumber.number, assistantId: assistant.id });
+  });
+
+  test.each([
+    {},
     { ...phoneNumberCreationArgs, provider: 'twilio' },
     { ...phoneNumberCreationArgs, sipUri: 'sip:test@example.test' },
     { ...phoneNumberCreationArgs, number: '+14155550101' },
@@ -368,6 +382,67 @@ describe('MCP tool execution compatibility', () => {
       `Vapi could not provision a free number in that area code. Suggested area codes: ${areaCodes}.`,
     ]);
     expect(parseToolResponse(result).error).toContain(`Suggested area codes: ${areaCodes}.`);
+  });
+
+  test.each([
+    ['PHONE_NUMBER_AREA_CODE_UNAVAILABLE', '415', 'Confirm another US area code'],
+    ['PHONE_NUMBER_INVENTORY_UNAVAILABLE', 'any', 'No eligible free US numbers were found in the carrier inventory search'],
+  ])('create_phone_number preserves %s through error screening', async (code, numberDesiredAreaCode, recovery) => {
+    vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new VapiError({
+      statusCode: 400,
+      body: { code, message: 'private upstream detail' },
+    }));
+    const result = await client.callTool({
+      name: 'create_phone_number',
+      arguments: { assistantId: assistant.id, numberDesiredAreaCode },
+    });
+
+    expect(result).toMatchObject({
+      isError: true,
+      structuredContent: { error: { code, status: 400, outcome: 'failed', recovery: expect.stringContaining(recovery) } },
+    });
+    expect(parseToolResponse(result).error).toContain(code);
+    expect(JSON.stringify(result)).not.toContain('private upstream detail');
+  });
+
+  test('create_phone_number screens unknown upstream codes', async () => {
+    vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new VapiError({
+      statusCode: 400,
+      body: {
+        code: 'unsafe upstream code',
+        message: 'This area code is currently not available. Hint: Try one of 628.',
+        debug: 'private upstream detail',
+      },
+    }));
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.structuredContent).toHaveProperty('error.code', 'HTTP_BAD_REQUEST');
+    expect(result.structuredContent).not.toHaveProperty('error.details');
+    expect(JSON.stringify(result)).not.toMatch(/unsafe upstream code|private upstream detail|628/);
+  });
+
+  test.each([
+    ['628, 650, 510', true],
+    ['628, 650, 510, 415', false],
+    ['628, private upstream detail', false],
+  ])('create_phone_number validates the area-code hint %s on a typed failure', async (areaCodes, valid) => {
+    vapiOperations.phoneNumbers.create.mockRejectedValueOnce(new VapiError({
+      statusCode: 400,
+      body: {
+        code: 'PHONE_NUMBER_AREA_CODE_UNAVAILABLE',
+        message: `This area code is currently not available. Hint: Try one of ${areaCodes}.`,
+      },
+    }));
+    const result = await client.callTool({ name: 'create_phone_number', arguments: phoneNumberCreationArgs });
+
+    expect(result.structuredContent).toHaveProperty('error.code', 'PHONE_NUMBER_AREA_CODE_UNAVAILABLE');
+    const text = parseToolResponse(result).error;
+    if (valid) {
+      expect(text).toContain(`Suggested area codes: ${areaCodes}.`);
+    } else {
+      expect(text).not.toContain('Suggested area codes');
+    }
+    expect(text).not.toContain('private upstream detail');
   });
 
   test.each([

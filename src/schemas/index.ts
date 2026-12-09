@@ -244,8 +244,9 @@ export const GetCallInputSchema = z.object({
 
 export const CreatePhoneNumberInputSchema = z.strictObject({
   numberDesiredAreaCode: z.string()
-    .regex(/^[0-9]{3}$/, 'Enter a three-digit US area code.')
-    .describe('Three-digit US area code for the new number'),
+    .regex(/^(?:[0-9]{3}|any)$/, 'Enter a three-digit US area code or "any".')
+    .optional()
+    .describe('Three-digit US area code. Omit or use "any" when the user has no area-code preference.'),
   assistantId: apiField<string>('assistantId').describe('ID of the saved assistant that should answer inbound calls'),
 });
 

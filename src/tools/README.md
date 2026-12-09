@@ -27,10 +27,16 @@ is outside the v1 list contract used here.
 
 ## create_phone_number
 
-Pass `numberDesiredAreaCode` and `assistantId` to `create_phone_number`. The
-area code must be a three-digit string. Provisioning depends on availability and
-the org's plan limits. If Vapi suggests other area codes, the tool includes them
-in the error so the agent can retry with an alternative.
+Pass `assistantId` to `create_phone_number`. Add a three-digit
+`numberDesiredAreaCode` if the user has a preference. Omit it or pass `"any"`
+to use available US local inventory. Provisioning depends on availability and
+the org's plan limits.
+
+If the requested area code is unavailable, the tool returns
+`PHONE_NUMBER_AREA_CODE_UNAVAILABLE` and includes any alternate area codes
+suggested by Vapi. Confirm the user's preference before trying a different
+area code. If flexible provisioning finds no eligible inventory, the tool
+returns `PHONE_NUMBER_INVENTORY_UNAVAILABLE`.
 
 ## update_phone_number
 

@@ -3,7 +3,7 @@
     "name": "get_call_goal_evaluation",
     "description": "Gets one call's goal outcome and the Call Health issues it was assigned to. Without goalId, reads every goal of the call's assistant (at most 3). A goal with hasEvaluation false has no evaluation for this call. callHealth.unavailable means Call Health has no assessment for it.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "additionalProperties": false,
       "anyOf": [
         {
@@ -42,7 +42,7 @@
     "name": "get_call_health_issue",
     "description": "Gets one Call Health issue: its definition (problem, applicability), assistant, counts by assistant version, daily series, and the first 20 affected calls. Defaults to the last 14 days. Pass affectedCalls.nextCursor as affectedCallsCursor for more calls. For the assistant configuration, call get_assistant with assistant.id; for a call transcript, get_call.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "additionalProperties": false,
       "anyOf": [
         {
@@ -107,7 +107,7 @@
     "name": "get_goal_performance",
     "description": "Gets how often an assistant's calls meet a goal: goalMetRate (met / evaluated), eligible and ineligible counts, a daily series and a split by assistant version. Defaults to the last 14 days. When coverage.countsComplete is false, the numbers are still filling in. Daily buckets come at most 100 dates per page, oldest first; continue with seriesNextCursor as seriesCursor.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "additionalProperties": false,
       "properties": {
         "assistantId": {
@@ -161,7 +161,7 @@
     "name": "list_call_health_issues",
     "description": "Lists Call Health issues for an assistant's goal: recurring reasons its calls fail, each with a summary, category, triage status, affected and analyzed call counts, and a daily series. Defaults to the last 14 days. coverageState complete means the counts are final. Rows are ordered by ID, not impact: to rank them, page with limit 100 until pagination.nextCursor is null. Pass an issue id to get_call_health_issue for its definition and affected calls.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "additionalProperties": false,
       "properties": {
         "assistantId": {
@@ -231,7 +231,7 @@
     "name": "list_goal_calls",
     "description": "Lists an assistant's calls with their goal outcome, newest first, for example only goal_not_met calls. Each call lists the Call Health issues it belongs to. Defaults to the last 14 days and 20 calls per page. Continue with pagination.nextCursor as cursor, resending the same filters. Use get_call for a call's transcript.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "additionalProperties": false,
       "properties": {
         "assistantId": {
@@ -299,7 +299,7 @@
     "name": "list_goals",
     "description": "Lists an assistant's current goals: what a successful call achieves (succeedsWhen) and which calls the goal does not apply to (leaveOut). Returns each goalId and goalVersion, which save_goal needs to replace a goal. A 404 means Call Health is not enabled for the assistant: saving its first goal with save_goal enables it.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "additionalProperties": false,
       "properties": {
         "assistantId": {
@@ -318,7 +318,7 @@
     "name": "save_goal",
     "description": "Creates or replaces a goal for an assistant. Confirm the goal text with the user first. Create: omit id; returns the idempotency key used (as idempotency): a retry passing it as idempotencyKey with the same fields returns the same goal. Replace: pass id, expectedGoalVersion and leaveOut from list_goals (leaveOut null removes it); both fields are replaced. Saving enables Call Health for the assistant and re-scores its calls from the last 30 days; a replace also starts a fresh issue list for the goal. An assistant can have at most 30 goals, and an organization at most 1,000 Call Health assistants.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "additionalProperties": false,
       "properties": {
         "assistantId": {
@@ -380,7 +380,7 @@
     "name": "update_call_health_issue",
     "description": "Triages a Call Health issue: resolve it (fixed), dismiss it (not a real problem; reason required), or restore it to active. Confirm with the user first. Pass rowVersion from list_call_health_issues or get_call_health_issue as expectedRowVersion. An issue already in the requested state is returned unchanged, and its reason is not recorded.",
     "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
       "additionalProperties": false,
       "anyOf": [
         {

@@ -1,8 +1,7 @@
 import { afterEach, beforeEach, expect, jest, test } from '@jest/globals';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { ToolListChangedNotificationSchema, type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import { Client } from '@modelcontextprotocol/client';
+import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server';
+import type { CallToolResult } from '@modelcontextprotocol/server';
 import type { VapiClient } from '@vapi-ai/server-sdk';
 import { DOCS_MCP_URL } from '../tools/read-vapi/modes/docs.js';
 import { registerAllTools } from '../tools/index.js';
@@ -63,7 +62,7 @@ afterEach(async () => {
 });
 
 async function knowledge(args: Record<string, unknown>) {
-  return client.callTool({ name: 'read_vapi', arguments: args }) as Promise<CallToolResult>;
+  return client.callTool({ name: 'read_vapi', arguments: args }) as Promise<CallToolResult & { structuredContent?: Record<string, unknown> }>;
 }
 
 test('routes both docs searches to Fern and keeps sources and excerpts for later fetches', async () => {
@@ -213,7 +212,7 @@ test('notifies connected clients when the deprecated tools are disabled or resto
   }
 
   const nextNotification = () => new Promise<void>(resolve => {
-    client.setNotificationHandler(ToolListChangedNotificationSchema, () => resolve());
+    client.setNotificationHandler('notifications/tools/list_changed', () => resolve());
   });
   const removed = nextNotification();
   registration.setLegacyKnowledgeToolsEnabled(false);
@@ -221,7 +220,7 @@ test('notifies connected clients when the deprecated tools are disabled or resto
   const clean = (await client.listTools()).tools.map(tool => tool.name);
   expect(clean).toContain('read_vapi');
   expect(clean.filter(name => legacy.includes(name))).toEqual([]);
-  expect((await client.callTool({ name: 'get_api_schema', arguments: {} })).isError).toBe(true);
+  await expect(client.callTool({ name: 'get_api_schema', arguments: {} })).rejects.toThrow('Tool get_api_schema disabled');
 
   const restored = nextNotification();
   registration.setLegacyKnowledgeToolsEnabled(true);

@@ -21,12 +21,13 @@ follow `referencedSchemas` using the same `tool` argument. Schema lookups includ
 published examples and selected worked requests. The optional `create-tool`
 skill offers further examples in supporting files loaded on demand.
 
-The tool snapshot ships with the package. See the
-[root README](../../../README.md#input-validation-from-openapi) for the refresh
-command.
+The tool snapshot ships with the package. The [OpenAPI validation guide](../../openapi-validation.md) documents how to refresh it.
 
-Legacy MCP wrappers and `additionalFields` are no
-longer translated; supply the API payload directly. Sparse edits to `function`
+Supply the API payload directly.
+
+## Update a saved tool
+
+Sparse edits to `function`
 and `server` preserve existing object fields; explicitly supplied nested values
 such as `parameters` or `headers` replace those values. When changing a
 server's URL origin, supply a different `server.credentialId` or set it to

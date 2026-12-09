@@ -2,12 +2,12 @@ import type { McpServer, ToolCallback } from '@modelcontextprotocol/sdk/server/m
 import type { CallToolResult, ToolAnnotations } from '@modelcontextprotocol/sdk/types.js';
 import type { VapiClient } from '@vapi-ai/server-sdk';
 import { z } from 'zod';
-import { callVapiDocs } from '../knowledge/docs.js';
-import type { PublicSkills } from '../knowledge/skills.js';
+import { callVapiDocs } from './read-vapi/modes/docs.js';
+import type { PublicSkills } from './read-vapi/modes/skills.js';
 import { redactCredentials, redactErrorMessage } from '../utils/credential-redaction.js';
 import { GetApiSchemaInputSchema } from '../schemas/index.js';
 import { readOnly } from './annotations.js';
-import { getApiSchema, listToolSchemas, searchApiSchemas } from './api-schema.js';
+import { getApiSchema, listToolSchemas, searchApiSchemas } from './read-vapi/modes/api-schema.js';
 import { createSuccessResponse, withToolErrorHandling } from './utils.js';
 import { deprecateTool, withDeprecationNotice } from './versioning.js';
 

@@ -3,6 +3,7 @@ import type { CallToolResult, ToolAnnotations } from '@modelcontextprotocol/sdk/
 import { z } from 'zod';
 import { withToolErrorHandling, type ToolRecovery } from './utils.js';
 import { summarizeInputSchema } from './input-schema.js';
+import { deprecateTool, withDeprecationNotice, type ToolDeprecation } from './versioning.js';
 
 type Issue = z.core.$ZodIssue;
 type FieldIssue = {
@@ -101,10 +102,15 @@ export function registerValidatedTool<Schema extends z.ZodType>(
     _meta?: Record<string, unknown>;
     // Per-status recovery text; a function when it depends on the arguments.
     recovery?: ToolRecovery | ((params: z.output<Schema>) => ToolRecovery);
+    // Marks the tool deprecated in tools/list and on every result. To rename a
+    // tool, register the new name, then register the old name with the same
+    // schema and handler and `deprecated: { replacement: '<new name>', ... }`.
+    deprecated?: ToolDeprecation;
   },
   handler: (params: z.output<Schema>) => Promise<CallToolResult>
 ) {
-  const { inputSchema: schema, advertisedInputSchema, recovery, ...toolConfig } = config;
+  const { inputSchema: schema, advertisedInputSchema, recovery, deprecated, ...baseConfig } = config;
+  const toolConfig = deprecated ? deprecateTool(name, baseConfig, deprecated) : baseConfig;
   const context = { tool: name, write: toolConfig.annotations.readOnlyHint === false };
   const execute = (params: z.output<Schema>) => withToolErrorHandling(handler, {
     ...context,
@@ -116,9 +122,11 @@ export function registerValidatedTool<Schema extends z.ZodType>(
   const transportSchema = z.object({}).passthrough().meta(advertisedInputSchema ?? summarizeInputSchema(
     z.toJSONSchema(schema, { io: 'input', target: 'draft-07' })
   ));
-  return server.registerTool(name, { ...toolConfig, inputSchema: transportSchema }, async raw => {
+  const callback = async (raw: Record<string, unknown>) => {
     const parsed = await schema.safeParseAsync(raw);
     if (!parsed.success) return validationErrorResponse(name, parsed.error, raw);
     return execute(parsed.data);
-  });
+  };
+  return server.registerTool(name, { ...toolConfig, inputSchema: transportSchema },
+    deprecated ? withDeprecationNotice(name, callback, deprecated) : callback);
 }

@@ -30,10 +30,11 @@ export function summarizeInputSchema(schema: JsonSchema): JsonSchema {
     // Dropping a negative constraint broadens discovery; simplifying its
     // contents could instead reject values accepted by the runtime schema.
     if (['definitions', '$defs', '$schema', 'title', 'example', 'examples', 'not'].includes(key)) continue;
-    if (key === 'description' && typeof value === 'string' && value.length > 180) continue;
+    // A deprecated parameter's description carries its replacement, so keep it whole.
+    if (key === 'description' && typeof value === 'string' && value.length > 180 && !isDeprecatedParameter(schema)) continue;
     if (key === 'enum' && Array.isArray(value) && value.length > 8) continue;
     if (key === 'properties') {
-      // Hide internal retired fields; keep public migration aliases discoverable.
+      // Hide retired fields while preserving public migration aliases and their deprecation metadata.
       summary.properties = Object.fromEntries(Object.entries(value as Record<string, JsonSchema>)
         .filter(([, field]) => typeof field === 'boolean' || field.deprecated !== true || isDeprecatedParameter(field))
         .map(([name, field]) => [name, typeof field === 'boolean' ? field : summarizeInputSchema(field)]));

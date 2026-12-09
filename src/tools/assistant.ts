@@ -56,7 +56,7 @@ export const registerAssistantTools = (
     server,
     'get_assistant',
     {
-      description: 'Gets a Vapi assistant by ID',
+      description: 'Assistant summary. Request omitted settings via fields, e.g. model.messages, model.maxTokens, or artifactPlan.structuredOutputIds.',
       inputSchema: GetAssistantInputSchema,
       annotations: readOnly('Get Assistant'),
     },

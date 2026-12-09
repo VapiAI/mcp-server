@@ -1227,7 +1227,7 @@
   },
   {
     "name": "get_assistant",
-    "description": "Gets a Vapi assistant by ID",
+    "description": "Assistant summary. Request omitted settings via fields, e.g. model.messages, model.maxTokens, or artifactPlan.structuredOutputIds.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -1239,7 +1239,7 @@
           "type": "string"
         },
         "fields": {
-          "description": "Saved API paths, e.g. model.messages, model.maxTokens, or * for all.",
+          "description": "API field paths or * for all.",
           "items": {
             "maxLength": 256,
             "minLength": 1,
@@ -1257,7 +1257,7 @@
   },
   {
     "name": "get_call",
-    "description": "Gets details of a specific call",
+    "description": "Call summary. Request omitted detail via fields, e.g. artifact.transcript, artifact.messages, or analysis.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -1269,7 +1269,7 @@
           "type": "string"
         },
         "fields": {
-          "description": "API paths, e.g. artifact.transcript, artifact.messages, or * for all.",
+          "description": "API field paths or * for all.",
           "items": {
             "maxLength": 256,
             "minLength": 1,
@@ -1287,13 +1287,13 @@
   },
   {
     "name": "get_phone_number",
-    "description": "Gets details of a specific phone number",
+    "description": "Phone number summary. Request omitted settings via fields, e.g. provider, sipUri, or fallbackDestination.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
       "properties": {
         "fields": {
-          "description": "Provider field paths or * for all.",
+          "description": "API field paths or * for all.",
           "items": {
             "maxLength": 256,
             "minLength": 1,
@@ -1356,13 +1356,13 @@
   },
   {
     "name": "get_tool",
-    "description": "Gets details of a specific tool",
+    "description": "Tool summary. Request omitted settings via fields, e.g. destinations or messages.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
       "properties": {
         "fields": {
-          "description": "API paths, e.g. destinations, function.parameters, or * for all.",
+          "description": "API field paths or * for all.",
           "items": {
             "maxLength": 256,
             "minLength": 1,

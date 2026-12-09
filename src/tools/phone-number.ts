@@ -40,7 +40,7 @@ export const registerPhoneNumberTools = (
     server,
     'get_phone_number',
     {
-      description: 'Gets details of a specific phone number',
+      description: 'Phone number summary. Request omitted settings via fields, e.g. provider, sipUri, or fallbackDestination.',
       inputSchema: GetPhoneNumberInputSchema,
       annotations: readOnly('Get Phone Number'),
     },

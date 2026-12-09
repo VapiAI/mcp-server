@@ -97,7 +97,7 @@ You must want to [leave feedback](#leave-feedback), [run a local server yourself
 
 ### Run a local server
 
-Run the npm package on your own machine over stdio with a Vapi API key. For browser sign-in from a stdio-only client, use the HTTP connection below.
+Run the npm package on your own machine over stdio. Use a Vapi API key or configure browser sign-in with your Vapi account.
 
 Configure your MCP client to run:
 
@@ -130,6 +130,23 @@ claude mcp add -e VAPI_TOKEN=your_vapi_token vapi -- npx -y @vapi-ai/mcp-server
 For Claude Desktop, add the configuration above to the Claude Desktop configuration file.
 
 To run a build from this repository instead, see [Local Development Config](#local-development-config).
+
+#### Sign in with your Vapi account
+
+Set these variables in the local MCP server’s environment for the OAuth connector you want to use.
+
+| Variable | Value |
+| --- | --- |
+| `VAPI_OAUTH_ISSUER` | The WorkOS issuer URL for the connector |
+| `VAPI_OAUTH_CLIENT_ID` | The public Local MCP OAuth client ID |
+| `VAPI_OAUTH_AUDIENCE` | The Vapi API audience the connector can request |
+| `VAPI_BASE_URL` | The Vapi API origin to send tool requests to, if using a non-default environment |
+
+Launch the same stdio command with `VAPI_TOKEN` unset. The first tool call that
+needs Vapi opens the browser and returns a sign-in link. Finish signing in and
+retry the tool. The server refreshes the session while its process is running.
+After a restart, the first Vapi tool prompts you to sign in again. An explicit
+`VAPI_TOKEN` takes precedence.
 
 ### Connect to an OAuth endpoint from a stdio-only client
 
@@ -167,8 +184,8 @@ defaults to 8 (maximum 20). Each request owns its MCP connection, supports calle
 cancellation, times out after 30 seconds and closes the connection afterwards.
 
 This tool needs outbound HTTPS to the Fern endpoint. It makes no Vapi API calls
-and sends no Vapi credentials upstream. The server still requires `VAPI_TOKEN`
-at startup. Discovery through `tools/list` makes no network requests; upstream
+and sends no Vapi credentials upstream. Discovery through `tools/list` makes no
+network requests; upstream
 failures are returned as tool errors. No extra MCP connection is needed. Do not
 include secrets or private customer data in docs questions.
 
@@ -226,8 +243,8 @@ results (default 10, maximum 30) and the total match count. `load_skill` returns
 one text file at a time, up to 512 KB, with its source URL and revision.
 
 The skills tools need outbound HTTPS to public GitHub. They make no Vapi API
-calls and send no Vapi credentials upstream. The server still requires
-`VAPI_TOKEN` at startup. Discovery through `tools/list` makes no network requests;
+calls and send no Vapi credentials upstream. Discovery through `tools/list` makes
+no network requests;
 upstream failures are returned as tool errors. No GitHub token is needed for this
 public content. GitHub's unauthenticated API rate limits apply.
 

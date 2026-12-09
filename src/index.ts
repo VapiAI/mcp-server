@@ -5,6 +5,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { registerAllTools } from './tools/index.js';
 import { createVapiClient } from './client.js';
+import { localApiBaseUrl, localOAuthToken } from './local-oauth.js';
 import { redactErrorMessage } from './utils/credential-redaction.js';
 
 import dotenv from 'dotenv';
@@ -15,12 +16,9 @@ const packageMetadata = JSON.parse(
 ) as { version: string };
 
 function createMcpServer() {
-  const vapiToken = process.env.VAPI_TOKEN;
-  if (!vapiToken) {
-    throw new Error('VAPI_TOKEN environment variable is required');
-  }
-
-  const vapiClient = createVapiClient(vapiToken);
+  const vapiClient = createVapiClient(process.env.VAPI_TOKEN || localOAuthToken(), {
+    baseUrl: localApiBaseUrl(),
+  });
 
   const mcpServer = new McpServer({
     name: 'Vapi MCP',

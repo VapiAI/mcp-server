@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { ToolCreateSchema, ToolUpdateSchema } from './tool-openapi.js';
-import { CreateAssistantNameSchema, UpdateAssistantNameSchema, VoiceInputSchema, TranscriberInputSchema, LLMInputSchema, apiField, apiObjectField } from './assistant-openapi.js';
+import { CreateAssistantNameSchema, UpdateAssistantNameSchema, VoiceInputSchema, TranscriberInputSchema, LLMInputSchema, apiField } from './assistant-openapi.js';
 
 export const EmptyInputSchema = z.object({});
 

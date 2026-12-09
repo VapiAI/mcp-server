@@ -6,17 +6,17 @@ For example, `create_tool({"type":"dtmf","sipInfoDtmfEnabled":true})` creates a
 capability the voice assistant can use during a conversation.
 
 The initial catalog lists the top-level fields and required inputs for each type.
-Each variant's title is the name to pass to `get_api_schema`. For a handoff,
+Each variant's title is the name to pass to `read_vapi` with mode `get_api_schema`. For a handoff,
 use `assistantId` for a saved assistant. For a dynamic handoff with an inline
 `assistant`, look up its shape with
-`get_api_schema({"tool":"create_tool","name":"TransientAssistantDTO"})`.
+`read_vapi({"mode":"get_api_schema","tool":"create_tool","name":"TransientAssistantDTO"})`.
 The server checks the complete configuration on every write. When an update
 omits `type`, validation uses the saved tool's type.
 
 Discover the variants supported by this MCP version with
-`get_api_schema({"tool":"create_tool"})` or `get_api_schema({"tool":"update_tool"})`.
+`read_vapi({"mode":"search_api_schema","tool":"create_tool"})` or `read_vapi({"mode":"search_api_schema","tool":"update_tool"})`.
 Then request a returned schema name, for example
-`get_api_schema({"tool":"create_tool","name":"CreateFunctionToolDTO"})`, and
+`read_vapi({"mode":"get_api_schema","tool":"create_tool","name":"CreateFunctionToolDTO"})`, and
 follow `referencedSchemas` using the same `tool` argument. Schema lookups include
 published examples and selected worked requests. The optional `create-tool`
 skill offers further examples in supporting files loaded on demand.

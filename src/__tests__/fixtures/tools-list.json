@@ -1,7 +1,7 @@
 [
   {
     "name": "ask_vapi_docs",
-    "description": "Ask about current Vapi documentation through the Fern docs MCP. Returns relevant documentation passages and source URLs; use them to answer the question.",
+    "description": "DEPRECATED: use read_vapi instead. Removed after 2027-04-09. Use mode search_docs for Vapi documentation passages and source URLs.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "properties": {
@@ -27,7 +27,7 @@
   },
   {
     "name": "create_assistant",
-    "description": "Creates a saved Vapi voice agent configuration: its instructions, language model, voice, transcription settings, opening message, and callable tools. Reuse the returned assistant ID with create_call to start conversations. For optional guidance on designing the agent and planning its configuration, load the public create-assistant skill with load_skill({\"name\":\"create-assistant\"}).",
+    "description": "Creates a saved Vapi voice agent configuration: its instructions, language model, voice, transcription settings, opening message, and callable tools. Reuse the returned assistant ID with create_call to start conversations. For optional guidance on designing the agent and planning its configuration, load the public create-assistant skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"create-assistant\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -142,7 +142,7 @@
   },
   {
     "name": "create_call",
-    "description": "Places an outbound phone call from a saved Vapi voice assistant to a recipient, immediately or at scheduledAt. Choose the assistant, originating phone number, and destination; check that the agent's opening message and tools fit the task. Returns a call ID; use get_call to check progress. For optional guidance on call setup and scheduling, load the public create-call skill with load_skill({\"name\":\"create-call\"}).",
+    "description": "Places an outbound phone call from a saved Vapi voice assistant to a recipient, immediately or at scheduledAt. Choose the assistant, originating phone number, and destination; check that the agent's opening message and tools fit the task. Returns a call ID; use get_call to check progress. For optional guidance on call setup and scheduling, load the public create-call skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"create-call\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -220,7 +220,7 @@
   },
   {
     "name": "create_simulation",
-    "description": "Creates a reusable test that pairs a scenario (what to test and how to judge it) with a personality (the simulated caller). Use the returned ID with run_simulations to test an assistant or squad. For optional guidance on test coverage and configuration, load the public simulations skill with load_skill({\"name\":\"simulations\"}).",
+    "description": "Creates a reusable test that pairs a scenario (what to test and how to judge it) with a personality (the simulated caller). Use the returned ID with run_simulations to test an assistant or squad. For optional guidance on test coverage and configuration, load the public simulations skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"simulations\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -257,7 +257,7 @@
   },
   {
     "name": "create_simulation_personality",
-    "description": "Creates a simulation personality: the voice-agent configuration and behavior of the simulated caller that tests a Vapi assistant. Pair its ID with a scenario in create_simulation. For optional guidance on realistic caller behavior and test design, load the public simulations skill with load_skill({\"name\":\"simulations\"}).",
+    "description": "Creates a simulation personality: the voice-agent configuration and behavior of the simulated caller that tests a Vapi assistant. Pair its ID with a scenario in create_simulation. For optional guidance on realistic caller behavior and test design, load the public simulations skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"simulations\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -289,7 +289,7 @@
   },
   {
     "name": "create_simulation_scenario",
-    "description": "Creates a test case: instructions for the simulated caller and evaluations that determine whether the assistant succeeds. Pair its ID with a personality in create_simulation. For optional guidance on observable requirements and pass/fail criteria, load the public simulations skill with load_skill({\"name\":\"simulations\"}).",
+    "description": "Creates a test case: instructions for the simulated caller and evaluations that determine whether the assistant succeeds. Pair its ID with a personality in create_simulation. For optional guidance on observable requirements and pass/fail criteria, load the public simulations skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"simulations\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -386,7 +386,7 @@
   },
   {
     "name": "create_simulation_suite",
-    "description": "Groups existing simulations into a named test suite so they can be run together against an assistant or squad. Use the returned suite ID with run_simulations. For optional guidance on organizing coverage and maintaining a regression suite, load the public simulations skill with load_skill({\"name\":\"simulations\"}).",
+    "description": "Groups existing simulations into a named test suite so they can be run together against an assistant or squad. Use the returned suite ID with run_simulations. For optional guidance on organizing coverage and maintaining a regression suite, load the public simulations skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"simulations\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -428,7 +428,7 @@
   },
   {
     "name": "create_tool",
-    "description": "Creates a reusable capability a Vapi voice assistant can invoke during a conversation to act on external systems or change the state of a call. Pass API fields directly, without MCP wrappers or additionalFields. For optional detailed documentation and worked examples, use get_api_schema({\"tool\":\"create_tool\"}) and request a returned schema name. Attach the returned tool ID to an assistant with create_assistant or update_assistant. For optional guidance on choosing a tool type, configuring it, and attaching it safely, load the public create-tool skill with load_skill({\"name\":\"create-tool\"}).",
+    "description": "Creates a reusable capability a Vapi voice assistant can invoke during a conversation to act on external systems or change the state of a call. Pass API fields directly, without MCP wrappers or additionalFields. For optional detailed documentation and worked examples, use read_vapi({\"mode\":\"search_api_schema\",\"tool\":\"create_tool\"}) and request a returned schema name. Attach the returned tool ID to an assistant with create_assistant or update_assistant. For optional guidance on choosing a tool type, configuring it, and attaching it safely, load the public create-tool skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"create-tool\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -681,7 +681,7 @@
               "type": "string"
             },
             "destinations": {
-              "description": "For an assistant destination, use assistantId for a saved assistant or assistantName for a squad member. For a dynamic handoff, put the inline object in assistant. Look up get_api_schema({\"tool\":\"create_tool\",\"name\":\"TransientAssistantDTO\"}). For a squad, use squadId or supply squad using CreateSquadDTO.",
+              "description": "For an assistant destination, use assistantId for a saved assistant or assistantName for a squad member. For a dynamic handoff, put the inline object in assistant. Look up read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"create_tool\",\"name\":\"TransientAssistantDTO\"}). For a squad, use squadId or supply squad using CreateSquadDTO.",
               "items": {
                 "type": "object"
               },
@@ -1164,7 +1164,7 @@
       ],
       "properties": {
         "type": {
-          "description": "Look up a variant or nested field with get_api_schema({\"tool\":\"create_tool\",\"name\":\"<schema name>\"}). Each variant's title is its schema name.",
+          "description": "Look up a variant or nested field with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"create_tool\",\"name\":\"<schema name>\"}). Each variant's title is its schema name.",
           "enum": [
             "apiRequest",
             "code",
@@ -1201,7 +1201,7 @@
   },
   {
     "name": "get_api_schema",
-    "description": "Looks up a schema in the Vapi API reference (the OpenAPI spec the Vapi SDKs are generated from). Pass `search` to find schema names, then `name` to get one schema. References to other schemas are left as \"#/components/schemas/<Name>\" and listed in referencedSchemas, so look those up next if you need them. For the exact tool configuration contracts accepted by this MCP version, pass tool=\"create_tool\" or \"update_tool\". Without name, that returns supported types and their schema names; with name, it returns that bundled schema, including published examples. Follow referencedSchemas with the same tool argument. Other lookups use the live API schema.",
+    "description": "DEPRECATED: use read_vapi instead. Removed after 2027-04-09. Use mode search_api_schema to find names or get_api_schema to read one schema.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "properties": {
@@ -1614,7 +1614,7 @@
   },
   {
     "name": "load_skill",
-    "description": "Read a public Vapi skill or one of its supporting files. Start with SKILL.md, then load relevant files from the returned file list as needed. Returns instructions for this task; does not install skills or execute scripts.",
+    "description": "DEPRECATED: use read_vapi instead. Removed after 2027-04-09. Use mode load_skill to read a public skill or supporting file.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "properties": {
@@ -1639,8 +1639,97 @@
     }
   },
   {
+    "name": "read_vapi",
+    "description": "Search Vapi documentation, read guides and skills, or inspect the OpenAPI reference. Use this tool first for questions about Vapi features, configuration, APIs, and troubleshooting. Choose one mode per call. Use search_skills (query) for recommended workflows and practices, such as designing assistants or simulation scenarios. Use load_skill (name, optional path) to read the instructions or a supporting file. search_docs (query) finds ranked sources for a topic; keyword_search (query) finds exact identifiers, fields, or endpoints and can return examples. fetch_page (url) reads source Markdown. Use it when snippets lack needed details or the user asks for a page. Continue with nextOffset as needed. Cite source URLs. ask_docs (query) requests a slower AI synthesis for broad orientation. If it yields no usable evidence, use source search. search_api_schema (query) finds OpenAPI components. Use get_api_schema (name) for fields and enums. Pass tool=create_tool or update_tool for bundled configuration contracts, and reuse tool when following referencedSchemas. Use docs for endpoint guidance. Look up product details yourself. Ask the user only for a missing fact or choice specific to their task. Send no credentials or private customer data to knowledge sources.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "additionalQueries": {
+          "description": "Up to two extra phrases or identifiers for keyword_search.",
+          "items": {
+            "maxLength": 200,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 2,
+          "type": "array"
+        },
+        "includeExcerpts": {
+          "description": "Include longer passages and available code examples with keyword_search.",
+          "type": "boolean"
+        },
+        "limit": {
+          "description": "Maximum skill matches. Defaults to 10.",
+          "maximum": 30,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "mode": {
+          "enum": [
+            "search_skills",
+            "load_skill",
+            "search_docs",
+            "keyword_search",
+            "fetch_page",
+            "ask_docs",
+            "search_api_schema",
+            "get_api_schema"
+          ],
+          "type": "string"
+        },
+        "name": {
+          "description": "Exact skill or OpenAPI component name.",
+          "maxLength": 160,
+          "minLength": 1,
+          "type": "string"
+        },
+        "offset": {
+          "description": "For fetch_page, pass the returned nextOffset to continue reading the same URL.",
+          "maximum": 9007199254740991,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "path": {
+          "description": "Supporting file within a skill. Defaults to SKILL.md for load_skill.",
+          "maxLength": 300,
+          "minLength": 1,
+          "type": "string"
+        },
+        "query": {
+          "description": "Topic, question, keyword, or schema name fragment. Omit to browse skills or schemas.",
+          "maxLength": 4000,
+          "type": "string"
+        },
+        "tool": {
+          "description": "Use the bundled schema for this tool operation.",
+          "enum": [
+            "create_tool",
+            "update_tool"
+          ],
+          "type": "string"
+        },
+        "topK": {
+          "description": "Maximum docs search hits. Defaults to 8.",
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "url": {
+          "description": "Vapi docs page URL for fetch_page. Use the result URL verbatim.",
+          "maxLength": 2000,
+          "type": "string"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "type": "object"
+    }
+  },
+  {
     "name": "run_simulations",
-    "description": "Starts a test run of simulations or suites against an assistant or squad to evaluate its behavior. Runs can consume credits and invoke the target's real tools unless those tools are mocked. Returns a run ID and dashboard URL; use get_simulation_run for progress and get_simulation_run_item for detailed results. For optional guidance on test targets, mocks, and run settings, load the public simulations skill with load_skill({\"name\":\"simulations\"}).",
+    "description": "Starts a test run of simulations or suites against an assistant or squad to evaluate its behavior. Runs can consume credits and invoke the target's real tools unless those tools are mocked. Returns a run ID and dashboard URL; use get_simulation_run for progress and get_simulation_run_item for detailed results. For optional guidance on test targets, mocks, and run settings, load the public simulations skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"simulations\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -1734,7 +1823,7 @@
   },
   {
     "name": "search_skills",
-    "description": "Find Vapi agent skills in the public VapiAI/skills repository by name, description or content. Omit query to browse. Use load_skill to read a result.",
+    "description": "DEPRECATED: use read_vapi instead. Removed after 2027-04-09. Use mode search_skills to find public Vapi skills.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "properties": {
@@ -1756,7 +1845,7 @@
   },
   {
     "name": "update_assistant",
-    "description": "Updates a saved assistant. A provider, model, or voice ID switch replaces that component's settings. get_assistant shows a summary. Before switching, inspect full settings in the dashboard or Assistant API. Use get_api_schema or ask_vapi_docs to verify the target supports the features and languages needed. Reapply compatible settings this tool accepts. Flag important settings that would be lost. Use the dashboard or API for other fields.",
+    "description": "Updates a saved assistant. Changing provider, model, or voice ID replaces that component's settings. Before switching, inspect the full configuration in the dashboard or Assistant API. Use read_vapi to check target API support or load the public create-assistant skill. Reapply compatible settings and flag important settings that would be lost.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -1901,7 +1990,7 @@
   },
   {
     "name": "update_tool",
-    "description": "Changes an existing reusable Vapi tool by id to configure actions on external systems or changes to call state. Inspect the tool with get_tool when preparing an edit. Pass id plus API update fields directly. Type, if given, must match the existing tool. Optional detailed documentation is available with get_api_schema({\"tool\":\"update_tool\"}). For optional guidance on safe configuration updates and assistant attachment management, load the public create-tool skill with load_skill({\"name\":\"create-tool\"}).",
+    "description": "Changes an existing reusable Vapi tool by id to configure actions on external systems or changes to call state. Inspect the tool with get_tool when preparing an edit. Pass id plus API update fields directly. Type, if given, must match the existing tool. Optional detailed documentation is available with read_vapi({\"mode\":\"search_api_schema\",\"tool\":\"update_tool\"}). For optional guidance on safe configuration updates and assistant attachment management, load the public create-tool skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"create-tool\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -2167,7 +2256,7 @@
               "type": "string"
             },
             "destinations": {
-              "description": "For an assistant destination, use assistantId for a saved assistant or assistantName for a squad member. For a dynamic handoff, put the inline object in assistant. Look up get_api_schema({\"tool\":\"update_tool\",\"name\":\"TransientAssistantDTO\"}). For a squad, use squadId or supply squad using CreateSquadDTO.",
+              "description": "For an assistant destination, use assistantId for a saved assistant or assistantName for a squad member. For a dynamic handoff, put the inline object in assistant. Look up read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"update_tool\",\"name\":\"TransientAssistantDTO\"}). For a squad, use squadId or supply squad using CreateSquadDTO.",
               "items": {
                 "type": "object"
               },
@@ -2594,7 +2683,7 @@
           "type": "string"
         },
         "type": {
-          "description": "Look up a variant or nested field with get_api_schema({\"tool\":\"update_tool\",\"name\":\"<schema name>\"}). Each variant's title is its schema name.",
+          "description": "Look up a variant or nested field with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"update_tool\",\"name\":\"<schema name>\"}). Each variant's title is its schema name.",
           "enum": [
             "apiRequest",
             "code",

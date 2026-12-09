@@ -36,7 +36,7 @@ export function toolInputContract(
         type: 'array',
         items: { type: 'object' },
         description: 'For an assistant destination, use assistantId for a saved assistant or assistantName for a squad member. ' +
-          `For a dynamic handoff, put the inline object in assistant. Look up get_api_schema({"tool":"${operation}","name":"TransientAssistantDTO"}). ` +
+          `For a dynamic handoff, put the inline object in assistant. Look up read_vapi({"mode":"get_api_schema","tool":"${operation}","name":"TransientAssistantDTO"}). ` +
           'For a squad, use squadId or supply squad using CreateSquadDTO.',
       };
     }
@@ -49,7 +49,7 @@ export function toolInputContract(
       type: {
         type: 'string',
         enum: Object.keys(variants),
-        description: `Look up a variant or nested field with get_api_schema({"tool":"${operation}","name":"<schema name>"}). Each variant's title is its schema name.`,
+        description: `Look up a variant or nested field with read_vapi({"mode":"get_api_schema","tool":"${operation}","name":"<schema name>"}). Each variant's title is its schema name.`,
       },
     },
     required: [id ? 'id' : 'type'],

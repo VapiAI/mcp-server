@@ -112,7 +112,9 @@ describe('MCP tools/list compatibility baseline', () => {
     try {
       expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
       const response = await client.listTools();
-      expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(52 * 1024);
+      const currentTools = response.tools.filter(tool => !tool._meta?.['ai.vapi/deprecated']);
+      expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(52 * 1024);
+      expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(56 * 1024);
       const normalizedCatalog = response.tools
         .map(({ name, description, inputSchema }) => ({
           name,
@@ -123,7 +125,7 @@ describe('MCP tools/list compatibility baseline', () => {
           compareStrings(left, right)
         );
 
-      expect(normalizedCatalog).toHaveLength(31);
+      expect(normalizedCatalog).toHaveLength(32);
       expect(normalizedCatalog).toEqual(expectedCatalog);
 
       // Check the advertised schema contract. Serialized size alone does not
@@ -140,7 +142,7 @@ describe('MCP tools/list compatibility baseline', () => {
       // Directory review requires a title and readOnlyHint on every tool, and
       // destructiveHint on tools that change data.
       for (const { name, annotations } of response.tools) {
-        const readOnly = /^(list|get|search|load|ask)_/.test(name);
+        const readOnly = /^(list|get|read|ask|search|load)_/.test(name);
         expect({ name, annotations }).toEqual({
           name,
           annotations: expect.objectContaining({
@@ -172,8 +174,10 @@ describe('MCP tools/list compatibility baseline', () => {
         create_phone_number: { numberDesiredAreaCode: '415', assistantId: id },
         update_phone_number: { phoneNumberId: id, assistantId: id },
         create_call: {}, create_tool: { type: 'apiRequest', method: 'GET', url: 'https://example.test' },
-        update_tool: { id }, load_skill: { name: 'create-assistant' },
+        update_tool: { id },
+        read_vapi: { mode: 'search_docs', query: 'How do assistant hooks work?' },
         ask_vapi_docs: { question: 'How do assistant hooks work?' },
+        load_skill: { name: 'create-assistant' },
         create_simulation: { scenarioId: id, personalityId: id },
         create_simulation_personality: { name: 'Tester', assistant: {} },
         create_simulation_scenario: { name: 'Test', instructions: 'Ask for help', evaluations: [] },

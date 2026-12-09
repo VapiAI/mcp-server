@@ -43,6 +43,7 @@ const expectedToolNames = [
   'list_simulations',
   'list_tools',
   'load_skill',
+  'read_vapi',
   'run_simulations',
   'search_skills',
   'update_assistant',
@@ -91,6 +92,7 @@ function startServer(binPath, workingDirectory) {
     env: {
       ...process.env,
       VAPI_TOKEN: 'package-smoke-test-token',
+      VAPI_MCP_LEGACY_KNOWLEDGE_TOOLS: 'true',
     },
     stdio: ['pipe', 'pipe', 'pipe'],
   });

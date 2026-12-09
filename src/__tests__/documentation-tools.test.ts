@@ -2,7 +2,6 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, test } from '@jest/globals';
 
 const expectedToolNames = [
-  'ask_vapi_docs',
   'create_assistant',
   'create_call',
   'create_phone_number',
@@ -26,23 +25,31 @@ const expectedToolNames = [
   'list_simulation_suites',
   'list_simulations',
   'list_tools',
-  'load_skill',
+  'read_vapi',
   'run_simulations',
-  'search_skills',
   'update_assistant',
   'update_phone_number',
   'update_tool',
 ];
 
+const legacyToolNames = ['ask_vapi_docs', 'get_api_schema', 'load_skill', 'search_skills'];
+
+const callHealthToolNames = [
+  'get_call_goal_evaluation',
+  'get_call_health_issue',
+  'get_goal_performance',
+  'list_call_health_issues',
+  'list_goal_calls',
+  'list_goals',
+  'save_goal',
+  'update_call_health_issue',
+];
+
+// Mode names can appear in prose. Only tool catalog entries count here.
 const toolNamePattern =
-  /`((?:create|get|list|update|run|buy|delete)_(?:assistant|assistants|call|calls|phone_number|phone_numbers|tool|tools|simulation[a-z_]*)|search_skills|load_skill|ask_vapi_docs)`/g;
+  /^(?:\|\s*\[?|\s*-\s+)`([a-z]+(?:_[a-z]+)+)`/gm;
 
-function documentedToolNames(relativePath: string): string[] {
-  const content = readFileSync(
-    new URL(`../../${relativePath}`, import.meta.url),
-    'utf8'
-  );
-
+function documentedToolNames(content: string): string[] {
   return [...content.matchAll(toolNamePattern)]
     .map((match) => match[1])
     .filter((name, index, names) => names.indexOf(name) === index)
@@ -50,10 +57,11 @@ function documentedToolNames(relativePath: string): string[] {
 }
 
 describe('public tool documentation', () => {
-  test.each(['README.md', 'skill/SKILL.md'])(
-    '%s lists exactly the supported MCP tools',
-    (relativePath) => {
-      expect(documentedToolNames(relativePath)).toEqual(expectedToolNames);
-    }
-  );
+  test.each<[string, string[]]>([
+    ['README.md', [...expectedToolNames, ...legacyToolNames, ...callHealthToolNames].sort()],
+    ['skill/SKILL.md', expectedToolNames],
+  ])('%s lists exactly the supported MCP tools', (relativePath, expected) => {
+    const content = readFileSync(new URL(`../../${relativePath}`, import.meta.url), 'utf8');
+    expect(documentedToolNames(content)).toEqual(expected);
+  });
 });

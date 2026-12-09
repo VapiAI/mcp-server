@@ -1287,9 +1287,11 @@ describe('MCP tool execution compatibility', () => {
     });
   });
 
-  test('get_api_schema searches names and returns one schema with its references', async () => {
-    const found = await invoke('get_api_schema', { search: 'transfer' });
+  test('read_vapi searches names and returns one schema with its references', async () => {
+    const found = await invoke('read_vapi', { mode: 'search_api_schema', query: 'transfer' });
     expect(found).toEqual({
+      mode: 'search_api_schema',
+      status: 'found',
       matches: [
         'CreateTransferCallToolDTO',
         'TransferFallbackPlan',
@@ -1298,8 +1300,10 @@ describe('MCP tool execution compatibility', () => {
       total: 3,
     });
 
-    const result = await invoke('get_api_schema', { name: 'TransferPlan' });
+    const result = await invoke('read_vapi', { mode: 'get_api_schema', name: 'TransferPlan' });
     expect(result).toEqual({
+      mode: 'get_api_schema',
+      status: 'found',
       name: 'TransferPlan',
       schema: apiSpec.components.schemas.TransferPlan,
       referencedSchemas: ['TransferFallbackPlan'],
@@ -1311,19 +1315,14 @@ describe('MCP tool execution compatibility', () => {
     );
   });
 
-  test('get_api_schema suggests similar names for an unknown schema', async () => {
-    const response = await client.callTool({
-      name: 'get_api_schema',
-      arguments: { name: 'Fallback' },
-    });
+  test('read_vapi suggests similar names for an unknown schema', async () => {
+    const result = await invoke('read_vapi', { mode: 'get_api_schema', name: 'Fallback' });
 
-    expect(response.isError).toBe(true);
-    expect(response.content).toEqual([
-      expect.objectContaining({
-        type: 'text',
-        text: expect.stringContaining('No schema named Fallback'),
-      }),
-    ]);
+    expect(result).toMatchObject({
+      status: 'no_evidence',
+      similar: ['TransferFallbackPlan'],
+      recovery: expect.stringContaining('search_api_schema'),
+    });
   });
 
   test('create_tool sends API destinations and messages unchanged', async () => {

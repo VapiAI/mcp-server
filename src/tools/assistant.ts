@@ -40,7 +40,7 @@ export const registerAssistantTools = (
       description:
         'Creates a saved Vapi voice agent configuration: its instructions, language model, voice, transcription settings, opening message, and callable tools. ' +
         'Reuse the returned assistant ID with create_call to start conversations. ' +
-        'For optional guidance on designing the agent and planning its configuration, load the public create-assistant skill with load_skill({"name":"create-assistant"}).',
+        'For optional guidance on designing the agent and planning its configuration, load the public create-assistant skill with read_vapi({"mode":"load_skill","name":"create-assistant"}).',
       inputSchema: CreateAssistantInputSchema,
       annotations: creates('Create Assistant'),
     },
@@ -83,11 +83,10 @@ export const registerAssistantTools = (
     'update_assistant',
     {
       description:
-        'Updates a saved assistant. A provider, model, or voice ID switch replaces that component\'s settings. ' +
-        'get_assistant shows a summary. Before switching, inspect full settings in the dashboard or Assistant API. ' +
-        'Use get_api_schema or ask_vapi_docs to verify the target supports the features and languages needed. ' +
-        'Reapply compatible settings this tool accepts. ' +
-        'Flag important settings that would be lost. Use the dashboard or API for other fields.',
+        'Updates a saved assistant. Changing provider, model, or voice ID replaces that component\'s settings. ' +
+        'Before switching, inspect the full configuration in the dashboard or Assistant API. ' +
+        'Use read_vapi to check target API support or load the public create-assistant skill. ' +
+        'Reapply compatible settings and flag important settings that would be lost.',
       inputSchema: UpdateAssistantInputSchema,
       annotations: updates('Update Assistant'),
     },

@@ -25,10 +25,11 @@ function createMcpServer() {
   const mcpServer = new McpServer({
     name: 'Vapi MCP',
     version: packageMetadata.version,
-  });
+  }, { debouncedNotificationMethods: ['notifications/tools/list_changed'] });
 
   registerAllTools(mcpServer, vapiClient, {
     callHealth: process.env.VAPI_MCP_CALL_HEALTH === 'true',
+    legacyKnowledgeTools: process.env.VAPI_MCP_LEGACY_KNOWLEDGE_TOOLS !== 'false',
   });
 
   return mcpServer;

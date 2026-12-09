@@ -24,11 +24,12 @@ type PendingRequest = {
   reject: (error: Error) => void;
 };
 
-function startServer() {
+function startServer(legacyKnowledgeTools = true) {
   const child = spawn(process.execPath, [join(process.cwd(), 'dist', 'index.js')], {
     env: {
       ...process.env,
       VAPI_TOKEN: 'stdio-compat-test-token',
+      VAPI_MCP_LEGACY_KNOWLEDGE_TOOLS: String(legacyKnowledgeTools),
     },
     stdio: ['pipe', 'pipe', 'pipe'],
   }) as ChildProcessWithoutNullStreams;
@@ -119,6 +120,25 @@ const supportedProtocolVersions = [
 ];
 
 describe('stdio MCP protocol compatibility', () => {
+  test('supports a read_vapi-only knowledge catalog on a separate connection', async () => {
+    const server = startServer(false);
+    try {
+      const init = await server.request('initialize', {
+        protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'clean-catalog-test', version: '1' },
+      });
+      expect(init.result?.capabilities.tools).toMatchObject({ listChanged: true });
+      server.notify('notifications/initialized');
+      const { result } = await server.request('tools/list', {});
+      const legacy = new Set(['ask_vapi_docs', 'get_api_schema', 'load_skill', 'search_skills']);
+      expect(result?.tools.map((tool: { name: string }) => tool.name).sort())
+        .toEqual(expectedToolNames.filter(name => !legacy.has(name)));
+      const call = await server.request('tools/call', { name: 'get_api_schema', arguments: {} });
+      expect(call.result?.isError).toBe(true);
+    } finally {
+      await server.close();
+    }
+  });
+
   test.each(supportedProtocolVersions)(
     'negotiates protocol %s and lists the complete catalog',
     async (protocolVersion) => {

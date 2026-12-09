@@ -326,6 +326,16 @@ export VAPI_TOKEN=your_test_org_token_here
 npm run test:live:mutating
 ```
 
+#### Model-backed MCP behavior evaluation (explicit only)
+
+Follow the [MCPJam evaluation guide](docs/mcpjam-evaluations.md) to run the
+credential-free deterministic scorer controls, a provider-backed pilot, and a
+repeated main-versus-catalog comparison. The model workflow runs only when
+`npm run eval:mcpjam` or its `workflow_dispatch` action is explicitly invoked;
+it points all Vapi requests at disposable local fixtures and never makes a
+real call. Provider credentials are read from the approved secret environment
+and are not written to evaluation reports.
+
 To exercise phone routing, set `VAPI_STAGING_TOKEN` to a staging API token,
 `VAPI_STAGING_PHONE_NUMBER_ID` to a dedicated staging number routed only to a
 saved squad, and `VAPI_STAGING_ASSISTANT_ID` to a saved assistant in the same org.

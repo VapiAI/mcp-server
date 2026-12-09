@@ -353,6 +353,37 @@ describe('MCP tool execution compatibility', () => {
     expect(number).toEqual({ providerSettings: settings });
   });
 
+  test.each(['destinations', '*'])('masks custom SIP headers in a %s selection', async (field) => {
+    const sipHeaders = { 'X-Route': 'private-sip-value', Accept: 'application/sdp' };
+    const destinations = [{ type: 'sip', sipUri: 'sip:queue@example.test', sipHeaders }];
+    vapiOperations.tools.get.mockResolvedValueOnce({ ...tool, type: 'transferCall', destinations } as never);
+
+    const result = await invoke('get_tool', { toolId: tool.id, fields: [field] });
+
+    expect(result.destinations).toEqual([{
+      ...destinations[0],
+      sipHeaders: { 'X-Route': '[REDACTED]', Accept: 'application/sdp' },
+    }]);
+    expect(JSON.stringify(result)).not.toContain('private-sip-value');
+    expect(sipHeaders['X-Route']).toBe('private-sip-value');
+  });
+
+  test('rejects a masked SIP header before writing a tool update', async () => {
+    vapiOperations.tools.get.mockResolvedValueOnce({ ...tool, type: 'transferCall' } as never);
+    const writes = vapiOperations.tools.update.mock.calls.length;
+
+    const result = await client.callTool({
+      name: 'update_tool',
+      arguments: {
+        id: tool.id,
+        destinations: [{ type: 'sip', sipUri: 'sip:queue@example.test', sipHeaders: { 'X-Route': '[REDACTED]' } }],
+      },
+    });
+
+    expect(result.structuredContent).toHaveProperty('error.code', 'REPLACEMENT_CREDENTIALS_REQUIRED');
+    expect(vapiOperations.tools.update).toHaveBeenCalledTimes(writes);
+  });
+
   const phoneNumberCreationArgs = { numberDesiredAreaCode: '415', assistantId: assistant.id };
 
   test('create_phone_number provisions and routes a Vapi number with retries disabled', async () => {

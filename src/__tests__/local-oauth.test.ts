@@ -3,13 +3,13 @@ import { once } from 'node:events';
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { expect, test } from '@jest/globals';
+import { expect, jest, test } from '@jest/globals';
 
 import { createVapiClient } from '../client.js';
 import { localApiBaseUrl, localOAuthToken } from '../local-oauth.js';
 import { withToolErrorHandling } from '../tools/utils.js';
 
-test('launches one PKCE flow, defers writes, and shares automatic refresh', async () => {
+test('refreshes an expired access token and signs in again if the refresh token expires', async () => {
   const browserUrls: URL[] = [];
   const grants: string[] = [];
   const apiTokens: (string | undefined)[] = [];
@@ -37,18 +37,29 @@ test('launches one PKCE flow, defers writes, and shares automatic refresh', asyn
         grants.push(grant ?? '');
         const validClient = fields.get('client_id') === 'public-client' &&
           fields.get('resource') === resource && !fields.has('client_secret');
+        if (!validClient) return response.writeHead(400).end();
+        if (grant === 'refresh_token' && fields.get('refresh_token') === 'rotated-refresh') {
+          return response.writeHead(400, { 'Content-Type': 'application/json' }).end(JSON.stringify({
+            error: 'invalid_grant',
+            error_description: 'Refresh token expired',
+          }));
+        }
+        const authorization = browserUrls.at(-1);
+        const code = browserUrls.length === 1 ? 'example-code' : 'new-login-code';
         const validGrant = grant === 'authorization_code'
-          ? fields.get('code') === 'example-code' &&
-            fields.get('redirect_uri') === browserUrls[0].searchParams.get('redirect_uri') &&
+          ? fields.get('code') === code &&
+            fields.get('redirect_uri') === authorization?.searchParams.get('redirect_uri') &&
             createHash('sha256').update(fields.get('code_verifier') ?? '').digest('base64url') ===
-              browserUrls[0].searchParams.get('code_challenge')
+              authorization?.searchParams.get('code_challenge')
           : grant === 'refresh_token' && fields.get('refresh_token') === 'original-refresh';
-        if (!validClient || !validGrant) return response.writeHead(400).end();
+        if (!validGrant) return response.writeHead(400).end();
+        const accessToken = grant === 'refresh_token' ? 'refreshed-test-token'
+          : code === 'example-code' ? 'initial-test-token' : 'new-login-token';
         return json({
-          access_token: grant === 'refresh_token' ? 'refreshed-test-token' : 'initial-test-token',
+          access_token: accessToken,
           refresh_token: grant === 'refresh_token' ? 'rotated-refresh' : 'original-refresh',
           token_type: 'Bearer',
-          expires_in: grant === 'refresh_token' ? 3600 : 2,
+          expires_in: 3600,
         });
       }
       case '/assistant':
@@ -58,6 +69,8 @@ test('launches one PKCE flow, defers writes, and shares automatic refresh', asyn
         return response.writeHead(404).end();
     }
   }).listen(0, '127.0.0.1');
+  const startedAt = Date.now();
+  const clock = jest.spyOn(Date, 'now').mockReturnValue(startedAt);
   try {
     await once(server, 'listening');
     issuer = 'http://127.0.0.1:' + (server.address() as AddressInfo).port;
@@ -102,20 +115,51 @@ test('launches one PKCE flow, defers writes, and shares automatic refresh', asyn
     redirect.searchParams.set('iss', issuer);
     expect((await fetch(redirect)).status).toBe(200);
 
-    let firstCall = await pretendWrite();
-    for (let attempt = 0; firstCall.isError && attempt < 20; attempt++) {
-      await sleep(20);
-      firstCall = await pretendWrite();
+    async function retryAfterCallback() {
+      let result = await pretendWrite();
+      for (let attempt = 0; result.isError && attempt < 20; attempt++) {
+        await sleep(20);
+        result = await pretendWrite();
+      }
+      expect(result.isError).toBeUndefined();
     }
-    expect(firstCall.isError).toBeUndefined();
+
+    await retryAfterCallback();
     expect(apiTokens).toEqual(['Bearer initial-test-token']);
-    await sleep(2000);
+    clock.mockReturnValue(startedAt + 3_600_000);
     await Promise.all([api.assistants.list({ limit: 1 }), api.assistants.list({ limit: 1 })]);
+    expect(browserUrls).toHaveLength(1);
     expect(grants).toEqual(['authorization_code', 'refresh_token']);
     expect(apiTokens).toEqual([
       'Bearer initial-test-token', 'Bearer refreshed-test-token', 'Bearer refreshed-test-token',
     ]);
+
+    clock.mockReturnValue(startedAt + 7_200_000);
+    const needsNewLogin = await Promise.all([pretendWrite(), pretendWrite()]);
+    expect(browserUrls).toHaveLength(2);
+    expect(grants).toEqual(['authorization_code', 'refresh_token', 'refresh_token']);
+    expect(apiTokens).toHaveLength(3);
+    expect(needsNewLogin[0]).toMatchObject({
+      isError: true,
+      content: [{ type: 'text', text: expect.stringContaining(browserUrls[1].href) }],
+      structuredContent: { error: { code: 'VAPI_SIGN_IN_REQUIRED', outcome: 'failed' } },
+    });
+    expect(needsNewLogin[1]).toEqual(needsNewLogin[0]);
+
+    const secondSignIn = browserUrls[1].searchParams;
+    expect(secondSignIn.get('state')).not.toBe(searchParams.get('state'));
+    expect(secondSignIn.get('code_challenge')).not.toBe(searchParams.get('code_challenge'));
+    const nextRedirect = new URL(secondSignIn.get('redirect_uri')!);
+    nextRedirect.searchParams.set('code', 'new-login-code');
+    nextRedirect.searchParams.set('state', secondSignIn.get('state')!);
+    nextRedirect.searchParams.set('iss', issuer);
+    expect((await fetch(nextRedirect)).status).toBe(200);
+    await retryAfterCallback();
+    expect(apiTokens).toHaveLength(4);
+    expect(apiTokens.at(-1)).toBe('Bearer new-login-token');
+    expect(grants).toEqual(['authorization_code', 'refresh_token', 'refresh_token', 'authorization_code']);
   } finally {
+    clock.mockRestore();
     server.closeAllConnections();
     server.close();
     await once(server, 'close');

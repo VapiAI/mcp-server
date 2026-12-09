@@ -12,6 +12,7 @@ import {
   UpdatePhoneNumberInputSchema,
 } from '../schemas/index.js';
 import { createV1ListHandler } from './list.js';
+import { selectResourceDetails } from './resource-details.js';
 
 async function requireSavedAssistant(vapiClient: VapiClient, assistantId: string) {
   const assistant = await vapiClient.assistants.get({ id: assistantId });
@@ -39,16 +40,17 @@ export const registerPhoneNumberTools = (
     server,
     'get_phone_number',
     {
-      description: 'Gets details of a specific phone number',
+      description: 'Phone number summary. Request omitted settings via fields, e.g. provider, sipUri, or fallbackDestination.',
       inputSchema: GetPhoneNumberInputSchema,
       annotations: readOnly('Get Phone Number'),
     },
     createToolHandler(async (data) => {
-      const phoneNumberId = data.phoneNumberId;
       const phoneNumber = await vapiClient.phoneNumbers.get({
-        id: phoneNumberId,
+        id: data.phoneNumberId,
       });
-      return transformPhoneNumberOutput(phoneNumber);
+      return data.fields?.length
+        ? selectResourceDetails(phoneNumber, data.fields)
+        : transformPhoneNumberOutput(phoneNumber);
     })
   );
 

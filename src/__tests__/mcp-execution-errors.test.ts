@@ -263,7 +263,7 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
   test.each([
     ['update_assistant', 'assistantId', '/assistant'],
     ['update_phone_number', 'phoneNumberId', '/phone-number'],
-    ['update_tool', 'toolId', '/tool'],
+    ['update_tool', 'id', '/tool'],
   ])('reports a failed prerequisite read for %s without an uncertain write', async (name, idField, route) => {
     const id = 'a01f7e8a-9511-435a-b7f6-684068039bed';
     nextResponse = { status: 503 };

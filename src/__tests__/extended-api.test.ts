@@ -152,7 +152,13 @@ describe('callHealth option', () => {
     await server.connect(serverTransport);
     await client.connect(clientTransport);
     try {
-      return (await client.listTools()).tools.map(tool => tool.name).sort();
+      const response = await client.listTools();
+      if (options?.callHealth) {
+        const currentTools = response.tools.filter(tool => !tool._meta?.['ai.vapi/deprecated']);
+        expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(64 * 1024);
+        expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(68 * 1024);
+      }
+      return response.tools.map(tool => tool.name).sort();
     } finally {
       await client.close();
       await server.close();
@@ -163,5 +169,6 @@ describe('callHealth option', () => {
     const defaults = await listToolNames();
     expect(defaults).toHaveLength(32);
     expect(await listToolNames({ callHealth: false })).toEqual(defaults);
+    expect(await listToolNames({ callHealth: true })).toHaveLength(defaults.length + 8);
   });
 });

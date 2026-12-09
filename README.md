@@ -156,7 +156,7 @@ See the [manual MCPJam checklist](docs/mcpjam-knowledge.md) for model behavior t
 | Tool | Description |
 |------|-------------|
 | `list_assistants` | List assistants in pages of up to 10 |
-| `get_assistant` | Get assistant by ID |
+| `get_assistant` | Get a summary by `assistantId`, or request saved API fields such as `model.messages`, `model.maxTokens`, and `artifactPlan.structuredOutputIds` |
 | `create_assistant` | Create new assistant |
 | `update_assistant` | Update assistant |
 
@@ -182,6 +182,8 @@ See the [manual MCPJam checklist](docs/mcpjam-knowledge.md) for model behavior t
 | `get_tool` | Get tool details |
 | `create_tool` | Create tool for API integration |
 | `update_tool` | Update tool |
+
+See the [tool configuration README](src/tools/tool/README.md) for calling examples and schema lookup.
 
 #### Simulations
 
@@ -231,7 +233,7 @@ in the US region only.
 
 #### Deprecated knowledge tools
 
-Existing connections can keep calling these tools during the migration. Use `read_vapi` for new workflows.
+Existing connections can keep calling these tools during the migration. Use `read_vapi` for new workflows. Each legacy entry in `tools/list` has `ai.vapi/deprecated` metadata and each call includes a migration notice. The earliest removal date is April 9, 2027, subject to the release window and usage review.
 
 | Tool | Replacement mode |
 | --- | --- |
@@ -340,14 +342,17 @@ explicitly with `npm run schemas:snapshot`, or pass a saved spec with
 
 `src/schemas/simulation-openapi.json` bundles the full simulation DTOs and their
 referenced definitions from the same public spec. The same refresh command
-updates both snapshots. Simulation validation includes names, folder paths,
+updates all three snapshots. Simulation validation includes names, folder paths,
 UUIDs, instructions, evaluations, nested tester assistants and structured
 outputs. Scenario/suite `additionalFields` are validated after merging, so they
 cannot override an API constraint. Large nested assistant and structured-output
 objects have compact advertised envelopes; their full API contracts are checked
 at runtime. The shared summary projection omits long documentation and recursive
-definitions from simulation discovery. The 25-tool catalog is about 28 KB.
-Runtime input validation uses the bundled schemas.
+definitions from simulation discovery.
+
+`src/schemas/tool-openapi.json` bundles the API create and update tool request
+variants and their referenced schemas. Runtime validation and tool configuration
+lookups through `read_vapi` use this snapshot.
 
 Simulation aliases remain local adapters: `run_simulations` takes exactly one
 assistant/squad target and at least one simulation/suite ID, then builds the API
@@ -396,12 +401,8 @@ Use the dashboard or API for settings outside the MCP input, such as
 pronunciation dictionaries or a dedicated LLM `version` field. Call out
 important settings that cannot be retained.
 
-MCP wrappers preserve field aliases and sparse updates. URL checks and
-string-valued header maps remain explicit transport rules because the spec only
-describes a string/object. API-request header maps and SMS metadata retain legacy MCP representations;
-they are explicit compatibility adapters, not claimed to be full API DTO
-validation. SMS metadata is not described in the published DTO. Response summaries also remain
-local: they are transformed MCP representations, not raw API DTOs.
+MCP adapters preserve field aliases for assistant and simulation inputs.
+Response summaries are transformed MCP representations.
 
 Validation failures return `isError: true`, concise text and structured
 `validationError` details: tool name, issue code, field path, message and allowed
@@ -425,9 +426,10 @@ stderr diagnostics keep the status but drop the response body.
 field names, basic types, required fields, defaults, and short constraints. It
 omits provider/model catalogs, lengthy API documentation, and recursive schema
 definitions. The full OpenAPI-derived validator still runs before any API call;
-the advertised summary is intentionally broader. Catalog tests cap the
-original 13-tool list at 20 KB, the 12 simulation tools at 10 KB, and the complete
-25-tool list at 30 KB to prevent unexpected agent-context growth.
+the advertised summary is intentionally broader. The byte limits for the complete
+`tools/list` result are 52 KiB by default and 64 KiB with Call Health enabled.
+Both include annotations and all nested schemas. See the
+[tool configuration guide](src/tools/tool/README.md) for on-demand lookups.
 
 `npm test` includes schema contract tests, independent Ajv parity cases, and
 validation-feedback tests. The existing live compatibility

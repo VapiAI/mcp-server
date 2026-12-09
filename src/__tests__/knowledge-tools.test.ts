@@ -170,32 +170,47 @@ test('validates mode-specific inputs before calling a source', async () => {
   expect(vapiFetch).not.toHaveBeenCalled();
 });
 
-test('deprecated names retain their arguments, defaults, and result shapes', async () => {
+const migrationNotice = (name: string) => ({
+  type: 'text',
+  text: `${name} is deprecated and will be removed after 2027-04-09. Use read_vapi instead.`,
+});
+
+test('deprecated names retain their arguments, defaults, and original payloads', async () => {
   const hit = { url: page, title: 'Transfers', excerpt: 'Set up the destination.' };
   docsResponse = { content: [{ type: 'text', text: 'Transfers' }], structuredContent: { results: [hit] } };
-  expect(await client.callTool({ name: 'ask_vapi_docs', arguments: { question: 'Transfers?' } })).toEqual(docsResponse);
+  const legacyDocs = await client.callTool({ name: 'ask_vapi_docs', arguments: { question: 'Transfers?' } });
+  expect(legacyDocs.structuredContent).toEqual(docsResponse.structuredContent);
+  expect(legacyDocs.content).toEqual([...docsResponse.content, migrationNotice('ask_vapi_docs')]);
   expect(calls).toEqual([{ name: 'searchDocs', arguments: { query: 'Transfers?', topK: 8 } }]);
 
   const catalog = await client.callTool({ name: 'search_skills' });
   expect(catalog.structuredContent).toMatchObject({ revision, total: 1, skills: [{ name: 'simulations' }] });
+  expect((catalog.content as unknown[]).at(-1)).toEqual(migrationNotice('search_skills'));
   const skill = await client.callTool({ name: 'load_skill', arguments: { name: 'simulations' } });
   expect(skill.structuredContent).toMatchObject({ name: 'simulations', path: 'SKILL.md', content: skillContent });
   expect(skill.structuredContent).not.toHaveProperty('mode');
-  expect(skill.content).toEqual([{ type: 'text', text: JSON.stringify(skill.structuredContent) }]);
+  expect(skill.content).toEqual([{ type: 'text', text: JSON.stringify(skill.structuredContent) }, migrationNotice('load_skill')]);
 
   const matches = await client.callTool({ name: 'get_api_schema', arguments: { search: 'transfer' } });
-  expect(matches).toEqual({ content: [{ type: 'text', text: JSON.stringify({ matches: ['TransferPlan'], total: 1 }) }] });
+  expect(matches).toEqual({ content: [{ type: 'text', text: JSON.stringify({ matches: ['TransferPlan'], total: 1 }) }, migrationNotice('get_api_schema')] });
   const definition = await client.callTool({ name: 'get_api_schema', arguments: { name: 'TransferPlan', search: 'ignored' } });
-  expect(definition).toEqual({ content: [{ type: 'text', text: JSON.stringify({ name: 'TransferPlan', schema, referencedSchemas: ['Target'] }) }] });
+  expect(definition).toEqual({ content: [{ type: 'text', text: JSON.stringify({ name: 'TransferPlan', schema, referencedSchemas: ['Target'] }) }, migrationNotice('get_api_schema')] });
   expect(vapiFetch).toHaveBeenCalledTimes(1);
 });
 
 test('notifies connected clients when the deprecated tools are disabled or restored', async () => {
   const legacy = ['ask_vapi_docs', 'get_api_schema', 'load_skill', 'search_skills'];
   expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
-  const initial = (await client.listTools()).tools.filter(tool => legacy.includes(tool.name));
+  const listed = (await client.listTools()).tools;
+  const initial = listed.filter(tool => legacy.includes(tool.name));
   expect(initial.map(tool => tool.name).sort()).toEqual(legacy);
-  expect(initial.every(tool => tool.description?.startsWith('Deprecated. Use read_vapi'))).toBe(true);
+  expect(listed.filter(tool => tool._meta?.['ai.vapi/deprecated']).map(tool => tool.name).sort()).toEqual(legacy);
+  for (const tool of initial) {
+    expect(tool.description).toMatch(/^DEPRECATED: use read_vapi instead\. Removed after 2027-04-09\./);
+    expect(tool._meta?.['ai.vapi/deprecated']).toMatchObject({
+      since: '2026-12-09', removeAfter: '2027-04-09', replacement: 'read_vapi', reason: expect.any(String),
+    });
+  }
 
   const nextNotification = () => new Promise<void>(resolve => {
     client.setNotificationHandler(ToolListChangedNotificationSchema, () => resolve());

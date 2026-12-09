@@ -8,6 +8,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { VapiClient, VapiError, type Vapi } from '@vapi-ai/server-sdk';
 import dotenv from 'dotenv';
 import { createVapiClient } from '../client.js';
+import { localApiBaseUrl } from '../local-oauth.js';
 import { registerPhoneNumberTools } from '../tools/phone-number.js';
 import { parseToolResponse } from '../utils/response.js';
 
@@ -17,33 +18,41 @@ jest.setTimeout(60_000);
 const liveDescribe =
   process.env.RUN_VAPI_MUTATING_TESTS === '1' ? describe : describe.skip;
 
+function testApiOrigin(): string {
+  const origin = localApiBaseUrl({ VAPI_BASE_URL: process.env.VAPI_TEST_API_ORIGIN });
+  if (!origin || new URL(origin).hostname.replace(/\.$/, '') === 'api.vapi.ai') {
+    throw new Error('Set VAPI_TEST_API_ORIGIN to the origin of a dedicated test API.');
+  }
+  return origin;
+}
+
 const phoneRoutingTest = process.env.RUN_VAPI_MUTATING_TESTS === '1' &&
   process.env.RUN_VAPI_PHONE_ROUTING_TEST === '1' ? test : test.skip;
 
-phoneRoutingTest('routes a staging phone number from a squad to an assistant and restores it', async () => {
-  const token = process.env.VAPI_STAGING_TOKEN;
-  const phoneNumberId = process.env.VAPI_STAGING_PHONE_NUMBER_ID;
-  const assistantId = process.env.VAPI_STAGING_ASSISTANT_ID;
+phoneRoutingTest('routes a test phone number from a squad to an assistant and restores it', async () => {
+  const token = process.env.VAPI_TEST_TOKEN;
+  const phoneNumberId = process.env.VAPI_TEST_PHONE_NUMBER_ID;
+  const assistantId = process.env.VAPI_TEST_ASSISTANT_ID;
   if (!token || !phoneNumberId || !assistantId) {
-    throw new Error('Set VAPI_STAGING_TOKEN, VAPI_STAGING_PHONE_NUMBER_ID and VAPI_STAGING_ASSISTANT_ID.');
+    throw new Error('Set VAPI_TEST_TOKEN, VAPI_TEST_PHONE_NUMBER_ID and VAPI_TEST_ASSISTANT_ID.');
   }
 
-  const vapi = new VapiClient({ token, baseUrl: 'https://staging-api.vapi.ai', maxRetries: 0, timeoutInSeconds: 8 });
+  const vapi = new VapiClient({ token, baseUrl: testApiOrigin(), maxRetries: 0, timeoutInSeconds: 8 });
   const readRoute = () => vapi.phoneNumbers.get({ id: phoneNumberId }).catch((error: unknown) => {
     const status = error instanceof VapiError ? error.statusCode : undefined;
-    throw new Error(`Could not read staging fixture routing${status ? ` (HTTP ${status})` : ''}.`);
+    throw new Error(`Could not read test fixture routing${status ? ` (HTTP ${status})` : ''}.`);
   });
   const original = await readRoute();
   if (!original?.provider || !original.squadId || original.assistantId || original.workflowId) {
-    throw new Error('Use a dedicated staging fixture routed only to a saved squad.');
+    throw new Error('Use a dedicated test fixture routed only to a saved squad.');
   }
 
   const originalSquadId = original.squadId;
   const isOriginalRoute = (number: Vapi.GetPhoneNumbersResponse) =>
     number.squadId === originalSquadId && !number.assistantId && !number.workflowId;
-  const server = new McpServer({ name: 'staging-phone-routing', version: '1.0.0' });
+  const server = new McpServer({ name: 'test-phone-routing', version: '1.0.0' });
   registerPhoneNumberTools(server, vapi);
-  const client = new Client({ name: 'staging-phone-routing-client', version: '1.0.0' });
+  const client = new Client({ name: 'test-phone-routing-client', version: '1.0.0' });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
 
   try {
@@ -55,12 +64,12 @@ phoneRoutingTest('routes a staging phone number from a squad to an assistant and
       });
       const updated = parseToolResponse(result);
       if (result.isError) {
-        throw new Error(`Staging routing update failed: ${String(updated?.error).replaceAll(token, '[REDACTED]')}`);
+        throw new Error(`Test routing update failed: ${String(updated?.error).replaceAll(token, '[REDACTED]')}`);
       }
       const persisted = await readRoute();
       for (const number of [updated, persisted]) {
         if (number?.id !== phoneNumberId || number.assistantId !== assistantId || number.squadId || number.workflowId) {
-          throw new Error('The staging update did not leave only the requested assistant route.');
+          throw new Error('The test update did not leave only the requested assistant route.');
         }
       }
     } finally {
@@ -68,18 +77,18 @@ phoneRoutingTest('routes a staging phone number from a squad to an assistant and
       if (!current || current.provider !== original.provider || current.workflowId ||
         (current.assistantId && current.assistantId !== assistantId) ||
         (current.squadId && current.squadId !== originalSquadId)) {
-        throw new Error('Staging fixture routing changed unexpectedly. Check the fixture before restoring its route.');
+        throw new Error('Test fixture routing changed unexpectedly. Check the fixture before restoring its route.');
       }
       if (!isOriginalRoute(current)) {
         const clearedAssistant = { assistantId: null } as unknown as Pick<Vapi.UpdatePhoneNumbersRequestBody, 'assistantId'>;
         const body = { provider: original.provider, squadId: originalSquadId, ...clearedAssistant };
         await vapi.phoneNumbers.update({ id: phoneNumberId, body }).catch(() => {
-          throw new Error('Failed to restore the original squad on the staging fixture. Check its routing.');
+          throw new Error('Failed to restore the original squad on the test fixture. Check its routing.');
         });
       }
       const restored = await readRoute();
       if (!restored || !isOriginalRoute(restored)) {
-        throw new Error('Could not verify restoration of the original staging squad route.');
+        throw new Error('Could not verify restoration of the original test squad route.');
       }
     }
   } finally {
@@ -91,15 +100,15 @@ phoneRoutingTest('routes a staging phone number from a squad to an assistant and
 const provisionTest = process.env.RUN_VAPI_MUTATING_TESTS === '1' &&
   process.env.RUN_VAPI_PHONE_NUMBER_TESTS === '1' ? test : test.skip;
 
-provisionTest('provisions and reads back a staging Vapi phone number', async () => {
-  const token = process.env.VAPI_STAGING_TOKEN;
-  const assistantId = process.env.VAPI_STAGING_ASSISTANT_ID;
-  const numberDesiredAreaCode = process.env.VAPI_STAGING_PHONE_NUMBER_AREA_CODE;
+provisionTest('provisions and reads back a test Vapi phone number', async () => {
+  const token = process.env.VAPI_TEST_TOKEN;
+  const assistantId = process.env.VAPI_TEST_ASSISTANT_ID;
+  const numberDesiredAreaCode = process.env.VAPI_TEST_PHONE_NUMBER_AREA_CODE;
   if (!token || !assistantId || !numberDesiredAreaCode) {
-    throw new Error('Set VAPI_STAGING_TOKEN, VAPI_STAGING_ASSISTANT_ID and VAPI_STAGING_PHONE_NUMBER_AREA_CODE.');
+    throw new Error('Set VAPI_TEST_TOKEN, VAPI_TEST_ASSISTANT_ID and VAPI_TEST_PHONE_NUMBER_AREA_CODE.');
   }
 
-  const vapi = new VapiClient({ token, baseUrl: 'https://staging-api.vapi.ai' });
+  const vapi = new VapiClient({ token, baseUrl: testApiOrigin() });
   const server = new McpServer({ name: 'phone-provisioning-test-server', version: '1.0.0' });
   registerPhoneNumberTools(server, vapi);
   const client = new Client({ name: 'phone-provisioning-test-client', version: '1.0.0' });
@@ -128,7 +137,7 @@ provisionTest('provisions and reads back a staging Vapi phone number', async () 
     try {
       if (createdId) {
         await vapi.phoneNumbers.delete({ id: createdId }, { maxRetries: 0 }).catch(() => {
-          throw new Error(`Could not release the staging test number ${createdId}. Check staging inventory.`);
+          throw new Error(`Could not release the test number ${createdId}. Check test inventory.`);
         });
       }
     } finally {

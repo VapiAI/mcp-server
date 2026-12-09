@@ -97,56 +97,42 @@ You must want to [leave feedback](#leave-feedback), [run a local server yourself
 
 ### Run a local server
 
-Run the npm package on your own machine over stdio. Use a Vapi API key or configure browser sign-in with your Vapi account.
+Run the npm package on your own machine over stdio and sign in with your
+Vapi account. Once this version is released, configure your MCP client to run:
 
-Configure your MCP client to run:
-
-```text
-npx -y @vapi-ai/mcp-server
+```bash
+npx -y @vapi-ai/mcp-server --oauth
 ```
-
-Set `VAPI_TOKEN` to your Vapi API key in the server environment. MCP client configuration formats vary, but the server definition generally looks like this:
 
 ```json
 {
   "mcpServers": {
-    "vapi": {
+    "vapi-local": {
       "command": "npx",
-      "args": ["-y", "@vapi-ai/mcp-server"],
-      "env": {
-        "VAPI_TOKEN": "<your_vapi_token>"
-      }
+      "args": ["-y", "@vapi-ai/mcp-server", "--oauth"]
     }
   }
 }
 ```
 
-For Claude Code:
+The first tool call that needs Vapi opens browser sign-in and returns a link
+you can open manually. Finish signing in and retry the tool. The server
+refreshes its access token while running. Restarting it starts a new sign-in.
 
-```bash
-claude mcp add -e VAPI_TOKEN=your_vapi_token vapi -- npx -y @vapi-ai/mcp-server
-```
+#### Use a different OAuth connector
 
-For Claude Desktop, add the configuration above to the Claude Desktop configuration file.
-
-To run a build from this repository instead, see [Local Development Config](#local-development-config).
-
-#### Sign in with your Vapi account
-
-Set these variables in the local MCP server’s environment for the OAuth connector you want to use.
+Set all four variables in the server environment when using `--oauth` with
+a custom connector.
 
 | Variable | Value |
 | --- | --- |
 | `VAPI_OAUTH_ISSUER` | The WorkOS issuer URL for the connector |
 | `VAPI_OAUTH_CLIENT_ID` | The public Local MCP OAuth client ID |
 | `VAPI_OAUTH_AUDIENCE` | The Vapi API audience the connector can request |
-| `VAPI_BASE_URL` | The Vapi API origin to send tool requests to, if using a non-default environment |
+| `VAPI_BASE_URL` | The Vapi API origin for that connector |
 
-Launch the same stdio command with `VAPI_TOKEN` unset. The first tool call that
-needs Vapi opens the browser and returns a sign-in link. Finish signing in and
-retry the tool. The server refreshes the session while its process is running.
-After a restart, the first Vapi tool prompts you to sign in again. An explicit
-`VAPI_TOKEN` takes precedence.
+Existing API-key setups can continue using `VAPI_TOKEN` with
+`npx -y @vapi-ai/mcp-server`.
 
 ### Connect to an OAuth endpoint from a stdio-only client
 
@@ -314,10 +300,7 @@ npm run inspector
   "mcpServers": {
     "vapi-local": {
       "command": "node",
-      "args": ["<path>/dist/index.js"],
-      "env": {
-        "VAPI_TOKEN": "<your_vapi_token>"
-      }
+      "args": ["/absolute/path/to/mcp-server/dist/index.js", "--oauth"]
     }
   }
 }
@@ -353,25 +336,15 @@ export VAPI_TOKEN=your_test_org_token_here
 npm run test:live:mutating
 ```
 
-To exercise phone routing, set `VAPI_STAGING_TOKEN` to a staging API token,
-`VAPI_STAGING_PHONE_NUMBER_ID` to a dedicated staging number routed only to a
-saved squad, and `VAPI_STAGING_ASSISTANT_ID` to a saved assistant in the same org.
-The test uses `staging-api.vapi.ai`, verifies the assistant route and that the
-squad and workflow routes are clear, then restores and verifies the original squad.
+The opt-in phone-routing and provisioning tests require an explicit test API
+origin in `VAPI_TEST_API_ORIGIN` and disposable fixtures.
 
-```bash
-RUN_VAPI_PHONE_ROUTING_TEST=1 npm run test:live:mutating -- -t 'routes a staging phone number'
-```
-
-To test provisioning, set `VAPI_STAGING_TOKEN` to a private staging API token,
-`VAPI_STAGING_ASSISTANT_ID` to a saved assistant in that org, and
-`VAPI_STAGING_PHONE_NUMBER_AREA_CODE` to a three-digit US area code. The test
-uses `staging-api.vapi.ai`, verifies the number and its route through MCP, and
-releases the number after the test.
-
-```bash
-RUN_VAPI_PHONE_NUMBER_TESTS=1 npm run test:live:mutating -- -t 'provisions and reads back a staging Vapi phone number'
-```
+- For phone routing, set `VAPI_TEST_TOKEN`, `VAPI_TEST_PHONE_NUMBER_ID` for a
+  number routed to a squad, and `VAPI_TEST_ASSISTANT_ID` for an assistant in
+  the same test org. Run `RUN_VAPI_PHONE_ROUTING_TEST=1 npm run test:live:mutating`.
+- For provisioning, set `VAPI_TEST_TOKEN`, `VAPI_TEST_ASSISTANT_ID`, and
+  `VAPI_TEST_PHONE_NUMBER_AREA_CODE`. Run
+  `RUN_VAPI_PHONE_NUMBER_TESTS=1 npm run test:live:mutating`.
 
 #### Input validation from OpenAPI
 

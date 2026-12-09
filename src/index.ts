@@ -15,9 +15,27 @@ const packageMetadata = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8')
 ) as { version: string };
 
-function createMcpServer() {
-  const vapiClient = createVapiClient(process.env.VAPI_TOKEN || localOAuthToken(), {
-    baseUrl: localApiBaseUrl(),
+const productionOAuthEnv: NodeJS.ProcessEnv = {
+  VAPI_OAUTH_ISSUER: 'https://auth.mcp.vapi.ai',
+  VAPI_OAUTH_CLIENT_ID: 'client_01M8SK95EGHZZJCH3CPZK7CHAW',
+  VAPI_OAUTH_AUDIENCE: 'https://api.vapi.ai',
+  VAPI_BASE_URL: 'https://api.vapi.ai',
+};
+
+function oauthEnvironment(env: NodeJS.ProcessEnv): NodeJS.ProcessEnv {
+  const keys = Object.keys(productionOAuthEnv);
+  const custom = Object.fromEntries(keys.map(key => [key, env[key]?.trim()]));
+  const values = Object.values(custom);
+  if (!values.some(Boolean)) return productionOAuthEnv;
+  if (!values.every(Boolean)) {
+    throw new Error('To use --oauth with a custom connector, set ' + keys.join(', ') + '.');
+  }
+  return custom;
+}
+
+function createMcpServer(env = process.env) {
+  const vapiClient = createVapiClient(env.VAPI_TOKEN || localOAuthToken(env), {
+    baseUrl: localApiBaseUrl(env),
   });
 
   const mcpServer = new McpServer({
@@ -34,7 +52,10 @@ function createMcpServer() {
 
 async function main() {
   try {
-    const mcpServer = createMcpServer();
+    const env = process.argv.slice(2).includes('--oauth')
+      ? oauthEnvironment(process.env)
+      : process.env;
+    const mcpServer = createMcpServer(env);
 
     const transport = new StdioServerTransport();
     await mcpServer.connect(transport);

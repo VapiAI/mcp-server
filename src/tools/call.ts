@@ -1,6 +1,6 @@
 import { registerValidatedTool } from './validation.js';
 import { creates, readOnly } from './annotations.js';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { McpServer } from '@modelcontextprotocol/server';
 import { VapiClient, Vapi } from '@vapi-ai/server-sdk';
 
 import { CALL_LIST_LIMIT_MAX, ListCallsInputSchema, CallInputSchema, GetCallInputSchema } from '../schemas/index.js';

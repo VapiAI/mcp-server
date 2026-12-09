@@ -1,11 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, jest, test } from '@jest/globals';
-import { Ajv } from 'ajv';
+import { Ajv2020 as Ajv } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { ToolListChangedNotificationSchema } from '@modelcontextprotocol/sdk/types.js';
+import { Client } from '@modelcontextprotocol/client';
+import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import type { VapiClient } from '@vapi-ai/server-sdk';
 import { registerAllTools } from '../tools/index.js';
@@ -215,7 +213,7 @@ test('connected clients are notified when a registered tool schema changes', asy
   const server = new McpServer({ name: 'tool-change-test', version: '1' });
   const tool = server.registerTool('schema_probe', {
     inputSchema: { value: z.string().describe('Initial description') },
-  }, async () => ({ content: [{ type: 'text', text: 'ok' }] }));
+  }, async () => ({ content: [{ type: 'text' as const, text: 'ok' }] }));
   const client = new Client({ name: 'tool-change-client', version: '1' });
   const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
   await server.connect(serverTransport);
@@ -225,9 +223,9 @@ test('connected clients are notified when a registered tool schema changes', asy
     const initial = await client.listTools();
     expect(initial.tools[0].inputSchema.properties?.value).toEqual(expect.objectContaining({ description: 'Initial description' }));
     const notification = new Promise<void>(resolve => {
-      client.setNotificationHandler(ToolListChangedNotificationSchema, () => resolve());
+      client.setNotificationHandler('notifications/tools/list_changed', () => resolve());
     });
-    tool.update({ paramsSchema: { value: z.string().describe('Updated description') } });
+    tool.update({ paramsSchema: z.object({ value: z.string().describe('Updated description') }) });
     await notification;
     const updated = await client.listTools();
     expect(updated.tools[0].inputSchema.properties?.value).toEqual(expect.objectContaining({ description: 'Updated description' }));

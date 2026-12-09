@@ -1,7 +1,6 @@
 #!/usr/bin/env node
 
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { SSEClientTransport } from '@modelcontextprotocol/sdk/client/sse.js';
+import { Client, SSEClientTransport } from '@modelcontextprotocol/client';
 import dotenv from 'dotenv';
 import { parseToolResponse } from '../src/utils/response.js';
 

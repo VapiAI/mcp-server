@@ -1,7 +1,6 @@
 import { afterAll, beforeAll, describe, expect, jest, test } from '@jest/globals';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { Client } from '@modelcontextprotocol/client';
+import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server';
 import { createVapiClient } from '../client.js';
 import { registerAssistantTools } from '../tools/assistant.js';
 import { registerToolTools } from '../tools/tool.js';
@@ -69,9 +68,9 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
     registerPhoneNumberTools(mcpServer, vapi);
     registerToolTools(mcpServer, vapi);
     registerKnowledgeTool(mcpServer, vapi, new PublicSkills());
-    mcpServer.registerTool('result_passthrough', { inputSchema: {} }, withToolErrorHandling((_args, extra) => ({
+    mcpServer.registerTool('result_passthrough', { inputSchema: {} }, withToolErrorHandling((_args, ctx) => ({
       content: [{ type: 'image', data: 'AA==', mimeType: 'image/png' }],
-      structuredContent: { contextReceived: extra.signal instanceof AbortSignal },
+      structuredContent: { contextReceived: ctx.mcpReq.signal instanceof AbortSignal },
       _meta: { fixture: true },
     })));
     mcpServer.registerTool('synchronous_failure', { inputSchema: {} }, withToolErrorHandling(() => {
@@ -84,7 +83,7 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
   });
 
   const callTool = (params: { name: string; arguments: Record<string, unknown> }) =>
-    client.callTool(params, undefined, { timeout: 1_000 });
+    client.callTool(params, { timeout: 1_000 });
 
   afterAll(async () => {
     await client.close();

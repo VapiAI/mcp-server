@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, jest, test } from '@jest/globals';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import { ToolListChangedNotificationSchema, type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import type { VapiClient } from '@vapi-ai/server-sdk';
 import { DOCS_MCP_URL } from '../knowledge/docs.js';
 import { registerAllTools } from '../tools/index.js';
@@ -15,6 +15,7 @@ const schema = { type: 'object', properties: { target: { $ref: '#/components/sch
 
 let client: Client;
 let server: McpServer;
+let registration: ReturnType<typeof registerAllTools>;
 let calls: Array<{ name: string; arguments: Record<string, unknown> }>;
 let docsResponse: CallToolResult | Error;
 let vapiFetch: ReturnType<typeof jest.fn<typeof fetch>>;
@@ -45,8 +46,10 @@ beforeEach(async () => {
     if (docsResponse instanceof Error) throw docsResponse;
     return Response.json({ jsonrpc: '2.0', id: message.id, result: docsResponse });
   });
-  server = new McpServer({ name: 'knowledge-test', version: '0' });
-  registerAllTools(server, { fetch: vapiFetch } as unknown as VapiClient);
+  server = new McpServer({ name: 'knowledge-test', version: '0' }, {
+    debouncedNotificationMethods: ['notifications/tools/list_changed'],
+  });
+  registration = registerAllTools(server, { fetch: vapiFetch } as unknown as VapiClient);
   client = new Client({ name: 'knowledge-test-client', version: '0' });
   const [ct, st] = InMemoryTransport.createLinkedPair();
   await server.connect(st);
@@ -83,8 +86,8 @@ test('fetches the exact docs result URL and preserves Markdown and the canonical
   docsResponse = { content: [{ type: 'text', text: markdown }], structuredContent: { url: page } };
   const fetched = await knowledge({ mode: 'fetch_page', url: `${page}#settings` });
   expect(calls).toEqual([{ name: 'fetchPage', arguments: { path: `${page}#settings` } }]);
-  expect(fetched.structuredContent).toEqual({ mode: 'fetch_page', status: 'found', sourceUrl: page, offset: 0 });
-  expect(fetched.content).toEqual([{ type: 'text', text: expect.stringContaining(`\n\n${markdown}`) }]);
+  expect(fetched.structuredContent).toEqual({ mode: 'fetch_page', status: 'found', sourceUrl: page, offset: 0, markdown });
+  expect(fetched.content).toEqual([{ type: 'text', text: JSON.stringify(fetched.structuredContent) }]);
 });
 
 test('reads a long page in bounded chunks without dropping or breaking characters', async () => {
@@ -94,12 +97,7 @@ test('reads a long page in bounded chunks without dropping or breaking character
   expect(first.structuredContent).toMatchObject({ offset: 0, nextOffset: 7_999 });
   const second = await knowledge({ mode: 'fetch_page', url: page, offset: first.structuredContent?.nextOffset });
   expect(second.structuredContent).not.toHaveProperty('nextOffset');
-  const chunks = [first, second].map(page => {
-    const block = page.content[0];
-    expect(block.type).toBe('text');
-    return block.type === 'text' ? block.text.slice(block.text.indexOf('\n\n') + 2) : '';
-  });
-  expect(chunks.join('')).toBe(markdown);
+  expect([first.structuredContent?.markdown, second.structuredContent?.markdown].join('')).toBe(markdown);
   expect(calls.every(call => !Object.hasOwn(call.arguments, 'offset'))).toBe(true);
 });
 
@@ -113,6 +111,18 @@ test('uses synthesis only when requested and distinguishes source-backed answers
   const sourced = await knowledge({ mode: 'ask_docs', query: 'Describe transfers' });
   expect(calls.map(call => call.name)).toEqual(['askDocs', 'askDocs']);
   expect(sourced.structuredContent).toEqual({ mode: 'ask_docs', status: 'found', answer, sourceUrls: [page], truncated: false });
+});
+
+test('preserves trailing citation footnotes when a sourced answer exceeds the response limit', async () => {
+  const citation = `[^1]: ${page}`;
+  const text = `Use the transfer guide.[^1]\n\n${'Evidence. '.repeat(2_000)}\n\n${citation}`;
+  docsResponse = { content: [{ type: 'text', text }] };
+  const sourced = await knowledge({ mode: 'ask_docs', query: 'Describe transfers' });
+  expect(sourced.structuredContent).toMatchObject({ status: 'found', sourceUrls: [page], truncated: true });
+  const answer = sourced.structuredContent?.answer as string;
+  expect(answer.startsWith('Use the transfer guide.[^1]')).toBe(true);
+  expect(answer.endsWith(citation)).toBe(true);
+  expect(answer.length).toBeLessThanOrEqual(16_000);
 });
 
 test('distinguishes missing sources, an MCP error, and a failed docs request', async () => {
@@ -158,4 +168,64 @@ test('validates mode-specific inputs before calling a source', async () => {
   }
   expect(globalThis.fetch).not.toHaveBeenCalled();
   expect(vapiFetch).not.toHaveBeenCalled();
+});
+
+const migrationNotice = (name: string) => ({
+  type: 'text',
+  text: `${name} is deprecated and will be removed after 2027-04-09. Use read_vapi instead.`,
+});
+
+test('deprecated names retain their arguments, defaults, and original payloads', async () => {
+  const hit = { url: page, title: 'Transfers', excerpt: 'Set up the destination.' };
+  docsResponse = { content: [{ type: 'text', text: 'Transfers' }], structuredContent: { results: [hit] } };
+  const legacyDocs = await client.callTool({ name: 'ask_vapi_docs', arguments: { question: 'Transfers?' } });
+  expect(legacyDocs.structuredContent).toEqual(docsResponse.structuredContent);
+  expect(legacyDocs.content).toEqual([...docsResponse.content, migrationNotice('ask_vapi_docs')]);
+  expect(calls).toEqual([{ name: 'searchDocs', arguments: { query: 'Transfers?', topK: 8 } }]);
+
+  const catalog = await client.callTool({ name: 'search_skills' });
+  expect(catalog.structuredContent).toMatchObject({ revision, total: 1, skills: [{ name: 'simulations' }] });
+  expect((catalog.content as unknown[]).at(-1)).toEqual(migrationNotice('search_skills'));
+  const skill = await client.callTool({ name: 'load_skill', arguments: { name: 'simulations' } });
+  expect(skill.structuredContent).toMatchObject({ name: 'simulations', path: 'SKILL.md', content: skillContent });
+  expect(skill.structuredContent).not.toHaveProperty('mode');
+  expect(skill.content).toEqual([{ type: 'text', text: JSON.stringify(skill.structuredContent) }, migrationNotice('load_skill')]);
+
+  const matches = await client.callTool({ name: 'get_api_schema', arguments: { search: 'transfer' } });
+  expect(matches).toEqual({ content: [{ type: 'text', text: JSON.stringify({ matches: ['TransferPlan'], total: 1 }) }, migrationNotice('get_api_schema')] });
+  const definition = await client.callTool({ name: 'get_api_schema', arguments: { name: 'TransferPlan', search: 'ignored' } });
+  expect(definition).toEqual({ content: [{ type: 'text', text: JSON.stringify({ name: 'TransferPlan', schema, referencedSchemas: ['Target'] }) }, migrationNotice('get_api_schema')] });
+  expect(vapiFetch).toHaveBeenCalledTimes(1);
+});
+
+test('notifies connected clients when the deprecated tools are disabled or restored', async () => {
+  const legacy = ['ask_vapi_docs', 'get_api_schema', 'load_skill', 'search_skills'];
+  expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
+  const listed = (await client.listTools()).tools;
+  const initial = listed.filter(tool => legacy.includes(tool.name));
+  expect(initial.map(tool => tool.name).sort()).toEqual(legacy);
+  expect(listed.filter(tool => tool._meta?.['ai.vapi/deprecated']).map(tool => tool.name).sort()).toEqual(legacy);
+  for (const tool of initial) {
+    expect(tool.description).toMatch(/^DEPRECATED: use read_vapi instead\. Removed after 2027-04-09\./);
+    expect(tool._meta?.['ai.vapi/deprecated']).toMatchObject({
+      since: '2026-12-09', removeAfter: '2027-04-09', replacement: 'read_vapi', reason: expect.any(String),
+    });
+  }
+
+  const nextNotification = () => new Promise<void>(resolve => {
+    client.setNotificationHandler(ToolListChangedNotificationSchema, () => resolve());
+  });
+  const removed = nextNotification();
+  registration.setLegacyKnowledgeToolsEnabled(false);
+  await removed;
+  const clean = (await client.listTools()).tools.map(tool => tool.name);
+  expect(clean).toContain('read_vapi');
+  expect(clean.filter(name => legacy.includes(name))).toEqual([]);
+  expect((await client.callTool({ name: 'get_api_schema', arguments: {} })).isError).toBe(true);
+
+  const restored = nextNotification();
+  registration.setLegacyKnowledgeToolsEnabled(true);
+  await restored;
+  expect((await client.listTools()).tools.map(tool => tool.name).filter(name => legacy.includes(name)).sort()).toEqual(legacy);
+  expect((await client.callTool({ name: 'get_api_schema', arguments: {} })).isError).toBeUndefined();
 });

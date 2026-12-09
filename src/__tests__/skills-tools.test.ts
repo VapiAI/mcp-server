@@ -140,18 +140,28 @@ describe('agent-visible skill modes', () => {
       expect(load.structuredContent).toMatchObject({ path: 'SKILL.md', content: assistantSkill });
       const reference = await invoke('load_skill', { name: 'create-assistant', path: 'references/hooks.md' });
       expect(reference.structuredContent).toMatchObject({ content: files['create-assistant/references/hooks.md'] });
-      const unknown = await invoke('load_skill', { name: 'missing' });
-      expect(unknown.isError).toBe(true);
       const count = fetcher.mock.calls.length;
+      const unknown = await invoke('load_skill', { name: 'missing' });
+      expect(unknown.isError).toBeUndefined();
+      expect(unknown.structuredContent).toMatchObject({ status: 'no_evidence', recovery: expect.stringContaining('search_skills') });
+      const missingFile = await invoke('load_skill', { name: 'create-assistant', path: 'missing.md' });
+      expect(missingFile.isError).toBeUndefined();
+      expect(missingFile.structuredContent).toMatchObject({ status: 'no_evidence', recovery: expect.stringContaining('Load SKILL.md') });
       for (const [mode, args] of [
         ['search_skills', { limit: 0 }], ['load_skill', { name: '../escape' }],
       ] as const) {
         expect((await invoke(mode, args)).isError).toBe(true);
       }
       expect(fetcher).toHaveBeenCalledTimes(count);
-      fetcher.mockRejectedValueOnce(new Error('Public skills service unavailable'));
+      fetcher.mockRejectedValueOnce(new Error('Private upstream diagnostic'));
       const failure = await invoke('load_skill', { name: 'create-assistant', path: 'scripts/example.py' });
-      expect(failure.isError).toBe(true);
+      expect(failure).toMatchObject({
+        isError: true,
+        structuredContent: { error: { source: 'public_skills', code: 'SKILLS_REQUEST_FAILED', recovery: 'Try again later or use search_docs.' } },
+      });
+      expect(JSON.stringify(failure)).not.toContain('Private upstream diagnostic');
+      const retry = await invoke('load_skill', { name: 'create-assistant', path: 'scripts/example.py' });
+      expect(retry.structuredContent).toMatchObject({ status: 'found', content: files['create-assistant/scripts/example.py'] });
     } finally {
       await client.close();
       await server.close();

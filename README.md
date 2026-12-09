@@ -131,7 +131,7 @@ To run a build from this repository instead, see [Local Development Config](#loc
 | Tool | Description |
 |------|-------------|
 | `list_assistants` | List assistants in pages of up to 10 |
-| `get_assistant` | Get assistant by ID |
+| `get_assistant` | Get a summary by `assistantId`, or request saved API fields such as `model.messages`, `model.maxTokens`, and `artifactPlan.structuredOutputIds` |
 | `create_assistant` | Create new assistant |
 | `update_assistant` | Update assistant |
 
@@ -140,7 +140,7 @@ To run a build from this repository instead, see [Local Development Config](#loc
 | Tool | Description | Details |
 | --- | --- | --- |
 | `list_calls` | Filter call history | [Filters and pagination](docs/tools/list_calls/usage.md) |
-| `get_call` | Get call details | Look up by call ID |
+| `get_call` | Get call details | [Select fields](docs/resource-details.md) |
 | `create_call` | Start an outbound call immediately or on a schedule | [Assistant prompt variables](docs/tools/create_call/usage.md#variables-in-assistant-prompts) |
 
 #### Phone Numbers
@@ -148,18 +148,18 @@ To run a build from this repository instead, see [Local Development Config](#loc
 | Tool | Description | Details |
 | --- | --- | --- |
 | `list_phone_numbers` | List phone numbers and their configured assistant, squad, or workflow IDs in pages of up to 10 | |
-| `get_phone_number` | Get phone number details | |
+| `get_phone_number` | Get phone number details | [Select fields](docs/resource-details.md) |
 | `create_phone_number` | Provision a free Vapi-managed US number for inbound calls to a saved assistant | [Provisioning and staging test](docs/tools/create_phone_number/usage.md) |
 | `update_phone_number` | Route an existing number's inbound calls to a saved assistant | [Routing and staging test](docs/tools/update_phone_number/usage.md) |
 
 #### Tools (Function Calling)
 
-| Tool | Description |
-|------|-------------|
-| `list_tools` | List custom tools in pages of up to 10 |
-| `get_tool` | Get tool details |
-| `create_tool` | Create tool for API integration |
-| `update_tool` | Update tool |
+| Tool | Description | Details |
+| --- | --- | --- |
+| `list_tools` | List custom tools in pages of up to 10 | |
+| `get_tool` | Get tool details | [Select fields](docs/resource-details.md) |
+| `create_tool` | Create a tool for a voice assistant | [Configuration and schema lookup](docs/tools/create_tool/usage.md) |
+| `update_tool` | Update a saved tool | [Sparse updates](docs/tools/create_tool/usage.md#update-a-saved-tool) |
 
 #### Simulations
 
@@ -202,6 +202,19 @@ Time ranges default to the last 14 days; a cursor carries its own range.
 `goalId` is optional when the assistant has exactly one goal. Call Health must be
 enabled for the assistant; saving its first goal enables it. Goals are available
 in the US region only.
+
+#### Deprecated knowledge tools
+
+Existing connections can keep calling these tools during the migration. Use `read_vapi` for new workflows. Each legacy entry in `tools/list` has `ai.vapi/deprecated` metadata and each call includes a migration notice. The earliest removal date is April 9, 2027, subject to the release window and usage review.
+
+| Tool | Replacement mode |
+| --- | --- |
+| `ask_vapi_docs` | `search_docs` |
+| `get_api_schema` | `search_api_schema` or `get_api_schema` |
+| `load_skill` | `load_skill` |
+| `search_skills` | `search_skills` |
+
+For a local connection with only `read_vapi` for knowledge, set `VAPI_MCP_LEGACY_KNOWLEDGE_TOOLS=false` in the server environment and reconnect. Embedders can pass `{ legacyKnowledgeTools: false }` to `registerAllTools`, for example on a separate endpoint. To change a running server's catalog, call the returned `setLegacyKnowledgeToolsEnabled` function. The SDK emits `notifications/tools/list_changed` to connected clients so those that handle it can refresh.
 
 ### Development
 

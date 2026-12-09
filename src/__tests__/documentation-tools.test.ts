@@ -32,6 +32,8 @@ const expectedToolNames = [
   'update_tool',
 ];
 
+const legacyToolNames = ['ask_vapi_docs', 'get_api_schema', 'load_skill', 'search_skills'];
+
 const callHealthToolNames = [
   'get_call_goal_evaluation',
   'get_call_health_issue',
@@ -43,15 +45,11 @@ const callHealthToolNames = [
   'update_call_health_issue',
 ];
 
+// Mode names can appear in prose. Only tool catalog entries count here.
 const toolNamePattern =
   /^(?:\|\s*\[?|\s*-\s+)`([a-z]+(?:_[a-z]+)+)`/gm;
 
-function documentedToolNames(relativePath: string): string[] {
-  const content = readFileSync(
-    new URL(`../../${relativePath}`, import.meta.url),
-    'utf8'
-  );
-
+function documentedToolNames(content: string): string[] {
   return [...content.matchAll(toolNamePattern)]
     .map((match) => match[1])
     .filter((name, index, names) => names.indexOf(name) === index)
@@ -59,13 +57,11 @@ function documentedToolNames(relativePath: string): string[] {
 }
 
 describe('public tool documentation', () => {
-  test('README lists default and opt-in tools', () => {
-    expect(documentedToolNames('README.md')).toEqual(
-      [...expectedToolNames, ...callHealthToolNames].sort()
-    );
-  });
-
-  test('public skill lists the default tools', () => {
-    expect(documentedToolNames('skill/SKILL.md')).toEqual(expectedToolNames);
+  test.each<[string, string[]]>([
+    ['README.md', [...expectedToolNames, ...legacyToolNames, ...callHealthToolNames].sort()],
+    ['skill/SKILL.md', expectedToolNames],
+  ])('%s lists exactly the supported MCP tools', (relativePath, expected) => {
+    const content = readFileSync(new URL(`../../${relativePath}`, import.meta.url), 'utf8');
+    expect(documentedToolNames(content)).toEqual(expected);
   });
 });

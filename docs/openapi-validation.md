@@ -19,13 +19,18 @@ explicitly with `npm run schemas:snapshot`, or pass a saved spec with
 
 `src/schemas/simulation-openapi.json` bundles the full simulation DTOs and their
 referenced definitions from the same public spec. The same refresh command
-updates both snapshots. Simulation validation includes names, folder paths,
+updates all three snapshots. Simulation validation includes names, folder paths,
 UUIDs, instructions, evaluations, nested tester assistants and structured
 outputs. Scenario/suite `additionalFields` are validated after merging, so they
 cannot override an API constraint. Large nested assistant and structured-output
 objects have compact advertised envelopes; their full API contracts are checked
 at runtime. The shared summary projection omits long documentation and recursive
 definitions from simulation discovery. Runtime input validation reads the bundled schemas.
+
+`src/schemas/tool-openapi.json` bundles the API create and update tool request
+variants and their referenced schemas. Runtime validation and the
+[tool configuration lookups](tools/create_tool/usage.md) through `read_vapi`
+use this snapshot.
 
 Simulation aliases remain local adapters: `run_simulations` takes exactly one
 assistant/squad target and at least one simulation/suite ID, then builds the API
@@ -74,12 +79,8 @@ Use the dashboard or API for settings outside the MCP input, such as
 pronunciation dictionaries or a dedicated LLM `version` field. Call out
 important settings that cannot be retained.
 
-MCP wrappers preserve field aliases and sparse updates. URL checks and
-string-valued header maps remain explicit transport rules because the spec only
-describes a string/object. API-request header maps and SMS metadata retain legacy MCP representations;
-they are explicit compatibility adapters, not claimed to be full API DTO
-validation. SMS metadata is not described in the published DTO. Response summaries also remain
-local: they are transformed MCP representations, not raw API DTOs.
+MCP adapters preserve field aliases for assistant and simulation inputs.
+Response summaries use MCP-specific representations.
 
 Validation failures return `isError: true`, concise text and structured
 `validationError` details: tool name, issue code, field path, message and allowed
@@ -104,7 +105,11 @@ error.
 field names, basic types, required fields, defaults, and short constraints. It
 omits provider/model catalogs, lengthy API documentation, and recursive schema
 definitions. The full OpenAPI-derived validator still runs before any API call;
-the advertised summary is intentionally broader. Catalog tests check the public tool contract.
+the advertised summary is intentionally broader. Catalog tests check the
+`tools/list` payload, including annotations and nested schemas. Without the
+legacy knowledge tools, the limits are 52 KiB by default and 64 KiB with
+Call Health enabled. During migration, listing the legacy tools raises the
+respective limits to 56 KiB and 68 KiB.
 
 `npm test` includes schema contract tests, independent Ajv parity cases, and
 validation-feedback tests. The existing live compatibility

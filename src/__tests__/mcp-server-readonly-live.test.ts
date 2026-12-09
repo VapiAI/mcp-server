@@ -65,7 +65,7 @@ liveDescribe('live Vapi read-only compatibility', () => {
     );
 
     const catalog = await client!.listTools();
-    expect(catalog.tools).toHaveLength(28);
+    expect(catalog.tools).toHaveLength(32);
   });
 
   test.each([

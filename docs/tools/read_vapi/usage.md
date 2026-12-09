@@ -12,8 +12,8 @@ Use `read_vapi` for Vapi product guidance, source documentation, and exact API s
 | `keyword_search` | Find an exact field, endpoint, or identifier | `query`, optional `topK`, up to two `additionalQueries`, and optional `includeExcerpts` for longer passages and code examples |
 | `fetch_page` | Read source Markdown from a Vapi docs URL | `url` and optional `offset`. Pass the returned `nextOffset` as `offset` to continue a long page. |
 | `ask_docs` | Request a broad, AI-generated overview from Fern | `query`. Use source search when the answer lacks usable evidence. |
-| `search_api_schema` | Find OpenAPI component names | Optional `query` with a name fragment |
-| `get_api_schema` | Verify exact fields, types, and enums | Exact component `name`. Follow `referencedSchemas` to inspect nested fields. |
+| `search_api_schema` | Find OpenAPI component names | Optional name fragment `query` and optional `tool` (`create_tool` or `update_tool`) to browse the bundled contract |
+| `get_api_schema` | Verify exact fields, types, and enums | Exact component `name`, with `tool` for bundled lookups. Follow `referencedSchemas` using the same `tool` to inspect nested fields. |
 
 ## Examples
 
@@ -34,6 +34,6 @@ read_vapi({"mode":"load_skill","name":"simulations"})
 
 - Docs modes connect to the public Fern MCP endpoint at `https://docs.vapi.ai/_mcp/server`. Each request has a 30-second deadline and supports caller cancellation. Send public questions and URLs. An empty or unusable result includes a recovery suggestion.
 - Skill modes read the public [VapiAI/skills repository](https://github.com/VapiAI/skills), including experimental skills. Search matches names, descriptions, and instruction text, and returns the total match count. The server caches a commit-pinned snapshot for five minutes so the skill and its supporting files come from the same revision. Each load returns one text file, up to 512 KB, with its source URL and revision. GitHub's unauthenticated rate limits apply.
-- API schema modes read the OpenAPI spec for the server's Vapi API environment. Use the component definitions for exact payloads and the docs modes for endpoint and usage guidance.
+- API schema modes read the OpenAPI spec for the server's Vapi API environment. With `tool`, they read the bundled create or update contract for this MCP version. Use the component definitions for exact payloads and the docs modes for endpoint and usage guidance.
 
 Use the [manual MCPJam checklist](MCPJAM.md) to try the routing and clarification cases in Playground.

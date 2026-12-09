@@ -69,6 +69,11 @@ export function isRedactedHeader(name: string): boolean {
   return !SAFE_HEADERS.has(name.toLowerCase());
 }
 
+function isHeaderMapKey(key: string): boolean {
+  const normalized = key.toLowerCase();
+  return normalized === 'headers' || normalized === 'sipheaders';
+}
+
 // Only records have named fields to inspect. Arrays are traversed separately.
 function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === 'object' && !Array.isArray(value);
@@ -93,7 +98,7 @@ export function containsRedactionMarker(value: unknown): boolean {
   if (!isRecord(value)) return false;
 
   return Object.entries(value).some(([key, item]) => {
-    if (key.toLowerCase() === 'headers' && isRecord(item)) {
+    if (isHeaderMapKey(key) && isRecord(item)) {
       return Object.entries(item).some(([name, header]) =>
         (isRedactedHeader(name) && header === REDACTED) || containsRedactionMarker(header)
       );
@@ -113,12 +118,18 @@ export function redactCredentials<T>(value: T): T {
 
   return Object.fromEntries(
     Object.entries(value).map(([key, item]) => {
-      if (key.toLowerCase() === 'headers' && isRecord(item)) {
+      if (isHeaderMapKey(key) && isRecord(item)) {
         return [key, Object.fromEntries(
           Object.entries(item).map(([name, header]) => [
             name, isRedactedHeader(name) ? REDACTED : redactCredentials(header),
           ])
         )];
+      }
+
+      // The numeric model token limit is a setting. Keep the normal masking
+      // rules for credentials alongside it, including on a projected model.
+      if (key === 'model' && isRecord(item) && typeof item.maxTokens === 'number') {
+        return [key, { ...redactCredentials(item), maxTokens: item.maxTokens }];
       }
 
       // JSON Schema property names are contract labels. Object schemas may omit type.
@@ -135,6 +146,28 @@ export function redactCredentials<T>(value: T): T {
       return [key, isSecretField(key) ? REDACTED : redactCredentials(item)];
     })
   ) as T;
+}
+
+/** Redact example values in a bundled schema while preserving the public contract. */
+export function redactSchemaExamples(schema: unknown, property?: string): unknown {
+  if (Array.isArray(schema)) return schema.map(item => redactSchemaExamples(item, property));
+  if (!isRecord(schema)) return redactCredentials(schema);
+
+  return Object.fromEntries(Object.entries(schema).map(([key, item]) => {
+    if (key === 'properties' && isRecord(item)) {
+      return [key, Object.fromEntries(Object.entries(item).map(([name, child]) =>
+        [name, redactSchemaExamples(child, name)]
+      ))];
+    }
+    if (key === 'example' || key === 'examples' || key === 'default') {
+      // Carry the property name into example values, such as a scalar apiKey example.
+      const redact = (example: unknown) => property && typeof example !== 'boolean' && example !== null
+        ? redactCredentials({ [property]: example })[property]
+        : redactCredentials(example);
+      return [key, key === 'examples' && Array.isArray(item) ? item.map(redact) : redact(item)];
+    }
+    return [key, redactSchemaExamples(item, property)];
+  }));
 }
 
 /**

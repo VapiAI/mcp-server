@@ -298,6 +298,13 @@ place. Mark it deprecated first, for at least 90 days, with the helpers in
   `DEPRECATED: use <replacement> instead.` and its JSON Schema has
   `deprecated: true`. It stays in `tools/list` until it is removed, unlike
   deprecated Vapi API fields, which are not advertised.
+- **Removed tool:** after the deprecation window, unregister the tool and add
+  a tombstone to `removedTools` in `src/tools/removed-tools.ts` with
+  `removedOn`, `replacement` and a `migration` note. Tombstones are not listed
+  in `tools/list`. A call returns `isError: true` with that guidance and
+  `_meta["ai.vapi/removed"]: { removedOn, replacement }`. Names that were never
+  tools keep the SDK's "not found" error. Delete the tombstone 90 days after
+  removal.
 
 ---
 

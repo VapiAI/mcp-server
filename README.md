@@ -306,6 +306,13 @@ place. Mark it deprecated first, for at least 90 days, with the helpers in
   tools keep the SDK's "not found" error. Delete the tombstone 90 days after
   removal.
 
+#### Unknown tool parameters
+
+Closed tool schemas reject unknown fields with an `unrecognized_key` issue.
+`create_tool` and `update_tool` accept open API payloads and forward extra
+fields to the API for validation. All tools accept and discard the host
+telemetry arguments `context` and `llm_model` before validation.
+
 ---
 
 ## References

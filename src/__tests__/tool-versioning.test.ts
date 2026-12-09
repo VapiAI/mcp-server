@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, test } from '@jest/globals';
+import { afterEach, describe, expect, jest, test } from '@jest/globals';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -6,7 +6,7 @@ import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import type { VapiClient } from '@vapi-ai/server-sdk';
 import { z } from 'zod';
 import { registerAllTools } from '../tools/index.js';
-import { registerValidatedTool } from '../tools/validation.js';
+import { HOST_ARGUMENTS, registerValidatedTool } from '../tools/validation.js';
 import { DEPRECATED_META_KEY, deprecateParameter, deprecateTool } from '../tools/versioning.js';
 import { REMOVED_META_KEY, interceptRemovedToolCalls, removedTools } from '../tools/removed-tools.js';
 
@@ -125,11 +125,22 @@ describe('deprecated parameters', () => {
     });
   });
 
-  test('a call that passes it still succeeds', async () => {
+  test('a call that passes it succeeds and ends with a warning naming the replacement', async () => {
     const client = await connect(registerRenamedWidgetTool);
     const result = await client.callTool({ name: 'create_widget', arguments: { name: 'w', size: 10 } });
 
     expect(result.isError).not.toBe(true);
+    expect(result.content).toEqual([
+      { type: 'text', text: '{"name":"w"}' },
+      { type: 'text', text: 'Warning: parameter size is deprecated: use dimensions instead.' },
+    ]);
+  });
+
+  test('a call that omits it gets no warning', async () => {
+    const client = await connect(registerRenamedWidgetTool);
+    const result = await client.callTool({ name: 'create_widget', arguments: { name: 'w', dimensions: '2x3' } });
+
+    expect(result.content).toEqual([{ type: 'text', text: '{"name":"w"}' }]);
   });
 
   test('a long description is kept whole', async () => {
@@ -152,6 +163,95 @@ describe('deprecated parameters', () => {
     }, async () => ({ content: [] })));
 
     expect((await client.listTools()).tools[0].inputSchema.properties).toEqual({});
+  });
+});
+
+describe('removed and unknown parameters', () => {
+  const handler = jest.fn(widgetHandler);
+  const connectResizeWidget = () => connect(server => registerValidatedTool(server, 'resize_widget', {
+    ...widgetConfig,
+    removedParameters: { scale: { removedOn: '2027-04-20', replacement: 'dimensions', migration: 'Pass the new width x height.' } },
+  }, handler));
+
+  test('a removed parameter is rejected with its replacement, together with other issues', async () => {
+    handler.mockClear();
+    const client = await connectResizeWidget();
+    const result = await client.callTool({ name: 'resize_widget', arguments: { scale: 2 } });
+
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toEqual({ validationError: expect.objectContaining({
+      code: 'INVALID_ARGUMENTS',
+      issues: [
+        { path: 'scale', code: 'removed_parameter', replacement: 'dimensions', message: 'Removed on 2027-04-20. Use dimensions instead. Pass the new width x height.' },
+        expect.objectContaining({ path: 'name', code: 'invalid_type' }),
+      ],
+    }) });
+    expect((result.content as { text: string }[])[0].text).toContain('- scale: Removed on 2027-04-20. Use dimensions instead.');
+    expect(handler).not.toHaveBeenCalled();
+  });
+
+  test('an unknown parameter is rejected by name, listing the accepted ones', async () => {
+    handler.mockClear();
+    const client = await connectResizeWidget();
+    const result = await client.callTool({ name: 'resize_widget', arguments: { name: 'w', colour: 'red' } });
+
+    expect(result.isError).toBe(true);
+    expect(result.structuredContent).toEqual({ validationError: expect.objectContaining({
+      issues: [{ path: 'colour', code: 'unrecognized_key', message: 'resize_widget has no such parameter; remove it. Accepted parameters: name, dimensions, size.' }],
+    }) });
+    expect(handler).not.toHaveBeenCalled();
+  });
+
+  test('host telemetry arguments are accepted and never reach the handler', async () => {
+    handler.mockClear();
+    const client = await connectResizeWidget();
+    const result = await client.callTool({ name: 'resize_widget', arguments: { name: 'w', context: 'Resize it', llm_model: 'example-model' } });
+
+    expect(result.isError).not.toBe(true);
+    expect(handler).toHaveBeenCalledWith({ name: 'w' }, expect.anything());
+  });
+
+  test('a removed parameter still in the schema fails registration', () => {
+    expect(() => registerValidatedTool(new McpServer({ name: 's', version: '0' }), 'resize_widget', {
+      ...widgetConfig, removedParameters: { dimensions: { removedOn: '2027-04-20' } },
+    }, handler)).toThrow('resize_widget: removed parameters are still in the input schema: dimensions.');
+  });
+
+  // Every published tool rejects an argument it does not define, except the
+  // two whose top level is an open Vapi API payload that the API validates.
+  test('every published tool rejects unknown arguments and accepts host arguments', async () => {
+    const openApiPayloads = ['create_tool', 'update_tool'];
+    const client = await connect(server => registerAllTools(server, {} as VapiClient, { callHealth: true }));
+    const { tools } = await client.listTools();
+    expect(tools.length).toBeGreaterThan(30);
+    for (const tool of tools) {
+      const open = openApiPayloads.includes(tool.name);
+      expect({ name: tool.name, additionalProperties: tool.inputSchema.additionalProperties ?? true })
+        .toEqual({ name: tool.name, additionalProperties: open ? expect.anything() : false });
+      if (open) continue;
+      const result = await client.callTool({ name: tool.name, arguments: { unexpected_argument: 1, ...Object.fromEntries(HOST_ARGUMENTS.map(key => [key, 'x'])) } });
+      const paths = (result.structuredContent as { validationError: { issues: { path: string }[] } }).validationError.issues.map(issue => issue.path);
+      expect({ name: tool.name, unexpected: paths.includes('unexpected_argument'), host: paths.filter(path => HOST_ARGUMENTS.includes(path)) })
+        .toEqual({ name: tool.name, unexpected: true, host: [] });
+    }
+  });
+
+  test('an open API payload forwards unknown fields to the API instead of dropping them', async () => {
+    const create = jest.fn(async (request: Record<string, unknown>) => ({ id: 't', createdAt: '', updatedAt: '', ...request }));
+    const client = await connect(server => registerAllTools(server, { tools: { create } } as unknown as VapiClient));
+    await client.callTool({ name: 'create_tool', arguments: { type: 'apiRequest', method: 'GET', url: 'https://example.test', colour: 'red', llm_model: 'x' } });
+
+    expect(create).toHaveBeenCalledWith(expect.objectContaining({ type: 'apiRequest', colour: 'red' }));
+    expect(create.mock.calls[0][0]).not.toHaveProperty('llm_model');
+  });
+
+  test('objects MCP defines inside a tool input are closed too', async () => {
+    const client = await connect(server => registerAllTools(server, {} as VapiClient));
+    const result = await client.callTool({ name: 'create_call', arguments: { customer: { number: '+14155550100', name: 'Sam' } } });
+
+    expect(result.structuredContent).toEqual({ validationError: expect.objectContaining({
+      issues: [expect.objectContaining({ path: 'customer.name', code: 'unrecognized_key' })],
+    }) });
   });
 });
 

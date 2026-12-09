@@ -1247,7 +1247,7 @@
   },
   {
     "name": "get_call",
-    "description": "Gets details of a specific call",
+    "description": "Call summary. Request omitted detail via fields, e.g. artifact.transcript, artifact.messages, or analysis.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -1257,6 +1257,16 @@
           "format": "uuid",
           "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
           "type": "string"
+        },
+        "fields": {
+          "description": "API field paths or * for all.",
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
         }
       },
       "required": [
@@ -1267,11 +1277,21 @@
   },
   {
     "name": "get_phone_number",
-    "description": "Gets details of a specific phone number",
+    "description": "Phone number summary. Request omitted settings via fields, e.g. provider, sipUri, or fallbackDestination.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
       "properties": {
+        "fields": {
+          "description": "API field paths or * for all.",
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
         "phoneNumberId": {
           "description": "ID of the phone number to get",
           "format": "uuid",
@@ -1326,11 +1346,21 @@
   },
   {
     "name": "get_tool",
-    "description": "Gets details of a specific tool",
+    "description": "Tool summary. Request omitted settings via fields, e.g. destinations or messages.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
       "properties": {
+        "fields": {
+          "description": "API field paths or * for all.",
+          "items": {
+            "maxLength": 256,
+            "minLength": 1,
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
         "toolId": {
           "description": "ID of the tool to get",
           "format": "uuid",

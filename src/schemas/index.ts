@@ -236,8 +236,11 @@ export const CallOutputSchema = BaseResponseSchema.extend({
   scheduledAt: z.string().optional(),
 });
 
+const detailFields = z.array(z.string().min(1).max(256)).max(6).optional();
+
 export const GetCallInputSchema = z.object({
   callId: apiField<string>('callId').describe('ID of the call to get'),
+  fields: detailFields.describe('API field paths or * for all.'),
 });
 
 // ===== Phone Number Schemas =====
@@ -251,6 +254,7 @@ export const CreatePhoneNumberInputSchema = z.strictObject({
 
 export const GetPhoneNumberInputSchema = z.object({
   phoneNumberId: apiField<string>('phoneNumberId').describe('ID of the phone number to get'),
+  fields: detailFields.describe('API field paths or * for all.'),
 });
 
 export const UpdatePhoneNumberInputSchema = z.strictObject({
@@ -277,6 +281,7 @@ export const PhoneNumberOutputSchema = BaseResponseSchema.extend({
 
 export const GetToolInputSchema = z.object({
   toolId: apiField<string>('toolId').describe('ID of the tool to get'),
+  fields: detailFields.describe('API field paths or * for all.'),
 });
 
 export const CreateToolInputSchema = ToolCreateSchema;

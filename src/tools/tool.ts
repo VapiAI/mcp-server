@@ -10,6 +10,7 @@ import { transformToolInput, transformUpdateToolInput, transformToolOutput } fro
 import { containsRedactionMarker, ReplacementCredentialsRequiredError } from '../utils/credential-redaction.js';
 import { createSuccessResponse, createToolHandler, prepareWrite } from './utils.js';
 import { createV1ListHandler } from './list.js';
+import { selectResourceDetails } from './resource-details.js';
 
 export const registerToolTools = (
   server: McpServer,
@@ -30,13 +31,15 @@ export const registerToolTools = (
     server,
     'get_tool',
     {
-      description: 'Gets details of a specific tool',
+      description: 'Tool summary. Request omitted settings via fields, e.g. destinations or messages.',
       inputSchema: GetToolInputSchema,
       annotations: readOnly('Get Tool'),
     },
     createToolHandler(async (data) => {
       const tool = await vapiClient.tools.get({ id: data.toolId });
-      return transformToolOutput(tool);
+      return data.fields?.length
+        ? selectResourceDetails(tool, data.fields)
+        : transformToolOutput(tool);
     })
   );
 

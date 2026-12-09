@@ -295,6 +295,95 @@ describe('MCP tool execution compatibility', () => {
     expect(getOperation).toHaveBeenLastCalledWith({ id: expectedId });
   });
 
+  test('get tools preserve their existing default MCP response contracts', async () => {
+    const scheduledAt = '2026-01-02T00:00:00.000Z';
+    vapiOperations.calls.get.mockResolvedValueOnce({
+      ...call,
+      schedulePlan: { earliestAt: scheduledAt },
+      artifact: { transcript: 'Transcript is opt-in' },
+    } as never);
+    expect(await invoke('get_call', { callId: call.id })).toEqual({ ...call, scheduledAt });
+
+    const squadId = '00000000-0000-4000-8000-000000000010';
+    const workflowId = '00000000-0000-4000-8000-000000000011';
+    vapiOperations.phoneNumbers.get.mockResolvedValueOnce({ ...phoneNumber, squadId, workflowId } as never);
+    expect(await invoke('get_phone_number', { phoneNumberId: phoneNumber.id })).toEqual({
+      id: phoneNumber.id, name: phoneNumber.name, createdAt: timestamp, updatedAt: timestamp,
+      phoneNumber: phoneNumber.number, status: phoneNumber.status, squadId, workflowId,
+    });
+
+    expect(await invoke('get_tool', { toolId: tool.id })).toEqual({
+      id: tool.id, createdAt: timestamp, updatedAt: timestamp, type: tool.type,
+      ...tool.function, server: tool.server,
+    });
+  });
+
+  test('returns a full transcript and message history in one MCP call', async () => {
+    const transcript = 'Assistant: How can I help?\n'.repeat(1000);
+    const messages = Array.from({ length: 60 }, (_, i) => ({
+      role: 'assistant', message: `Message ${i}`.repeat(100), time: i,
+    }));
+    vapiOperations.calls.get.mockResolvedValueOnce({
+      ...call,
+      artifact: { transcript, messages, recordingUrl: 'https://example.test/recording' },
+    } as never);
+    expect(await invoke('get_call', {
+      callId: call.id, fields: ['artifact.transcript', 'artifact.messages'],
+    })).toEqual({ artifact: { transcript, messages } });
+  });
+
+  test('returns complete ordinary details, preserves user keys, and reports unavailable fields', async () => {
+    const destinations = Array.from({ length: 60 }, (_, i) => ({ type: 'number', number: `+1555555${String(i).padStart(4, '0')}`, transferPlan: { mode: 'warm-transfer' } }));
+    const parameters = { type: 'object', properties: { password: { type: 'string' }, apiKey: { type: 'string' }, 'x.y': { type: 'number' } } };
+    const sourceTool = { ...tool, destinations, function: { ...tool.function, parameters }, server: { url: 'https://user:pass@example.test/?api_key=secret&region=us', headers: { Authorization: 'secret', 'Content-Type': 'application/json' } } };
+    vapiOperations.tools.get.mockResolvedValueOnce(sourceTool as never);
+    const details = await invoke('get_tool', { toolId: tool.id, fields: ['destinations', 'function.parameters', 'server', 'absent'] });
+    expect(details.destinations).toEqual(destinations);
+    expect(details.function.parameters).toEqual(parameters);
+    expect(details._mcp.unavailableFields).toEqual(['absent']);
+    expect(JSON.stringify(details)).not.toContain('user:pass');
+    expect(JSON.stringify(details)).not.toContain('api_key=secret');
+    expect(details.server.headers.Authorization).toBe('[REDACTED]');
+    vapiOperations.tools.get.mockResolvedValueOnce(sourceTool as never);
+    const userKey = await invoke('get_tool', { toolId: tool.id, fields: ['/function/parameters/properties/x.y'] });
+    expect(userKey.function.parameters.properties['x.y']).toEqual({ type: 'number' });
+    const settings = { region: 'us', nested: { value: 'x'.repeat(20000) } };
+    vapiOperations.phoneNumbers.get.mockResolvedValueOnce({ ...phoneNumber, providerSettings: settings } as never);
+    const number = await invoke('get_phone_number', { phoneNumberId: phoneNumber.id, fields: ['providerSettings'] });
+    expect(number).toEqual({ providerSettings: settings });
+  });
+
+  test.each(['destinations', '*'])('masks custom SIP headers in a %s selection', async (field) => {
+    const sipHeaders = { 'X-Route': 'private-sip-value', Accept: 'application/sdp' };
+    const destinations = [{ type: 'sip', sipUri: 'sip:queue@example.test', sipHeaders }];
+    vapiOperations.tools.get.mockResolvedValueOnce({ ...tool, type: 'transferCall', destinations } as never);
+
+    const result = await invoke('get_tool', { toolId: tool.id, fields: [field] });
+
+    expect(result.destinations).toEqual([{
+      ...destinations[0],
+      sipHeaders: { 'X-Route': '[REDACTED]', Accept: 'application/sdp' },
+    }]);
+    expect(JSON.stringify(result)).not.toContain('private-sip-value');
+    expect(sipHeaders['X-Route']).toBe('private-sip-value');
+  });
+
+  test('rejects a masked SIP header before writing a tool update', async () => {
+    vapiOperations.tools.get.mockResolvedValueOnce({ ...tool, type: 'transferCall' } as never);
+    const writes = vapiOperations.tools.update.mock.calls.length;
+
+    const result = await client.callTool({
+      name: 'update_tool',
+      arguments: {
+        id: tool.id,
+        destinations: [{ type: 'sip', sipUri: 'sip:queue@example.test', sipHeaders: { 'X-Route': '[REDACTED]' } }],
+      },
+    });
+
+    expect(result.structuredContent).toHaveProperty('error.code', 'REPLACEMENT_CREDENTIALS_REQUIRED');
+    expect(vapiOperations.tools.update).toHaveBeenCalledTimes(writes);
+  });
+
   const phoneNumberCreationArgs = { numberDesiredAreaCode: '415', assistantId: assistant.id };
 
   test('create_phone_number provisions and routes a Vapi number with retries disabled', async () => {

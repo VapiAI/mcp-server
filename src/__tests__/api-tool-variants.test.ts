@@ -62,6 +62,32 @@ test.each(Object.keys(toolOperations.update_tool))('registered MCP updates API v
   expect(update).toHaveBeenLastCalledWith({ id, body: { messages: [] } });
 });
 
+test.each([{ toolId: id }, { id, toolId: id }])('update_tool accepts compatible ID arguments %j', async identifiers => {
+  const args = { ...identifiers, messages: [] };
+  const catalog = await client.listTools();
+  const schema = catalog.tools.find(tool => tool.name === 'update_tool')!.inputSchema;
+  expect(ajv.validate(schema, args)).toBe(true);
+
+  saved = { id, type: 'endCall' };
+  const response = await client.callTool({ name: 'update_tool', arguments: args });
+  expect(response.isError).not.toBe(true);
+  expect(get).toHaveBeenLastCalledWith({ id });
+  expect(update).toHaveBeenLastCalledWith({ id, body: { messages: [] } });
+});
+
+test.each([
+  [{}, 'id', 'Provide id or toolId.'],
+  [{ id, toolId: '00000000-0000-4000-8000-000000000008' }, 'toolId', 'toolId must match id when both are supplied.'],
+])('update_tool rejects missing or conflicting identifiers %j before calling Vapi', async (identifiers, path, message) => {
+  const reads = get.mock.calls.length;
+  const writes = update.mock.calls.length;
+  const response = await client.callTool({ name: 'update_tool', arguments: identifiers });
+  expect(response.isError).toBe(true);
+  expect(response.structuredContent).toMatchObject({ validationError: { issues: [{ path, message }] } });
+  expect(get).toHaveBeenCalledTimes(reads);
+  expect(update).toHaveBeenCalledTimes(writes);
+});
+
 test.each([
   {}, { type: 'unknown' }, { type: 'apiRequest', url: 'https://example.test' },
   { type: 'apiRequest', method: 'GET', url: 'https://example.test', timeoutSeconds: 301 },
@@ -74,7 +100,7 @@ test.each([
   expect(CreateToolInputSchema.safeParse(input).success).toBe(false);
 });
 
-test.each([{ id: 'invalid', type: 'dtmf' }, { id, type: 'unknown' }])(
+test.each([{ id: 'invalid', type: 'dtmf' }, { toolId: 'invalid' }, { type: 'dtmf' }, { id, type: 'unknown' }])(
   'advertised update schema rejects an invalid id or type: %j', input => {
     expect(advertisedUpdate(input)).toBe(false);
   }

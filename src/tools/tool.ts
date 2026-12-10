@@ -67,8 +67,8 @@ export const registerToolTools = (
     'update_tool',
     {
       description:
-        'Changes an existing reusable Vapi tool by id to configure actions on external systems or changes to call state. ' +
-        'Inspect the tool with get_tool when preparing an edit. Pass id plus API update fields directly. Type, if given, must match the existing tool. Optional detailed documentation is available with read_vapi({"mode":"search_api_schema","tool":"update_tool"}). ' +
+        'Changes an existing reusable Vapi tool to configure actions on external systems or changes to call state. ' +
+        'Inspect the tool with get_tool when preparing an edit. Pass id or toolId plus API update fields directly. Type, if given, must match the existing tool. Optional detailed documentation is available with read_vapi({"mode":"search_api_schema","tool":"update_tool"}). ' +
         'For optional guidance on safe configuration updates and assistant attachment management, load the public create-tool skill with read_vapi({"mode":"load_skill","name":"create-tool"}).',
       inputSchema: UpdateToolInputSchema,
       advertisedInputSchema: toolUpdateInputContract,

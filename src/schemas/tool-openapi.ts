@@ -44,7 +44,22 @@ export const toolUpdateInputContract = toolInputContract(toolOperations.update_t
 export const ToolCreateSchema = z.record(z.string(), z.unknown()).superRefine((input, ctx) => {
   validateToolPayload('create_tool', input.type, input, ctx);
 }) as unknown as z.ZodType<ToolPayload>;
-export const ToolUpdateSchema = z.object({ id: z.fromJSONSchema(snapshot.id, { defaultTarget: 'openapi-3.0' }) as z.ZodType<string> }).passthrough();
+const toolIdSchema = z.fromJSONSchema(snapshot.id, { defaultTarget: 'openapi-3.0' }) as z.ZodType<string>;
+export const ToolUpdateSchema = z.object({
+  id: toolIdSchema.optional(),
+  toolId: toolIdSchema.optional(),
+}).passthrough().transform(({ id, toolId, ...fields }, ctx): Record<string, unknown> & { id: string } => {
+  const targetId = id ?? toolId;
+  if (targetId === undefined) {
+    ctx.addIssue({ code: 'custom', path: ['id'], message: 'Provide id or toolId.' });
+    return z.NEVER;
+  }
+  if (id !== undefined && toolId !== undefined && id !== toolId) {
+    ctx.addIssue({ code: 'custom', path: ['toolId'], message: 'toolId must match id when both are supplied.' });
+    return z.NEVER;
+  }
+  return { ...fields, id: targetId };
+});
 export function validateToolUpdate(type: string, input: Record<string, unknown>): Record<string, unknown> {
   return z.record(z.string(), z.unknown()).superRefine((value, ctx) => {
     if (value.type !== undefined && value.type !== type) ctx.addIssue({ code: 'custom', path: ['type'], message: 'Tool type must match the existing tool.' });

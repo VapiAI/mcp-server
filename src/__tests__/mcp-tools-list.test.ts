@@ -113,8 +113,8 @@ describe('MCP tools/list compatibility baseline', () => {
       expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
       const response = await client.listTools();
       const currentTools = response.tools.filter(tool => !tool._meta?.['ai.vapi/deprecated']);
-      expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(52 * 1024);
-      expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(56 * 1024);
+      expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(56 * 1024);
+      expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(60 * 1024);
       const normalizedCatalog = response.tools
         .map(({ name, description, inputSchema }) => ({
           name,

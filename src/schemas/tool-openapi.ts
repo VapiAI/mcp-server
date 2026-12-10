@@ -46,7 +46,18 @@ export const ToolCreateSchema = z.record(z.string(), z.unknown()).superRefine((i
   validateToolPayload('create_tool', input.type, input, ctx);
 }) as unknown as z.ZodType<ToolPayload>;
 const toolIdSchema = z.fromJSONSchema(snapshot.id, { defaultTarget: 'openapi-3.0' }) as z.ZodType<string>;
-export const ToolUpdateSchema = withTargetId(z.looseObject({}), 'toolId', toolIdSchema);
+const toolUpdateFields = z.looseObject({}).superRefine((input, ctx) => {
+  for (const wrapper of ['apiRequest', 'additionalFields']) {
+    if (Object.hasOwn(input, wrapper)) {
+      ctx.addIssue({
+        code: 'custom',
+        path: [wrapper],
+        message: `Move the fields inside ${wrapper} to the top level and remove the wrapper.`,
+      });
+    }
+  }
+});
+export const ToolUpdateSchema = withTargetId(toolUpdateFields, 'toolId', toolIdSchema);
 export function validateToolUpdate(type: string, input: Record<string, unknown>): Record<string, unknown> {
   return z.record(z.string(), z.unknown()).superRefine((value, ctx) => {
     if (value.type !== undefined && value.type !== type) ctx.addIssue({ code: 'custom', path: ['type'], message: 'Tool type must match the existing tool.' });

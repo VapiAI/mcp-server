@@ -88,6 +88,34 @@ test.each([
   expect(update).toHaveBeenCalledTimes(writes);
 });
 
+const legacyApiRequest = { url: 'https://example.com/orders', method: 'GET' };
+const legacyAdditionalFields = { name: 'lookup_order' };
+test.each([
+  {
+    args: { toolId: id, apiRequest: legacyApiRequest, additionalFields: legacyAdditionalFields },
+    wrappers: ['apiRequest', 'additionalFields'],
+  },
+  { args: { id, apiRequest: legacyApiRequest }, wrappers: ['apiRequest'] },
+  { args: { id, additionalFields: legacyAdditionalFields }, wrappers: ['additionalFields'] },
+])('update_tool gives migration guidance for $wrappers', async ({ args, wrappers }) => {
+  saved = { id, type: 'apiRequest', ...base.apiRequest };
+  get.mockClear();
+  update.mockClear();
+
+  const response = await client.callTool({ name: 'update_tool', arguments: args });
+  expect(response.isError).toBe(true);
+  expect(response.structuredContent).toMatchObject({
+    validationError: {
+      issues: wrappers.map(wrapper => ({
+        path: wrapper,
+        message: `Move the fields inside ${wrapper} to the top level and remove the wrapper.`,
+      })),
+    },
+  });
+  expect(get).not.toHaveBeenCalled();
+  expect(update).not.toHaveBeenCalled();
+});
+
 test.each([
   {}, { type: 'unknown' }, { type: 'apiRequest', url: 'https://example.test' },
   { type: 'apiRequest', method: 'GET', url: 'https://example.test', timeoutSeconds: 301 },

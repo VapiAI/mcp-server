@@ -10,6 +10,7 @@ import {
 } from '../transformers/index.js';
 import { createToolHandler } from './utils.js';
 import { createV1ListHandler } from './list.js';
+import { selectResourceDetails } from './resource-details.js';
 
 export const registerCallTools = (
   server: McpServer,
@@ -38,7 +39,7 @@ export const registerCallTools = (
         'Places an outbound phone call from a saved Vapi voice assistant to a recipient, immediately or at scheduledAt. ' +
         'Choose the assistant, originating phone number, and destination; check that the agent\'s opening message and tools fit the task. ' +
         'Returns a call ID; use get_call to check progress. ' +
-        'For optional guidance on call setup and scheduling, load the public create-call skill with load_skill({"name":"create-call"}).',
+        'For optional guidance on call setup and scheduling, load the public create-call skill with read_vapi({"mode":"load_skill","name":"create-call"}).',
       inputSchema: CallInputSchema,
       annotations: creates('Create Outbound Call', true),
       _meta: { 'anthropic/requiresUserInteraction': true },
@@ -56,13 +57,15 @@ export const registerCallTools = (
     server,
     'get_call',
     {
-      description: 'Gets details of a specific call',
+      description: 'Call summary. Request omitted detail via fields, e.g. artifact.transcript, artifact.messages, or analysis.',
       inputSchema: GetCallInputSchema,
       annotations: readOnly('Get Call'),
     },
     createToolHandler(async (data) => {
       const call = await vapiClient.calls.get({ id: data.callId });
-      return transformCallOutput(call);
+      return data.fields?.length
+        ? selectResourceDetails(call, data.fields)
+        : transformCallOutput(call);
     })
   );
 };

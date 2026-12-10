@@ -90,9 +90,9 @@ test.each(['create_tool', 'update_tool'] as const)('%s handoff advertises a work
   const handoff = branches.find(branch => branch.title === toolOperations[operation].handoff)!;
   const hint = handoff.properties.destinations!.description;
   expect(hint).toContain('assistantId');
-  const args = JSON.parse(hint.match(/get_api_schema\((\{[^}]+\})\)/)![1]);
-  expect(args.tool).toBe(operation);
-  const result = parseToolResponse(await client.callTool({ name: 'get_api_schema', arguments: args }));
+  const args = JSON.parse(hint.match(/read_vapi\((\{[^}]+\})\)/)![1]);
+  expect(args).toMatchObject({ mode: 'get_api_schema', tool: operation });
+  const result = parseToolResponse(await client.callTool({ name: 'read_vapi', arguments: args }));
   expect(result.schema.properties).toHaveProperty('model');
   expect(result.schema.properties).toHaveProperty('voice');
   expect(result.schema.properties.credentials.items.discriminator.mapping['google.calendar.oauth2-authorization'])
@@ -132,6 +132,8 @@ test('discovery lists bundled types and resolves their exact DTO and referenced 
   const catalog = parseToolResponse(await client.callTool({ name: 'get_api_schema', arguments: { tool: 'create_tool' } }));
   expect(catalog.types).toContainEqual({ type: 'google.sheets.row.append', schema: 'CreateGoogleSheetsRowAppendToolDTO' });
   expect(catalog.types).toHaveLength(Object.keys(toolOperations.create_tool).length);
+  const current = await client.callTool({ name: 'read_vapi', arguments: { mode: 'search_api_schema', tool: 'create_tool' } });
+  expect(current.structuredContent).toMatchObject({ status: 'found', types: catalog.types });
   const details = parseToolResponse(await client.callTool({ name: 'get_api_schema', arguments: { tool: 'create_tool', name: 'CreateFunctionToolDTO' } }));
   expect(details.schema.properties.function).toBeDefined();
   expect(details.referencedSchemas).toContain('OpenAIFunction');

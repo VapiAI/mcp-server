@@ -8,7 +8,8 @@ import { registerToolTools } from '../tools/tool.js';
 import { parseToolResponse } from '../utils/response.js';
 import { registerCallTools } from '../tools/call.js';
 import { registerPhoneNumberTools } from '../tools/phone-number.js';
-import { registerApiSchemaTools } from '../tools/api-schema.js';
+import { registerKnowledgeTool } from '../tools/read-vapi/index.js';
+import { PublicSkills } from '../tools/read-vapi/modes/skills.js';
 import { withToolErrorHandling } from '../tools/utils.js';
 
 const upstreamBody = JSON.stringify({
@@ -67,7 +68,7 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
     registerAssistantTools(mcpServer, vapi);
     registerPhoneNumberTools(mcpServer, vapi);
     registerToolTools(mcpServer, vapi);
-    registerApiSchemaTools(mcpServer, vapi);
+    registerKnowledgeTool(mcpServer, vapi, new PublicSkills());
     mcpServer.registerTool('result_passthrough', { inputSchema: {} }, withToolErrorHandling((_args, extra) => ({
       content: [{ type: 'image', data: 'AA==', mimeType: 'image/png' }],
       structuredContent: { contextReceived: extra.signal instanceof AbortSignal },
@@ -280,10 +281,10 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
   test('sanitizes schema fetch failures through a real MCP client and SDK', async () => {
     nextResponse = { dropConnection: true };
     const before = requests.length;
-    const result = await callTool({ name: 'get_api_schema', arguments: { search: 'call' } });
+    const result = await callTool({ name: 'read_vapi', arguments: { mode: 'search_api_schema', query: 'call' } });
     expect(requests).toHaveLength(before + 1);
     expect(result.isError).toBe(true);
-    expect(result.structuredContent).toEqual({ error: expect.objectContaining({ tool: 'get_api_schema', outcome: 'failed' }) });
+    expect(result.structuredContent).toEqual({ error: expect.objectContaining({ tool: 'read_vapi', outcome: 'failed' }) });
     expect(JSON.stringify(result)).not.toContain('SEEDED_SECRET');
   });
 
@@ -293,7 +294,7 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
   ])('keeps the status of a %i schema fetch failure', async (status, code, recovery) => {
     nextResponse = { status };
     const before = requests.length;
-    const result = await callTool({ name: 'get_api_schema', arguments: { search: 'call' } });
+    const result = await callTool({ name: 'read_vapi', arguments: { mode: 'search_api_schema', query: 'call' } });
 
     expect(requests.slice(before)).toEqual([{ method: 'GET', path: '/api-json' }]);
     expect(result.isError).toBe(true);
@@ -302,7 +303,7 @@ describe('execution error semantics across the MCP and Vapi SDK boundary', () =>
         source: 'vapi_api',
         code,
         status,
-        tool: 'get_api_schema',
+        tool: 'read_vapi',
         outcome: 'failed',
         recovery,
         retryAfterMs: 7000,

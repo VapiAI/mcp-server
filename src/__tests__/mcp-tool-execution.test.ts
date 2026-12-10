@@ -129,7 +129,7 @@ const vapiOperations = {
     list: jest.fn(async () => [assistant]),
     get: jest.fn(async (): Promise<Assistant> => assistant),
     create: jest.fn(async () => assistant),
-    update: jest.fn(async () => assistant),
+    update: jest.fn(async (_request: Partial<typeof assistant>) => assistant),
   },
   calls: {
     list: jest.fn(async () => [call]),
@@ -293,6 +293,95 @@ describe('MCP tool execution compatibility', () => {
     const result = await invoke(name, args);
     expect(result.id).toBe(expectedId);
     expect(getOperation).toHaveBeenLastCalledWith({ id: expectedId });
+  });
+
+  test('get tools preserve their existing default MCP response contracts', async () => {
+    const scheduledAt = '2026-01-02T00:00:00.000Z';
+    vapiOperations.calls.get.mockResolvedValueOnce({
+      ...call,
+      schedulePlan: { earliestAt: scheduledAt },
+      artifact: { transcript: 'Transcript is opt-in' },
+    } as never);
+    expect(await invoke('get_call', { callId: call.id })).toEqual({ ...call, scheduledAt });
+
+    const squadId = '00000000-0000-4000-8000-000000000010';
+    const workflowId = '00000000-0000-4000-8000-000000000011';
+    vapiOperations.phoneNumbers.get.mockResolvedValueOnce({ ...phoneNumber, squadId, workflowId } as never);
+    expect(await invoke('get_phone_number', { phoneNumberId: phoneNumber.id })).toEqual({
+      id: phoneNumber.id, name: phoneNumber.name, createdAt: timestamp, updatedAt: timestamp,
+      phoneNumber: phoneNumber.number, status: phoneNumber.status, squadId, workflowId,
+    });
+
+    expect(await invoke('get_tool', { toolId: tool.id })).toEqual({
+      id: tool.id, createdAt: timestamp, updatedAt: timestamp, type: tool.type,
+      ...tool.function, server: tool.server,
+    });
+  });
+
+  test('returns a full transcript and message history in one MCP call', async () => {
+    const transcript = 'Assistant: How can I help?\n'.repeat(1000);
+    const messages = Array.from({ length: 60 }, (_, i) => ({
+      role: 'assistant', message: `Message ${i}`.repeat(100), time: i,
+    }));
+    vapiOperations.calls.get.mockResolvedValueOnce({
+      ...call,
+      artifact: { transcript, messages, recordingUrl: 'https://example.test/recording' },
+    } as never);
+    expect(await invoke('get_call', {
+      callId: call.id, fields: ['artifact.transcript', 'artifact.messages'],
+    })).toEqual({ artifact: { transcript, messages } });
+  });
+
+  test('returns complete ordinary details, preserves user keys, and reports unavailable fields', async () => {
+    const destinations = Array.from({ length: 60 }, (_, i) => ({ type: 'number', number: `+1555555${String(i).padStart(4, '0')}`, transferPlan: { mode: 'warm-transfer' } }));
+    const parameters = { type: 'object', properties: { password: { type: 'string' }, apiKey: { type: 'string' }, 'x.y': { type: 'number' } } };
+    const sourceTool = { ...tool, destinations, function: { ...tool.function, parameters }, server: { url: 'https://user:pass@example.test/?api_key=secret&region=us', headers: { Authorization: 'secret', 'Content-Type': 'application/json' } } };
+    vapiOperations.tools.get.mockResolvedValueOnce(sourceTool as never);
+    const details = await invoke('get_tool', { toolId: tool.id, fields: ['destinations', 'function.parameters', 'server', 'absent'] });
+    expect(details.destinations).toEqual(destinations);
+    expect(details.function.parameters).toEqual(parameters);
+    expect(details._mcp.unavailableFields).toEqual(['absent']);
+    expect(JSON.stringify(details)).not.toContain('user:pass');
+    expect(JSON.stringify(details)).not.toContain('api_key=secret');
+    expect(details.server.headers.Authorization).toBe('[REDACTED]');
+    vapiOperations.tools.get.mockResolvedValueOnce(sourceTool as never);
+    const userKey = await invoke('get_tool', { toolId: tool.id, fields: ['/function/parameters/properties/x.y'] });
+    expect(userKey.function.parameters.properties['x.y']).toEqual({ type: 'number' });
+    const settings = { region: 'us', nested: { value: 'x'.repeat(20000) } };
+    vapiOperations.phoneNumbers.get.mockResolvedValueOnce({ ...phoneNumber, providerSettings: settings } as never);
+    const number = await invoke('get_phone_number', { phoneNumberId: phoneNumber.id, fields: ['providerSettings'] });
+    expect(number).toEqual({ providerSettings: settings });
+  });
+
+  test.each(['destinations', '*'])('masks custom SIP headers in a %s selection', async (field) => {
+    const sipHeaders = { 'X-Route': 'private-sip-value', Accept: 'application/sdp' };
+    const destinations = [{ type: 'sip', sipUri: 'sip:queue@example.test', sipHeaders }];
+    vapiOperations.tools.get.mockResolvedValueOnce({ ...tool, type: 'transferCall', destinations } as never);
+
+    const result = await invoke('get_tool', { toolId: tool.id, fields: [field] });
+
+    expect(result.destinations).toEqual([{
+      ...destinations[0],
+      sipHeaders: { 'X-Route': '[REDACTED]', Accept: 'application/sdp' },
+    }]);
+    expect(JSON.stringify(result)).not.toContain('private-sip-value');
+    expect(sipHeaders['X-Route']).toBe('private-sip-value');
+  });
+
+  test('rejects a masked SIP header before writing a tool update', async () => {
+    vapiOperations.tools.get.mockResolvedValueOnce({ ...tool, type: 'transferCall' } as never);
+    const writes = vapiOperations.tools.update.mock.calls.length;
+
+    const result = await client.callTool({
+      name: 'update_tool',
+      arguments: {
+        id: tool.id,
+        destinations: [{ type: 'sip', sipUri: 'sip:queue@example.test', sipHeaders: { 'X-Route': '[REDACTED]' } }],
+      },
+    });
+
+    expect(result.structuredContent).toHaveProperty('error.code', 'REPLACEMENT_CREDENTIALS_REQUIRED');
+    expect(vapiOperations.tools.update).toHaveBeenCalledTimes(writes);
   });
 
   const phoneNumberCreationArgs = { numberDesiredAreaCode: '415', assistantId: assistant.id };
@@ -1105,6 +1194,49 @@ describe('MCP tool execution compatibility', () => {
     });
   });
 
+  test('reads and verifies a prompt edit alongside saved settings and structured outputs', async () => {
+    const followup = { role: 'assistant' as const, content: 'Welcome back' };
+    const messages = [{ role: 'system' as const, content: 'Reply in one day.' }, followup];
+    const settings = { temperature: 0, maxTokens: 320 };
+    const artifactPlan = { structuredOutputIds: [tool.id] };
+    const saved = { ...assistant, model: { ...assistant.model, ...settings, messages }, artifactPlan };
+    const reads = { assistantId: assistant.id, fields: [
+      'model.messages', 'model.temperature', 'model.maxTokens', 'artifactPlan.structuredOutputIds',
+    ] };
+    vapiOperations.assistants.get.mockResolvedValueOnce(saved);
+    const before = await invoke('get_assistant', reads);
+    expect(before).toEqual({ id: assistant.id, name: assistant.name, model: { ...settings, messages }, artifactPlan });
+
+    const instructions = before.model.messages[0].content.replace('one day', 'two days');
+    vapiOperations.assistants.get.mockResolvedValueOnce(saved);
+    await invoke('update_assistant', { assistantId: assistant.id, instructions });
+    const [patch] = vapiOperations.assistants.update.mock.lastCall!;
+    vapiOperations.assistants.get.mockResolvedValueOnce({ ...saved, ...patch });
+    const after = await invoke('get_assistant', reads);
+    expect(after).toEqual({
+      ...before,
+      model: { ...settings, messages: [{ role: 'system', content: 'Reply in two days.' }, followup] },
+    });
+  });
+
+  test.each([['model.apiKey', '/model/maxTokens', 'voice.language'], ['*']])(
+    'keeps saved model secrets masked for field selection starting with %s', async (...fields: string[]) => {
+      const saved = { ...assistant, model: { ...assistant.model, apiKey: 'synthetic-secret', maxTokens: 400 } };
+      vapiOperations.assistants.get.mockResolvedValueOnce(saved);
+      const result = await invoke('get_assistant', { assistantId: assistant.id, fields });
+      expect(result.model).toMatchObject({ maxTokens: 400, apiKey: '[REDACTED]' });
+      expect(JSON.stringify(result)).not.toContain('synthetic-secret');
+      if (fields.includes('voice.language')) expect(result._mcp.unavailableFields).toEqual(['voice.language']);
+    }
+  );
+
+  test('returns an entire selected assistant prompt', async () => {
+    const model = { ...assistant.model, messages: [{ role: 'system' as const, content: 'x'.repeat(17_000) }] };
+    vapiOperations.assistants.get.mockResolvedValueOnce({ ...assistant, model });
+    const result = await invoke('get_assistant', { assistantId: assistant.id, fields: ['model.messages'] });
+    expect(result).toEqual({ id: assistant.id, name: assistant.name, model: { messages: model.messages } });
+  });
+
   test('get_assistant returns absent models without inventing values', async () => {
     vapiOperations.assistants.get.mockResolvedValueOnce({
       ...assistant,
@@ -1155,9 +1287,11 @@ describe('MCP tool execution compatibility', () => {
     });
   });
 
-  test('get_api_schema searches names and returns one schema with its references', async () => {
-    const found = await invoke('get_api_schema', { search: 'transfer' });
+  test('read_vapi searches names and returns one schema with its references', async () => {
+    const found = await invoke('read_vapi', { mode: 'search_api_schema', query: 'transfer' });
     expect(found).toEqual({
+      mode: 'search_api_schema',
+      status: 'found',
       matches: [
         'CreateTransferCallToolDTO',
         'TransferFallbackPlan',
@@ -1166,8 +1300,10 @@ describe('MCP tool execution compatibility', () => {
       total: 3,
     });
 
-    const result = await invoke('get_api_schema', { name: 'TransferPlan' });
+    const result = await invoke('read_vapi', { mode: 'get_api_schema', name: 'TransferPlan' });
     expect(result).toEqual({
+      mode: 'get_api_schema',
+      status: 'found',
       name: 'TransferPlan',
       schema: apiSpec.components.schemas.TransferPlan,
       referencedSchemas: ['TransferFallbackPlan'],
@@ -1179,19 +1315,14 @@ describe('MCP tool execution compatibility', () => {
     );
   });
 
-  test('get_api_schema suggests similar names for an unknown schema', async () => {
-    const response = await client.callTool({
-      name: 'get_api_schema',
-      arguments: { name: 'Fallback' },
-    });
+  test('read_vapi suggests similar names for an unknown schema', async () => {
+    const result = await invoke('read_vapi', { mode: 'get_api_schema', name: 'Fallback' });
 
-    expect(response.isError).toBe(true);
-    expect(response.content).toEqual([
-      expect.objectContaining({
-        type: 'text',
-        text: expect.stringContaining('No schema named Fallback'),
-      }),
-    ]);
+    expect(result).toMatchObject({
+      status: 'no_evidence',
+      similar: ['TransferFallbackPlan'],
+      recovery: expect.stringContaining('search_api_schema'),
+    });
   });
 
   test('create_tool sends API destinations and messages unchanged', async () => {

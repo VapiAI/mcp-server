@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { ToolCreateSchema, ToolUpdateSchema } from './tool-openapi.js';
-import { CreateAssistantNameSchema, UpdateAssistantNameSchema, VoiceInputSchema, TranscriberInputSchema, LLMInputSchema, apiField, apiObjectField } from './assistant-openapi.js';
+import { CreateAssistantNameSchema, UpdateAssistantNameSchema, VoiceInputSchema, TranscriberInputSchema, LLMInputSchema, apiField } from './assistant-openapi.js';
 
 export const EmptyInputSchema = z.object({});
 
@@ -161,8 +161,11 @@ export const AssistantOutputSchema = BaseResponseSchema.extend({
   toolIds: z.array(z.string()).optional(),
 });
 
+const detailFields = z.array(z.string().min(1).max(256)).max(6).optional();
+
 export const GetAssistantInputSchema = z.object({
   assistantId: apiField<string>('assistantId').describe('ID of the assistant to get'),
+  fields: detailFields.describe('API field paths or * for all.'),
 });
 
 export const UpdateAssistantInputSchema = z.object({
@@ -238,6 +241,7 @@ export const CallOutputSchema = BaseResponseSchema.extend({
 
 export const GetCallInputSchema = z.object({
   callId: apiField<string>('callId').describe('ID of the call to get'),
+  fields: detailFields.describe('API field paths or * for all.'),
 });
 
 // ===== Phone Number Schemas =====
@@ -251,6 +255,7 @@ export const CreatePhoneNumberInputSchema = z.strictObject({
 
 export const GetPhoneNumberInputSchema = z.object({
   phoneNumberId: apiField<string>('phoneNumberId').describe('ID of the phone number to get'),
+  fields: detailFields.describe('API field paths or * for all.'),
 });
 
 export const UpdatePhoneNumberInputSchema = z.strictObject({
@@ -277,6 +282,7 @@ export const PhoneNumberOutputSchema = BaseResponseSchema.extend({
 
 export const GetToolInputSchema = z.object({
   toolId: apiField<string>('toolId').describe('ID of the tool to get'),
+  fields: detailFields.describe('API field paths or * for all.'),
 });
 
 export const CreateToolInputSchema = ToolCreateSchema;

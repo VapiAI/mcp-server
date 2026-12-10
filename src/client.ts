@@ -1,4 +1,4 @@
-import { VapiClient } from '@vapi-ai/server-sdk';
+import { VapiClient, VapiEnvironment } from '@vapi-ai/server-sdk';
 
 type ClientOptions = Omit<NonNullable<ConstructorParameters<typeof VapiClient>[0]>, 'token'>;
 
@@ -14,3 +14,23 @@ export const createVapiClient = (token: VapiToken, options: ClientOptions = {}):
   }
   return new VapiClient({ ...options, token });
 };
+
+type Supplier = string | (() => string | Promise<string>) | undefined;
+
+// vapiClient.fetch resolves relative paths only against an explicitly
+// configured base URL, so resolve it the way the SDK's own resource clients
+// do: baseUrl, then environment, then the default API host.
+export async function resolveBaseUrl(vapiClient: VapiClient): Promise<string> {
+  const options = (
+    vapiClient as unknown as {
+      _options?: { baseUrl?: Supplier; environment?: Supplier };
+    }
+  )._options;
+  const get = async (supplier: Supplier) =>
+    typeof supplier === 'function' ? await supplier() : supplier;
+  return (
+    (await get(options?.baseUrl)) ??
+    (await get(options?.environment)) ??
+    VapiEnvironment.Default
+  );
+}

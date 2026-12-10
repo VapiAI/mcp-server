@@ -1,8 +1,8 @@
 # Tool configuration
 
 Tool configuration uses API field names and nesting. `create_tool` accepts the
-API request object directly; `update_tool` accepts `id` or `toolId` plus API
-update fields. If you supply both identifiers, they must match.
+API request object directly; `update_tool` takes `id` plus API update fields.
+`toolId` is a deprecated alias. If you supply both identifiers, they must match.
 For example, `create_tool({"type":"dtmf","sipInfoDtmfEnabled":true})` creates a
 capability the voice assistant can use during a conversation.
 

@@ -202,7 +202,6 @@
         "assistantId": {
           "description": "ID of the saved assistant that should answer inbound calls",
           "format": "uuid",
-          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
           "type": "string"
         },
         "numberDesiredAreaCode": {
@@ -1231,11 +1230,23 @@
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "assistantId"
+          ]
+        }
+      ],
       "properties": {
         "assistantId": {
-          "description": "ID of the assistant to get",
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
           "format": "uuid",
-          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
           "type": "string"
         },
         "fields": {
@@ -1247,11 +1258,13 @@
           },
           "maxItems": 6,
           "type": "array"
+        },
+        "id": {
+          "description": "ID of the assistant to get",
+          "format": "uuid",
+          "type": "string"
         }
       },
-      "required": [
-        "assistantId"
-      ],
       "type": "object"
     }
   },
@@ -1261,11 +1274,23 @@
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "callId"
+          ]
+        }
+      ],
       "properties": {
         "callId": {
-          "description": "ID of the call to get",
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
           "format": "uuid",
-          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
           "type": "string"
         },
         "fields": {
@@ -1277,11 +1302,13 @@
           },
           "maxItems": 6,
           "type": "array"
+        },
+        "id": {
+          "description": "ID of the call to get",
+          "format": "uuid",
+          "type": "string"
         }
       },
-      "required": [
-        "callId"
-      ],
       "type": "object"
     }
   },
@@ -1291,6 +1318,18 @@
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "phoneNumberId"
+          ]
+        }
+      ],
       "properties": {
         "fields": {
           "description": "API field paths or * for all.",
@@ -1302,16 +1341,18 @@
           "maxItems": 6,
           "type": "array"
         },
-        "phoneNumberId": {
+        "id": {
           "description": "ID of the phone number to get",
           "format": "uuid",
-          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "phoneNumberId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "format": "uuid",
           "type": "string"
         }
       },
-      "required": [
-        "phoneNumberId"
-      ],
       "type": "object"
     }
   },
@@ -1321,9 +1362,61 @@
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "runId"
+          ]
+        }
+      ],
       "properties": {
-        "runId": {
+        "id": {
           "format": "uuid",
+          "type": "string"
+        },
+        "runId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "format": "uuid",
+          "type": "string"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_simulation_run_item",
+    "description": "Gets one simulation run item in full, including results, call snapshots, transcript, and improvement suggestions",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": {},
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "itemId"
+          ]
+        }
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "itemId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "type": "string"
+        },
+        "runId": {
           "type": "string"
         }
       },
@@ -1334,32 +1427,23 @@
     }
   },
   {
-    "name": "get_simulation_run_item",
-    "description": "Gets one simulation run item in full, including results, call snapshots, transcript, and improvement suggestions",
-    "inputSchema": {
-      "$schema": "http://json-schema.org/draft-07/schema#",
-      "additionalProperties": {},
-      "properties": {
-        "itemId": {
-          "type": "string"
-        },
-        "runId": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "runId",
-        "itemId"
-      ],
-      "type": "object"
-    }
-  },
-  {
     "name": "get_tool",
     "description": "Tool summary. Request omitted settings via fields, e.g. destinations or messages.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "toolId"
+          ]
+        }
+      ],
       "properties": {
         "fields": {
           "description": "API field paths or * for all.",
@@ -1371,16 +1455,18 @@
           "maxItems": 6,
           "type": "array"
         },
-        "toolId": {
+        "id": {
           "description": "ID of the tool to get",
           "format": "uuid",
-          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "toolId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "format": "uuid",
           "type": "string"
         }
       },
-      "required": [
-        "toolId"
-      ],
       "type": "object"
     }
   },
@@ -1410,7 +1496,6 @@
         "assistantId": {
           "description": "Filter by assistant ID.",
           "format": "uuid",
-          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
           "type": "string"
         },
         "before": {
@@ -1441,7 +1526,6 @@
         "id": {
           "description": "Filter by call ID.",
           "format": "uuid",
-          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
           "type": "string"
         },
         "limit": {
@@ -1453,7 +1537,6 @@
         "phoneNumberId": {
           "description": "Filter by phone number ID.",
           "format": "uuid",
-          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$",
           "type": "string"
         },
         "updatedAtGe": {
@@ -1849,11 +1932,23 @@
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "assistantId"
+          ]
+        }
+      ],
       "properties": {
         "assistantId": {
-          "description": "ID of the assistant to update",
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
           "format": "uuid",
-          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
           "type": "string"
         },
         "firstMessage": {
@@ -1867,6 +1962,11 @@
             "assistant-speaks-first-with-model-generated-message",
             "assistant-waits-for-user"
           ],
+          "type": "string"
+        },
+        "id": {
+          "description": "ID of the assistant to update",
+          "format": "uuid",
           "type": "string"
         },
         "instructions": {
@@ -1955,9 +2055,6 @@
           "type": "object"
         }
       },
-      "required": [
-        "assistantId"
-      ],
       "type": "object"
     }
   },
@@ -1967,22 +2064,37 @@
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "phoneNumberId"
+          ]
+        }
+      ],
       "properties": {
         "assistantId": {
           "description": "ID of the saved assistant that should answer inbound calls",
           "format": "uuid",
-          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "type": "string"
+        },
+        "id": {
+          "description": "ID of the existing phone number",
+          "format": "uuid",
           "type": "string"
         },
         "phoneNumberId": {
-          "description": "ID of the existing phone number",
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
           "format": "uuid",
-          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
           "type": "string"
         }
       },
       "required": [
-        "phoneNumberId",
         "assistantId"
       ],
       "type": "object"
@@ -1990,7 +2102,7 @@
   },
   {
     "name": "update_tool",
-    "description": "Changes an existing reusable Vapi tool to configure actions on external systems or changes to call state. Inspect the tool with get_tool when preparing an edit. Pass id or toolId plus API update fields directly. Type, if given, must match the existing tool. Optional detailed documentation is available with read_vapi({\"mode\":\"search_api_schema\",\"tool\":\"update_tool\"}). For optional guidance on safe configuration updates and assistant attachment management, load the public create-tool skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"create-tool\"}).",
+    "description": "Changes an existing reusable Vapi tool to configure actions on external systems or changes to call state. Inspect the tool with get_tool when preparing an edit. Pass id plus API update fields directly. Type, if given, must match the existing tool. Optional detailed documentation is available with read_vapi({\"mode\":\"search_api_schema\",\"tool\":\"update_tool\"}). For optional guidance on safe configuration updates and assistant attachment management, load the public create-tool skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"create-tool\"}).",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": {},
@@ -2699,7 +2811,8 @@
           "type": "string"
         },
         "toolId": {
-          "description": "Alias for id.",
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
           "format": "uuid",
           "type": "string"
         },

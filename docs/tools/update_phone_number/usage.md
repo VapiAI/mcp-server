@@ -1,6 +1,6 @@
 # `update_phone_number`
 
-Pass `phoneNumberId` and `assistantId` to `update_phone_number`. This replaces
+Pass the phone number's `id` and the routing `assistantId` to `update_phone_number`. This replaces
 any existing assistant, squad, or workflow route. Use `list_phone_numbers` to
 verify the new `assistantId`. Claude clients can prompt for approval before the update.
 

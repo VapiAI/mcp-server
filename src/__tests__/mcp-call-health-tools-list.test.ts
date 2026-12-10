@@ -61,12 +61,12 @@ describe('callHealth tools/list', () => {
       const validArguments: Record<string, object> = {
         list_goals: { assistantId: id },
         save_goal: { assistantId: id, succeedsWhen: 'The caller books an appointment.' },
-        get_goal_performance: { assistantId: id },
+        get_goal_performance: { assistantId: id, id },
         list_goal_calls: { assistantId: id, outcome: 'goal_not_met' },
         list_call_health_issues: { assistantId: id, status: 'active' },
-        get_call_health_issue: { issueId: id },
-        update_call_health_issue: { issueId: id, action: 'resolve', expectedRowVersion: 3 },
-        get_call_goal_evaluation: { callId: id },
+        get_call_health_issue: { id },
+        update_call_health_issue: { id, action: 'resolve', expectedRowVersion: 3 },
+        get_call_goal_evaluation: { id },
       };
       for (const tool of added) {
         expect({ name: tool.name, valid: ajv.compile(tool.inputSchema)(validArguments[tool.name]) })

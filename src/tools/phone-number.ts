@@ -46,7 +46,7 @@ export const registerPhoneNumberTools = (
     },
     createToolHandler(async (data) => {
       const phoneNumber = await vapiClient.phoneNumbers.get({
-        id: data.phoneNumberId,
+        id: data.id,
       });
       return data.fields?.length
         ? selectResourceDetails(phoneNumber, data.fields)
@@ -83,7 +83,7 @@ export const registerPhoneNumberTools = (
       annotations: updates('Update Phone Number Routing'),
       _meta: { 'anthropic/requiresUserInteraction': true },
     },
-    createToolHandler(async ({ phoneNumberId, assistantId }) => {
+    createToolHandler(async ({ id: phoneNumberId, assistantId }) => {
       const provider = await prepareWrite(async () => {
         const phoneNumber = await vapiClient.phoneNumbers.get({ id: phoneNumberId });
         if (!phoneNumber?.provider) {

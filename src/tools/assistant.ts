@@ -61,7 +61,7 @@ export const registerAssistantTools = (
       annotations: readOnly('Get Assistant'),
     },
     createToolHandler(async (data) => {
-      const assistantId = data.assistantId;
+      const assistantId = data.id;
       try {
         const assistant = await vapiClient.assistants.get({ id: assistantId });
         if (!assistant) {
@@ -91,7 +91,7 @@ export const registerAssistantTools = (
       annotations: updates('Update Assistant'),
     },
     createToolHandler(async (data) => {
-      const assistantId = data.assistantId;
+      const assistantId = data.id;
       const updateAssistantDto = await prepareWrite(async () => {
         const existingAssistant = await vapiClient.assistants.get({ id: assistantId });
         if (!existingAssistant) {

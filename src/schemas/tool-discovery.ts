@@ -1,4 +1,6 @@
 import type { z } from 'zod';
+import { DEPRECATED_PREFIX } from '../tools/versioning.js';
+import { targetIdRequirement } from './target-id.js';
 
 type JsonSchema = z.core.JSONSchema.JSONSchema;
 
@@ -45,7 +47,7 @@ export function toolInputContract(
   return {
     type: 'object',
     properties: {
-      ...(id ? { id, toolId: { ...id, description: 'Alias for id.' } } : {}),
+      ...(id ? { id, toolId: { ...id, deprecated: true, description: `${DEPRECATED_PREFIX} use id instead.` } } : {}),
       type: {
         type: 'string',
         enum: Object.keys(variants),
@@ -53,7 +55,7 @@ export function toolInputContract(
       },
     },
     ...(id
-      ? { allOf: [{ anyOf: [{ required: ['id'] }, { required: ['toolId'] }] }] }
+      ? { allOf: [targetIdRequirement('toolId')] }
       : { required: ['type'] }),
     // With no type on an update, several branches can match. The handler
     // reads the saved type before validating the edit.

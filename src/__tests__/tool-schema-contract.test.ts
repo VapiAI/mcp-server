@@ -46,8 +46,11 @@ describe.each([
   { schema: GetPhoneNumberInputSchema, key: 'phoneNumberId', id: phoneNumberId },
   { schema: GetToolInputSchema, key: 'toolId', id: toolId },
 ])('$key lookup contract', ({ schema, key, id }) => {
-  test('preserves the identifier alias', () => {
-    expect(schema.parse({ [key]: id })).toEqual({ [key]: id });
+  test('normalizes the legacy identifier and accepts the standard spelling', () => {
+    expect(schema.parse({ [key]: id })).toEqual({ id });
+    expect(schema.parse({ id })).toEqual({ id });
+    expect(schema.parse({ id, [key]: id })).toEqual({ id });
+    expect(schema.safeParse({ id, [key]: '00000000-0000-4000-8000-000000012345' }).success).toBe(false);
   });
   test.each([{}, { [key]: null }, { [key]: 42 }])('rejects a missing or malformed identifier: %j', input => {
     expect(schema.safeParse(input).success).toBe(false);

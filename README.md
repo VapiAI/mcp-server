@@ -131,7 +131,7 @@ To run a build from this repository instead, see [Local Development Config](#loc
 | Tool | Description |
 |------|-------------|
 | `list_assistants` | List assistants in pages of up to 10 |
-| `get_assistant` | Get a summary by `assistantId`, or request saved API fields such as `model.messages`, `model.maxTokens`, and `artifactPlan.structuredOutputIds` |
+| `get_assistant` | Get a summary by `id`, or request saved API fields such as `model.messages`, `model.maxTokens`, and `artifactPlan.structuredOutputIds` |
 | `create_assistant` | Create new assistant |
 | `update_assistant` | Update assistant |
 

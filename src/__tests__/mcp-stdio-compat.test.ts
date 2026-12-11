@@ -24,12 +24,11 @@ type PendingRequest = {
   reject: (error: Error) => void;
 };
 
-function startServer(legacyKnowledgeTools = true) {
+function startServer() {
   const child = spawn(process.execPath, [join(process.cwd(), 'dist', 'index.js')], {
     env: {
       ...process.env,
       VAPI_TOKEN: 'stdio-compat-test-token',
-      VAPI_MCP_LEGACY_KNOWLEDGE_TOOLS: String(legacyKnowledgeTools),
     },
     stdio: ['pipe', 'pipe', 'pipe'],
   }) as ChildProcessWithoutNullStreams;
@@ -120,8 +119,8 @@ const supportedProtocolVersions = [
 ];
 
 describe('stdio MCP protocol compatibility', () => {
-  test('supports a read_vapi-only knowledge catalog on a separate connection', async () => {
-    const server = startServer(false);
+  test('returns migration guidance for removed knowledge tools over stdio', async () => {
+    const server = startServer();
     try {
       const init = await server.request('initialize', {
         protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'clean-catalog-test', version: '1' },
@@ -129,11 +128,10 @@ describe('stdio MCP protocol compatibility', () => {
       expect(init.result?.capabilities.tools).toMatchObject({ listChanged: true });
       server.notify('notifications/initialized');
       const { result } = await server.request('tools/list', {});
-      const legacy = new Set(['ask_vapi_docs', 'get_api_schema', 'load_skill', 'search_skills']);
       expect(result?.tools.map((tool: { name: string }) => tool.name).sort())
-        .toEqual(expectedToolNames.filter(name => !legacy.has(name)));
+        .toEqual(expectedToolNames);
       const call = await server.request('tools/call', { name: 'get_api_schema', arguments: {} });
-      expect(call.result?.isError).toBe(true);
+      expect(call.result).toMatchObject({ isError: true, _meta: { 'ai.vapi/removed': { replacement: 'read_vapi' } } });
     } finally {
       await server.close();
     }
@@ -175,12 +173,12 @@ describe('stdio MCP protocol compatibility', () => {
         expect(catalog.result?.tools.map((tool: { name: string }) => tool.name).sort()).toEqual(expectedToolNames);
 
         const invalid = await server.request('tools/call', {
-          name: 'get_tool', arguments: { toolId: 'not-a-uuid' },
+          name: 'get_tool', arguments: { id: 'not-a-uuid' },
         });
         expect(invalid.error).toBeUndefined();
         expect(invalid.result?.isError).toBe(true);
         expect(invalid.result?.structuredContent).toEqual({ validationError: expect.objectContaining({
-          code: 'INVALID_ARGUMENTS', issues: [expect.objectContaining({ path: 'toolId' })],
+          code: 'INVALID_ARGUMENTS', issues: [expect.objectContaining({ path: 'id' })],
         }) });
         const simulation = await server.request('tools/call', {
           name: 'run_simulations', arguments: {

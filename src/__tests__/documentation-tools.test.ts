@@ -32,8 +32,6 @@ const expectedToolNames = [
   'update_tool',
 ];
 
-const legacyToolNames = ['ask_vapi_docs', 'get_api_schema', 'load_skill', 'search_skills'];
-
 const callHealthToolNames = [
   'get_call_goal_evaluation',
   'get_call_health_issue',
@@ -58,7 +56,7 @@ function documentedToolNames(content: string): string[] {
 
 describe('public tool documentation', () => {
   test.each<[string, string[]]>([
-    ['README.md', [...expectedToolNames, ...legacyToolNames, ...callHealthToolNames].sort()],
+    ['README.md', [...expectedToolNames, ...callHealthToolNames].sort()],
     ['skill/SKILL.md', expectedToolNames],
   ])('%s lists exactly the supported MCP tools', (relativePath, expected) => {
     const content = readFileSync(new URL(`../../${relativePath}`, import.meta.url), 'utf8');

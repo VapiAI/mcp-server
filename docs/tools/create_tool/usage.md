@@ -2,7 +2,7 @@
 
 Tool configuration uses API field names and nesting. `create_tool` accepts the
 API request object directly; `update_tool` takes `id` plus API update fields.
-`toolId` is a deprecated alias. If you supply both identifiers, they must match.
+Save the target tool identifier under `id`.
 For example, `create_tool({"type":"dtmf","sipInfoDtmfEnabled":true})` creates a
 capability the voice assistant can use during a conversation.
 
@@ -24,7 +24,7 @@ skill offers further examples in supporting files loaded on demand.
 
 The tool snapshot ships with the package. The [OpenAPI validation guide](../../openapi-validation.md) documents how to refresh it.
 
-The 0.4.0 payload shape still works and is deprecated. Use `metadata` for SMS
+To migrate a 0.4.0 payload, use `metadata` for SMS
 and `destinations` for transfers at the top level. Move `function.server` to
 top-level `server` and put function names and descriptions under `function`.
 Pass fields from `apiRequest` and `additionalFields` directly at the top level.

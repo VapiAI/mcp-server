@@ -1,6 +1,5 @@
 import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
-import { withTargetId } from './target-id.js';
 
 // Hand-written: these API routes are absent from the public OpenAPI spec the
 // other schemas read. Field names follow the API so the mapping stays checkable.
@@ -32,7 +31,8 @@ export const ListGoalsInputSchema = z.strictObject({ assistantId });
 // One flat schema for both modes (create without id, replace with it), so
 // a mode error is one readable message. A create always sends an idempotency
 // key, generated here when omitted so the error recovery can name it.
-export const SaveGoalInputSchema = withTargetId(z.strictObject({
+export const SaveGoalInputSchema = z.strictObject({
+  id: id('Goal to replace. Omit to create a new goal.').optional(),
   assistantId,
   expectedGoalVersion: z.string().regex(/^[1-9][0-9]{0,18}$/).optional()
     .describe('Replace only: goalVersion from list_goals, as a string. A mismatch returns 409.'),
@@ -41,7 +41,7 @@ export const SaveGoalInputSchema = withTargetId(z.strictObject({
     .describe('Calls the goal does not apply to (1–300 characters), or null for none. Required when replacing.'),
   idempotencyKey: z.string().min(1).max(255).regex(/^[\x20-\x7e]+$/).optional()
     .describe('Create only: reuse the returned key to retry a create safely. Generated when omitted.'),
-}), 'goalId', id('Goal to replace. Omit to create a new goal.'), false).superRefine((input, ctx) => {
+}).superRefine((input, ctx) => {
   if (input.id) {
     if (input.expectedGoalVersion === undefined) ctx.addIssue({
       code: 'custom', path: ['expectedGoalVersion'], message: 'Required when replacing a goal: pass goalVersion from list_goals.',
@@ -57,9 +57,10 @@ export const SaveGoalInputSchema = withTargetId(z.strictObject({
   });
 }).transform(input => input.id || input.idempotencyKey ? input : { ...input, idempotencyKey: randomUUID() });
 
-export const GetGoalPerformanceInputSchema = withTargetId(z.strictObject({
+export const GetGoalPerformanceInputSchema = z.strictObject({
+  id: id('Goal ID from list_goals. Omit when the assistant has exactly one goal.').optional(),
   assistantId, ...window, timeZone, seriesCursor,
-}), 'goalId', id('Goal ID from list_goals. Omit when the assistant has exactly one goal.'), false);
+});
 
 export const ListGoalCallsInputSchema = z.strictObject({
   assistantId, goalId,
@@ -78,13 +79,15 @@ export const ListCallHealthIssuesInputSchema = z.strictObject({
   seriesCursor,
 });
 
-export const GetCallHealthIssueInputSchema = withTargetId(z.strictObject({
+export const GetCallHealthIssueInputSchema = z.strictObject({
+  id: id('Issue ID from list_call_health_issues.'),
   ...window, timeZone,
   affectedCallsCursor: cursor('affectedCalls.nextCursor from a previous result. Returns only the next page of affected calls.'),
   seriesCursor: cursor('seriesNextCursor from a previous result. Returns only the issue detail. Resend the same timeZone; omit the window.'),
-}), 'issueId', id('Issue ID from list_call_health_issues.'));
+});
 
-export const UpdateCallHealthIssueInputSchema = withTargetId(z.strictObject({
+export const UpdateCallHealthIssueInputSchema = z.strictObject({
+  id: id('Issue ID.'),
   action: z.enum(['resolve', 'dismiss', 'restore']).describe('resolve: fixed; dismiss: not a real problem; restore: make it active again.'),
   expectedRowVersion: z.number().int().min(0).max(Number.MAX_SAFE_INTEGER)
     .describe('rowVersion from list_call_health_issues or get_call_health_issue. A mismatch returns 409.'),
@@ -93,8 +96,9 @@ export const UpdateCallHealthIssueInputSchema = withTargetId(z.strictObject({
   if (input.action === 'dismiss' && input.reason === undefined) ctx.addIssue({
     code: 'custom', path: ['reason'], message: 'Required to dismiss an issue: say why it is not a real problem.',
   });
-}), 'issueId', id('Issue ID.'));
+});
 
-export const GetCallGoalEvaluationInputSchema = withTargetId(z.strictObject({
+export const GetCallGoalEvaluationInputSchema = z.strictObject({
+  id: id('Call ID.'),
   goalId: id('Goal ID. Omit to read every goal of the call\'s assistant (at most 3).').optional(),
-}), 'callId', id('Call ID.'));
+});

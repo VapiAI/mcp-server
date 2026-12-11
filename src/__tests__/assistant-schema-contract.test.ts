@@ -33,7 +33,7 @@ const configurations = [
 
 describe.each([
   { operation: 'create', schema: CreateAssistantInputSchema, base: { name: 'Schema contract' } },
-  { operation: 'update', schema: UpdateAssistantInputSchema, base: { assistantId: '00000000-0000-4000-8000-000000000001' } },
+  { operation: 'update', schema: UpdateAssistantInputSchema, base: { id: '00000000-0000-4000-8000-000000000001' } },
 ])('$operation assistant schema contract', ({ operation, schema, base }) => {
   test.each(configurations)('preserves valid provider configuration: %j', configuration => {
     const parsed = schema.parse({ ...base, ...configuration });
@@ -41,7 +41,7 @@ describe.each([
     expect(parsed.transcriber).toEqual(configuration.transcriber);
     const dto = operation === 'create'
       ? transformAssistantInput(CreateAssistantInputSchema.parse({ name: 'Schema contract', ...configuration }))
-      : transformUpdateAssistantInput(UpdateAssistantInputSchema.parse({ assistantId: '00000000-0000-4000-8000-000000000001', ...configuration }));
+      : transformUpdateAssistantInput(UpdateAssistantInputSchema.parse({ id: '00000000-0000-4000-8000-000000000001', ...configuration }));
     expect(dto.voice).toEqual(configuration.voice);
     expect(dto.transcriber).toEqual(configuration.transcriber);
   });
@@ -73,7 +73,7 @@ describe.each([
     expect(parsed.voice).toEqual(configuration.voice);
     expect(parsed.transcriber).toEqual(configuration.transcriber);
     const create = transformAssistantInput(CreateAssistantInputSchema.parse({ name: 'Schema contract', ...configuration }));
-    const update = transformUpdateAssistantInput(UpdateAssistantInputSchema.parse({ assistantId: '00000000-0000-4000-8000-000000000001', ...configuration }));
+    const update = transformUpdateAssistantInput(UpdateAssistantInputSchema.parse({ id: '00000000-0000-4000-8000-000000000001', ...configuration }));
     expect(create.voice).toEqual(configuration.voice);
     expect(update.voice).toEqual(configuration.voice);
     expect(create.transcriber).toEqual({ provider });
@@ -125,7 +125,7 @@ test('create keeps MCP defaults and leaves an omitted firstMessageMode absent', 
 });
 
 test('a sparse update does not inject create defaults', () => {
-  const parsed = UpdateAssistantInputSchema.parse({ assistantId: '00000000-0000-4000-8000-000000000001', name: 'Renamed' });
+  const parsed = UpdateAssistantInputSchema.parse({ id: '00000000-0000-4000-8000-000000000001', name: 'Renamed' });
   expect(parsed).toEqual({ id: '00000000-0000-4000-8000-000000000001', name: 'Renamed' });
   expect(transformUpdateAssistantInput(parsed)).toEqual({ name: 'Renamed' });
 });

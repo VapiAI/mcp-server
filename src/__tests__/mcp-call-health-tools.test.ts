@@ -130,7 +130,7 @@ describe('callHealth tool execution', () => {
     test('replaces with the expected version and an explicit leaveOut', async () => {
       routes[`PUT /assistant/${ASSISTANT}/goal/${GOAL}`] = () => json({ ...saved, goalVersion: '4' });
       const { data } = await call('save_goal', {
-        assistantId: ASSISTANT, goalId: GOAL, expectedGoalVersion: '3', succeedsWhen: 'Booked', leaveOut: null,
+        assistantId: ASSISTANT, id: GOAL, expectedGoalVersion: '3', succeedsWhen: 'Booked', leaveOut: null,
       });
       expect(requests[0].body).toEqual({ expectedGoalVersion: '3', succeedsWhen: 'Booked', leaveOut: null });
       expect(requests[0].headers['idempotency-key']).toBeUndefined();
@@ -140,7 +140,7 @@ describe('callHealth tool execution', () => {
     test('tells the agent to re-read after a version conflict', async () => {
       routes[`PUT /assistant/${ASSISTANT}/goal/${GOAL}`] = () => json({ message: 'conflict' }, 409);
       const { result } = await call('save_goal', {
-        assistantId: ASSISTANT, goalId: GOAL, expectedGoalVersion: '3', succeedsWhen: 'Booked', leaveOut: 'Spam',
+        assistantId: ASSISTANT, id: GOAL, expectedGoalVersion: '3', succeedsWhen: 'Booked', leaveOut: 'Spam',
       });
       expect(requests).toHaveLength(1);
       expect(errorOf(result)).toEqual(expect.objectContaining({
@@ -149,11 +149,11 @@ describe('callHealth tool execution', () => {
     });
 
     test.each([
-      [{ goalId: GOAL, leaveOut: null }, 'expectedGoalVersion'],
-      [{ goalId: GOAL, expectedGoalVersion: '3' }, 'leaveOut'],
-      [{ goalId: GOAL, expectedGoalVersion: '3', leaveOut: null, idempotencyKey: 'k' }, 'idempotencyKey'],
+      [{ id: GOAL, leaveOut: null }, 'expectedGoalVersion'],
+      [{ id: GOAL, expectedGoalVersion: '3' }, 'leaveOut'],
+      [{ id: GOAL, expectedGoalVersion: '3', leaveOut: null, idempotencyKey: 'k' }, 'idempotencyKey'],
       [{ expectedGoalVersion: '3' }, 'expectedGoalVersion'],
-      [{ goalId: GOAL, expectedGoalVersion: 3, leaveOut: null }, 'expectedGoalVersion'],
+      [{ id: GOAL, expectedGoalVersion: 3, leaveOut: null }, 'expectedGoalVersion'],
     ])('rejects mode errors before any request: %j', async (args, field) => {
       const { result, text } = await call('save_goal', { assistantId: ASSISTANT, succeedsWhen: 'Booked', ...args });
       expect(result.isError).toBe(true);
@@ -199,7 +199,7 @@ describe('callHealth tool execution', () => {
 
     test('extends a lone callTimeGte to now rather than the API default of 7 days', async () => {
       routes[`GET /call-health/assistant/${ASSISTANT}/summary`] = () => json(summary);
-      await call('get_goal_performance', { assistantId: ASSISTANT, goalId: GOAL, callTimeGte: '2026-01-01T00:00:00Z' });
+      await call('get_goal_performance', { assistantId: ASSISTANT, id: GOAL, callTimeGte: '2026-01-01T00:00:00Z' });
       expect(requests[0].query.callTimeGte).toEqual(['2026-01-01T00:00:00Z']);
       expect(Date.parse(requests[0].query.callTimeLt[0])).toBeGreaterThan(Date.parse('2026-11-01T00:00:00Z'));
     });
@@ -207,7 +207,7 @@ describe('callHealth tool execution', () => {
     test('sends no default window with a series cursor', async () => {
       routes[`GET /call-health/assistant/${ASSISTANT}/summary`] = () =>
         json({ ...summary, seriesPage: { window, pageWindow: window, nextCursor: 'next_2' } });
-      const { data } = await call('get_goal_performance', { assistantId: ASSISTANT, goalId: GOAL, seriesCursor: 'abc_1', timeZone: 'America/New_York' });
+      const { data } = await call('get_goal_performance', { assistantId: ASSISTANT, id: GOAL, seriesCursor: 'abc_1', timeZone: 'America/New_York' });
       expect(requests[0].query).toEqual({ goalId: [GOAL], timeZone: ['America/New_York'], seriesCursor: ['abc_1'], seriesLimit: ['100'] });
       expect(data.seriesNextCursor).toBe('next_2');
     });
@@ -271,7 +271,7 @@ describe('callHealth tool execution', () => {
     test('reads the detail and the first page of affected calls over the same window', async () => {
       routes[`GET /call-health/issue/${ISSUE}`] = () => json(detail);
       routes[`GET /call-health/issue/${ISSUE}/call`] = () => json(affected);
-      const { data } = await call('get_call_health_issue', { issueId: ISSUE });
+      const { data } = await call('get_call_health_issue', { id: ISSUE });
       expect(requests).toHaveLength(2);
       const [detailQuery, affectedQuery] = [requests.find(r => !r.path.endsWith('/call'))!.query, requests.find(r => r.path.endsWith('/call'))!.query];
       expect(affectedQuery).toEqual({ callTimeGte: detailQuery.callTimeGte, callTimeLt: detailQuery.callTimeLt });
@@ -287,14 +287,14 @@ describe('callHealth tool execution', () => {
 
     test('continues only the affected calls with affectedCallsCursor', async () => {
       routes[`GET /call-health/issue/${ISSUE}/call`] = () => json(affected);
-      const { data } = await call('get_call_health_issue', { issueId: ISSUE, affectedCallsCursor: 'calls_2' });
+      const { data } = await call('get_call_health_issue', { id: ISSUE, affectedCallsCursor: 'calls_2' });
       expect(requests.map(r => [r.path, r.query])).toEqual([[`/call-health/issue/${ISSUE}/call`, { cursor: ['calls_2'] }]]);
       expect(data).toEqual({ id: ISSUE, affectedCalls: expect.objectContaining({ nextCursor: 'calls_2' }) });
     });
 
     test('continues only the detail with seriesCursor', async () => {
       routes[`GET /call-health/issue/${ISSUE}`] = () => json(detail);
-      const { data } = await call('get_call_health_issue', { issueId: ISSUE, seriesCursor: 's_2', timeZone: 'Europe/Paris' });
+      const { data } = await call('get_call_health_issue', { id: ISSUE, seriesCursor: 's_2', timeZone: 'Europe/Paris' });
       expect(requests.map(r => [r.path, r.query])).toEqual([[`/call-health/issue/${ISSUE}`, { timeZone: ['Europe/Paris'], seriesCursor: ['s_2'], seriesLimit: ['100'] }]]);
       expect(data.affectedCalls).toBeUndefined();
     });
@@ -302,7 +302,7 @@ describe('callHealth tool execution', () => {
     test('keeps the detail when the affected calls are refused', async () => {
       routes[`GET /call-health/issue/${ISSUE}`] = () => json(detail);
       routes[`GET /call-health/issue/${ISSUE}/call`] = () => json({ code: 'forbidden' }, 403);
-      const { result, data } = await call('get_call_health_issue', { issueId: ISSUE });
+      const { result, data } = await call('get_call_health_issue', { id: ISSUE });
       expect(result.isError).toBeFalsy();
       expect(data.affectedCalls).toEqual({ unavailable: expect.stringContaining('HTTP 403') });
     });
@@ -310,14 +310,14 @@ describe('callHealth tool execution', () => {
     test('fails when the issue detail is not found', async () => {
       routes[`GET /call-health/issue/${ISSUE}`] = () => json({ code: 'not_found' }, 404);
       routes[`GET /call-health/issue/${ISSUE}/call`] = () => json(affected);
-      const { result } = await call('get_call_health_issue', { issueId: ISSUE });
+      const { result } = await call('get_call_health_issue', { id: ISSUE });
       expect(errorOf(result)).toEqual(expect.objectContaining({ status: 404 }));
     });
   });
 
   describe('update_call_health_issue', () => {
     test('rejects a dismiss without a reason', async () => {
-      const { result, text } = await call('update_call_health_issue', { issueId: ISSUE, action: 'dismiss', expectedRowVersion: 4 });
+      const { result, text } = await call('update_call_health_issue', { id: ISSUE, action: 'dismiss', expectedRowVersion: 4 });
       expect(result.isError).toBe(true);
       expect(text).toContain('- reason:');
       expect(requests).toHaveLength(0);
@@ -325,14 +325,14 @@ describe('callHealth tool execution', () => {
 
     test('sends the reason as the comment, once', async () => {
       routes[`PATCH /call-health/issue/${ISSUE}`] = () => json({ id: ISSUE, name: issue.name, status: 'dismissed', rowVersion: 5 });
-      const { data } = await call('update_call_health_issue', { issueId: ISSUE, action: 'dismiss', expectedRowVersion: 4, reason: ' Test calls ' });
+      const { data } = await call('update_call_health_issue', { id: ISSUE, action: 'dismiss', expectedRowVersion: 4, reason: ' Test calls ' });
       expect(requests[0].body).toEqual({ action: 'dismiss', expectedRowVersion: 4, comment: 'Test calls' });
       expect(data).toEqual({ id: ISSUE, name: issue.name, status: 'dismissed', rowVersion: 5 });
     });
 
     test('says when nothing changed', async () => {
       routes[`PATCH /call-health/issue/${ISSUE}`] = () => json({ id: ISSUE, name: issue.name, status: 'resolved', rowVersion: 4 });
-      const { data } = await call('update_call_health_issue', { issueId: ISSUE, action: 'resolve', expectedRowVersion: 4, reason: 'Fixed' });
+      const { data } = await call('update_call_health_issue', { id: ISSUE, action: 'resolve', expectedRowVersion: 4, reason: 'Fixed' });
       expect(data).toEqual(expect.objectContaining({ unchanged: true }));
     });
 
@@ -341,7 +341,7 @@ describe('callHealth tool execution', () => {
       [422, 'no longer accepts a reason'],
     ])('explains HTTP %d', async (status, recovery) => {
       routes[`PATCH /call-health/issue/${ISSUE}`] = () => json({}, status);
-      const { result } = await call('update_call_health_issue', { issueId: ISSUE, action: 'resolve', expectedRowVersion: 4, reason: 'Fixed' });
+      const { result } = await call('update_call_health_issue', { id: ISSUE, action: 'resolve', expectedRowVersion: 4, reason: 'Fixed' });
       expect(requests).toHaveLength(1);
       expect(errorOf(result)).toEqual(expect.objectContaining({ status, recovery: expect.stringContaining(recovery) }));
     });
@@ -359,7 +359,7 @@ describe('callHealth tool execution', () => {
     test('with goalId, returns the outcome even when Call Health has no assessment', async () => {
       routes[`GET /call/${CALL}/goal-evaluation`] = () => json(evaluation(GOAL));
       routes[`GET /call-health/call/${CALL}`] = () => json({ code: 'not_found' }, 404);
-      const { result, data } = await call('get_call_goal_evaluation', { callId: CALL, goalId: GOAL });
+      const { result, data } = await call('get_call_goal_evaluation', { id: CALL, goalId: GOAL });
       expect(result.isError).toBeFalsy();
       expect(requests.every(request => request.query.goalId?.[0] === GOAL)).toBe(true);
       expect(data).toEqual({
@@ -374,7 +374,7 @@ describe('callHealth tool execution', () => {
       routes['GET /call-health/assistant/goal'] = () => goalsResponse(goalRow(GOAL), goalRow(GOAL_2));
       routes['POST /call/goal-evaluation/batch'] = () => json({ results: [evaluation(GOAL), { callId: CALL, goalId: GOAL_2 }] });
       routes[`GET /call-health/call/${CALL}`] = request => request.query.goalId[0] === GOAL ? json(assessment) : json({}, 404);
-      const { data } = await call('get_call_goal_evaluation', { callId: CALL });
+      const { data } = await call('get_call_goal_evaluation', { id: CALL });
       expect(requests.find(r => r.path === '/call/goal-evaluation/batch')!.body).toEqual({
         evaluations: [{ callId: CALL, goalId: GOAL }, { callId: CALL, goalId: GOAL_2 }],
       });
@@ -389,7 +389,7 @@ describe('callHealth tool execution', () => {
 
     test('without goalId, explains a call that has no saved assistant', async () => {
       routes[`GET /call/${CALL}`] = () => json({ id: CALL, orgId: ASSISTANT, createdAt: window.callTimeLt, updatedAt: window.callTimeLt });
-      const { result, text } = await call('get_call_goal_evaluation', { callId: CALL });
+      const { result, text } = await call('get_call_goal_evaluation', { id: CALL });
       expect(result.isError).toBe(true);
       expect(text).toContain('no saved assistant');
       expect(requests).toHaveLength(1);

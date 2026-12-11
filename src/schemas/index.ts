@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { withTargetId } from './target-id.js';
 import { ToolCreateSchema, ToolUpdateSchema } from './tool-openapi.js';
 import { CreateAssistantNameSchema, UpdateAssistantNameSchema, VoiceInputSchema, TranscriberInputSchema, LLMInputSchema, apiField } from './assistant-openapi.js';
 
@@ -164,11 +163,13 @@ export const AssistantOutputSchema = BaseResponseSchema.extend({
 
 const detailFields = z.array(z.string().min(1).max(256)).max(6).optional();
 
-export const GetAssistantInputSchema = withTargetId(z.object({
+export const GetAssistantInputSchema = z.object({
+  id: apiField<string>('assistantId').describe('ID of the assistant to get'),
   fields: detailFields.describe('API field paths or * for all.'),
-}), 'assistantId', apiField<string>('assistantId').describe('ID of the assistant to get'));
+});
 
-export const UpdateAssistantInputSchema = withTargetId(z.object({
+export const UpdateAssistantInputSchema = z.object({
+  id: apiField<string>('assistantId').describe('ID of the assistant to update'),
   name: UpdateAssistantNameSchema.optional().describe('New name for the assistant'),
   instructions: apiField<string>('instructions', { nullable: false })
     .optional()
@@ -191,7 +192,7 @@ export const UpdateAssistantInputSchema = withTargetId(z.object({
   firstMessageMode: apiField<'assistant-speaks-first' | 'assistant-waits-for-user' | 'assistant-speaks-first-with-model-generated-message'>('firstMessageMode')
     .optional()
     .describe('This determines who speaks first, either assistant or user'),
-}), 'assistantId', apiField<string>('assistantId').describe('ID of the assistant to update'));
+});
 
 // ===== Call Schemas =====
 
@@ -238,9 +239,10 @@ export const CallOutputSchema = BaseResponseSchema.extend({
   scheduledAt: z.string().optional(),
 });
 
-export const GetCallInputSchema = withTargetId(z.object({
+export const GetCallInputSchema = z.object({
+  id: apiField<string>('callId').describe('ID of the call to get'),
   fields: detailFields.describe('API field paths or * for all.'),
-}), 'callId', apiField<string>('callId').describe('ID of the call to get'));
+});
 
 // ===== Phone Number Schemas =====
 
@@ -251,13 +253,15 @@ export const CreatePhoneNumberInputSchema = z.strictObject({
   assistantId: apiField<string>('assistantId').describe('ID of the saved assistant that should answer inbound calls'),
 });
 
-export const GetPhoneNumberInputSchema = withTargetId(z.object({
+export const GetPhoneNumberInputSchema = z.object({
+  id: apiField<string>('phoneNumberId').describe('ID of the phone number to get'),
   fields: detailFields.describe('API field paths or * for all.'),
-}), 'phoneNumberId', apiField<string>('phoneNumberId').describe('ID of the phone number to get'));
+});
 
-export const UpdatePhoneNumberInputSchema = withTargetId(z.strictObject({
+export const UpdatePhoneNumberInputSchema = z.strictObject({
+  id: apiField<string>('phoneNumberId').describe('ID of the existing phone number'),
   assistantId: apiField<string>('assistantId').describe('ID of the saved assistant that should answer inbound calls'),
-}), 'phoneNumberId', apiField<string>('phoneNumberId').describe('ID of the existing phone number'));
+});
 
 export const PhoneNumberOutputSchema = BaseResponseSchema.extend({
   name: z.string().optional(),
@@ -276,12 +280,13 @@ export const PhoneNumberOutputSchema = BaseResponseSchema.extend({
 
 // ===== Tool Schemas =====
 
-export const GetToolInputSchema = withTargetId(z.object({
+export const GetToolInputSchema = z.object({
+  id: apiField<string>('toolId').describe('ID of the tool to get'),
   fields: detailFields.describe('API field paths or * for all.'),
-}), 'toolId', apiField<string>('toolId').describe('ID of the tool to get'));
+});
 
 export const CreateToolInputSchema = ToolCreateSchema;
-export const UpdateToolInputSchema: typeof ToolUpdateSchema = ToolUpdateSchema;
+export const UpdateToolInputSchema = ToolUpdateSchema;
 
 const ServerSchema = z.object({ url: z.string(), headers: z.record(z.string(), z.string()).optional() });
 
@@ -293,24 +298,6 @@ export const ToolOutputSchema = BaseResponseSchema.extend({
   description: z.string().describe('Description of the tool'),
   parameters: z.record(z.string(), z.any()).describe('Parameters of the tool'),
   server: ServerSchema.describe('Server of the tool'),
-});
-
-// ===== API Schema Lookup =====
-
-export const GetApiSchemaInputSchema = z.object({
-  tool: z.enum(['create_tool', 'update_tool']).optional().describe('Discover bundled accepted tool types, or look up a named bundled schema and its examples'),
-  name: z
-    .string()
-    .optional()
-    .describe(
-      'Exact schema name to return, e.g. "CreateTransferCallToolDTO" or "TransferPlan"'
-    ),
-  search: z
-    .string()
-    .optional()
-    .describe(
-      'Case-insensitive text to find schema names, e.g. "transfer". Used when name is not given.'
-    ),
 });
 
 export * from './simulation.js';

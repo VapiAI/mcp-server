@@ -106,10 +106,8 @@ field names, basic types, required fields, defaults, and short constraints. It
 omits provider/model catalogs, lengthy API documentation, and recursive schema
 definitions. The full OpenAPI-derived validator still runs before any API call;
 the advertised summary is intentionally broader. Catalog tests check the
-`tools/list` payload, including annotations and nested schemas. Without the
-legacy knowledge tools, the limits are 52 KiB by default and 64 KiB with
-Call Health enabled. During migration, listing the legacy tools raises the
-respective limits to 56 KiB and 68 KiB.
+`tools/list` payload, including annotations and nested schemas. The limits
+are 52 KiB by default and 64 KiB with Call Health enabled.
 
 `npm test` includes schema contract tests, independent Ajv parity cases, and
 validation-feedback tests. The existing live compatibility

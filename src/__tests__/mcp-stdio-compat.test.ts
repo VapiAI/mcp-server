@@ -133,7 +133,7 @@ describe('stdio MCP protocol compatibility', () => {
       expect(result?.tools.map((tool: { name: string }) => tool.name).sort())
         .toEqual(expectedToolNames.filter(name => !legacy.has(name)));
       const call = await server.request('tools/call', { name: 'get_api_schema', arguments: {} });
-      expect(call.result?.isError).toBe(true);
+      expect(call.error).toMatchObject({ code: -32602, message: 'Tool get_api_schema disabled' });
     } finally {
       await server.close();
     }

@@ -1,7 +1,7 @@
 import { validateToolUpdate, toolCreateInputContract, toolUpdateInputContract } from '../schemas/tool-openapi.js';
 import { registerValidatedTool, validationErrorResponse } from './validation.js';
 import { creates, readOnly, updates } from './annotations.js';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { McpServer } from '@modelcontextprotocol/server';
 import { VapiClient, Vapi } from '@vapi-ai/server-sdk';
 import { z } from 'zod';
 

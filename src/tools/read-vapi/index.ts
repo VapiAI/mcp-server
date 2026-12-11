@@ -1,5 +1,6 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { ErrorCode, McpError, type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import type { McpServer } from '@modelcontextprotocol/server';
+import { SdkError, SdkErrorCode } from '@modelcontextprotocol/client';
+import type { CallToolResult } from '@modelcontextprotocol/server';
 import type { VapiClient } from '@vapi-ai/server-sdk';
 import { z } from 'zod';
 import { redactCredentials } from '../../utils/credential-redaction.js';
@@ -119,13 +120,14 @@ async function readDocs(mode: Mode, request: DocsRequest, signal: AbortSignal, o
     response = upstream as CallToolResult;
   } catch (error) {
     const timedOut = (error instanceof Error && error.name === 'TimeoutError') ||
-      (error instanceof McpError && error.code === ErrorCode.RequestTimeout);
+      (error instanceof SdkError && error.code === SdkErrorCode.RequestTimeout);
     return docsError(timedOut ? 'DOCS_TIMEOUT' : 'DOCS_REQUEST_FAILED');
   }
   if (response.isError) return docsError('DOCS_UPSTREAM_ERROR');
+  const structured = response.structuredContent as Record<string, unknown> | undefined;
 
   if (request.name === 'searchDocs' || request.name === 'keywordSearch') {
-    const hits = response.structuredContent?.results;
+    const hits = structured?.results;
     const results = Array.isArray(hits) ? hits.filter(hit => typeof hit?.url === 'string' && isDocsUrl(hit.url))
       .slice(0, request.arguments.topK) : [];
     return results.length ? result(mode, 'found', { results }) : result(mode, 'no_evidence', { results, recovery });
@@ -134,7 +136,7 @@ async function readDocs(mode: Mode, request: DocsRequest, signal: AbortSignal, o
   const text = response.content.flatMap(item => item.type === 'text' ? [item.text] : []).join('\n\n').trim();
   if (request.name === 'fetchPage') {
     // Fern returns a canonical URL on success. Missing pages can be plain text with isError unset.
-    const sourceUrl = response.structuredContent?.url;
+    const sourceUrl = structured?.url;
     if (typeof sourceUrl !== 'string' || !isDocsUrl(sourceUrl) || !text) return result(mode, 'no_evidence', { recovery });
     if (offset >= text.length) return result(mode, 'no_evidence', { sourceUrl, recovery: 'Start again at the same URL with offset 0.' });
 
@@ -164,7 +166,7 @@ export function registerKnowledgeTool(server: McpServer, vapiClient: VapiClient,
     ].join(' '),
     inputSchema: KnowledgeInput,
     annotations: readOnly('Read Vapi', true),
-  }, async (input, { signal }) => {
+  }, async (input, { mcpReq: { signal } }) => {
     // Mode validation above establishes which optional discovery fields are required for dispatch.
     const { mode, query = '', name, path = 'SKILL.md', url, offset, limit = 10, topK = 8, additionalQueries, includeExcerpts, tool } = input;
     switch (mode) {

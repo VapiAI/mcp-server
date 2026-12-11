@@ -1,8 +1,6 @@
 import { afterEach, describe, expect, jest, test } from '@jest/globals';
-import { Client } from '@modelcontextprotocol/sdk/client/index.js';
-import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import { Client } from '@modelcontextprotocol/client';
+import { InMemoryTransport, McpServer, type CallToolResult } from '@modelcontextprotocol/server';
 import type { VapiClient } from '@vapi-ai/server-sdk';
 import { z } from 'zod';
 import { registerAllTools } from '../tools/index.js';
@@ -299,9 +297,9 @@ describe('removed tools', () => {
 
   test('a name that was never a tool keeps the normal error', async () => {
     const client = await connectWithTombstones();
-    const result = await client.callTool({ name: 'paint_widget', arguments: {} });
-
-    expect(result).toEqual({ isError: true, content: [{ type: 'text', text: 'MCP error -32602: Tool paint_widget not found' }] });
+    // SDK v2 answers an unknown name with JSON-RPC -32602 (v1 returned an isError result).
+    await expect(client.callTool({ name: 'paint_widget', arguments: {} }))
+      .rejects.toMatchObject({ code: -32602, message: 'Tool paint_widget not found' });
   });
 
   test('intercepting before any tool is registered fails loudly', () => {
@@ -311,9 +309,9 @@ describe('removed tools', () => {
 
   test('registerAllTools answers removed names and keeps the normal error for unknown ones', async () => {
     const client = await connect(server => registerAllTools(server, {} as VapiClient));
-    const result = await client.callTool({ name: 'paint_widget', arguments: {} });
-
-    expect(result).toEqual({ isError: true, content: [{ type: 'text', text: 'MCP error -32602: Tool paint_widget not found' }] });
+    // SDK v2 answers an unknown name with JSON-RPC -32602 (v1 returned an isError result).
+    await expect(client.callTool({ name: 'paint_widget', arguments: {} }))
+      .rejects.toMatchObject({ code: -32602, message: 'Tool paint_widget not found' });
   });
 
   test('every published tombstone is dated and names no registered tool', async () => {

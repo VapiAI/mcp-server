@@ -1,0 +1,4398 @@
+[
+  {
+    "name": "read_vapi",
+    "description": "Search Vapi documentation, read guides and skills, or inspect the OpenAPI reference. Use this tool first for questions about Vapi features, configuration, APIs, and troubleshooting. Choose one mode per call. Use search_skills (query) for recommended workflows and practices, such as designing assistants or simulation scenarios. Use load_skill (name, optional path) to read the instructions or a supporting file. search_docs (query) finds ranked sources for a topic; keyword_search (query) finds exact identifiers, fields, or endpoints and can return examples. fetch_page (url) reads source Markdown. Use it when snippets lack needed details or the user asks for a page. Continue with nextOffset as needed. Cite source URLs. ask_docs (query) requests a slower AI synthesis for broad orientation. If it yields no usable evidence, use source search. search_api_schema (query) finds OpenAPI components. Use get_api_schema (name) for fields and enums. Pass tool=create_tool or update_tool for bundled configuration contracts, and reuse tool when following referencedSchemas. Use docs for endpoint guidance. Look up product details yourself. Ask the user only for a missing fact or choice specific to their task. Send no credentials or private customer data to knowledge sources.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "search_skills",
+            "load_skill",
+            "search_docs",
+            "keyword_search",
+            "fetch_page",
+            "ask_docs",
+            "search_api_schema",
+            "get_api_schema"
+          ]
+        },
+        "query": {
+          "description": "Topic, question, keyword, or schema name fragment. Omit to browse skills or schemas.",
+          "type": "string",
+          "maxLength": 4000
+        },
+        "name": {
+          "description": "Exact skill or OpenAPI component name.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "path": {
+          "description": "Supporting file within a skill. Defaults to SKILL.md for load_skill.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "url": {
+          "description": "Vapi docs page URL for fetch_page. Use the result URL verbatim.",
+          "type": "string",
+          "maxLength": 2000
+        },
+        "offset": {
+          "description": "For fetch_page, pass the returned nextOffset to continue reading the same URL.",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "limit": {
+          "description": "Maximum skill matches. Defaults to 10.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        },
+        "topK": {
+          "description": "Maximum docs search hits. Defaults to 8.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        },
+        "additionalQueries": {
+          "description": "Up to two extra phrases or identifiers for keyword_search.",
+          "maxItems": 2,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          }
+        },
+        "tool": {
+          "description": "Use the bundled schema for this tool operation.",
+          "type": "string",
+          "enum": [
+            "create_tool",
+            "update_tool"
+          ]
+        },
+        "includeExcerpts": {
+          "description": "Include longer passages and available code examples with keyword_search.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Read Vapi",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "ask_vapi_docs",
+    "description": "DEPRECATED: use read_vapi instead. Removed after 2027-04-09. Use mode search_docs for Vapi documentation passages and source URLs.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "question": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000,
+          "description": "A specific question about Vapi configuration, APIs, SDKs or troubleshooting. Send no API keys or private customer data."
+        },
+        "topK": {
+          "default": 8,
+          "description": "Maximum number of relevant documentation passages.",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      },
+      "required": [
+        "question"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Ask Vapi Docs",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    },
+    "_meta": {
+      "ai.vapi/deprecated": {
+        "since": "2026-12-09",
+        "removeAfter": "2027-04-09",
+        "replacement": "read_vapi",
+        "reason": "Use mode search_docs for Vapi documentation passages and source URLs."
+      }
+    }
+  },
+  {
+    "name": "search_skills",
+    "description": "DEPRECATED: use read_vapi instead. Removed after 2027-04-09. Use mode search_skills to find public Vapi skills.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "default": "",
+          "description": "Keywords describing the Vapi task, or empty to browse all skills.",
+          "type": "string",
+          "maxLength": 500
+        },
+        "limit": {
+          "default": 10,
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Search Vapi Skills",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    },
+    "_meta": {
+      "ai.vapi/deprecated": {
+        "since": "2026-12-09",
+        "removeAfter": "2027-04-09",
+        "replacement": "read_vapi",
+        "reason": "Use mode search_skills to find public Vapi skills."
+      }
+    }
+  },
+  {
+    "name": "load_skill",
+    "description": "DEPRECATED: use read_vapi instead. Removed after 2027-04-09. Use mode load_skill to read a public skill or supporting file.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 100,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "description": "Exact skill name from search_skills."
+        },
+        "path": {
+          "default": "SKILL.md",
+          "description": "File path relative to the skill directory, such as SKILL.md or references/hooks.md.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Load Vapi Skill",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    },
+    "_meta": {
+      "ai.vapi/deprecated": {
+        "since": "2026-12-09",
+        "removeAfter": "2027-04-09",
+        "replacement": "read_vapi",
+        "reason": "Use mode load_skill to read a public skill or supporting file."
+      }
+    }
+  },
+  {
+    "name": "get_api_schema",
+    "description": "DEPRECATED: use read_vapi instead. Removed after 2027-04-09. Use mode search_api_schema to find names or get_api_schema to read one schema.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "tool": {
+          "description": "Discover bundled accepted tool types, or look up a named bundled schema and its examples",
+          "type": "string",
+          "enum": [
+            "create_tool",
+            "update_tool"
+          ]
+        },
+        "name": {
+          "description": "Exact schema name to return, e.g. \"CreateTransferCallToolDTO\" or \"TransferPlan\"",
+          "type": "string"
+        },
+        "search": {
+          "description": "Case-insensitive text to find schema names, e.g. \"transfer\". Used when name is not given.",
+          "type": "string"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Get API Schema",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    },
+    "_meta": {
+      "ai.vapi/deprecated": {
+        "since": "2026-12-09",
+        "removeAfter": "2027-04-09",
+        "replacement": "read_vapi",
+        "reason": "Use mode search_api_schema to find names or get_api_schema to read one schema."
+      }
+    }
+  },
+  {
+    "name": "list_assistants",
+    "description": "Lists up to 10 Vapi assistants",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "description": "Use pagination.nextBefore to continue.",
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "List Assistants",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_assistant",
+    "description": "Creates a saved Vapi voice agent configuration: its instructions, language model, voice, transcription settings, opening message, and callable tools. Reuse the returned assistant ID with create_call to start conversations. For optional guidance on designing the agent and planning its configuration, load the public create-assistant skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"create-assistant\"}).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Name of the assistant"
+        },
+        "instructions": {
+          "default": "You are a helpful assistant.",
+          "description": "Instructions for the assistant",
+          "type": "string",
+          "maxLength": 100000000
+        },
+        "llm": {
+          "description": "LLM configuration",
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "model": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "provider"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "toolIds": {
+          "description": "IDs of tools to use with this assistant",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transcriber": {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "language": {
+              "type": "string"
+            },
+            "numerals": {
+              "type": "boolean"
+            },
+            "keyterm": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "provider"
+          ],
+          "additionalProperties": false,
+          "description": "Transcription configuration"
+        },
+        "voice": {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string"
+            },
+            "voiceId": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "provider",
+            "voiceId"
+          ],
+          "additionalProperties": false,
+          "description": "Voice configuration"
+        },
+        "firstMessage": {
+          "default": "Hello, how can I help you today?",
+          "description": "First message to say to the user",
+          "type": "string"
+        },
+        "firstMessageMode": {
+          "default": "assistant-speaks-first",
+          "description": "This determines who speaks first, either assistant or user",
+          "type": "string",
+          "enum": [
+            "assistant-speaks-first",
+            "assistant-speaks-first-with-model-generated-message",
+            "assistant-waits-for-user"
+          ]
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Create Assistant",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_assistant",
+    "description": "Assistant summary. Request omitted settings via fields, e.g. model.messages, model.maxTokens, or artifactPlan.structuredOutputIds.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "description": "API field paths or * for all.",
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "description": "ID of the assistant to get"
+        },
+        "assistantId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "assistantId"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "title": "Get Assistant",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_assistant",
+    "description": "Updates a saved assistant. Changing provider, model, or voice ID replaces that component's settings. Before switching, inspect the full configuration in the dashboard or Assistant API. Use read_vapi to check target API support or load the public create-assistant skill. Reapply compatible settings and flag important settings that would be lost.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "description": "New name for the assistant",
+          "type": "string",
+          "maxLength": 40
+        },
+        "instructions": {
+          "description": "New instructions for the assistant",
+          "type": "string",
+          "maxLength": 100000000
+        },
+        "llm": {
+          "description": "A provider or model change replaces LLM settings. Instructions, messages, and attached tools carry over. Sparse updates keep other settings on the same provider and model.",
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "provider": {
+                  "type": "string"
+                },
+                "model": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "provider"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "toolIds": {
+          "description": "New IDs of tools to use with this assistant",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "transcriber": {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            },
+            "language": {
+              "type": "string"
+            },
+            "numerals": {
+              "type": "boolean"
+            },
+            "keyterm": {
+              "type": "array"
+            }
+          },
+          "required": [
+            "provider"
+          ],
+          "additionalProperties": false,
+          "description": "Changing provider or model replaces transcription settings. Sparse edits on the same provider and model keep omitted settings. Check support for language, numerals, and keyterms."
+        },
+        "voice": {
+          "type": "object",
+          "properties": {
+            "provider": {
+              "type": "string"
+            },
+            "voiceId": {
+              "type": "string"
+            },
+            "model": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "provider",
+            "voiceId"
+          ],
+          "additionalProperties": false,
+          "description": "Changing provider, model, or voice ID replaces voice settings. Sparse edits preserve omitted settings when all three stay the same. Check language and pronunciation support."
+        },
+        "firstMessage": {
+          "description": "First message to say to the user",
+          "type": "string"
+        },
+        "firstMessageMode": {
+          "description": "This determines who speaks first, either assistant or user",
+          "type": "string",
+          "enum": [
+            "assistant-speaks-first",
+            "assistant-speaks-first-with-model-generated-message",
+            "assistant-waits-for-user"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "description": "ID of the assistant to update"
+        },
+        "assistantId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "assistantId"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "title": "Update Assistant",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_calls",
+    "description": "Lists Vapi calls with ID and date filters, newest first (default 10, maximum 100 per page)",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "description": "Use pagination.nextBefore to continue.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "id": {
+          "description": "Filter by call ID.",
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        },
+        "assistantId": {
+          "description": "Filter by assistant ID.",
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$"
+        },
+        "phoneNumberId": {
+          "description": "Filter by phone number ID.",
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-4[0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12})$"
+        },
+        "limit": {
+          "description": "Maximum calls per page (1–100; default 10).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "createdAtGt": {
+          "description": "Created after this ISO timestamp (exclusive).",
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAtLt": {
+          "description": "Created before this ISO timestamp (exclusive); combined with before using the earlier bound.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAtGe": {
+          "description": "Created at or after this ISO timestamp.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAtLe": {
+          "description": "Created at or before this ISO timestamp.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAtGt": {
+          "description": "Updated after this ISO timestamp (exclusive).",
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAtLt": {
+          "description": "Updated before this ISO timestamp (exclusive).",
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAtGe": {
+          "description": "Updated at or after this ISO timestamp.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAtLe": {
+          "description": "Updated at or before this ISO timestamp.",
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "List Calls",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_call",
+    "description": "Places an outbound phone call from a saved Vapi voice assistant to a recipient, immediately or at scheduledAt. Choose the assistant, originating phone number, and destination; check that the agent's opening message and tools fit the task. Returns a call ID; use get_call to check progress. For optional guidance on call setup and scheduling, load the public create-call skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"create-call\"}).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "assistantId": {
+          "description": "ID of the assistant to use for the call",
+          "type": "string"
+        },
+        "phoneNumberId": {
+          "description": "ID of the phone number to use for the call",
+          "type": "string"
+        },
+        "customer": {
+          "description": "Customer information",
+          "type": "object",
+          "properties": {
+            "number": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 40,
+              "description": "Customer phone number"
+            }
+          },
+          "required": [
+            "number"
+          ],
+          "additionalProperties": false
+        },
+        "scheduledAt": {
+          "description": "ISO datetime string for when the call should be scheduled (e.g. \"2025-03-25T22:39:27.771Z\")",
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+        },
+        "assistantOverrides": {
+          "description": "Overrides for the assistant configuration",
+          "type": "object",
+          "properties": {
+            "variableValues": {
+              "description": "Key-value pairs for dynamic variables to use in the assistant's prompts (e.g. {\"name\": \"Joe\", \"age\": \"24\"})",
+              "type": "object",
+              "properties": {},
+              "additionalProperties": {}
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Create Outbound Call",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    },
+    "_meta": {
+      "anthropic/requiresUserInteraction": true
+    }
+  },
+  {
+    "name": "get_call",
+    "description": "Call summary. Request omitted detail via fields, e.g. artifact.transcript, artifact.messages, or analysis.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "description": "API field paths or * for all.",
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "description": "ID of the call to get"
+        },
+        "callId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "callId"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "title": "Get Call",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_phone_numbers",
+    "description": "Lists up to 10 Vapi phone numbers and their configured assistant, squad, or workflow IDs",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "description": "Use pagination.nextBefore to continue.",
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "List Phone Numbers",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_phone_number",
+    "description": "Phone number summary. Request omitted settings via fields, e.g. provider, sipUri, or fallbackDestination.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "description": "API field paths or * for all.",
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "description": "ID of the phone number to get"
+        },
+        "phoneNumberId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "phoneNumberId"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "title": "Get Phone Number",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_phone_number",
+    "description": "Provisions a free Vapi-managed US phone number in the requested area code and routes its inbound calls to a saved assistant.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "numberDesiredAreaCode": {
+          "type": "string",
+          "pattern": "^[0-9]{3}$",
+          "description": "Three-digit US area code for the new number"
+        },
+        "assistantId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "description": "ID of the saved assistant that should answer inbound calls"
+        }
+      },
+      "required": [
+        "numberDesiredAreaCode",
+        "assistantId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Create Free Vapi Phone Number",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_phone_number",
+    "description": "Routes inbound calls on an existing Vapi phone number to a saved assistant, replacing any current assistant, squad, or workflow route.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "assistantId": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "description": "ID of the saved assistant that should answer inbound calls"
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "description": "ID of the existing phone number"
+        },
+        "phoneNumberId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        }
+      },
+      "required": [
+        "assistantId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "phoneNumberId"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "title": "Update Phone Number Routing",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    },
+    "_meta": {
+      "anthropic/requiresUserInteraction": true
+    }
+  },
+  {
+    "name": "list_tools",
+    "description": "Lists up to 10 Vapi tools",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "before": {
+          "description": "Use pagination.nextBefore to continue.",
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "List Tools",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_tool",
+    "description": "Tool summary. Request omitted settings via fields, e.g. destinations or messages.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "fields": {
+          "description": "API field paths or * for all.",
+          "maxItems": 6,
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "id": {
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$",
+          "description": "ID of the tool to get"
+        },
+        "toolId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "type": "string",
+          "format": "uuid",
+          "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "toolId"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "title": "Get Tool",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_tool",
+    "description": "Creates a reusable capability a Vapi voice assistant can invoke during a conversation to act on external systems or change the state of a call. Pass API fields directly, without MCP wrappers or additionalFields. For optional detailed documentation and worked examples, use read_vapi({\"mode\":\"search_api_schema\",\"tool\":\"create_tool\"}) and request a returned schema name. Attach the returned tool ID to an assistant with create_assistant or update_assistant. For optional guidance on choosing a tool type, configuring it, and attaching it safely, load the public create-tool skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"create-tool\"}).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": {},
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "apiRequest",
+                "code",
+                "dtmf",
+                "endCall",
+                "function",
+                "transferCall",
+                "handoff",
+                "bash",
+                "computer",
+                "textEditor",
+                "query",
+                "google.calendar.event.create",
+                "google.sheets.row.append",
+                "google.calendar.availability.check",
+                "slack.message.send",
+                "sms",
+                "mcp",
+                "gohighlevel.calendar.availability.check",
+                "gohighlevel.calendar.event.create",
+                "gohighlevel.contact.create",
+                "gohighlevel.contact.get",
+                "sipRequest",
+                "voicemail"
+              ],
+              "description": "Look up a variant or nested field with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"create_tool\",\"name\":\"<schema name>\"}). Each variant's title is its schema name."
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "oneOf": [
+            {
+              "title": "CreateApiRequestToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "apiRequest"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "POST",
+                    "GET",
+                    "PUT",
+                    "PATCH",
+                    "DELETE"
+                  ]
+                },
+                "timeoutSeconds": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 300
+                },
+                "credentialId": {
+                  "type": "string"
+                },
+                "encryptedPaths": {
+                  "type": "array",
+                  "items": {}
+                },
+                "parameters": {
+                  "type": "array",
+                  "items": {}
+                },
+                "description": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "object",
+                  "description": "Schema: JsonSchema."
+                },
+                "headers": {
+                  "type": "object",
+                  "description": "Schema: JsonSchema."
+                },
+                "backoffPlan": {
+                  "type": "object",
+                  "description": "Schema: BackoffPlan."
+                },
+                "variableExtractionPlan": {
+                  "type": "object",
+                  "description": "Schema: VariableExtractionPlan."
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type",
+                "method",
+                "url"
+              ]
+            },
+            {
+              "title": "CreateCodeToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "code"
+                  ]
+                },
+                "async": {
+                  "type": "boolean"
+                },
+                "server": {
+                  "type": "object",
+                  "description": "Schema: Server."
+                },
+                "code": {
+                  "type": "string"
+                },
+                "environmentVariables": {
+                  "type": "array",
+                  "items": {}
+                },
+                "timeoutSeconds": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 30
+                },
+                "credentialId": {
+                  "type": "string"
+                },
+                "variableExtractionPlan": {
+                  "type": "object",
+                  "description": "Schema: VariableExtractionPlan."
+                },
+                "function": {
+                  "type": "object",
+                  "description": "Schema: OpenAIFunction."
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type",
+                "code"
+              ]
+            },
+            {
+              "title": "CreateDtmfToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "dtmf"
+                  ]
+                },
+                "sipInfoDtmfEnabled": {
+                  "type": "boolean"
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateEndCallToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "endCall"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateFunctionToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "function"
+                  ]
+                },
+                "async": {
+                  "type": "boolean"
+                },
+                "server": {
+                  "type": "object",
+                  "description": "Schema: Server."
+                },
+                "variableExtractionPlan": {
+                  "type": "object",
+                  "description": "Schema: VariableExtractionPlan."
+                },
+                "parameters": {
+                  "type": "array",
+                  "items": {}
+                },
+                "function": {
+                  "type": "object",
+                  "description": "Schema: OpenAIFunction."
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateTransferCallToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "transferCall"
+                  ]
+                },
+                "destinations": {
+                  "type": "array",
+                  "items": {}
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateHandoffToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "handoff"
+                  ]
+                },
+                "defaultResult": {
+                  "type": "string"
+                },
+                "destinations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  },
+                  "description": "For an assistant destination, use assistantId for a saved assistant or assistantName for a squad member. For a dynamic handoff, put the inline object in assistant. Look up read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"create_tool\",\"name\":\"TransientAssistantDTO\"}). For a squad, use squadId or supply squad using CreateSquadDTO."
+                },
+                "function": {
+                  "type": "object",
+                  "description": "Schema: OpenAIFunction."
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateBashToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "bash"
+                  ]
+                },
+                "subType": {
+                  "type": "string",
+                  "enum": [
+                    "bash_20241022"
+                  ]
+                },
+                "server": {
+                  "type": "object",
+                  "description": "Schema: Server."
+                },
+                "name": {
+                  "type": "string",
+                  "enum": [
+                    "bash"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type",
+                "subType",
+                "name"
+              ]
+            },
+            {
+              "title": "CreateComputerToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "computer"
+                  ]
+                },
+                "subType": {
+                  "type": "string",
+                  "enum": [
+                    "computer_20241022"
+                  ]
+                },
+                "server": {
+                  "type": "object",
+                  "description": "Schema: Server."
+                },
+                "name": {
+                  "type": "string",
+                  "enum": [
+                    "computer"
+                  ]
+                },
+                "displayWidthPx": {
+                  "type": "number"
+                },
+                "displayHeightPx": {
+                  "type": "number"
+                },
+                "displayNumber": {
+                  "type": "number"
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type",
+                "subType",
+                "name",
+                "displayWidthPx",
+                "displayHeightPx"
+              ]
+            },
+            {
+              "title": "CreateTextEditorToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "textEditor"
+                  ]
+                },
+                "subType": {
+                  "type": "string",
+                  "enum": [
+                    "text_editor_20241022"
+                  ]
+                },
+                "server": {
+                  "type": "object",
+                  "description": "Schema: Server."
+                },
+                "name": {
+                  "type": "string",
+                  "enum": [
+                    "str_replace_editor"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type",
+                "subType",
+                "name"
+              ]
+            },
+            {
+              "title": "CreateQueryToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "query"
+                  ]
+                },
+                "knowledgeBases": {
+                  "type": "array",
+                  "items": {}
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateGoogleCalendarCreateEventToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "google.calendar.event.create"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateGoogleSheetsRowAppendToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "google.sheets.row.append"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateGoogleCalendarCheckAvailabilityToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "google.calendar.availability.check"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateSlackSendMessageToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "slack.message.send"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateSmsToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "sms"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateMcpToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "mcp"
+                  ]
+                },
+                "server": {
+                  "type": "object",
+                  "description": "Schema: Server."
+                },
+                "toolMessages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "metadata": {
+                  "type": "object",
+                  "description": "Schema: McpToolMetadata."
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateGoHighLevelCalendarAvailabilityToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "gohighlevel.calendar.availability.check"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateGoHighLevelCalendarEventCreateToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "gohighlevel.calendar.event.create"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateGoHighLevelContactCreateToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "gohighlevel.contact.create"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateGoHighLevelContactGetToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "gohighlevel.contact.get"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            },
+            {
+              "title": "CreateSipRequestToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "sipRequest"
+                  ]
+                },
+                "verb": {
+                  "type": "string",
+                  "enum": [
+                    "INFO",
+                    "MESSAGE",
+                    "NOTIFY"
+                  ]
+                },
+                "headers": {
+                  "type": "object",
+                  "description": "Schema: JsonSchema."
+                },
+                "body": {},
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type",
+                "verb"
+              ]
+            },
+            {
+              "title": "CreateVoicemailToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "voicemail"
+                  ]
+                },
+                "beepDetectionEnabled": {
+                  "type": "boolean"
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              },
+              "required": [
+                "type"
+              ]
+            }
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "sms"
+                ]
+              },
+              {
+                "required": [
+                  "transferCall"
+                ]
+              },
+              {
+                "required": [
+                  "apiRequest"
+                ]
+              },
+              {
+                "required": [
+                  "additionalFields"
+                ]
+              },
+              {
+                "required": [
+                  "function"
+                ],
+                "properties": {
+                  "function": {
+                    "type": "object",
+                    "required": [
+                      "server"
+                    ]
+                  }
+                }
+              },
+              {
+                "required": [
+                  "type",
+                  "name"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "function"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "type",
+                  "description"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "function"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "deprecated": true,
+              "description": "DEPRECATED: use function.name instead.",
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            },
+            "description": {
+              "deprecated": true,
+              "description": "DEPRECATED: use function.description instead.",
+              "type": "string"
+            },
+            "sms": {
+              "deprecated": true,
+              "description": "DEPRECATED: use metadata instead.",
+              "type": "object",
+              "properties": {
+                "metadata": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "from"
+                  ],
+                  "deprecated": true,
+                  "description": "DEPRECATED: use metadata instead."
+                }
+              },
+              "required": [
+                "metadata"
+              ]
+            },
+            "transferCall": {
+              "deprecated": true,
+              "description": "DEPRECATED: use destinations instead.",
+              "type": "object",
+              "properties": {
+                "destinations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  },
+                  "deprecated": true,
+                  "description": "DEPRECATED: use destinations instead."
+                }
+              },
+              "required": [
+                "destinations"
+              ]
+            },
+            "function": {
+              "type": "object",
+              "properties": {
+                "parameters": {
+                  "type": "object"
+                },
+                "server": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "This is where the request will be sent."
+                    },
+                    "headers": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "deprecated": true,
+                  "description": "DEPRECATED: use server instead."
+                }
+              },
+              "required": [
+                "parameters",
+                "server"
+              ]
+            },
+            "apiRequest": {
+              "deprecated": true,
+              "description": "DEPRECATED: use top-level API fields instead.",
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "description": "This is where the request will be sent."
+                },
+                "method": {
+                  "default": "POST",
+                  "type": "string",
+                  "enum": [
+                    "POST",
+                    "GET",
+                    "PUT",
+                    "PATCH",
+                    "DELETE"
+                  ]
+                },
+                "headers": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": {}
+                },
+                "body": {
+                  "type": "object"
+                },
+                "backoffPlan": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "default": "fixed",
+                      "type": "string",
+                      "enum": [
+                        "fixed",
+                        "exponential"
+                      ],
+                      "description": "This is the type of backoff plan to use. Defaults to fixed.\n\n@default fixed"
+                    },
+                    "maxRetries": {
+                      "default": 3,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10,
+                      "description": "This is the maximum number of retries to attempt if the request fails. Defaults to 0 (no retries).\n\n@default 0"
+                    },
+                    "baseDelaySeconds": {
+                      "default": 1,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10,
+                      "description": "This is the base delay in seconds. For linear backoff, this is the delay between each retry. For exponential backoff, this is the initial delay."
+                    }
+                  }
+                },
+                "timeoutSeconds": {
+                  "default": 20,
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 300,
+                  "description": "This is the timeout in seconds for the request. Defaults to 20 seconds.\n\n@default 20"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            },
+            "additionalFields": {
+              "deprecated": true,
+              "description": "DEPRECATED: use top-level API fields instead.",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "type": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "const": "sms",
+                  "description": "The type of tool. \"sms\" for Twilio SMS sending tool."
+                },
+                {
+                  "type": "string",
+                  "const": "transferCall"
+                },
+                {
+                  "type": "string",
+                  "const": "function",
+                  "description": "The type of tool. \"function\" for Function tool."
+                },
+                {
+                  "type": "string",
+                  "const": "apiRequest",
+                  "description": "The type of tool. \"apiRequest\" for API request tool."
+                }
+              ]
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "sms"
+                  ]
+                },
+                {
+                  "required": [
+                    "transferCall"
+                  ]
+                },
+                {
+                  "required": [
+                    "apiRequest"
+                  ]
+                },
+                {
+                  "required": [
+                    "additionalFields"
+                  ]
+                },
+                {
+                  "required": [
+                    "function"
+                  ],
+                  "properties": {
+                    "function": {
+                      "type": "object",
+                      "required": [
+                        "server"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "type",
+                    "name"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "function"
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "type",
+                    "description"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "function"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "deprecated": true,
+          "description": "DEPRECATED: use direct API fields instead."
+        }
+      ]
+    },
+    "annotations": {
+      "title": "Create Tool",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_tool",
+    "description": "Changes an existing reusable Vapi tool to configure actions on external systems or changes to call state. Inspect the tool with get_tool when preparing an edit. Pass id plus API update fields directly. Type, if given, must match the existing tool. Optional detailed documentation is available with read_vapi({\"mode\":\"search_api_schema\",\"tool\":\"update_tool\"}). For optional guidance on safe configuration updates and assistant attachment management, load the public create-tool skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"create-tool\"}).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": {},
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "id": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "toolId": {
+              "format": "uuid",
+              "type": "string",
+              "deprecated": true,
+              "description": "DEPRECATED: use id instead."
+            },
+            "type": {
+              "type": "string",
+              "enum": [
+                "apiRequest",
+                "code",
+                "dtmf",
+                "endCall",
+                "function",
+                "knowledgeBase",
+                "transferCall",
+                "handoff",
+                "bash",
+                "computer",
+                "textEditor",
+                "query",
+                "google.calendar.event.create",
+                "google.sheets.row.append",
+                "google.calendar.availability.check",
+                "slack.message.send",
+                "sms",
+                "mcp",
+                "gohighlevel.calendar.availability.check",
+                "gohighlevel.calendar.event.create",
+                "gohighlevel.contact.create",
+                "gohighlevel.contact.get",
+                "sipRequest",
+                "voicemail"
+              ],
+              "description": "Look up a variant or nested field with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"update_tool\",\"name\":\"<schema name>\"}). Each variant's title is its schema name."
+            }
+          },
+          "allOf": [
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "id"
+                  ]
+                },
+                {
+                  "required": [
+                    "toolId"
+                  ]
+                }
+              ]
+            }
+          ],
+          "anyOf": [
+            {
+              "title": "UpdateApiRequestToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "apiRequest"
+                  ]
+                },
+                "name": {
+                  "type": "string"
+                },
+                "method": {
+                  "type": "string",
+                  "enum": [
+                    "POST",
+                    "GET",
+                    "PUT",
+                    "PATCH",
+                    "DELETE"
+                  ]
+                },
+                "timeoutSeconds": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 300
+                },
+                "credentialId": {
+                  "type": "string"
+                },
+                "encryptedPaths": {
+                  "type": "array",
+                  "items": {}
+                },
+                "parameters": {
+                  "type": "array",
+                  "items": {}
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                },
+                "description": {
+                  "type": "string"
+                },
+                "url": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "object",
+                  "description": "Schema: JsonSchema."
+                },
+                "headers": {
+                  "type": "object",
+                  "description": "Schema: JsonSchema."
+                },
+                "backoffPlan": {
+                  "type": "object",
+                  "description": "Schema: BackoffPlan."
+                },
+                "variableExtractionPlan": {
+                  "type": "object",
+                  "description": "Schema: VariableExtractionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateCodeToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "code"
+                  ]
+                },
+                "async": {
+                  "type": "boolean"
+                },
+                "server": {
+                  "type": "object",
+                  "description": "Schema: Server."
+                },
+                "code": {
+                  "type": "string"
+                },
+                "environmentVariables": {
+                  "type": "array",
+                  "items": {}
+                },
+                "timeoutSeconds": {
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 30
+                },
+                "credentialId": {
+                  "type": "string"
+                },
+                "variableExtractionPlan": {
+                  "type": "object",
+                  "description": "Schema: VariableExtractionPlan."
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                },
+                "function": {
+                  "type": "object",
+                  "description": "Schema: OpenAIFunction."
+                }
+              }
+            },
+            {
+              "title": "UpdateDtmfToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "dtmf"
+                  ]
+                },
+                "sipInfoDtmfEnabled": {
+                  "type": "boolean"
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateEndCallToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "endCall"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateFunctionToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "function"
+                  ]
+                },
+                "async": {
+                  "type": "boolean"
+                },
+                "server": {
+                  "type": "object",
+                  "description": "Schema: Server."
+                },
+                "variableExtractionPlan": {
+                  "type": "object",
+                  "description": "Schema: VariableExtractionPlan."
+                },
+                "parameters": {
+                  "type": "array",
+                  "items": {}
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                },
+                "function": {
+                  "type": "object",
+                  "description": "Schema: OpenAIFunction."
+                }
+              }
+            },
+            {
+              "title": "UpdateKnowledgeBaseToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "knowledgeBase"
+                  ]
+                },
+                "knowledgeBaseId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uuid"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "function": {
+                  "type": "object",
+                  "description": "Schema: KnowledgeBaseToolFunction."
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateTransferCallToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "transferCall"
+                  ]
+                },
+                "destinations": {
+                  "type": "array",
+                  "items": {}
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateHandoffToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "handoff"
+                  ]
+                },
+                "defaultResult": {
+                  "type": "string"
+                },
+                "destinations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  },
+                  "description": "For an assistant destination, use assistantId for a saved assistant or assistantName for a squad member. For a dynamic handoff, put the inline object in assistant. Look up read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"update_tool\",\"name\":\"TransientAssistantDTO\"}). For a squad, use squadId or supply squad using CreateSquadDTO."
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                },
+                "function": {
+                  "type": "object",
+                  "description": "Schema: OpenAIFunction."
+                }
+              }
+            },
+            {
+              "title": "UpdateBashToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "bash"
+                  ]
+                },
+                "subType": {
+                  "type": "string",
+                  "enum": [
+                    "bash_20241022"
+                  ]
+                },
+                "server": {
+                  "type": "object",
+                  "description": "Schema: Server."
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                },
+                "name": {
+                  "type": "string",
+                  "enum": [
+                    "bash"
+                  ]
+                }
+              }
+            },
+            {
+              "title": "UpdateComputerToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "computer"
+                  ]
+                },
+                "subType": {
+                  "type": "string",
+                  "enum": [
+                    "computer_20241022"
+                  ]
+                },
+                "server": {
+                  "type": "object",
+                  "description": "Schema: Server."
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                },
+                "name": {
+                  "type": "string",
+                  "enum": [
+                    "computer"
+                  ]
+                },
+                "displayWidthPx": {
+                  "type": "number"
+                },
+                "displayHeightPx": {
+                  "type": "number"
+                },
+                "displayNumber": {
+                  "type": "number"
+                }
+              }
+            },
+            {
+              "title": "UpdateTextEditorToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "textEditor"
+                  ]
+                },
+                "subType": {
+                  "type": "string",
+                  "enum": [
+                    "text_editor_20241022"
+                  ]
+                },
+                "server": {
+                  "type": "object",
+                  "description": "Schema: Server."
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                },
+                "name": {
+                  "type": "string",
+                  "enum": [
+                    "str_replace_editor"
+                  ]
+                }
+              }
+            },
+            {
+              "title": "UpdateQueryToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "query"
+                  ]
+                },
+                "knowledgeBases": {
+                  "type": "array",
+                  "items": {}
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateGoogleCalendarCreateEventToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "google.calendar.event.create"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateGoogleSheetsRowAppendToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "google.sheets.row.append"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateGoogleCalendarCheckAvailabilityToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "google.calendar.availability.check"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateSlackSendMessageToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "slack.message.send"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateSmsToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "sms"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateMcpToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "mcp"
+                  ]
+                },
+                "server": {
+                  "type": "object",
+                  "description": "Schema: Server."
+                },
+                "toolMessages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                },
+                "metadata": {
+                  "type": "object",
+                  "description": "Schema: McpToolMetadata."
+                }
+              }
+            },
+            {
+              "title": "UpdateGoHighLevelCalendarAvailabilityToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "gohighlevel.calendar.availability.check"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateGoHighLevelCalendarEventCreateToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "gohighlevel.calendar.event.create"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateGoHighLevelContactCreateToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "gohighlevel.contact.create"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateGoHighLevelContactGetToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "gohighlevel.contact.get"
+                  ]
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateSipRequestToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "sipRequest"
+                  ]
+                },
+                "verb": {
+                  "type": "string",
+                  "enum": [
+                    "INFO",
+                    "MESSAGE",
+                    "NOTIFY"
+                  ]
+                },
+                "headers": {
+                  "type": "object",
+                  "description": "Schema: JsonSchema."
+                },
+                "body": {},
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            },
+            {
+              "title": "UpdateVoicemailToolDTO",
+              "properties": {
+                "messages": {
+                  "type": "array",
+                  "items": {}
+                },
+                "type": {
+                  "type": "string",
+                  "enum": [
+                    "voicemail"
+                  ]
+                },
+                "beepDetectionEnabled": {
+                  "type": "boolean"
+                },
+                "rejectionPlan": {
+                  "type": "object",
+                  "description": "Schema: ToolRejectionPlan."
+                }
+              }
+            }
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "sms"
+                ]
+              },
+              {
+                "required": [
+                  "transferCall"
+                ]
+              },
+              {
+                "required": [
+                  "apiRequest"
+                ]
+              },
+              {
+                "required": [
+                  "additionalFields"
+                ]
+              },
+              {
+                "required": [
+                  "function"
+                ],
+                "properties": {
+                  "function": {
+                    "type": "object",
+                    "required": [
+                      "server"
+                    ]
+                  }
+                }
+              },
+              {
+                "required": [
+                  "type",
+                  "name"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "function"
+                  }
+                }
+              },
+              {
+                "required": [
+                  "type",
+                  "description"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "function"
+                  }
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "object",
+          "properties": {
+            "name": {
+              "deprecated": true,
+              "description": "DEPRECATED: use function.name instead.",
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+            },
+            "description": {
+              "deprecated": true,
+              "description": "DEPRECATED: use function.description instead.",
+              "type": "string"
+            },
+            "sms": {
+              "deprecated": true,
+              "description": "DEPRECATED: use metadata instead.",
+              "type": "object",
+              "properties": {
+                "metadata": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "from"
+                  ],
+                  "deprecated": true,
+                  "description": "DEPRECATED: use metadata instead."
+                }
+              },
+              "required": [
+                "metadata"
+              ]
+            },
+            "transferCall": {
+              "deprecated": true,
+              "description": "DEPRECATED: use destinations instead.",
+              "type": "object",
+              "properties": {
+                "destinations": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  },
+                  "deprecated": true,
+                  "description": "DEPRECATED: use destinations instead."
+                }
+              },
+              "required": [
+                "destinations"
+              ]
+            },
+            "function": {
+              "type": "object",
+              "properties": {
+                "parameters": {
+                  "type": "object"
+                },
+                "server": {
+                  "type": "object",
+                  "properties": {
+                    "url": {
+                      "type": "string",
+                      "description": "This is where the request will be sent."
+                    },
+                    "headers": {
+                      "type": "object",
+                      "properties": {},
+                      "additionalProperties": {}
+                    }
+                  },
+                  "required": [
+                    "url"
+                  ],
+                  "deprecated": true,
+                  "description": "DEPRECATED: use server instead."
+                }
+              },
+              "required": [
+                "parameters",
+                "server"
+              ]
+            },
+            "apiRequest": {
+              "deprecated": true,
+              "description": "DEPRECATED: use top-level API fields instead.",
+              "type": "object",
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "description": "This is where the request will be sent."
+                },
+                "method": {
+                  "default": "POST",
+                  "type": "string",
+                  "enum": [
+                    "POST",
+                    "GET",
+                    "PUT",
+                    "PATCH",
+                    "DELETE"
+                  ]
+                },
+                "headers": {
+                  "type": "object",
+                  "properties": {},
+                  "additionalProperties": {}
+                },
+                "body": {
+                  "type": "object"
+                },
+                "backoffPlan": {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "default": "fixed",
+                      "type": "string",
+                      "enum": [
+                        "fixed",
+                        "exponential"
+                      ],
+                      "description": "This is the type of backoff plan to use. Defaults to fixed.\n\n@default fixed"
+                    },
+                    "maxRetries": {
+                      "default": 3,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10,
+                      "description": "This is the maximum number of retries to attempt if the request fails. Defaults to 0 (no retries).\n\n@default 0"
+                    },
+                    "baseDelaySeconds": {
+                      "default": 1,
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 10,
+                      "description": "This is the base delay in seconds. For linear backoff, this is the delay between each retry. For exponential backoff, this is the initial delay."
+                    }
+                  }
+                },
+                "timeoutSeconds": {
+                  "default": 20,
+                  "type": "number",
+                  "minimum": 1,
+                  "maximum": 300,
+                  "description": "This is the timeout in seconds for the request. Defaults to 20 seconds.\n\n@default 20"
+                }
+              },
+              "required": [
+                "url"
+              ]
+            },
+            "additionalFields": {
+              "deprecated": true,
+              "description": "DEPRECATED: use top-level API fields instead.",
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {}
+            },
+            "type": {
+              "type": "string"
+            },
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "toolId": {
+              "deprecated": true,
+              "description": "DEPRECATED: use id instead.",
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            }
+          },
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "sms"
+                  ]
+                },
+                {
+                  "required": [
+                    "transferCall"
+                  ]
+                },
+                {
+                  "required": [
+                    "apiRequest"
+                  ]
+                },
+                {
+                  "required": [
+                    "additionalFields"
+                  ]
+                },
+                {
+                  "required": [
+                    "function"
+                  ],
+                  "properties": {
+                    "function": {
+                      "type": "object",
+                      "required": [
+                        "server"
+                      ]
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "type",
+                    "name"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "function"
+                    }
+                  }
+                },
+                {
+                  "required": [
+                    "type",
+                    "description"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "function"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "anyOf": [
+                {
+                  "required": [
+                    "id"
+                  ]
+                },
+                {
+                  "required": [
+                    "toolId"
+                  ]
+                }
+              ]
+            }
+          ],
+          "deprecated": true,
+          "description": "DEPRECATED: use direct API fields instead."
+        }
+      ]
+    },
+    "annotations": {
+      "title": "Update Tool",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_simulation_personalities",
+    "description": "Lists simulation personalities: the simulated callers (testers) used in Vapi simulations",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "description": "Maximum number of results to return (default 50)",
+          "minimum": 0,
+          "maximum": 1000,
+          "type": "number"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "List Simulation Personalities",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_simulation_personality",
+    "description": "Creates a simulation personality: the voice-agent configuration and behavior of the simulated caller that tests a Vapi assistant. Pair its ID with a scenario in create_simulation. For optional guidance on realistic caller behavior and test design, load the public simulations skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"simulations\"}).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "This is the name of the personality (e.g., \"Confused Carl\", \"Rude Rob\").",
+          "maxLength": 80
+        },
+        "assistant": {
+          "type": "object",
+          "additionalProperties": true,
+          "description": "Full tester assistant configuration, validated against the bundled Vapi OpenAPI schema. See https://api.vapi.ai/api-json (TransientAssistantDTO)."
+        },
+        "path": {
+          "type": "string",
+          "nullable": true,
+          "description": "Optional folder path for organizing personalities.\nSupports up to 3 levels (e.g., \"dept/feature/variant\").\nMaps to GitOps resource folder structure.",
+          "maxLength": 255,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*(?:\\/[a-zA-Z0-9][a-zA-Z0-9._-]*){0,2}$"
+        }
+      },
+      "required": [
+        "name",
+        "assistant"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Create Simulation Personality",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_simulation_scenarios",
+    "description": "Lists simulation scenarios: the scripts testers follow and the checks that decide pass or fail",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "description": "Maximum number of results to return (default 50)",
+          "minimum": 0,
+          "maximum": 1000,
+          "type": "number"
+        },
+        "name": {
+          "type": "string"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "List Simulation Scenarios",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_simulation_scenario",
+    "description": "Creates a test case: instructions for the simulated caller and evaluations that determine whether the assistant succeeds. Pair its ID with a personality in create_simulation. For optional guidance on observable requirements and pass/fail criteria, load the public simulations skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"simulations\"}).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "This is the name of the scenario.",
+          "maxLength": 80
+        },
+        "instructions": {
+          "type": "string",
+          "description": "This is the script/instructions for the tester to follow during the simulation.",
+          "maxLength": 10000
+        },
+        "evaluations": {
+          "description": "This is the structured output-based evaluation plan for the simulation.\nEach item defines a structured output to extract and evaluate against an expected value.",
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "structuredOutputId": {
+                "type": "string",
+                "description": "This is the ID of an existing structured output to use for evaluation.\nMutually exclusive with structuredOutput.",
+                "format": "uuid"
+              },
+              "structuredOutput": {
+                "type": "object",
+                "additionalProperties": true,
+                "description": "Full structuredOutput configuration, validated against the bundled Vapi OpenAPI schema. See https://api.vapi.ai/api-json."
+              },
+              "path": {
+                "type": "string",
+                "description": "Optional dot-notation path to a primitive leaf when evaluating an object structured output."
+              },
+              "comparator": {
+                "type": "string",
+                "enum": [
+                  "=",
+                  "!=",
+                  ">",
+                  "<",
+                  ">=",
+                  "<="
+                ]
+              },
+              "value": {
+                "description": "This is the expected value to compare against the extracted structured output result.\nType should match the structured output's schema type.",
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "boolean"
+                  }
+                ]
+              },
+              "required": {
+                "type": "boolean",
+                "description": "This is whether this evaluation must pass for the simulation to pass.\nDefaults to true. If false, the result is informational only."
+              }
+            },
+            "required": [
+              "comparator",
+              "value"
+            ]
+          }
+        },
+        "path": {
+          "type": "string",
+          "nullable": true,
+          "description": "Optional folder path for organizing scenarios.\nSupports up to 3 levels (e.g., \"dept/feature/variant\").\nMaps to GitOps resource folder structure.",
+          "maxLength": 255,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*(?:\\/[a-zA-Z0-9][a-zA-Z0-9._-]*){0,2}$"
+        },
+        "additionalFields": {
+          "description": "Additional documented API fields. The merged request is validated against the bundled Vapi OpenAPI schema.",
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "name",
+        "instructions",
+        "evaluations"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Create Simulation Scenario",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_simulations",
+    "description": "Lists simulations. Each simulation pairs one scenario with one personality.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "description": "Maximum number of results to return (default 50)",
+          "minimum": 0,
+          "maximum": 1000,
+          "type": "number"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "List Simulations",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_simulation",
+    "description": "Creates a reusable test that pairs a scenario (what to test and how to judge it) with a personality (the simulated caller). Use the returned ID with run_simulations to test an assistant or squad. For optional guidance on test coverage and configuration, load the public simulations skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"simulations\"}).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "scenarioId": {
+          "type": "string",
+          "description": "This is the ID of the scenario to use for this simulation.",
+          "format": "uuid"
+        },
+        "personalityId": {
+          "type": "string",
+          "description": "This is the ID of the personality to use for this simulation.",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "description": "This is an optional friendly name for the simulation.",
+          "maxLength": 80
+        },
+        "path": {
+          "type": "string",
+          "nullable": true,
+          "description": "Optional folder path for organizing simulations.\nSupports up to 3 levels (e.g., \"dept/feature/variant\").\nMaps to GitOps resource folder structure.",
+          "maxLength": 255,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*(?:\\/[a-zA-Z0-9][a-zA-Z0-9._-]*){0,2}$"
+        }
+      },
+      "required": [
+        "scenarioId",
+        "personalityId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Create Simulation",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_simulation_suites",
+    "description": "Lists simulation suites: named groups of simulations",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "description": "Maximum number of results to return (default 50)",
+          "minimum": 0,
+          "maximum": 1000,
+          "type": "number"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "List Simulation Suites",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_simulation_suite",
+    "description": "Groups existing simulations into a named test suite so they can be run together against an assistant or squad. Use the returned suite ID with run_simulations. For optional guidance on organizing coverage and maintaining a regression suite, load the public simulations skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"simulations\"}).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "This is the name of the simulation suite.",
+          "maxLength": 80
+        },
+        "simulationIds": {
+          "description": "This is the list of simulation IDs to include in the suite.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "path": {
+          "type": "string",
+          "nullable": true,
+          "description": "Optional folder path for organizing simulation suites.\nSupports up to 3 levels (e.g., \"dept/feature/variant\").\nMaps to GitOps resource folder structure.",
+          "maxLength": 255,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*(?:\\/[a-zA-Z0-9][a-zA-Z0-9._-]*){0,2}$"
+        },
+        "additionalFields": {
+          "description": "Additional documented API fields. The merged request is validated against the bundled Vapi OpenAPI schema.",
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        }
+      },
+      "required": [
+        "name",
+        "simulationIds"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Create Simulation Suite",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "run_simulations",
+    "description": "Starts a test run of simulations or suites against an assistant or squad to evaluate its behavior. Runs can consume credits and invoke the target's real tools unless those tools are mocked. Returns a run ID and dashboard URL; use get_simulation_run for progress and get_simulation_run_item for detailed results. For optional guidance on test targets, mocks, and run settings, load the public simulations skill with read_vapi({\"mode\":\"load_skill\",\"name\":\"simulations\"}).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "assistantId": {
+          "type": "string",
+          "description": "ID of an existing assistant to test against. Cannot be combined with inline assistant.",
+          "format": "uuid"
+        },
+        "squadId": {
+          "type": "string",
+          "description": "ID of an existing squad to test against. Cannot be combined with inline squad.",
+          "format": "uuid"
+        },
+        "simulationIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "ID of an existing simulation to run. When provided, scenarioId/personalityId/inline fields are ignored.",
+            "format": "uuid"
+          }
+        },
+        "suiteIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "description": "ID of the simulation suite to run",
+            "format": "uuid"
+          }
+        },
+        "iterations": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 10,
+          "description": "Number of times to run each simulation (default: 1)"
+        },
+        "transport": {
+          "type": "string",
+          "description": "Transport provider for the simulation run",
+          "enum": [
+            "vapi.websocket",
+            "vapi.webchat"
+          ]
+        },
+        "idempotencyKey": {
+          "type": "string"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "required": [
+                "assistantId"
+              ]
+            },
+            {
+              "required": [
+                "squadId"
+              ]
+            }
+          ]
+        },
+        {
+          "anyOf": [
+            {
+              "required": [
+                "simulationIds"
+              ],
+              "properties": {
+                "simulationIds": {
+                  "minItems": 1
+                }
+              }
+            },
+            {
+              "required": [
+                "suiteIds"
+              ],
+              "properties": {
+                "suiteIds": {
+                  "minItems": 1
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "title": "Run Simulations",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_simulation_runs",
+    "description": "Lists simulation runs, newest first",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "description": "Maximum number of results to return (default 50)",
+          "minimum": 0,
+          "maximum": 1000,
+          "type": "number"
+        },
+        "status": {
+          "enum": [
+            "queued",
+            "running",
+            "ended"
+          ],
+          "type": "string"
+        },
+        "targetId": {
+          "format": "uuid",
+          "type": "string"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "List Simulation Runs",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_simulation_run",
+    "description": "Gets a simulation run with its status, item counts, and the first 100 item summaries. itemsTruncated indicates omitted items; itemsMetadata preserves API pagination metadata. Use get_simulation_run_item for an item’s transcript and call details.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "runId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "format": "uuid",
+          "type": "string"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "runId"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "title": "Get Simulation Run",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_simulation_run_item",
+    "description": "Gets one simulation run item in full, including results, call snapshots, transcript, and improvement suggestions",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "runId": {
+          "type": "string"
+        },
+        "id": {
+          "type": "string"
+        },
+        "itemId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "runId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "itemId"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "title": "Get Simulation Run Item",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_goals",
+    "description": "Lists an assistant's current goals: what a successful call achieves (succeedsWhen) and which calls the goal does not apply to (leaveOut). Returns each goalId and goalVersion, which save_goal needs to replace a goal. A 404 means Call Health is not enabled for the assistant: saving its first goal with save_goal enables it.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "assistantId": {
+          "description": "Assistant ID.",
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "assistantId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "List Goals",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "save_goal",
+    "description": "Creates or replaces a goal for an assistant. Confirm the goal text with the user first. Create: omit id; returns the idempotency key used (as idempotency): a retry passing it as idempotencyKey with the same fields returns the same goal. Replace: pass id, expectedGoalVersion and leaveOut from list_goals (leaveOut null removes it); both fields are replaced. Saving enables Call Health for the assistant and re-scores its calls from the last 30 days; a replace also starts a fresh issue list for the goal. An assistant can have at most 30 goals, and an organization at most 1,000 Call Health assistants.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "assistantId": {
+          "description": "Assistant ID.",
+          "type": "string",
+          "format": "uuid"
+        },
+        "expectedGoalVersion": {
+          "description": "Replace only: goalVersion from list_goals, as a string. A mismatch returns 409.",
+          "type": "string",
+          "pattern": "^[1-9][0-9]{0,18}$"
+        },
+        "succeedsWhen": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "description": "What a successful call achieves, in plain language (1–600 characters)."
+        },
+        "leaveOut": {
+          "description": "Calls the goal does not apply to (1–300 characters), or null for none. Required when replacing.",
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "idempotencyKey": {
+          "description": "Create only: reuse the returned key to retry a create safely. Generated when omitted.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255,
+          "pattern": "^[\\x20-\\x7e]+$"
+        },
+        "id": {
+          "description": "Goal to replace. Omit to create a new goal.",
+          "type": "string",
+          "format": "uuid"
+        },
+        "goalId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "assistantId",
+        "succeedsWhen"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Save Goal",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    },
+    "_meta": {
+      "anthropic/requiresUserInteraction": true
+    }
+  },
+  {
+    "name": "get_goal_performance",
+    "description": "Gets how often an assistant's calls meet a goal: goalMetRate (met / evaluated), eligible and ineligible counts, a daily series and a split by assistant version. Defaults to the last 14 days. When coverage.countsComplete is false, the numbers are still filling in. Daily buckets come at most 100 dates per page, oldest first; continue with seriesNextCursor as seriesCursor.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "assistantId": {
+          "description": "Assistant ID.",
+          "type": "string",
+          "format": "uuid"
+        },
+        "callTimeGte": {
+          "description": "Calls that ended at or after this time (RFC 3339). Default: 14 days before callTimeLt, or before now.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "callTimeLt": {
+          "description": "Calls that ended before this time (RFC 3339). Default: now.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "timeZone": {
+          "description": "IANA time zone for daily buckets, such as America/New_York (default UTC). Resend it with seriesCursor.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^(?:UTC|[A-Za-z][A-Za-z0-9_+-]*(?:\\/[A-Za-z0-9_+-]+)+)$"
+        },
+        "seriesCursor": {
+          "description": "seriesNextCursor from the previous page of daily buckets. Resend the same filters and timeZone; omit the window.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "id": {
+          "description": "Goal ID from list_goals. Omit when the assistant has exactly one goal.",
+          "type": "string",
+          "format": "uuid"
+        },
+        "goalId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "assistantId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "Get Goal Performance",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_goal_calls",
+    "description": "Lists an assistant's calls with their goal outcome, newest first, for example only goal_not_met calls. Each call lists the Call Health issues it belongs to. Defaults to the last 14 days and 20 calls per page. Continue with pagination.nextCursor as cursor, resending the same filters. Use get_call for a call's transcript.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "assistantId": {
+          "description": "Assistant ID.",
+          "type": "string",
+          "format": "uuid"
+        },
+        "goalId": {
+          "description": "Goal ID from list_goals. Omit when the assistant has exactly one goal.",
+          "type": "string",
+          "format": "uuid"
+        },
+        "outcome": {
+          "description": "Only calls with this goal outcome.",
+          "type": "string",
+          "enum": [
+            "goal_met",
+            "goal_not_met",
+            "not_applicable"
+          ]
+        },
+        "processingState": {
+          "description": "Only calls in this evaluation state.",
+          "type": "string",
+          "enum": [
+            "pending",
+            "running",
+            "parked",
+            "unavailable",
+            "excluded",
+            "completed"
+          ]
+        },
+        "callTimeGte": {
+          "description": "Calls that ended at or after this time (RFC 3339). Default: 14 days before callTimeLt, or before now.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "callTimeLt": {
+          "description": "Calls that ended before this time (RFC 3339). Default: now.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "limit": {
+          "description": "Maximum rows per page (1–100; default 20).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "cursor": {
+          "description": "pagination.nextCursor from the previous page. Resend the same filters; omit the window.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      },
+      "required": [
+        "assistantId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "List Goal Calls",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_call_health_issues",
+    "description": "Lists Call Health issues for an assistant's goal: recurring reasons its calls fail, each with a summary, category, triage status, affected and analyzed call counts, and a daily series. Defaults to the last 14 days. coverageState complete means the counts are final. Rows are ordered by ID, not impact: to rank them, page with limit 100 until pagination.nextCursor is null. Pass an issue id to get_call_health_issue for its definition and affected calls.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "assistantId": {
+          "description": "Assistant ID.",
+          "type": "string",
+          "format": "uuid"
+        },
+        "goalId": {
+          "description": "Goal ID from list_goals. Omit when the assistant has exactly one goal.",
+          "type": "string",
+          "format": "uuid"
+        },
+        "status": {
+          "description": "Only issues in this triage status (default: all).",
+          "type": "string",
+          "enum": [
+            "active",
+            "resolved",
+            "dismissed"
+          ]
+        },
+        "callTimeGte": {
+          "description": "Calls that ended at or after this time (RFC 3339). Default: 14 days before callTimeLt, or before now.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "callTimeLt": {
+          "description": "Calls that ended before this time (RFC 3339). Default: now.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "timeZone": {
+          "description": "IANA time zone for daily buckets, such as America/New_York (default UTC). Resend it with seriesCursor.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^(?:UTC|[A-Za-z][A-Za-z0-9_+-]*(?:\\/[A-Za-z0-9_+-]+)+)$"
+        },
+        "limit": {
+          "description": "Maximum rows per page (1–100; default 20).",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "cursor": {
+          "description": "pagination.nextCursor from the previous page. Resend the same filters; omit the window.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "seriesCursor": {
+          "description": "seriesNextCursor from the previous page of daily buckets. Resend the same filters and timeZone; omit the window.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        }
+      },
+      "required": [
+        "assistantId"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false
+    },
+    "annotations": {
+      "title": "List Call Health Issues",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_call_health_issue",
+    "description": "Gets one Call Health issue: its definition (problem, applicability), assistant, counts by assistant version, daily series, and the first 20 affected calls. Defaults to the last 14 days. Pass affectedCalls.nextCursor as affectedCallsCursor for more calls. For the assistant configuration, call get_assistant with assistant.id; for a call transcript, get_call.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "callTimeGte": {
+          "description": "Calls that ended at or after this time (RFC 3339). Default: 14 days before callTimeLt, or before now.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "callTimeLt": {
+          "description": "Calls that ended before this time (RFC 3339). Default: now.",
+          "type": "string",
+          "format": "date-time"
+        },
+        "timeZone": {
+          "description": "IANA time zone for daily buckets, such as America/New_York (default UTC). Resend it with seriesCursor.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^(?:UTC|[A-Za-z][A-Za-z0-9_+-]*(?:\\/[A-Za-z0-9_+-]+)+)$"
+        },
+        "affectedCallsCursor": {
+          "description": "affectedCalls.nextCursor from a previous result. Returns only the next page of affected calls.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "seriesCursor": {
+          "description": "seriesNextCursor from a previous result. Returns only the issue detail. Resend the same timeZone; omit the window.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^[A-Za-z0-9_-]+$"
+        },
+        "id": {
+          "description": "Issue ID from list_call_health_issues.",
+          "type": "string",
+          "format": "uuid"
+        },
+        "issueId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "issueId"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "title": "Get Call Health Issue",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_call_health_issue",
+    "description": "Triages a Call Health issue: resolve it (fixed), dismiss it (not a real problem; reason required), or restore it to active. Confirm with the user first. Pass rowVersion from list_call_health_issues or get_call_health_issue as expectedRowVersion. An issue already in the requested state is returned unchanged, and its reason is not recorded.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "resolve",
+            "dismiss",
+            "restore"
+          ],
+          "description": "resolve: fixed; dismiss: not a real problem; restore: make it active again."
+        },
+        "expectedRowVersion": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991,
+          "description": "rowVersion from list_call_health_issues or get_call_health_issue. A mismatch returns 409."
+        },
+        "reason": {
+          "description": "Why, recorded in the issue history. Required to dismiss.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048
+        },
+        "id": {
+          "description": "Issue ID.",
+          "type": "string",
+          "format": "uuid"
+        },
+        "issueId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "required": [
+        "action",
+        "expectedRowVersion"
+      ],
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "issueId"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "title": "Update Call Health Issue",
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_call_goal_evaluation",
+    "description": "Gets one call's goal outcome and the Call Health issues it was assigned to. Without goalId, reads every goal of the call's assistant (at most 3). A goal with hasEvaluation false has no evaluation for this call. callHealth.unavailable means Call Health has no assessment for it.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "goalId": {
+          "description": "Goal ID. Omit to read every goal of the call's assistant (at most 3).",
+          "type": "string",
+          "format": "uuid"
+        },
+        "id": {
+          "description": "Call ID.",
+          "type": "string",
+          "format": "uuid"
+        },
+        "callId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "callId"
+          ]
+        }
+      ]
+    },
+    "annotations": {
+      "title": "Get Call Goal Evaluation",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  }
+]

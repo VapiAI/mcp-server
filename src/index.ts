@@ -2,7 +2,7 @@
 
 import { readFileSync } from 'node:fs';
 import { McpServer } from '@modelcontextprotocol/server';
-import { StdioServerTransport } from '@modelcontextprotocol/server/stdio';
+import { serveStdio, type StdioServerHandle } from '@modelcontextprotocol/server/stdio';
 import { registerAllTools } from './tools/index.js';
 import { createVapiClient } from './client.js';
 import { redactErrorMessage } from './utils/credential-redaction.js';
@@ -14,13 +14,16 @@ const packageMetadata = JSON.parse(
   readFileSync(new URL('../package.json', import.meta.url), 'utf8')
 ) as { version: string };
 
-function createMcpServer() {
+function requireVapiToken() {
   const vapiToken = process.env.VAPI_TOKEN;
   if (!vapiToken) {
     throw new Error('VAPI_TOKEN environment variable is required');
   }
+  return vapiToken;
+}
 
-  const vapiClient = createVapiClient(vapiToken);
+function createMcpServer() {
+  const vapiClient = createVapiClient(requireVapiToken());
 
   const mcpServer = new McpServer({
     name: 'Vapi MCP',
@@ -37,22 +40,25 @@ function createMcpServer() {
 
 async function main() {
   try {
-    const mcpServer = createMcpServer();
+    // serveStdio builds the server when the first message arrives, so check
+    // the token now to keep failing at startup.
+    requireVapiToken();
 
-    const transport = new StdioServerTransport();
-    await mcpServer.connect(transport);
+    // One factory serves both protocol generations: 2025-era clients that
+    // send initialize, and 2026-07-28 clients that send server/discover.
+    const stdio = serveStdio(createMcpServer);
 
-    setupShutdownHandler(mcpServer);
+    setupShutdownHandler(stdio);
   } catch (err) {
     console.error('Failed to start MCP server:', redactErrorMessage(err));
     process.exit(1);
   }
 }
 
-function setupShutdownHandler(mcpServer: McpServer) {
+function setupShutdownHandler(stdio: StdioServerHandle) {
   process.on('SIGINT', async () => {
     try {
-      await mcpServer.close();
+      await stdio.close();
       process.exit(0);
     } catch (err) {
       process.exit(1);

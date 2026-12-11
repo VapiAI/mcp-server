@@ -112,9 +112,7 @@ describe('MCP tools/list compatibility baseline', () => {
     try {
       expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
       const response = await client.listTools();
-      const currentTools = response.tools.filter(tool => !tool._meta?.['ai.vapi/deprecated']);
-      expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(64 * 1024);
-      expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(68 * 1024);
+      expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(52 * 1024);
       const normalizedCatalog = response.tools
         .map(({ name, description, inputSchema }) => ({
           name,
@@ -125,7 +123,7 @@ describe('MCP tools/list compatibility baseline', () => {
           compareStrings(left, right)
         );
 
-      expect(normalizedCatalog).toHaveLength(32);
+      expect(normalizedCatalog).toHaveLength(28);
       expect(normalizedCatalog).toEqual(expectedCatalog);
 
       // Check the advertised schema contract. Serialized size alone does not
@@ -176,8 +174,6 @@ describe('MCP tools/list compatibility baseline', () => {
         create_call: {}, create_tool: { type: 'apiRequest', method: 'GET', url: 'https://example.test' },
         update_tool: { id },
         read_vapi: { mode: 'search_docs', query: 'How do assistant hooks work?' },
-        ask_vapi_docs: { question: 'How do assistant hooks work?' },
-        load_skill: { name: 'create-assistant' },
         create_simulation: { scenarioId: id, personalityId: id },
         create_simulation_personality: { name: 'Tester', assistant: {} },
         create_simulation_scenario: { name: 'Test', instructions: 'Ask for help', evaluations: [] },
@@ -191,7 +187,6 @@ describe('MCP tools/list compatibility baseline', () => {
       const createTool = ajv.compile(response.tools.find(tool => tool.name === 'create_tool')!.inputSchema);
       expect(createTool({ type: 'apiRequest' })).toBe(false);
       expect(createTool({ type: 'function', function: { name: 'weather' } })).toBe(true);
-      expect(createTool({ type: 'function', description: '' })).toBe(true);
 
       const invocationCount = Object.values(vapiOperations).reduce(
         (total, operations) =>

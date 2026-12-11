@@ -154,9 +154,7 @@ describe('callHealth option', () => {
     try {
       const response = await client.listTools();
       if (options?.callHealth) {
-        const currentTools = response.tools.filter(tool => !tool._meta?.['ai.vapi/deprecated']);
-        expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(76 * 1024);
-        expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(80 * 1024);
+        expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(64 * 1024);
       }
       return response.tools.map(tool => tool.name).sort();
     } finally {
@@ -167,7 +165,7 @@ describe('callHealth option', () => {
 
   test('leaves the default catalogue unchanged unless callHealth is true', async () => {
     const defaults = await listToolNames();
-    expect(defaults).toHaveLength(32);
+    expect(defaults).toHaveLength(28);
     expect(await listToolNames({ callHealth: false })).toEqual(defaults);
     expect(await listToolNames({ callHealth: true })).toHaveLength(defaults.length + 8);
   });

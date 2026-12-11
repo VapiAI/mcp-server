@@ -253,7 +253,7 @@ describe('simulation tools', () => {
   });
 
   test('get_simulation_run returns the run with item summaries', async () => {
-    const result = await invoke('get_simulation_run', { runId: '00000000-0000-4000-8000-000000000008' });
+    const result = await invoke('get_simulation_run', { id: '00000000-0000-4000-8000-000000000008' });
 
     expect(
       vapiOperations.simulationRuns.simulationRunControllerFindItems
@@ -276,7 +276,7 @@ describe('simulation tools', () => {
   test('get_simulation_run_item returns the full item', async () => {
     const result = await invoke('get_simulation_run_item', {
       runId: '00000000-0000-4000-8000-000000000008',
-      itemId: '00000000-0000-4000-8000-000000000009',
+      id: '00000000-0000-4000-8000-000000000009',
     });
 
     expect(
@@ -311,7 +311,7 @@ describe('simulation run pagination through the real SDK', () => {
     await server.connect(st);
     await client.connect(ct);
     try {
-      const response = await client.callTool({ name: 'get_simulation_run', arguments: { runId: run.id } });
+      const response = await client.callTool({ name: 'get_simulation_run', arguments: { id: run.id } });
       expect(response.isError).not.toBe(true);
       expect(parseToolResponse(response)).toEqual({
         ...run,

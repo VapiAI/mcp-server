@@ -3,6 +3,7 @@ import type { CallToolResult, ToolAnnotations } from '@modelcontextprotocol/sdk/
 import { z } from 'zod';
 import { withToolErrorHandling, type ToolRecovery } from './utils.js';
 import { summarizeInputSchema } from './input-schema.js';
+import { removedInputIssues } from './removed-inputs.js';
 
 type Issue = z.core.$ZodIssue;
 type FieldIssue = {
@@ -81,7 +82,10 @@ function optionIssue(path: PropertyKey[], values: unknown[]): FieldIssue {
 }
 
 export function validationErrorResponse(name: string, error: z.ZodError, input: unknown): CallToolResult {
-  const all = validationIssues(error.issues, input);
+  return validationIssuesResponse(name, validationIssues(error.issues, input));
+}
+
+export function validationIssuesResponse(name: string, all: FieldIssue[]): CallToolResult {
   const issues = all.slice(0, MAX_ISSUES);
   return {
     isError: true,
@@ -117,6 +121,8 @@ export function registerValidatedTool<Schema extends z.ZodType>(
     z.toJSONSchema(schema, { io: 'input', target: 'draft-07' })
   ));
   return server.registerTool(name, { ...toolConfig, inputSchema: transportSchema }, async raw => {
+    const removed = removedInputIssues(name, raw);
+    if (removed.length) return validationIssuesResponse(name, removed);
     const parsed = await schema.safeParseAsync(raw);
     if (!parsed.success) return validationErrorResponse(name, parsed.error, raw);
     return execute(parsed.data);

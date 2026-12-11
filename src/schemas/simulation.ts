@@ -1,5 +1,4 @@
 import { z } from 'zod';
-import { withTargetId } from './target-id.js';
 import { simulationField as field, simulationParameter as parameter, validateSimulationBody } from './simulation-openapi.js';
 
 // Limits of 1–100 integers and a default of 50 are the compact MCP paging
@@ -74,8 +73,11 @@ export const ListSimulationRunsInputSchema = z.object({
   limit, status: parameter<'queued' | 'running' | 'ended'>('runStatus').optional(),
   targetId: parameter<string>('targetId').optional(),
 });
-export const GetSimulationRunInputSchema = withTargetId(z.object({}), 'runId', parameter<string>('runId'));
+export const GetSimulationRunInputSchema = z.object({
+  id: parameter<string>('runId'),
+});
 // The item endpoint publishes plain strings, unlike the run endpoint's UUID.
-export const GetSimulationRunItemInputSchema = withTargetId(z.object({
+export const GetSimulationRunItemInputSchema = z.object({
+  id: parameter<string>('itemId'),
   runId: parameter<string>('itemRunId'),
-}), 'itemId', parameter<string>('itemId'));
+});

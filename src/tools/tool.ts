@@ -1,5 +1,6 @@
 import { validateToolUpdate, toolCreateInputContract, toolUpdateInputContract } from '../schemas/tool-openapi.js';
-import { registerValidatedTool, validationErrorResponse } from './validation.js';
+import { registerValidatedTool, validationErrorResponse, validationIssuesResponse } from './validation.js';
+import { removedInputIssues } from './removed-inputs.js';
 import { creates, readOnly, updates } from './annotations.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { VapiClient, Vapi } from '@vapi-ai/server-sdk';
@@ -75,20 +76,22 @@ export const registerToolTools = (
       annotations: updates('Update Tool'),
     },
     async (data) => {
-      const { type, body } = await prepareWrite(async () => {
-        const existingTool = await vapiClient.tools.get({ id: data.id });
+      const existingTool = await prepareWrite(() => vapiClient.tools.get({ id: data.id }));
+      const removed = removedInputIssues('update_tool', data, existingTool.type);
+      if (removed.length) return validationIssuesResponse('update_tool', removed);
+      const body = await prepareWrite(async () => {
         const body = transformUpdateToolInput(data, existingTool);
         if (containsRedactionMarker(body)) {
           throw new ReplacementCredentialsRequiredError(
             'Redacted display values cannot be used in an update. Supply replacement credentials for those values.'
           );
         }
-        return { type: existingTool.type, body };
+        return body;
       });
 
       let updateToolDto: Record<string, unknown>;
       try {
-        updateToolDto = validateToolUpdate(type, body);
+        updateToolDto = validateToolUpdate(existingTool.type, body);
       } catch (error) {
         if (error instanceof z.ZodError) return validationErrorResponse('update_tool', error, body);
         throw error;

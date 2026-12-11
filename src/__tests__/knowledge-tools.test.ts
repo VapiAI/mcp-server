@@ -2,7 +2,7 @@ import { afterEach, beforeEach, expect, jest, test } from '@jest/globals';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { ToolListChangedNotificationSchema, type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import type { VapiClient } from '@vapi-ai/server-sdk';
 import { DOCS_MCP_URL } from '../tools/read-vapi/modes/docs.js';
 import { registerAllTools } from '../tools/index.js';
@@ -15,7 +15,6 @@ const schema = { type: 'object', properties: { target: { $ref: '#/components/sch
 
 let client: Client;
 let server: McpServer;
-let registration: ReturnType<typeof registerAllTools>;
 let calls: Array<{ name: string; arguments: Record<string, unknown> }>;
 let docsResponse: CallToolResult | Error;
 let vapiFetch: ReturnType<typeof jest.fn<typeof fetch>>;
@@ -49,7 +48,7 @@ beforeEach(async () => {
   server = new McpServer({ name: 'knowledge-test', version: '0' }, {
     debouncedNotificationMethods: ['notifications/tools/list_changed'],
   });
-  registration = registerAllTools(server, { fetch: vapiFetch } as unknown as VapiClient);
+  registerAllTools(server, { fetch: vapiFetch } as unknown as VapiClient, { callHealth: true });
   client = new Client({ name: 'knowledge-test-client', version: '0' });
   const [ct, st] = InMemoryTransport.createLinkedPair();
   await server.connect(st);
@@ -170,62 +169,70 @@ test('validates mode-specific inputs before calling a source', async () => {
   expect(vapiFetch).not.toHaveBeenCalled();
 });
 
-const migrationNotice = (name: string) => ({
-  type: 'text',
-  text: `${name} is deprecated and will be removed after 2027-04-09. Use read_vapi instead.`,
-});
-
-test('deprecated names retain their arguments, defaults, and original payloads', async () => {
-  const hit = { url: page, title: 'Transfers', excerpt: 'Set up the destination.' };
-  docsResponse = { content: [{ type: 'text', text: 'Transfers' }], structuredContent: { results: [hit] } };
-  const legacyDocs = await client.callTool({ name: 'ask_vapi_docs', arguments: { question: 'Transfers?' } });
-  expect(legacyDocs.structuredContent).toEqual(docsResponse.structuredContent);
-  expect(legacyDocs.content).toEqual([...docsResponse.content, migrationNotice('ask_vapi_docs')]);
-  expect(calls).toEqual([{ name: 'searchDocs', arguments: { query: 'Transfers?', topK: 8 } }]);
-
-  const catalog = await client.callTool({ name: 'search_skills' });
-  expect(catalog.structuredContent).toMatchObject({ revision, total: 1, skills: [{ name: 'simulations' }] });
-  expect((catalog.content as unknown[]).at(-1)).toEqual(migrationNotice('search_skills'));
-  const skill = await client.callTool({ name: 'load_skill', arguments: { name: 'simulations' } });
-  expect(skill.structuredContent).toMatchObject({ name: 'simulations', path: 'SKILL.md', content: skillContent });
-  expect(skill.structuredContent).not.toHaveProperty('mode');
-  expect(skill.content).toEqual([{ type: 'text', text: JSON.stringify(skill.structuredContent) }, migrationNotice('load_skill')]);
-
-  const matches = await client.callTool({ name: 'get_api_schema', arguments: { search: 'transfer' } });
-  expect(matches).toEqual({ content: [{ type: 'text', text: JSON.stringify({ matches: ['TransferPlan'], total: 1 }) }, migrationNotice('get_api_schema')] });
-  const definition = await client.callTool({ name: 'get_api_schema', arguments: { name: 'TransferPlan', search: 'ignored' } });
-  expect(definition).toEqual({ content: [{ type: 'text', text: JSON.stringify({ name: 'TransferPlan', schema, referencedSchemas: ['Target'] }) }, migrationNotice('get_api_schema')] });
-  expect(vapiFetch).toHaveBeenCalledTimes(1);
-});
-
-test('notifies connected clients when the deprecated tools are disabled or restored', async () => {
-  const legacy = ['ask_vapi_docs', 'get_api_schema', 'load_skill', 'search_skills'];
-  expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
-  const listed = (await client.listTools()).tools;
-  const initial = listed.filter(tool => legacy.includes(tool.name));
-  expect(initial.map(tool => tool.name).sort()).toEqual(legacy);
-  expect(listed.filter(tool => tool._meta?.['ai.vapi/deprecated']).map(tool => tool.name).sort()).toEqual(legacy);
-  for (const tool of initial) {
-    expect(tool.description).toMatch(/^DEPRECATED: use read_vapi instead\. Removed after 2027-04-09\./);
-    expect(tool._meta?.['ai.vapi/deprecated']).toMatchObject({
-      since: '2026-12-09', removeAfter: '2027-04-09', replacement: 'read_vapi', reason: expect.any(String),
-    });
-  }
-
-  const nextNotification = () => new Promise<void>(resolve => {
-    client.setNotificationHandler(ToolListChangedNotificationSchema, () => resolve());
+test.each([
+  ['ask_vapi_docs', 'search_docs'],
+  ['search_skills', 'search_skills'],
+  ['load_skill', 'load_skill'],
+  ['get_api_schema', 'get_api_schema'],
+])('omits %s from the catalog and returns a tombstone with the replacement mode', async (name, mode) => {
+  expect((await client.listTools()).tools.map(tool => tool.name)).not.toContain(name);
+  const result = await client.callTool({ name });
+  expect(result).toMatchObject({
+    isError: true,
+    _meta: { 'ai.vapi/removed': { replacement: 'read_vapi' } },
+    content: [{ type: 'text', text: expect.stringContaining(mode) }],
   });
-  const removed = nextNotification();
-  registration.setLegacyKnowledgeToolsEnabled(false);
-  await removed;
-  const clean = (await client.listTools()).tools.map(tool => tool.name);
-  expect(clean).toContain('read_vapi');
-  expect(clean.filter(name => legacy.includes(name))).toEqual([]);
-  expect((await client.callTool({ name: 'get_api_schema', arguments: {} })).isError).toBe(true);
+  expect(globalThis.fetch).not.toHaveBeenCalled();
+  expect(vapiFetch).not.toHaveBeenCalled();
+});
 
-  const restored = nextNotification();
-  registration.setLegacyKnowledgeToolsEnabled(true);
-  await restored;
-  expect((await client.listTools()).tools.map(tool => tool.name).filter(name => legacy.includes(name)).sort()).toEqual(legacy);
-  expect((await client.callTool({ name: 'get_api_schema', arguments: {} })).isError).toBeUndefined();
+test('unknown tool names keep the SDK error', async () => {
+  const result = await client.callTool({ name: 'unknown_tool' });
+  expect(result).toMatchObject({ isError: true });
+  expect(result._meta).toBeUndefined();
+});
+
+const oldId = '00000000-0000-4000-8000-000000000001';
+test.each([
+  ['get_assistant', 'assistantId'], ['update_assistant', 'assistantId'],
+  ['get_call', 'callId'], ['get_call_goal_evaluation', 'callId'],
+  ['get_phone_number', 'phoneNumberId'], ['update_phone_number', 'phoneNumberId'],
+  ['get_tool', 'toolId'], ['update_tool', 'toolId'],
+  ['get_simulation_run', 'runId'], ['get_simulation_run_item', 'itemId'],
+  ['get_call_health_issue', 'issueId'], ['update_call_health_issue', 'issueId'],
+  ['save_goal', 'goalId'], ['get_goal_performance', 'goalId'],
+])('%s rejects the removed %s even when id is supplied', async (name, alias) => {
+  const result = await client.callTool({ name, arguments: { id: oldId, [alias]: oldId } });
+  expect(result).toMatchObject({
+    isError: true,
+    structuredContent: { validationError: { issues: [{
+      path: alias, code: 'removed_parameter', message: expect.stringContaining('Use id instead'),
+    }] } },
+  });
+  expect(vapiFetch).not.toHaveBeenCalled();
+});
+
+test.each(['create_tool', 'update_tool'])('%s rejects removed configuration wrappers with migration guidance', async name => {
+  const result = await client.callTool({ name, arguments: {
+    id: oldId,
+    type: 'function',
+    name: 'lookup',
+    description: 'Lookup',
+    function: { server: { url: 'https://example.test' } },
+    sms: { metadata: { from: '+15555550100' } },
+    transferCall: { destinations: [] },
+    apiRequest: { url: 'https://example.test' },
+    additionalFields: {},
+  } });
+  expect(result).toMatchObject({
+    isError: true,
+    structuredContent: { validationError: { issues: [
+      ['sms', 'metadata'], ['transferCall', 'destinations'], ['apiRequest', 'url'],
+      ['additionalFields', 'top-level API fields'], ['function.server', 'top-level server'],
+      ['name', 'function.name'], ['description', 'function.description'],
+    ].map(([path, replacement]) => ({
+      path, code: 'removed_parameter', message: expect.stringContaining(replacement),
+    })) } },
+  });
+  expect(vapiFetch).not.toHaveBeenCalled();
 });

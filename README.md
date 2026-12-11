@@ -218,6 +218,8 @@ For a local connection with only `read_vapi` for knowledge, set `VAPI_MCP_LEGACY
 
 ### Development
 
+See [Package releases](docs/releases.md) for ticket-prefixed commit titles, version bumps and release recovery.
+
 ```bash
 # Install dependencies
 npm install

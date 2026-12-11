@@ -1,10 +1,9 @@
 # Changelog
 
 Each release lists the MCP tools and tool parameters it added, deprecated,
-removed, renamed or changed, including changes to tool responses. Tool names, parameters and
-response contracts are public API, so read
-this before upgrading if you hard-code tool names in permission allowlists,
-saved prompts, skills or scripts. See
+removed, renamed or changed, including changes to tool responses. Check these
+notes before upgrading if your allowlists, prompts, skills or scripts rely on
+specific tool names, parameters or response shapes. See
 [Tool changes and versioning](README.md#tool-changes-and-versioning) for what
 counts as a breaking change and how it affects the version number.
 
@@ -24,17 +23,21 @@ counts as a breaking change and how it affects the version number.
 - `create_tool` and `update_tool` support API tool variants and accept API
   request fields at the top level.
 - Tools that read or update a specific resource advertise `id` for that target.
-  Older target ID arguments still work. If both names are supplied, their
-  values must match. Arguments for related resources keep their own names.
+  Arguments for related resources keep their own names.
 - `create_assistant` and `update_assistant` accept Deepgram transcriber
   `language`, `numerals`, and `keyterm`. Updates preserve omitted settings
   when the component configuration stays the same.
 
 **Deprecated**
 
+- Older target ID arguments such as `assistantId` on `get_assistant` and
+  `toolId` on `update_tool` remain accepted. Use `id` for new calls. If you
+  supply both names, their values must match.
 - The 0.4.0 write shapes for `create_tool` and `update_tool` remain accepted.
-  Move wrapped fields to their direct API locations and use the current
-  function schema. See the [tool configuration guide](docs/tools/create_tool/usage.md).
+  Move fields from wrappers such as `apiRequest` and `additionalFields` to
+  their direct API locations. See the
+  [tool configuration guide](docs/tools/create_tool/usage.md) for per-type
+  wrappers and function fields.
 - `ask_vapi_docs`, `search_skills`, `load_skill`, and `get_api_schema`
   remain callable by default. Move to the corresponding `read_vapi` modes
   `search_docs`, `search_skills`, `load_skill`, and `get_api_schema`.

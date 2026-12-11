@@ -285,27 +285,27 @@ skills and scripts, and MCP has no per-tool version. So every release records
 its tool changes in [CHANGELOG.md](CHANGELOG.md), under a "Tool changes"
 section, and the package version says whether any of them can break a client.
 
-**Breaking changes** are:
-
-- removing or renaming a tool or a parameter;
-- making an optional parameter required;
-- narrowing the values a parameter accepts;
-- changing what a parameter means;
-- removing, renaming or changing the type or meaning of a response field clients
-  already rely on, or otherwise changing the response incompatibly.
+**Breaking changes** include removing or renaming a tool or parameter, making
+an optional parameter required, narrowing accepted values, and changing what a
+parameter means. Removing or renaming a returned field, changing its type or
+meaning, or changing the default response shape is also breaking.
 
 Adding a tool, adding an optional parameter or loosening a constraint is not
 breaking.
 
-**Version bumps:** while the package is below 1.0, a release with a breaking
-change bumps the minor version (0.4.x to 0.5.0) and other releases bump the
-patch version. From 1.0 on, a breaking change bumps the major version.
+**Version bumps** depend on the public contract. Below 1.0, a breaking release
+bumps the minor version (for example, 0.4.x to 0.5.0). Other releases bump the
+patch version. From 1.0 on, a breaking release bumps the major version.
 
-Breaking changes go through deprecation first. A rename ships as a new tool or
-parameter with the old name delegating to it and marked deprecated. A
-deprecation lasts at least 90 days from the release that first marks it, and
-is listed in the changelog both when it starts and when the old name is
-removed.
+Deprecate a tool or parameter before removing it. For a rename, add the new name
+and keep the old name working with a deprecation notice. Keep it working for at
+least 90 days from the npm release that first marks it. Record the deprecation
+and removal in the changelog.
+
+For response changes, preserve the existing default where practical. An
+opt-in response or a replacement tool can give callers time to migrate. When
+the default has to change, explain the change and migration path in the
+changelog and use the breaking version bump.
 
 ---
 

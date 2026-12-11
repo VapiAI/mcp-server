@@ -24,7 +24,10 @@ skill offers further examples in supporting files loaded on demand.
 
 The tool snapshot ships with the package. The [OpenAPI validation guide](../../openapi-validation.md) documents how to refresh it.
 
-Supply the API payload directly.
+The 0.4.0 payload shape still works and is deprecated. Use `metadata` for SMS
+and `destinations` for transfers at the top level. Move `function.server` to
+top-level `server` and put function names and descriptions under `function`.
+Pass fields from `apiRequest` and `additionalFields` directly at the top level.
 
 ## Update a saved tool
 

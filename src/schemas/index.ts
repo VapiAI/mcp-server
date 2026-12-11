@@ -281,7 +281,7 @@ export const GetToolInputSchema = withTargetId(z.object({
 }), 'toolId', apiField<string>('toolId').describe('ID of the tool to get'));
 
 export const CreateToolInputSchema = ToolCreateSchema;
-export const UpdateToolInputSchema = ToolUpdateSchema;
+export const UpdateToolInputSchema: typeof ToolUpdateSchema = ToolUpdateSchema;
 
 const ServerSchema = z.object({ url: z.string(), headers: z.record(z.string(), z.string()).optional() });
 

@@ -254,10 +254,10 @@ export const registerSimulationTools = (
     createToolHandler(async (data) => {
       const [run, response] = await Promise.all([
         vapiClient.simulationRuns.simulationRunControllerFindOne({
-          id: data.runId,
+          id: data.id,
         }),
         vapiClient.simulationRuns.simulationRunControllerFindItems({
-          id: data.runId,
+          id: data.id,
           limit: 100,
         }),
       ]);
@@ -284,7 +284,7 @@ export const registerSimulationTools = (
     createToolHandler(async (data) =>
       vapiClient.simulationRuns.simulationRunControllerFindItem({
         id: data.runId,
-        itemId: data.itemId,
+        itemId: data.id,
       })
     )
   );

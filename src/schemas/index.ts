@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { withTargetId } from './target-id.js';
 import { ToolCreateSchema, ToolUpdateSchema } from './tool-openapi.js';
 import { CreateAssistantNameSchema, UpdateAssistantNameSchema, VoiceInputSchema, TranscriberInputSchema, LLMInputSchema, apiField } from './assistant-openapi.js';
 
@@ -163,13 +164,11 @@ export const AssistantOutputSchema = BaseResponseSchema.extend({
 
 const detailFields = z.array(z.string().min(1).max(256)).max(6).optional();
 
-export const GetAssistantInputSchema = z.object({
-  assistantId: apiField<string>('assistantId').describe('ID of the assistant to get'),
+export const GetAssistantInputSchema = withTargetId(z.object({
   fields: detailFields.describe('API field paths or * for all.'),
-});
+}), 'assistantId', apiField<string>('assistantId').describe('ID of the assistant to get'));
 
-export const UpdateAssistantInputSchema = z.object({
-  assistantId: apiField<string>('assistantId').describe('ID of the assistant to update'),
+export const UpdateAssistantInputSchema = withTargetId(z.object({
   name: UpdateAssistantNameSchema.optional().describe('New name for the assistant'),
   instructions: apiField<string>('instructions', { nullable: false })
     .optional()
@@ -192,7 +191,7 @@ export const UpdateAssistantInputSchema = z.object({
   firstMessageMode: apiField<'assistant-speaks-first' | 'assistant-waits-for-user' | 'assistant-speaks-first-with-model-generated-message'>('firstMessageMode')
     .optional()
     .describe('This determines who speaks first, either assistant or user'),
-});
+}), 'assistantId', apiField<string>('assistantId').describe('ID of the assistant to update'));
 
 // ===== Call Schemas =====
 
@@ -239,10 +238,9 @@ export const CallOutputSchema = BaseResponseSchema.extend({
   scheduledAt: z.string().optional(),
 });
 
-export const GetCallInputSchema = z.object({
-  callId: apiField<string>('callId').describe('ID of the call to get'),
+export const GetCallInputSchema = withTargetId(z.object({
   fields: detailFields.describe('API field paths or * for all.'),
-});
+}), 'callId', apiField<string>('callId').describe('ID of the call to get'));
 
 // ===== Phone Number Schemas =====
 
@@ -253,15 +251,13 @@ export const CreatePhoneNumberInputSchema = z.strictObject({
   assistantId: apiField<string>('assistantId').describe('ID of the saved assistant that should answer inbound calls'),
 });
 
-export const GetPhoneNumberInputSchema = z.object({
-  phoneNumberId: apiField<string>('phoneNumberId').describe('ID of the phone number to get'),
+export const GetPhoneNumberInputSchema = withTargetId(z.object({
   fields: detailFields.describe('API field paths or * for all.'),
-});
+}), 'phoneNumberId', apiField<string>('phoneNumberId').describe('ID of the phone number to get'));
 
-export const UpdatePhoneNumberInputSchema = z.strictObject({
-  phoneNumberId: apiField<string>('phoneNumberId').describe('ID of the existing phone number'),
+export const UpdatePhoneNumberInputSchema = withTargetId(z.strictObject({
   assistantId: apiField<string>('assistantId').describe('ID of the saved assistant that should answer inbound calls'),
-});
+}), 'phoneNumberId', apiField<string>('phoneNumberId').describe('ID of the existing phone number'));
 
 export const PhoneNumberOutputSchema = BaseResponseSchema.extend({
   name: z.string().optional(),
@@ -280,13 +276,12 @@ export const PhoneNumberOutputSchema = BaseResponseSchema.extend({
 
 // ===== Tool Schemas =====
 
-export const GetToolInputSchema = z.object({
-  toolId: apiField<string>('toolId').describe('ID of the tool to get'),
+export const GetToolInputSchema = withTargetId(z.object({
   fields: detailFields.describe('API field paths or * for all.'),
-});
+}), 'toolId', apiField<string>('toolId').describe('ID of the tool to get'));
 
 export const CreateToolInputSchema = ToolCreateSchema;
-export const UpdateToolInputSchema = ToolUpdateSchema;
+export const UpdateToolInputSchema: typeof ToolUpdateSchema = ToolUpdateSchema;
 
 const ServerSchema = z.object({ url: z.string(), headers: z.record(z.string(), z.string()).optional() });
 

@@ -1,4 +1,6 @@
 import type { z } from 'zod';
+import { DEPRECATED_PREFIX } from '../tools/versioning.js';
+import { targetIdRequirement } from './target-id.js';
 
 type JsonSchema = z.core.JSONSchema.JSONSchema;
 
@@ -45,14 +47,16 @@ export function toolInputContract(
   return {
     type: 'object',
     properties: {
-      ...(id ? { id } : {}),
+      ...(id ? { id, toolId: { ...id, deprecated: true, description: `${DEPRECATED_PREFIX} use id instead.` } } : {}),
       type: {
         type: 'string',
         enum: Object.keys(variants),
         description: `Look up a variant or nested field with read_vapi({"mode":"get_api_schema","tool":"${operation}","name":"<schema name>"}). Each variant's title is its schema name.`,
       },
     },
-    required: [id ? 'id' : 'type'],
+    ...(id
+      ? { allOf: [targetIdRequirement('toolId')] }
+      : { required: ['type'] }),
     // With no type on an update, several branches can match. The handler
     // reads the saved type before validating the edit.
     [id ? 'anyOf' : 'oneOf']: branches,

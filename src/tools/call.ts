@@ -62,7 +62,7 @@ export const registerCallTools = (
       annotations: readOnly('Get Call'),
     },
     createToolHandler(async (data) => {
-      const call = await vapiClient.calls.get({ id: data.callId });
+      const call = await vapiClient.calls.get({ id: data.id });
       return data.fields?.length
         ? selectResourceDetails(call, data.fields)
         : transformCallOutput(call);

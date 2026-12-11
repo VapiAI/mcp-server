@@ -148,7 +148,7 @@ export const registerCallHealthTools = (server: McpServer, vapiClient: VapiClien
       recovery: CALL_HEALTH_RECOVERY,
     },
     async (data) => {
-      const issuePath = `/call-health/issue/${segment(data.issueId)}`;
+      const issuePath = `/call-health/issue/${segment(data.id)}`;
       // A cursor continues one part only; the other read would restart it.
       const readDetail = data.affectedCallsCursor === undefined || data.seriesCursor !== undefined;
       const readAffected = data.seriesCursor === undefined || data.affectedCallsCursor !== undefined;
@@ -186,7 +186,7 @@ export const registerCallHealthTools = (server: McpServer, vapiClient: VapiClien
       const affectedCalls = affected.status === 'rejected'
         ? { unavailable: `The affected-calls read returned HTTP ${(affected.reason as VapiError).statusCode}: the credential may lack call or log read permission, or no calls matched the window.` }
         : affected.value && affectedCallsPage(affected.value);
-      if (!detail.value) return createSuccessResponse({ id: data.issueId, affectedCalls });
+      if (!detail.value) return createSuccessResponse({ id: data.id, affectedCalls });
       const { issue, seriesPage, definition } = detail.value;
       return createSuccessResponse({
         ...issueFields(issue),
@@ -223,7 +223,7 @@ export const registerCallHealthTools = (server: McpServer, vapiClient: VapiClien
     async (data) => {
       const issue = await extendedApiRequest<{ id: string; name: string; status: string; rowVersion: number }>(vapiClient, {
         method: 'PATCH',
-        path: `/call-health/issue/${segment(data.issueId)}`,
+        path: `/call-health/issue/${segment(data.id)}`,
         body: {
           action: data.action,
           expectedRowVersion: data.expectedRowVersion,
@@ -256,7 +256,7 @@ export const registerCallHealthTools = (server: McpServer, vapiClient: VapiClien
       const callHealthFor = async (goalId: string) => {
         try {
           return await extendedApiRequest<CallAssessment>(vapiClient, {
-            method: 'GET', path: `/call-health/call/${segment(data.callId)}`, query: { goalId },
+            method: 'GET', path: `/call-health/call/${segment(data.id)}`, query: { goalId },
           });
         } catch (error) {
           if (isStatus(error, 404)) return undefined;
@@ -272,7 +272,7 @@ export const registerCallHealthTools = (server: McpServer, vapiClient: VapiClien
         goals = [{ goalId: data.goalId }];
         const [evaluation, assessment] = await Promise.all([
           extendedApiRequest<CurrentEvaluation>(vapiClient, {
-            method: 'GET', path: `/call/${segment(data.callId)}/goal-evaluation`, query: { goalId: data.goalId },
+            method: 'GET', path: `/call/${segment(data.id)}/goal-evaluation`, query: { goalId: data.goalId },
           }),
           callHealthFor(data.goalId),
         ]);
@@ -280,7 +280,7 @@ export const registerCallHealthTools = (server: McpServer, vapiClient: VapiClien
         assessments = [assessment];
         assistantId = evaluation.currentEvaluation?.assistantId ?? assessment?.assistantId;
       } else {
-        const call = await vapiClient.calls.get({ id: data.callId });
+        const call = await vapiClient.calls.get({ id: data.id });
         assistantId = call.assistantId;
         if (!assistantId) {
           return guidanceError('This call has no saved assistant (for example a transient or squad call), and goals belong to saved assistants.');
@@ -294,14 +294,14 @@ export const registerCallHealthTools = (server: McpServer, vapiClient: VapiClien
           extendedApiRequest<{ results: CurrentEvaluation[] }>(vapiClient, {
             method: 'POST',
             path: '/call/goal-evaluation/batch',
-            body: { evaluations: goals.map(goal => ({ callId: data.callId, goalId: goal.goalId })) },
+            body: { evaluations: goals.map(goal => ({ callId: data.id, goalId: goal.goalId })) },
           }).then(response => response.results),
           Promise.all(goals.map(goal => callHealthFor(goal.goalId))),
         ]);
       }
 
       return createSuccessResponse({
-        callId: data.callId,
+        callId: data.id,
         ...(assistantId ? { assistantId } : {}),
         goals: goals.map((goal, index) => {
           const evaluation = evaluations[index]?.currentEvaluation;

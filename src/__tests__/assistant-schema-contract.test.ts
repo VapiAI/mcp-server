@@ -126,7 +126,7 @@ test('create keeps MCP defaults and leaves an omitted firstMessageMode absent', 
 
 test('a sparse update does not inject create defaults', () => {
   const parsed = UpdateAssistantInputSchema.parse({ assistantId: '00000000-0000-4000-8000-000000000001', name: 'Renamed' });
-  expect(parsed).toEqual({ assistantId: '00000000-0000-4000-8000-000000000001', name: 'Renamed' });
+  expect(parsed).toEqual({ id: '00000000-0000-4000-8000-000000000001', name: 'Renamed' });
   expect(transformUpdateAssistantInput(parsed)).toEqual({ name: 'Renamed' });
 });
 

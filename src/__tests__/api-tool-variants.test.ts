@@ -62,6 +62,122 @@ test.each(Object.keys(toolOperations.update_tool))('registered MCP updates API v
   expect(update).toHaveBeenLastCalledWith({ id, body: { messages: [] } });
 });
 
+test.each([{ toolId: id }, { id, toolId: id }])('update_tool accepts compatible ID arguments %j', async identifiers => {
+  const args = { ...identifiers, messages: [] };
+  const catalog = await client.listTools();
+  const schema = catalog.tools.find(tool => tool.name === 'update_tool')!.inputSchema;
+  expect(ajv.validate(schema, args)).toBe(true);
+
+  saved = { id, type: 'endCall' };
+  const response = await client.callTool({ name: 'update_tool', arguments: args });
+  expect(response.isError).not.toBe(true);
+  expect(get).toHaveBeenLastCalledWith({ id });
+  expect(update).toHaveBeenLastCalledWith({ id, body: { messages: [] } });
+});
+
+test.each([
+  [{}, 'id', 'Provide id or toolId.'],
+  [{ id, toolId: '00000000-0000-4000-8000-000000000008' }, 'toolId', 'toolId must match id when both are supplied.'],
+])('update_tool rejects missing or conflicting identifiers %j before calling Vapi', async (identifiers, path, message) => {
+  const reads = get.mock.calls.length;
+  const writes = update.mock.calls.length;
+  const response = await client.callTool({ name: 'update_tool', arguments: identifiers });
+  expect(response.isError).toBe(true);
+  expect(response.structuredContent).toMatchObject({ validationError: { issues: [{ path, message }] } });
+  expect(get).toHaveBeenCalledTimes(reads);
+  expect(update).toHaveBeenCalledTimes(writes);
+});
+
+const legacyToolCases = [
+  {
+    type: 'apiRequest',
+    input: { apiRequest: { url: 'https://example.com/orders', method: 'GET' }, additionalFields: { name: 'lookup_order' } },
+    fields: { url: 'https://example.com/orders', method: 'GET', timeoutSeconds: 20, name: 'lookup_order' },
+  },
+  {
+    type: 'transferCall',
+    input: { transferCall: { destinations: [{ type: 'number', number: '+15555550100' }] } },
+    fields: { destinations: [{ type: 'number', number: '+15555550100' }] },
+  },
+  {
+    type: 'sms',
+    input: { sms: { metadata: { from: '+15555550100' } } },
+    fields: { metadata: { from: '+15555550100' } },
+  },
+  {
+    type: 'function',
+    input: { name: 'lookup_order', function: {
+      parameters: { type: 'object', properties: {} },
+      server: { url: 'https://example.test/orders' },
+    } },
+    fields: {
+      function: { name: 'lookup_order', parameters: { type: 'object', properties: {} } },
+      server: { url: 'https://example.test/orders' },
+    },
+  },
+];
+
+test.each(legacyToolCases)('translates the deprecated $type create and update payloads', async ({ type, input, fields }) => {
+  const legacyCreate = { type, ...input };
+  expect(advertisedCreate(legacyCreate)).toBe(true);
+  const created = await client.callTool({ name: 'create_tool', arguments: legacyCreate });
+  expect(created.isError).not.toBe(true);
+  expect(create).toHaveBeenLastCalledWith({ type, ...fields });
+
+  const legacyUpdate = { toolId: id, ...input };
+  expect(advertisedUpdate(legacyUpdate)).toBe(true);
+  saved = { id, type };
+  const updated = await client.callTool({ name: 'update_tool', arguments: legacyUpdate });
+  expect(updated.isError).not.toBe(true);
+  expect(update).toHaveBeenLastCalledWith({ id, body: fields });
+});
+
+test('maps name-only legacy function updates using the saved tool type', async () => {
+  saved = { id, type: 'function', function: { name: 'before', description: 'keep me' } };
+  const result = await client.callTool({ name: 'update_tool', arguments: { toolId: id, name: 'after' } });
+  expect(result.isError).not.toBe(true);
+  expect(update).toHaveBeenLastCalledWith({ id, body: { function: { name: 'after', description: 'keep me' } } });
+});
+
+test('legacy additionalFields can explicitly replace a function definition', async () => {
+  saved = { id, type: 'function', function: { name: 'before', description: 'replace me' } };
+  const definition = { name: 'after' };
+  const result = await client.callTool({
+    name: 'update_tool',
+    arguments: { toolId: id, additionalFields: { function: definition } },
+  });
+  expect(result.isError).not.toBe(true);
+  expect(update).toHaveBeenLastCalledWith({ id, body: { function: definition } });
+});
+
+test('rejects mixed write shapes before calling Vapi', async () => {
+  const args = { id, url: 'https://example.test/modern', apiRequest: { url: 'https://example.test/legacy' } };
+  expect(advertisedUpdate(args)).toBe(false);
+  const reads = get.mock.calls.length;
+  const writes = update.mock.calls.length;
+  const result = await client.callTool({ name: 'update_tool', arguments: args });
+  expect(result.isError).toBe(true);
+  expect(get).toHaveBeenCalledTimes(reads);
+  expect(update).toHaveBeenCalledTimes(writes);
+});
+
+test('marks the legacy write shape and renamed properties deprecated', () => {
+  for (const contract of [toolCreateInputContract, toolUpdateInputContract]) {
+    expect(contract.oneOf[1]).toMatchObject({
+      deprecated: true,
+      properties: {
+        apiRequest: { deprecated: true },
+        additionalFields: { deprecated: true },
+        transferCall: { deprecated: true },
+        sms: { deprecated: true },
+        name: { deprecated: true },
+        description: { deprecated: true },
+        function: { properties: { server: { deprecated: true } } },
+      },
+    });
+  }
+});
+
 test.each([
   {}, { type: 'unknown' }, { type: 'apiRequest', url: 'https://example.test' },
   { type: 'apiRequest', method: 'GET', url: 'https://example.test', timeoutSeconds: 301 },
@@ -74,7 +190,7 @@ test.each([
   expect(CreateToolInputSchema.safeParse(input).success).toBe(false);
 });
 
-test.each([{ id: 'invalid', type: 'dtmf' }, { id, type: 'unknown' }])(
+test.each([{ id: 'invalid', type: 'dtmf' }, { toolId: 'invalid' }, { type: 'dtmf' }, { id, type: 'unknown' }])(
   'advertised update schema rejects an invalid id or type: %j', input => {
     expect(advertisedUpdate(input)).toBe(false);
   }
@@ -83,7 +199,8 @@ test.each([{ id: 'invalid', type: 'dtmf' }, { id, type: 'unknown' }])(
 test.each(['create_tool', 'update_tool'] as const)('%s handoff advertises a working inline assistant lookup', async operation => {
   const catalog = await client.listTools();
   const schema = catalog.tools.find(tool => tool.name === operation)!.inputSchema;
-  const branches = (schema.oneOf ?? schema.anyOf) as Array<{
+  const [current] = schema.oneOf as Array<{ oneOf?: unknown[]; anyOf?: unknown[] }>;
+  const branches = (current.oneOf ?? current.anyOf) as Array<{
     title: string;
     properties: { destinations?: { description: string } };
   }>;
@@ -208,5 +325,12 @@ test('real SDK preserves API tool payloads over a mocked HTTP transport', async 
       [`/tool/${id}`, 'PATCH', { code: 'return { ok: false };' }],
     ]);
     expect(state.messages).toEqual(payload.messages);
+
+    for (const { type, input, fields } of legacyToolCases) {
+      state = { id, type };
+      const result = await sdkClient.callTool({ name: 'update_tool', arguments: { toolId: id, ...input } });
+      expect(result.isError).not.toBe(true);
+      expect(requests.at(-1)).toEqual({ url: expect.any(String), method: 'PATCH', body: fields });
+    }
   } finally { await sdkClient.close(); await sdkServer.close(); }
 });

@@ -1,4 +1,5 @@
 import type { z } from 'zod';
+import { isDeprecatedParameter } from './versioning.js';
 
 type JsonSchema = z.core.JSONSchema.JSONSchema;
 type SchemaType = Exclude<NonNullable<JsonSchema['type']>, unknown[]>;
@@ -32,9 +33,9 @@ export function summarizeInputSchema(schema: JsonSchema): JsonSchema {
     if (key === 'description' && typeof value === 'string' && value.length > 180) continue;
     if (key === 'enum' && Array.isArray(value) && value.length > 8) continue;
     if (key === 'properties') {
-      // Deprecated fields are still accepted at runtime but not advertised.
+      // Hide internal retired fields; keep public migration aliases discoverable.
       summary.properties = Object.fromEntries(Object.entries(value as Record<string, JsonSchema>)
-        .filter(([, field]) => typeof field === 'boolean' || field.deprecated !== true)
+        .filter(([, field]) => typeof field === 'boolean' || field.deprecated !== true || isDeprecatedParameter(field))
         .map(([name, field]) => [name, typeof field === 'boolean' ? field : summarizeInputSchema(field)]));
     } else if (['oneOf', 'anyOf', 'allOf'].includes(key)) {
       // Relaxed branches can overlap, so discovery must not require exclusivity.

@@ -113,8 +113,8 @@ describe('MCP tools/list compatibility baseline', () => {
       expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
       const response = await client.listTools();
       const currentTools = response.tools.filter(tool => !tool._meta?.['ai.vapi/deprecated']);
-      expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(52 * 1024);
-      expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(56 * 1024);
+      expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(64 * 1024);
+      expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(68 * 1024);
       const normalizedCatalog = response.tools
         .map(({ name, description, inputSchema }) => ({
           name,
@@ -168,11 +168,11 @@ describe('MCP tools/list compatibility baseline', () => {
       addFormats.default(ajv);
       const id = '00000000-0000-4000-8000-000000000001';
       const validArguments: Record<string, object> = {
-        create_assistant: { name: 'Catalog contract' }, update_assistant: { assistantId: id },
-        get_assistant: { assistantId: id }, get_call: { callId: id },
-        get_phone_number: { phoneNumberId: id }, get_tool: { toolId: id },
+        create_assistant: { name: 'Catalog contract' }, update_assistant: { id },
+        get_assistant: { id }, get_call: { id },
+        get_phone_number: { id }, get_tool: { id },
         create_phone_number: { numberDesiredAreaCode: '415', assistantId: id },
-        update_phone_number: { phoneNumberId: id, assistantId: id },
+        update_phone_number: { id, assistantId: id },
         create_call: {}, create_tool: { type: 'apiRequest', method: 'GET', url: 'https://example.test' },
         update_tool: { id },
         read_vapi: { mode: 'search_docs', query: 'How do assistant hooks work?' },
@@ -182,7 +182,7 @@ describe('MCP tools/list compatibility baseline', () => {
         create_simulation_personality: { name: 'Tester', assistant: {} },
         create_simulation_scenario: { name: 'Test', instructions: 'Ask for help', evaluations: [] },
         create_simulation_suite: { name: 'Suite', simulationIds: [id] },
-        get_simulation_run: { runId: id }, get_simulation_run_item: { runId: id, itemId: id },
+        get_simulation_run: { id }, get_simulation_run_item: { runId: id, id },
         run_simulations: { assistantId: id, simulationIds: [id] },
       };
       for (const tool of response.tools) {

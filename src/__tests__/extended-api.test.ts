@@ -155,8 +155,8 @@ describe('callHealth option', () => {
       const response = await client.listTools();
       if (options?.callHealth) {
         const currentTools = response.tools.filter(tool => !tool._meta?.['ai.vapi/deprecated']);
-        expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(64 * 1024);
-        expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(68 * 1024);
+        expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(76 * 1024);
+        expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(80 * 1024);
       }
       return response.tools.map(tool => tool.name).sort();
     } finally {

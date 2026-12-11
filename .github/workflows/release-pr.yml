@@ -1,0 +1,36 @@
+name: Prepare release PR
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: prepare-release-pr
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Prepare version and changelog
+        run: node scripts/plan-release.mjs --write
+      - uses: peter-evans/create-pull-request@271a8d0340265f705b14b6d32b9829c1cb33d45e # v7.0.8
+        with:
+          branch: automation/package-release
+          base: main
+          title: 'chore(release): publish MCP package'
+          commit-message: 'chore(release): update package version and changelog'
+          body: Review the generated Tool changes and migration notes, then merge to release the validated commit.
+          add-paths: |
+            CHANGELOG.md
+            package.json
+            package-lock.json

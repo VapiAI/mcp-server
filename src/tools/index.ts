@@ -10,6 +10,7 @@ import { registerKnowledgeTool } from './read-vapi/index.js';
 import { PublicSkills } from './read-vapi/modes/skills.js';
 import { registerSimulationTools } from './simulation.js';
 import { registerToolTools } from './tool.js';
+import { interceptRemovedToolCalls } from './removed-tools.js';
 
 // options.callHealth lists the goal and Call Health issue tools. The caller
 // decides per connection (the hosted server from the org's `call-health`
@@ -36,5 +37,7 @@ export const registerAllTools = (
   registerToolTools(server, vapiClient);
   registerSimulationTools(server, vapiClient);
   if (options.callHealth) registerCallHealthTools(server, vapiClient);
+  // Removed tool names answer with migration guidance instead of "not found".
+  interceptRemovedToolCalls(server);
   return { setLegacyKnowledgeToolsEnabled };
 };

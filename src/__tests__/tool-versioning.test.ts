@@ -8,6 +8,7 @@ import { z } from 'zod';
 import { registerAllTools } from '../tools/index.js';
 import { registerValidatedTool } from '../tools/validation.js';
 import { DEPRECATED_META_KEY, deprecateParameter, deprecateTool } from '../tools/versioning.js';
+import { REMOVED_META_KEY, interceptRemovedToolCalls, removedTools } from '../tools/removed-tools.js';
 
 const annotations = { title: 'Widget', readOnlyHint: true };
 const deprecation = { since: '2027-01-15', removeAfter: '2027-04-15', replacement: 'create_widget', reason: 'Widgets are created, not made.' };
@@ -28,23 +29,24 @@ afterEach(async () => {
   await Promise.all(clients.splice(0).map(client => client.close()));
 });
 
+const widgetConfig = {
+  description: 'Creates a widget.',
+  inputSchema: z.strictObject({
+    name: z.string().describe('Widget name.'),
+    dimensions: z.string().optional().describe('Width x height.'),
+    size: deprecateParameter(z.number().optional().describe('Widget size in pixels.'), { replacement: 'dimensions' }),
+  }),
+  annotations,
+};
+const widgetHandler = async ({ name }: { name: string }): Promise<CallToolResult> => ({
+  content: [{ type: 'text', text: JSON.stringify({ name }) }],
+});
+
 // A rename: the new name, plus the old name delegating to the same schema and
 // handler and marked deprecated.
 function registerRenamedWidgetTool(server: McpServer) {
-  const config = {
-    description: 'Creates a widget.',
-    inputSchema: z.strictObject({
-      name: z.string().describe('Widget name.'),
-      dimensions: z.string().optional().describe('Width x height.'),
-      size: deprecateParameter(z.number().optional().describe('Widget size in pixels.'), { replacement: 'dimensions' }),
-    }),
-    annotations,
-  };
-  const handler = async ({ name }: { name: string }): Promise<CallToolResult> => ({
-    content: [{ type: 'text', text: JSON.stringify({ name }) }],
-  });
-  registerValidatedTool(server, 'create_widget', config, handler);
-  registerValidatedTool(server, 'make_widget', { ...config, deprecated: deprecation }, handler);
+  registerValidatedTool(server, 'create_widget', widgetConfig, widgetHandler);
+  registerValidatedTool(server, 'make_widget', { ...widgetConfig, deprecated: deprecation }, widgetHandler);
 }
 
 describe('deprecated tools', () => {
@@ -150,6 +152,78 @@ describe('deprecated parameters', () => {
     }, async () => ({ content: [] })));
 
     expect((await client.listTools()).tools[0].inputSchema.properties).toEqual({});
+  });
+});
+
+describe('removed tools', () => {
+  const tombstones = {
+    make_widget: { removedOn: '2027-04-20', replacement: 'create_widget', migration: 'Pass the same name and dimensions to create_widget.' },
+    shred_widget: { removedOn: '2027-04-20', migration: 'Widgets can no longer be shredded through MCP; use the dashboard.' },
+  };
+  // After the rename's deprecation window, only the new name is registered.
+  const connectWithTombstones = () => connect(server => {
+    registerValidatedTool(server, 'create_widget', widgetConfig, widgetHandler);
+    interceptRemovedToolCalls(server, tombstones);
+  });
+
+  test('a call returns isError with the removal date, replacement and migration', async () => {
+    const client = await connectWithTombstones();
+    const result = await client.callTool({ name: 'make_widget', arguments: { name: 'w', size: 10 } });
+
+    expect(result).toEqual({
+      isError: true,
+      content: [{ type: 'text', text: 'make_widget was removed on 2027-04-20. Use create_widget instead. Pass the same name and dimensions to create_widget.' }],
+      _meta: { [REMOVED_META_KEY]: { removedOn: '2027-04-20', replacement: 'create_widget' } },
+    });
+  });
+
+  test('a tombstone without a replacement omits it', async () => {
+    const client = await connectWithTombstones();
+    const result = await client.callTool({ name: 'shred_widget', arguments: {} });
+
+    expect(result.isError).toBe(true);
+    expect(result._meta).toEqual({ [REMOVED_META_KEY]: { removedOn: '2027-04-20' } });
+    expect((result.content as { text: string }[])[0].text)
+      .toBe('shred_widget was removed on 2027-04-20. Widgets can no longer be shredded through MCP; use the dashboard.');
+  });
+
+  test('tombstones are not listed, and registered tools still run', async () => {
+    const client = await connectWithTombstones();
+    const names = (await client.listTools()).tools.map(tool => tool.name);
+    const result = await client.callTool({ name: 'create_widget', arguments: { name: 'w' } });
+
+    expect(names).toEqual(['create_widget']);
+    expect(result.isError).not.toBe(true);
+    expect(result.content).toEqual([{ type: 'text', text: '{"name":"w"}' }]);
+  });
+
+  test('a name that was never a tool keeps the normal error', async () => {
+    const client = await connectWithTombstones();
+    const result = await client.callTool({ name: 'paint_widget', arguments: {} });
+
+    expect(result).toEqual({ isError: true, content: [{ type: 'text', text: 'MCP error -32602: Tool paint_widget not found' }] });
+  });
+
+  test('intercepting before any tool is registered fails loudly', () => {
+    expect(() => interceptRemovedToolCalls(new McpServer({ name: 'empty', version: '0' }), tombstones))
+      .toThrow('Register tools before intercepting calls to removed tools.');
+  });
+
+  test('registerAllTools answers removed names and keeps the normal error for unknown ones', async () => {
+    const client = await connect(server => registerAllTools(server, {} as VapiClient));
+    const result = await client.callTool({ name: 'paint_widget', arguments: {} });
+
+    expect(result).toEqual({ isError: true, content: [{ type: 'text', text: 'MCP error -32602: Tool paint_widget not found' }] });
+  });
+
+  test('every published tombstone is dated and names no registered tool', async () => {
+    const client = await connect(server => registerAllTools(server, {} as VapiClient, { callHealth: true }));
+    const registered = new Set((await client.listTools()).tools.map(tool => tool.name));
+    for (const [name, removed] of Object.entries(removedTools)) {
+      expect(registered.has(name)).toBe(false);
+      expect(removed.removedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      if (removed.replacement) expect(registered.has(removed.replacement)).toBe(true);
+    }
   });
 });
 

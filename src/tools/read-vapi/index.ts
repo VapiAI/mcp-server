@@ -4,7 +4,7 @@ import type { VapiClient } from '@vapi-ai/server-sdk';
 import { z } from 'zod';
 import { redactCredentials } from '../../utils/credential-redaction.js';
 import { readOnly } from '../annotations.js';
-import { withToolErrorHandling } from '../utils.js';
+import { registerValidatedTool } from '../validation.js';
 import { getApiSchema, listToolSchemas, searchApiSchemas } from './modes/api-schema.js';
 import { callVapiDocs, DOCS_MCP_URL, type DocsRequest } from './modes/docs.js';
 import { SkillLookupMiss, type PublicSkills } from './modes/skills.js';
@@ -152,7 +152,7 @@ async function readDocs(mode: Mode, request: DocsRequest, signal: AbortSignal, o
 }
 
 export function registerKnowledgeTool(server: McpServer, vapiClient: VapiClient, skills: PublicSkills) {
-  server.registerTool(TOOL, {
+  return registerValidatedTool(server, TOOL, {
     description: [
       'Search Vapi documentation, read guides and skills, or inspect the OpenAPI reference. Use this tool first for questions about Vapi features, configuration, APIs, and troubleshooting. Choose one mode per call.',
       'Use search_skills (query) for recommended workflows and practices, such as designing assistants or simulation scenarios. Use load_skill (name, optional path) to read the instructions or a supporting file.',
@@ -164,7 +164,7 @@ export function registerKnowledgeTool(server: McpServer, vapiClient: VapiClient,
     ].join(' '),
     inputSchema: KnowledgeInput,
     annotations: readOnly('Read Vapi', true),
-  }, withToolErrorHandling(async (input: z.output<typeof KnowledgeInput>, { signal }: { signal: AbortSignal }) => {
+  }, async (input, { signal }) => {
     // Mode validation above establishes which optional discovery fields are required for dispatch.
     const { mode, query = '', name, path = 'SKILL.md', url, offset, limit = 10, topK = 8, additionalQueries, includeExcerpts, tool } = input;
     switch (mode) {
@@ -197,5 +197,5 @@ export function registerKnowledgeTool(server: McpServer, vapiClient: VapiClient,
         return 'name' in data ? result(mode, 'found', data, tool ? data.schema : undefined) : result(mode, 'no_evidence', { ...data, recovery: 'Use search_api_schema to find an exact component name.' });
       }
     }
-  }, { tool: TOOL }));
+  });
 }

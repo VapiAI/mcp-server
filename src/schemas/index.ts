@@ -10,11 +10,6 @@ export const ListInputSchema = z.strictObject({
   before: z.string().meta({ format: 'date-time' }).pipe(z.iso.datetime({ offset: true })).optional().describe(
     'Use pagination.nextBefore to continue.'
   ),
-  // Legacy: clients with cached tool definitions still send the PostHog
-  // telemetry fields removed in AX-32. Accept and ignore them. `deprecated`
-  // keeps them out of tools/list, and the SDK list calls ignore unknown keys.
-  context: z.unknown().optional().meta({ deprecated: true }),
-  llm_model: z.unknown().optional().meta({ deprecated: true }),
 });
 
 // Only options shared by the deployed GET /call contract and server SDK v3.
@@ -115,7 +110,7 @@ export const BaseResponseSchema = z.object({
 
 // ===== Assistant Schemas =====
 
-export const CreateAssistantInputSchema = z.object({
+export const CreateAssistantInputSchema = z.strictObject({
   name: CreateAssistantNameSchema.describe('Name of the assistant'),
   instructions: apiField<string>('instructions', { nullable: false })
     .optional()
@@ -164,11 +159,11 @@ export const AssistantOutputSchema = BaseResponseSchema.extend({
 
 const detailFields = z.array(z.string().min(1).max(256)).max(6).optional();
 
-export const GetAssistantInputSchema = withTargetId(z.object({
+export const GetAssistantInputSchema = withTargetId(z.strictObject({
   fields: detailFields.describe('API field paths or * for all.'),
 }), 'assistantId', apiField<string>('assistantId').describe('ID of the assistant to get'));
 
-export const UpdateAssistantInputSchema = withTargetId(z.object({
+export const UpdateAssistantInputSchema = withTargetId(z.strictObject({
   name: UpdateAssistantNameSchema.optional().describe('New name for the assistant'),
   instructions: apiField<string>('instructions', { nullable: false })
     .optional()
@@ -195,7 +190,7 @@ export const UpdateAssistantInputSchema = withTargetId(z.object({
 
 // ===== Call Schemas =====
 
-export const CallInputSchema = z.object({
+export const CallInputSchema = z.strictObject({
   assistantId: apiField<string>('callAssistantId')
     .optional()
     .describe('ID of the assistant to use for the call'),
@@ -203,7 +198,7 @@ export const CallInputSchema = z.object({
     .optional()
     .describe('ID of the phone number to use for the call'),
   customer: z
-    .object({
+    .strictObject({
       number: apiField<string>('customerNumber').describe('Customer phone number'),
     })
     .optional()
@@ -214,7 +209,7 @@ export const CallInputSchema = z.object({
       'ISO datetime string for when the call should be scheduled (e.g. "2025-03-25T22:39:27.771Z")'
     ),
   assistantOverrides: z
-    .object({
+    .strictObject({
       variableValues: apiField<Record<string, unknown>>('variableValues')
         .optional()
         .describe(
@@ -238,7 +233,7 @@ export const CallOutputSchema = BaseResponseSchema.extend({
   scheduledAt: z.string().optional(),
 });
 
-export const GetCallInputSchema = withTargetId(z.object({
+export const GetCallInputSchema = withTargetId(z.strictObject({
   fields: detailFields.describe('API field paths or * for all.'),
 }), 'callId', apiField<string>('callId').describe('ID of the call to get'));
 
@@ -251,7 +246,7 @@ export const CreatePhoneNumberInputSchema = z.strictObject({
   assistantId: apiField<string>('assistantId').describe('ID of the saved assistant that should answer inbound calls'),
 });
 
-export const GetPhoneNumberInputSchema = withTargetId(z.object({
+export const GetPhoneNumberInputSchema = withTargetId(z.strictObject({
   fields: detailFields.describe('API field paths or * for all.'),
 }), 'phoneNumberId', apiField<string>('phoneNumberId').describe('ID of the phone number to get'));
 
@@ -276,7 +271,7 @@ export const PhoneNumberOutputSchema = BaseResponseSchema.extend({
 
 // ===== Tool Schemas =====
 
-export const GetToolInputSchema = withTargetId(z.object({
+export const GetToolInputSchema = withTargetId(z.strictObject({
   fields: detailFields.describe('API field paths or * for all.'),
 }), 'toolId', apiField<string>('toolId').describe('ID of the tool to get'));
 
@@ -297,7 +292,7 @@ export const ToolOutputSchema = BaseResponseSchema.extend({
 
 // ===== API Schema Lookup =====
 
-export const GetApiSchemaInputSchema = z.object({
+export const GetApiSchemaInputSchema = z.strictObject({
   tool: z.enum(['create_tool', 'update_tool']).optional().describe('Discover bundled accepted tool types, or look up a named bundled schema and its examples'),
   name: z
     .string()

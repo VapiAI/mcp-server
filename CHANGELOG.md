@@ -7,7 +7,7 @@ specific tool names, parameters or response shapes. See
 [Tool changes and versioning](README.md#tool-changes-and-versioning) for what
 counts as a breaking change and how it affects the version number.
 
-## Unreleased
+## Changes after 0.5.0 before automation
 
 ### Tool changes
 
@@ -23,7 +23,7 @@ counts as a breaking change and how it affects the version number.
 - `get_assistant`, `get_call`, `get_tool`, and `get_phone_number` accept up to
   20 `fields` paths, up from 6.
 
-## 0.5.0 (unreleased)
+## 0.5.0
 
 ### Tool changes
 

@@ -279,10 +279,13 @@ See the [OpenAPI validation guide](docs/openapi-validation.md) for schema snapsh
 
 ### Tool changes and versioning
 
+See [Releasing the package](docs/releases.md) for PR titles, migration notes and publishing.
+
 Tool names, parameters and response contracts are public API. Clients rely on
 them in permission allowlists (such as `mcp__vapi__create_call`), saved prompts,
 skills and scripts, and MCP has no per-tool version. So every release records
-its tool changes in [CHANGELOG.md](CHANGELOG.md), under a "Tool changes"
+its tool changes in [GitHub Releases](https://github.com/VapiAI/mcp-server/releases) and the
+packaged `CHANGELOG.md`, under a "Tool changes"
 section, and the package version says whether any of them can break a client.
 
 **Breaking changes** include removing or renaming a tool or parameter, making

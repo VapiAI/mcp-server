@@ -10,7 +10,16 @@ function fieldSummary(field: JsonSchema | boolean, definitions: Record<string, J
   if (typeof field === 'boolean') return field;
   const ref = field.$ref ?? field.allOf?.[0]?.$ref;
   const name = ref?.split('/').pop();
-  const type = field.type ?? (name && definitions[name]?.type);
+  const refType = (schema: JsonSchema | boolean) => typeof schema === 'boolean'
+    ? undefined
+    : schema.type ?? definitions[schema.$ref?.split('/').pop() ?? '']?.type;
+  // A union such as a literal string or a JSON object keeps both types.
+  const branchTypes = (field.oneOf ?? field.anyOf)?.map(refType);
+  const unionTypes = branchTypes?.length && branchTypes.every(Boolean)
+    ? [...new Set(branchTypes.flat())] as Exclude<JsonSchema['type'], undefined>[]
+    : [];
+  const type = field.type ?? (name && definitions[name]?.type) ??
+    (unionTypes.length > 1 ? unionTypes as JsonSchema['type'] : unionTypes[0]);
   const summary: JsonSchema = {};
   if (type) summary.type = type;
   if (field.enum) summary.enum = field.enum;

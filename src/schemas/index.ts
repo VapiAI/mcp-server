@@ -162,7 +162,7 @@ export const AssistantOutputSchema = BaseResponseSchema.extend({
   toolIds: z.array(z.string()).optional(),
 });
 
-const detailFields = z.array(z.string().min(1).max(256)).max(6).optional();
+const detailFields = z.array(z.string().min(1).max(256)).max(20).optional();
 
 export const GetAssistantInputSchema = withTargetId(z.object({
   fields: detailFields.describe('API field paths or * for all.'),

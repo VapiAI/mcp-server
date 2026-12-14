@@ -7,6 +7,20 @@ specific tool names, parameters or response shapes. See
 [Tool changes and versioning](README.md#tool-changes-and-versioning) for what
 counts as a breaking change and how it affects the version number.
 
+## Unreleased
+
+### Tool changes
+
+**Changed**
+
+- `create_tool` and `update_tool` declare every API field at the top level of
+  their input schemas, with the types the tool variants accept. Clients that
+  read only top-level properties can send fields such as `messages`,
+  `server` and `timeoutSeconds` with their types instead of as JSON text.
+  Runtime validation is unchanged.
+- `get_assistant`, `get_call`, `get_tool`, and `get_phone_number` accept up to
+  20 `fields` paths, up from 6.
+
 ## 0.5.0 (unreleased)
 
 ### Tool changes

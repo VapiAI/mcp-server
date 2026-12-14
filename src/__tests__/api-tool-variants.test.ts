@@ -334,3 +334,25 @@ test('real SDK preserves API tool payloads over a mocked HTTP transport', async 
     }
   } finally { await sdkClient.close(); await sdkServer.close(); }
 });
+
+// Clients that ignore oneOf/anyOf branches send undeclared fields as JSON text,
+// so every variant field must also be declared, with its types, at the top level.
+type Schema = { type?: string | string[]; properties?: Record<string, Schema>; oneOf?: Schema[]; anyOf?: Schema[] };
+const typesOf = (schema: Schema | undefined) => [schema?.type ?? []].flat();
+test.each<[string, unknown]>([
+  ['create_tool', toolCreateInputContract],
+  ['update_tool', toolUpdateInputContract],
+])('%s declares every variant field at the top level', (_, contract) => {
+  const { properties: top = {}, oneOf: [current] = [] } = contract as Schema;
+  for (const branch of current.oneOf ?? current.anyOf ?? []) {
+    for (const [name, field] of Object.entries(branch.properties ?? {})) {
+      expect({ name, declared: Object.hasOwn(top, name) }).toEqual({ name, declared: true });
+      for (const type of typesOf(field)) expect({ name, types: typesOf(top[name]) }).toEqual({ name, types: expect.arrayContaining([type]) });
+    }
+  }
+  expect(top).toMatchObject({
+    messages: { type: 'array' }, server: { type: 'object' }, destinations: { type: 'array' },
+    timeoutSeconds: { type: 'number' }, async: { type: 'boolean' }, body: { type: ['object', 'string'] },
+    apiRequest: { type: 'object', deprecated: true },
+  });
+});

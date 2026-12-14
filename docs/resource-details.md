@@ -7,7 +7,7 @@ Keep named IDs for related resources, such as `assistantId` when routing a
 phone number or `runId` when reading an item in a simulation run.
 
 `get_call`, `get_tool`, and `get_phone_number` keep their existing response shapes
-by default. Pass `fields` to return up to six selected API field paths, or
+by default. Pass `fields` to return up to 20 selected API field paths, or
 `["*"]` for all fields. Use dot paths such as `function.parameters` or JSON
 Pointer paths such as `/function/parameters/properties/a.b` for keys containing
 periods or slashes (`~1` represents `/`, and `~0` represents `~`). Missing

@@ -49,7 +49,7 @@ export function summarizeInputSchema(schema: JsonSchema): JsonSchema {
   return summary;
 }
 
-function typeSummary(schemas: (JsonSchema | boolean)[]): JsonSchema {
+export function typeSummary(schemas: (JsonSchema | boolean)[]): JsonSchema {
   if (schemas.some(schema => typeof schema === 'boolean' || !schemaTypes(schema).length)) return {};
   const types = [...new Set(schemas.flatMap(schemaTypes))];
   return types.length === 1 ? { type: types[0] } : types.length ? { type: types } : {};

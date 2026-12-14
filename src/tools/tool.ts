@@ -1,4 +1,6 @@
-import { validateToolUpdate, toolCreateInputContract, toolUpdateInputContract } from '../schemas/tool-openapi.js';
+import { validateToolUpdate, toolCreateInputContract, toolUpdateInputContract, usedLegacyToolShape } from '../schemas/tool-openapi.js';
+import { appendText, DEPRECATED_PREFIX } from './versioning.js';
+import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { registerValidatedTool, validationErrorResponse } from './validation.js';
 import { creates, readOnly, updates } from './annotations.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
@@ -11,6 +13,20 @@ import { containsRedactionMarker, ReplacementCredentialsRequiredError } from '..
 import { createSuccessResponse, createToolHandler, prepareWrite } from './utils.js';
 import { createV1ListHandler } from './list.js';
 import { selectResourceDetails } from './resource-details.js';
+
+// The 0.4.0 write shape is no longer advertised, so its results say how to move.
+function withLegacyShapeNotice<Data extends object>(
+  name: 'create_tool' | 'update_tool',
+  handler: (data: Data) => Promise<CallToolResult>
+): (data: Data) => Promise<CallToolResult> {
+  const notice = `${DEPRECATED_PREFIX} this ${name} call used the 0.4.0 payload shape. ` +
+    'Pass API fields directly instead of in apiRequest, sms, transferCall or additionalFields, and put a function tool\'s name and description in function. ' +
+    `See read_vapi({"mode":"search_api_schema","tool":"${name}"}).`;
+  return async data => {
+    const result = await handler(data);
+    return usedLegacyToolShape(data) ? appendText(result, notice) : result;
+  };
+}
 
 export const registerToolTools = (
   server: McpServer,
@@ -55,11 +71,11 @@ export const registerToolTools = (
       advertisedInputSchema: toolCreateInputContract,
       annotations: creates('Create Tool'),
     },
-    createToolHandler(async (data) => {
+    withLegacyShapeNotice('create_tool', createToolHandler(async (data) => {
       const createToolDto = transformToolInput(data);
       const tool = await vapiClient.tools.create(createToolDto);
       return transformToolOutput(tool);
-    })
+    }))
   );
 
   registerValidatedTool(
@@ -74,7 +90,7 @@ export const registerToolTools = (
       advertisedInputSchema: toolUpdateInputContract,
       annotations: updates('Update Tool'),
     },
-    async (data) => {
+    withLegacyShapeNotice('update_tool', async (data) => {
       const { type, body } = await prepareWrite(async () => {
         const existingTool = await vapiClient.tools.get({ id: data.id });
         const body = transformUpdateToolInput(data, existingTool);
@@ -99,6 +115,6 @@ export const registerToolTools = (
         body: updateToolDto as unknown as Vapi.UpdateToolsRequestBody,
       });
       return createSuccessResponse(transformToolOutput(tool));
-    }
+    })
   );
 };

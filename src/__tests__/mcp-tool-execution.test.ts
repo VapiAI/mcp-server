@@ -332,6 +332,17 @@ describe('MCP tool execution compatibility', () => {
     })).toEqual({ artifact: { transcript, messages } });
   });
 
+  test('accepts more than six selected call fields', async () => {
+    const fields = ['id', 'status', 'endedReason', 'type', 'cost', 'startedAt', 'endedAt', 'artifact.transcript'];
+    vapiOperations.calls.get.mockResolvedValueOnce({
+      ...call, status: 'ended', endedReason: 'customer-ended-call', type: 'webCall', cost: 0.1,
+      startedAt: timestamp, endedAt: timestamp, artifact: { transcript: 'Hello' },
+    } as never);
+    const details = await invoke('get_call', { id: call.id, fields });
+    expect(details.artifact).toEqual({ transcript: 'Hello' });
+    expect(details._mcp).toBeUndefined();
+  });
+
   test('returns complete ordinary details, preserves user keys, and reports unavailable fields', async () => {
     const destinations = Array.from({ length: 60 }, (_, i) => ({ type: 'number', number: `+1555555${String(i).padStart(4, '0')}`, transferPlan: { mode: 'warm-transfer' } }));
     const parameters = { type: 'object', properties: { password: { type: 'string' }, apiKey: { type: 'string' }, 'x.y': { type: 'number' } } };

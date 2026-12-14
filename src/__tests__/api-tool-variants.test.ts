@@ -117,19 +117,29 @@ const legacyToolCases = [
   },
 ];
 
+const lastText = (result: Awaited<ReturnType<Client['callTool']>>) =>
+  (result.content as { type: string; text?: string }[]).at(-1)?.text;
+
+// The 0.4.0 shape is no longer advertised but is still accepted, with a notice.
 test.each(legacyToolCases)('translates the deprecated $type create and update payloads', async ({ type, input, fields }) => {
   const legacyCreate = { type, ...input };
-  expect(advertisedCreate(legacyCreate)).toBe(true);
   const created = await client.callTool({ name: 'create_tool', arguments: legacyCreate });
   expect(created.isError).not.toBe(true);
   expect(create).toHaveBeenLastCalledWith({ type, ...fields });
+  expect(lastText(created)).toMatch(/^DEPRECATED: this create_tool call used the 0\.4\.0 payload shape\./);
 
   const legacyUpdate = { toolId: id, ...input };
-  expect(advertisedUpdate(legacyUpdate)).toBe(true);
   saved = { id, type };
   const updated = await client.callTool({ name: 'update_tool', arguments: legacyUpdate });
   expect(updated.isError).not.toBe(true);
   expect(update).toHaveBeenLastCalledWith({ id, body: fields });
+  expect(lastText(updated)).toMatch(/^DEPRECATED: this update_tool call used the 0\.4\.0 payload shape\./);
+});
+
+test('current-shape writes carry no deprecation notice', async () => {
+  const created = await client.callTool({ name: 'create_tool', arguments: { type: 'endCall' } });
+  expect(created.isError).not.toBe(true);
+  expect(JSON.stringify(created.content)).not.toContain('DEPRECATED');
 });
 
 test('maps name-only legacy function updates using the saved tool type', async () => {
@@ -152,7 +162,6 @@ test('legacy additionalFields can explicitly replace a function definition', asy
 
 test('rejects mixed write shapes before calling Vapi', async () => {
   const args = { id, url: 'https://example.test/modern', apiRequest: { url: 'https://example.test/legacy' } };
-  expect(advertisedUpdate(args)).toBe(false);
   const reads = get.mock.calls.length;
   const writes = update.mock.calls.length;
   const result = await client.callTool({ name: 'update_tool', arguments: args });
@@ -161,21 +170,12 @@ test('rejects mixed write shapes before calling Vapi', async () => {
   expect(update).toHaveBeenCalledTimes(writes);
 });
 
-test('marks the legacy write shape and renamed properties deprecated', () => {
+test('advertises only the current write shape and keeps the deprecated toolId alias', () => {
   for (const contract of [toolCreateInputContract, toolUpdateInputContract]) {
-    expect(contract.oneOf[1]).toMatchObject({
-      deprecated: true,
-      properties: {
-        apiRequest: { deprecated: true },
-        additionalFields: { deprecated: true },
-        transferCall: { deprecated: true },
-        sms: { deprecated: true },
-        name: { deprecated: true },
-        description: { deprecated: true },
-        function: { properties: { server: { deprecated: true } } },
-      },
-    });
+    for (const wrapper of ['apiRequest', 'additionalFields', 'sms', 'transferCall']) expect(contract.properties).not.toHaveProperty(wrapper);
+    expect(JSON.stringify(contract)).not.toContain('use direct API fields');
   }
+  expect(toolUpdateInputContract.properties).toMatchObject({ toolId: { deprecated: true } });
 });
 
 test.each([
@@ -199,8 +199,7 @@ test.each([{ id: 'invalid', type: 'dtmf' }, { toolId: 'invalid' }, { type: 'dtmf
 test.each(['create_tool', 'update_tool'] as const)('%s handoff advertises a working inline assistant lookup', async operation => {
   const catalog = await client.listTools();
   const schema = catalog.tools.find(tool => tool.name === operation)!.inputSchema;
-  const [current] = schema.oneOf as Array<{ oneOf?: unknown[]; anyOf?: unknown[] }>;
-  const branches = (current.oneOf ?? current.anyOf) as Array<{
+  const branches = (schema.oneOf ?? schema.anyOf) as Array<{
     title: string;
     properties: { destinations?: { description: string } };
   }>;
@@ -333,4 +332,55 @@ test('real SDK preserves API tool payloads over a mocked HTTP transport', async 
       expect(requests.at(-1)).toEqual({ url: expect.any(String), method: 'PATCH', body: fields });
     }
   } finally { await sdkClient.close(); await sdkServer.close(); }
+});
+
+// Clients that ignore oneOf/anyOf branches send undeclared fields as JSON text,
+// so every variant field must also be declared, with its types, at the top level.
+type Schema = { type?: string | string[]; description?: string; items?: Schema; properties?: Record<string, Schema>; oneOf?: Schema[]; anyOf?: Schema[] };
+const typesOf = (schema: Schema | undefined): string[] => schema?.type
+  ? [schema.type].flat()
+  : (schema?.anyOf ?? schema?.oneOf ?? []).flatMap(typesOf);
+test.each<[string, unknown]>([
+  ['create_tool', toolCreateInputContract],
+  ['update_tool', toolUpdateInputContract],
+])('%s declares every variant field at the top level', (_, contract) => {
+  const { properties: top = {}, oneOf, anyOf } = contract as Schema;
+  const branches = oneOf ?? anyOf ?? [];
+  for (const branch of branches) {
+    for (const [name, field] of Object.entries(branch.properties ?? {})) {
+      expect({ name, declared: Object.hasOwn(top, name) }).toEqual({ name, declared: true });
+      // Each branch keeps its own types for clients that read variants.
+      if (name !== 'type') expect({ name, branchTyped: typesOf(field).length > 0 }).toEqual({ name, branchTyped: true });
+      for (const type of typesOf(field)) expect({ name, types: typesOf(top[name]) }).toEqual({ name, types: expect.arrayContaining([type]) });
+    }
+  }
+  expect(top).toMatchObject({
+    messages: { type: 'array', items: { type: 'object' } }, server: { type: 'object' },
+    destinations: { type: 'array', items: { type: 'object' } },
+    timeoutSeconds: { type: 'number' }, async: { type: 'boolean' }, body: { type: ['object', 'string'] },
+  });
+  expect(top.name.description).toContain('function.name');
+  expect(top.description.description).toContain('function.description');
+});
+
+// Codex treats an array without items as an array of strings.
+test.each<[string, unknown]>([
+  ['create_tool', toolCreateInputContract],
+  ['update_tool', toolUpdateInputContract],
+])('%s gives every advertised array an item type', (_, contract) => {
+  const { properties: top = {}, oneOf, anyOf } = contract as Schema;
+  const fields = [
+    ...Object.entries(top),
+    ...(oneOf ?? anyOf ?? []).flatMap(branch => Object.entries(branch.properties ?? {})),
+  ];
+  for (const [name, field] of fields) {
+    if (typesOf(field).includes('array')) expect({ name, items: typesOf(field.items).length > 0 }).toEqual({ name, items: true });
+  }
+});
+
+test('advertised schemas accept nonempty object arrays', () => {
+  const destinations = [{ type: 'number', number: '+15555550100' }];
+  const messages = [{ type: 'request-start', content: 'One moment.' }];
+  expect(advertisedCreate({ type: 'transferCall', destinations, messages })).toBe(true);
+  expect(advertisedUpdate({ id, type: 'transferCall', destinations, messages })).toBe(true);
 });

@@ -62,11 +62,27 @@ function topLevelFields(contract: JsonSchema): Record<string, JsonSchema> {
   for (const [key, schemas] of definitions) {
     if (Object.hasOwn(fields, key)) continue;
     const descriptions = new Set(schemas.map(schema => schema.description));
-    const description = descriptions.size === 1 ? schemas[0].description : undefined;
-    fields[key] = { ...typeSummary(schemas), ...(description && { description }) };
+    const description = functionToolNote[key] ?? (descriptions.size === 1 ? schemas[0].description : undefined);
+    const summary = typeSummary(schemas);
+    // Clients such as Codex treat an array without items as an array of strings.
+    const arrayItems = schemas.filter(schema => schemaHasType(schema, 'array')).map(schema => schema.items);
+    const items = arrayItems.length
+      ? typeSummary(arrayItems.map(item => typeof item === 'object' && !Array.isArray(item) ? item : {}))
+      : undefined;
+    fields[key] = { ...summary, ...(items && { items }), ...(description && { description }) };
   }
   return fields;
 }
+
+const schemaHasType = (schema: JsonSchema, type: string) => [schema.type, ...(schema.anyOf ?? []).map(branch => typeof branch === 'boolean' ? undefined : branch.type)]
+  .flat().includes(type as never);
+
+// Other tool types take these at the top level; a function tool keeps them in
+// function, and top-level values there mean the deprecated 0.4.0 shape.
+const functionToolNote: Record<string, string> = {
+  name: 'The tool name for tool types that take it at the top level. For a function tool, use function.name.',
+  description: 'The tool description for tool types that take it at the top level. For a function tool, use function.description.',
+};
 
 // Advertise only the current API shape. The validators below still accept the
 // deprecated 0.4.0 shape, and its results carry a deprecation notice.

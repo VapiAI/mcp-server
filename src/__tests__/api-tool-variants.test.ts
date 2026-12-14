@@ -336,7 +336,7 @@ test('real SDK preserves API tool payloads over a mocked HTTP transport', async 
 
 // Clients that ignore oneOf/anyOf branches send undeclared fields as JSON text,
 // so every variant field must also be declared, with its types, at the top level.
-type Schema = { type?: string | string[]; properties?: Record<string, Schema>; oneOf?: Schema[]; anyOf?: Schema[] };
+type Schema = { type?: string | string[]; description?: string; items?: Schema; properties?: Record<string, Schema>; oneOf?: Schema[]; anyOf?: Schema[] };
 const typesOf = (schema: Schema | undefined): string[] => schema?.type
   ? [schema.type].flat()
   : (schema?.anyOf ?? schema?.oneOf ?? []).flatMap(typesOf);
@@ -355,7 +355,32 @@ test.each<[string, unknown]>([
     }
   }
   expect(top).toMatchObject({
-    messages: { type: 'array' }, server: { type: 'object' }, destinations: { type: 'array' },
+    messages: { type: 'array', items: { type: 'object' } }, server: { type: 'object' },
+    destinations: { type: 'array', items: { type: 'object' } },
     timeoutSeconds: { type: 'number' }, async: { type: 'boolean' }, body: { type: ['object', 'string'] },
   });
+  expect(top.name.description).toContain('function.name');
+  expect(top.description.description).toContain('function.description');
+});
+
+// Codex treats an array without items as an array of strings.
+test.each<[string, unknown]>([
+  ['create_tool', toolCreateInputContract],
+  ['update_tool', toolUpdateInputContract],
+])('%s gives every advertised array an item type', (_, contract) => {
+  const { properties: top = {}, oneOf, anyOf } = contract as Schema;
+  const fields = [
+    ...Object.entries(top),
+    ...(oneOf ?? anyOf ?? []).flatMap(branch => Object.entries(branch.properties ?? {})),
+  ];
+  for (const [name, field] of fields) {
+    if (typesOf(field).includes('array')) expect({ name, items: typesOf(field.items).length > 0 }).toEqual({ name, items: true });
+  }
+});
+
+test('advertised schemas accept nonempty object arrays', () => {
+  const destinations = [{ type: 'number', number: '+15555550100' }];
+  const messages = [{ type: 'request-start', content: 'One moment.' }];
+  expect(advertisedCreate({ type: 'transferCall', destinations, messages })).toBe(true);
+  expect(advertisedUpdate({ id, type: 'transferCall', destinations, messages })).toBe(true);
 });

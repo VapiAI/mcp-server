@@ -89,7 +89,8 @@ export function deprecationNotice(name: string, deprecation: ToolDeprecation): s
     (deprecation.replacement ? `Use ${deprecation.replacement} instead.` : 'It has no replacement.');
 }
 
-function appendText(result: CallToolResult, text: string): CallToolResult {
+/** Appends one text block, such as a deprecation notice, to a tool result. */
+export function appendText(result: CallToolResult, text: string): CallToolResult {
   return { ...result, content: [...(result.content ?? []), { type: 'text', text }] };
 }
 

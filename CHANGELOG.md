@@ -17,7 +17,9 @@ counts as a breaking change and how it affects the version number.
   their input schemas, with the types the tool variants accept. Clients that
   read only top-level properties can send fields such as `messages`,
   `server` and `timeoutSeconds` with their types instead of as JSON text.
-  Runtime validation is unchanged.
+- `create_tool` and `update_tool` input schemas describe only the current
+  payload shape. The deprecated 0.4.0 shape is still accepted, and its results
+  end with a deprecation notice that says how to move.
 - `get_assistant`, `get_call`, `get_tool`, and `get_phone_number` accept up to
   20 `fields` paths, up from 6.
 

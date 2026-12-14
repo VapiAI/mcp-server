@@ -51,7 +51,7 @@
     "test:docs": "NODE_OPTIONS=--experimental-vm-modules jest --runInBand src/__tests__/documentation-tools.test.ts",
     "schemas:snapshot": "node scripts/snapshot-assistant-validation.mjs",
     "pretest:stdio": "npm run build",
-    "test:stdio": "VAPI_TOKEN=test-mock-token NODE_OPTIONS=--experimental-vm-modules jest --runInBand src/__tests__/mcp-stdio-compat.test.ts",
+    "test:stdio": "VAPI_TOKEN=test-mock-token NODE_OPTIONS=--experimental-vm-modules jest --runInBand src/__tests__/mcp-stdio-compat.test.ts src/__tests__/mcp-protocol-generations.test.ts",
     "pretest:package": "npm run build",
     "test:package": "node scripts/package-smoke.mjs",
     "test:live:readonly": "npm run build && RUN_VAPI_READONLY_TESTS=1 NODE_OPTIONS=--experimental-vm-modules jest --runInBand src/__tests__/mcp-server-readonly-live.test.ts",

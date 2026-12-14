@@ -1,5 +1,4 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { CallToolRequestSchema, type CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import type { McpServer, CallToolResult } from '@modelcontextprotocol/server';
 
 /** `_meta` key on the result of a call to a removed tool. The hosted server's telemetry reads it. */
 export const REMOVED_META_KEY = 'ai.vapi/removed';
@@ -42,7 +41,7 @@ export function removedToolResult(name: string, removed: RemovedTool): CallToolR
   };
 }
 
-type RequestHandler = (request: unknown, extra: unknown) => Promise<unknown>;
+type RequestHandler = (request: unknown, ctx: unknown) => Promise<unknown>;
 
 /**
  * Answers calls to removed tool names with their tombstone. Tombstones are not
@@ -60,9 +59,9 @@ export function interceptRemovedToolCalls(
   const handlers = (server.server as unknown as { _requestHandlers?: Map<string, RequestHandler> })._requestHandlers;
   const callTool = handlers?.get('tools/call');
   if (!callTool) throw new Error('Register tools before intercepting calls to removed tools.');
-  server.server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
+  server.server.setRequestHandler('tools/call', async (request, ctx) => {
     const { name } = request.params;
     if (Object.prototype.hasOwnProperty.call(registry, name)) return removedToolResult(name, registry[name]);
-    return await callTool(request, extra) as CallToolResult;
+    return await callTool(request, ctx) as CallToolResult;
   });
 }

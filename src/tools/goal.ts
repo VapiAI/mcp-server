@@ -1,5 +1,4 @@
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import type { ToolAnnotations } from '@modelcontextprotocol/sdk/types.js';
+import { McpServer, type ToolAnnotations } from '@modelcontextprotocol/server';
 import { VapiClient } from '@vapi-ai/server-sdk';
 
 import {

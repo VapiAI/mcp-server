@@ -1,4 +1,4 @@
-import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import type { CallToolResult } from '@modelcontextprotocol/server';
 import { VapiClient } from '@vapi-ai/server-sdk';
 
 import { redactCredentials } from '../utils/credential-redaction.js';

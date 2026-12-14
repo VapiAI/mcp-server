@@ -1,6 +1,4 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import type { RequestHandlerExtra } from '@modelcontextprotocol/sdk/shared/protocol.js';
-import type { CallToolResult, ServerNotification, ServerRequest, ToolAnnotations } from '@modelcontextprotocol/sdk/types.js';
+import type { McpServer, CallToolResult, ServerContext, ToolAnnotations } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { withToolErrorHandling, type ToolRecovery } from './utils.js';
 import { summarizeInputSchema } from './input-schema.js';
@@ -102,7 +100,7 @@ function validationIssuesResponse(name: string, all: FieldIssue[]): CallToolResu
 // before validation, so they never reach a handler or the Vapi API.
 export const HOST_ARGUMENTS: readonly string[] = ['context', 'llm_model'];
 
-export type ToolExtra = RequestHandlerExtra<ServerRequest, ServerNotification>;
+export type ToolExtra = ServerContext;
 
 function removedParameterIssue(key: string, { removedOn, replacement, migration }: RemovedParameter): FieldIssue {
   return {

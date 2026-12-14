@@ -1,6 +1,5 @@
 import { describe, expect, jest, test } from '@jest/globals';
-import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { InMemoryTransport, McpServer } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 import { callVapiDocs } from '../tools/read-vapi/modes/docs.js';
 
@@ -33,7 +32,7 @@ describe('Fern docs MCP proxy', () => {
     const controller = new AbortController();
     upstream.registerTool('searchDocs', { inputSchema: { query: z.string(), topK: z.number() } }, async () => {
       controller.abort();
-      return { content: [{ type: 'text', text: 'too late' }] };
+      return { content: [{ type: 'text' as const, text: 'too late' }] };
     });
     const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
     await upstream.connect(serverTransport);

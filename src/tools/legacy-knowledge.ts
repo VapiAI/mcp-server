@@ -1,5 +1,5 @@
-import type { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import type { CallToolResult, ToolAnnotations } from '@modelcontextprotocol/sdk/types.js';
+import type { McpServer } from '@modelcontextprotocol/server';
+import type { CallToolResult, ToolAnnotations } from '@modelcontextprotocol/server';
 import type { VapiClient } from '@vapi-ai/server-sdk';
 import { z } from 'zod';
 import { callVapiDocs } from './read-vapi/modes/docs.js';
@@ -49,7 +49,7 @@ export function registerLegacyKnowledgeTools(server: McpServer, vapiClient: Vapi
         topK: z.number().int().min(1).max(20).default(8).describe('Maximum number of relevant documentation passages.'),
       }),
       annotations: readOnly('Ask Vapi Docs', true),
-    }, ({ question, topK }, { signal }) => legacyResult(async () => {
+    }, ({ question, topK }, { mcpReq: { signal } }) => legacyResult(async () => {
       const result = await callVapiDocs({ name: 'searchDocs', arguments: { query: question, topK } }, signal);
       if (!('content' in result)) throw new Error('Unexpected response from the Vapi docs MCP.');
       return redactCredentials(result) as CallToolResult;

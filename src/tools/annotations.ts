@@ -1,4 +1,4 @@
-import type { ToolAnnotations } from '@modelcontextprotocol/sdk/types.js';
+import type { ToolAnnotations } from '@modelcontextprotocol/server';
 
 // MCP tool annotations. Clients use these to label tools and decide when to ask
 // for confirmation, and directory review requires a title and readOnlyHint.

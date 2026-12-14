@@ -1,4 +1,4 @@
-# Sources (checked 2026-12-02)
+# Sources (checked 2026-12-02; repo references rechecked 2026-12-14)
 
 ## Spec and SDK
 

@@ -25,25 +25,34 @@ jobs:
       - name: Set up node
         uses: actions/setup-node@v4
         with:
-          node-version: 26.x
+          node-version: 24.x
           cache: npm
 
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
-      - name: Test release policy
-        run: |
-          npm ci --prefix .github/release --ignore-scripts
-          node --test .github/release/plan.test.mjs
-
       - name: Check conventional PR title
         if: github.event_name == 'pull_request' && github.base_ref == 'main'
         env:
           PR_TITLE: ${{ github.event.pull_request.title }}
-        run: node .github/release/plan.mjs --check-title
+        run: |
+          node --input-type=module <<'JS'
+          import { headerPattern } from './release.config.mjs';
+          if (!headerPattern.test(process.env.PR_TITLE)) {
+            throw new Error('Use a title like "[AX-123] fix(tools): handle missing IDs"');
+          }
+          JS
 
       - name: Compile
         run: npm run build
+
+      - name: Save build for publication
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: dist
+          path: dist/
+          if-no-files-found: error
 
   test:
     name: Node.js ${{ matrix.node-version }}
@@ -76,167 +85,33 @@ jobs:
       - name: Test packed package as a clean consumer
         run: npm run test:package
 
-  package:
-    needs: [compile, test]
-    if: >-
-      github.event_name == 'push' &&
-      (github.ref == 'refs/heads/main' ||
-       startsWith(github.ref, 'refs/tags/v') && (contains(github.ref, '-alpha') || contains(github.ref, '-beta')))
-    outputs:
-      version: ${{ steps.plan.outputs.version }}
-      previous: ${{ steps.plan.outputs.previous }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-
-    steps:
-      - name: Checkout repo
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.sha }}
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Set up node
-        uses: actions/setup-node@v4
-        with:
-          node-version: 26.x
-
-      - name: Install dependencies
-        run: npm ci --ignore-scripts
-
-      - name: Prepare stable release
-        id: plan
-        if: github.ref == 'refs/heads/main'
-        run: |
-          npm ci --prefix .github/release --ignore-scripts
-          node .github/release/plan.mjs --prepare
-
-      - name: Smoke test release package
-        run: npm run test:package
-
-      - name: Verify prerelease tag matches package version
-        if: github.ref_type == 'tag'
-        run: >-
-          node -e "const version = require('./package.json').version;
-          if (!/^\d+\.\d+\.\d+-(alpha|beta)(\.\d+)?$/.test(version) ||
-          'v' + version !== process.env.GITHUB_REF_NAME)
-          throw new Error('Tag must match package version: v' + version)"
-
-      - name: Pack npm artifact
-        run: |
-          mkdir -p "$RUNNER_TEMP/npm-package"
-          npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP/npm-package"
-
-      - name: Upload npm artifact
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: npm-package
-          path: ${{ runner.temp }}/npm-package/*.tgz
-          if-no-files-found: error
-          retention-days: 1
-
-      - name: Upload release notes
-        if: steps.plan.outputs.version
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
-        with:
-          name: release-notes
-          path: release-notes.md
-          if-no-files-found: error
-          retention-days: 1
-
-  tag:
-    needs: package
+  release:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
-    steps:
-      - name: Reserve stable version on the tested commit
-        if: github.ref == 'refs/heads/main'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          VERSION: ${{ needs.package.outputs.version }}
-          PREVIOUS: ${{ needs.package.outputs.previous }}
-        run: |
-          [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          # Don't skip an interrupted publish. Rerun that workflow first.
-          curl --retry 3 -fsS "https://registry.npmjs.org/@vapi-ai%2fmcp-server/${PREVIOUS#v}" >/dev/null
-          refs="repos/$GITHUB_REPOSITORY/git"
-          existing=$(gh api "$refs/matching-refs/tags/v$VERSION" \
-            --jq ".[] | select(.ref == \"refs/tags/v$VERSION\") | .object.sha")
-          if [[ -z $existing ]]; then
-            gh api -X POST "$refs/refs" -f ref="refs/tags/v$VERSION" -f sha="$GITHUB_SHA"
-          elif [[ $existing != "$GITHUB_SHA" ]]; then
-            echo "::error::Version already reserved on another commit"
-            exit 1
-          fi
-
-  publish:
-    needs: [package, tag]
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
       id-token: write
     steps:
-      # Keep package code and caches out of the job with publishing authority.
-      - name: Set up node
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+      - uses: actions/checkout@v4
         with:
-          node-version: 24.x
-          registry-url: https://registry.npmjs.org
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6.4.0
+        with:
+          node-version: 26.x
           package-manager-cache: false
-
-      - name: Download npm artifact
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
-        with:
-          name: npm-package
-          path: .release
-
-      - name: Publish npm artifact
-        env:
-          RELEASE_TAG: ${{ github.ref_type == 'tag' && github.ref_name || format('v{0}', needs.package.outputs.version) }}
-        run: |
-          tarballs=(.release/*.tgz)
-          if [[ ${#tarballs[@]} -ne 1 || ! -f "${tarballs[0]}" ]]; then
-            echo "::error::Expected exactly one npm package tarball."
-            exit 1
-          fi
-          # Recover cleanly if a previous attempt uploaded this exact artifact.
-          status=$(curl --silent --show-error --output "$RUNNER_TEMP/npm-version.json" \
-            --write-out '%{http_code}' "https://registry.npmjs.org/@vapi-ai%2fmcp-server/${RELEASE_TAG#v}")
-          case "$status" in
-            200)
-              integrity="sha512-$(openssl dgst -sha512 -binary "${tarballs[0]}" | openssl base64 -A)"
-              jq -e --arg expected "$integrity" '.dist.integrity == $expected' "$RUNNER_TEMP/npm-version.json"
-              echo "Confirmed the same package is already published."
-              exit 0 ;;
-            404) ;;
-            *) echo "::error::npm version lookup returned HTTP $status"; exit 1 ;;
-          esac
-          if [[ ${RELEASE_TAG} == *alpha* ]]; then
-            npm publish "${tarballs[0]}" --access public --provenance --ignore-scripts --tag alpha
-          elif [[ ${RELEASE_TAG} == *beta* ]]; then
-            npm publish "${tarballs[0]}" --access public --provenance --ignore-scripts --tag beta
-          else
-            npm publish "${tarballs[0]}" --access public --provenance --ignore-scripts --tag latest
-          fi
-
-  release:
-    needs: [package, publish]
-    if: needs.package.outputs.version
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
       - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
         with:
-          name: release-notes
-      - name: Publish GitHub release
+          name: dist
+          path: dist
+      - name: Publish to npm and GitHub
         env:
-          GH_TOKEN: ${{ github.token }}
-          GH_REPO: ${{ github.repository }}
-          TAG: v${{ needs.package.outputs.version }}
+          GITHUB_TOKEN: ${{ github.token }}
+          npm_config_access: public
+          npm_config_provenance: true
+          # Use the compiled artifact without running the package's prepare script.
+          npm_config_ignore_scripts: true
         run: |
-          gh release view "$TAG" >/dev/null ||
-            gh release create "$TAG" --verify-tag --title "$TAG" --notes-file release-notes.md
+          chmod +x dist/index.js
+          npx --yes semantic-release@26.0.2

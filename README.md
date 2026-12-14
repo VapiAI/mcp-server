@@ -283,10 +283,8 @@ See [Releasing the package](docs/releases.md) for PR titles, migration notes and
 
 Tool names, parameters and response contracts are public API. Clients rely on
 them in permission allowlists (such as `mcp__vapi__create_call`), saved prompts,
-skills and scripts, and MCP has no per-tool version. So every release records
-its tool changes in [GitHub Releases](https://github.com/VapiAI/mcp-server/releases) and the
-packaged `CHANGELOG.md`, under a "Tool changes"
-section, and the package version says whether any of them can break a client.
+skills and scripts, and MCP has no per-tool version. See [GitHub Releases](https://github.com/VapiAI/mcp-server/releases)
+for release notes and [CHANGELOG.md](CHANGELOG.md) for earlier tool changes.
 
 **Breaking changes** include removing or renaming a tool or parameter, making
 an optional parameter required, narrowing accepted values, and changing what a
@@ -303,12 +301,12 @@ patch version. From 1.0 on, a breaking release bumps the major version.
 Deprecate a tool or parameter before removing it. For a rename, add the new name
 and keep the old name working with a deprecation notice. Keep it working for at
 least 90 days from the npm release that first marks it. Record the deprecation
-and removal in the changelog.
+and removal in the release notes.
 
 For response changes, preserve the existing default where practical. An
 opt-in response or a replacement tool can give callers time to migrate. When
 the default has to change, explain the change and migration path in the
-changelog and use the breaking version bump.
+release notes and use the breaking version bump.
 
 ---
 

@@ -40,6 +40,51 @@ export function validateToolPayload(operation: Operation, type: unknown, input: 
   const result = validator(name).safeParse(input);
   if (!result.success) for (const issue of result.error.issues) ctx.addIssue({ ...issue });
 }
+type JsonType = 'string' | 'number' | 'integer' | 'boolean' | 'object' | 'array' | 'null';
+function fieldTypes(field: z.core.JSONSchema.JSONSchema | boolean | undefined, depth = 0): JsonType[] {
+  if (!field || typeof field === 'boolean' || depth > 4) return [];
+  if (field.type) return (Array.isArray(field.type) ? field.type : [field.type]) as JsonType[];
+  const name = field.$ref?.split('/').pop();
+  if (name) return fieldTypes(toolDefinitions[name], depth + 1);
+  return [...(field.oneOf ?? []), ...(field.anyOf ?? []), ...(field.allOf ?? [])]
+    .flatMap(branch => fieldTypes(branch, depth + 1));
+}
+function decodeString(value: string, types: JsonType[]): unknown {
+  const text = value.trim();
+  if ((types.includes('object') && text.startsWith('{')) || (types.includes('array') && text.startsWith('['))) {
+    try {
+      const parsed: unknown = JSON.parse(text);
+      const kind = Array.isArray(parsed) ? 'array' : parsed === null ? 'null' : typeof parsed;
+      return types.includes(kind as JsonType) ? parsed : value;
+    } catch {
+      return value;
+    }
+  }
+  if ((types.includes('number') || types.includes('integer')) && /^-?\d+(\.\d+)?$/.test(text)) return Number(text);
+  if (types.includes('boolean') && (text === 'true' || text === 'false')) return text === 'true';
+  return value;
+}
+/**
+ * Some MCP clients send object, array, number, and boolean tool fields as JSON
+ * text because the advertised contract defines them inside variant branches.
+ * Decode a top-level string only when every candidate DTO that defines the
+ * field rejects strings, so a genuine string value is never reinterpreted.
+ */
+export function decodeStringifiedToolFields(operation: Operation, input: Record<string, unknown>): Record<string, unknown> {
+  const typed = typeof input.type === 'string' ? toolOperations[operation][input.type] : undefined;
+  const candidates = typed ? [typed] : Object.values(toolOperations[operation]);
+  let output: Record<string, unknown> | undefined;
+  for (const [key, value] of Object.entries(input)) {
+    if (typeof value !== 'string' || key === 'type' || key === 'id') continue;
+    const fields = candidates.map(name => toolDefinitions[name].properties?.[key]).filter(field => field !== undefined);
+    const perDto = fields.map(field => fieldTypes(field));
+    if (!perDto.length || perDto.some(types => !types.length || types.includes('string'))) continue;
+    const decoded = decodeString(value, [...new Set(perDto.flat())]);
+    if (decoded !== value) (output ??= { ...input })[key] = decoded;
+  }
+  return output ?? input;
+}
+
 // Validate the published DTO without using its parsed result: imports may strip
 // extension fields. The SDK receives the original API payload, without MCP defaults.
 const toolIdSchema = z.fromJSONSchema(snapshot.id, { defaultTarget: 'openapi-3.0' }) as z.ZodType<string>;
@@ -74,9 +119,11 @@ export const toolUpdateInputContract = writeContract('update_tool', legacyUpdate
 const apiCreateTool = z.record(z.string(), z.unknown()).superRefine((input, ctx) => {
   validateToolPayload('create_tool', input.type, input, ctx);
 }) as unknown as z.ZodType<ToolPayload, Record<string, unknown>>;
-function toolShape<T>(current: z.ZodType<T>, legacy: z.ZodType<T>) {
+function toolShape<T>(operation: Operation, current: z.ZodType<T>, legacy: z.ZodType<T>) {
   return z.record(z.string(), z.unknown()).transform((input, ctx) => {
-    const result = (usesLegacyToolShape(input) ? legacy : current).safeParse(input);
+    const result = usesLegacyToolShape(input)
+      ? legacy.safeParse(input)
+      : current.safeParse(decodeStringifiedToolFields(operation, input));
     if (result.success) return result.data;
     for (const issue of result.error.issues) ctx.addIssue({ ...issue });
     return z.NEVER;
@@ -84,6 +131,7 @@ function toolShape<T>(current: z.ZodType<T>, legacy: z.ZodType<T>) {
 }
 
 export const ToolCreateSchema = toolShape(
+  'create_tool',
   apiCreateTool,
   legacyCreateToolInput
     .transform((input): Record<string, unknown> => ({ type: input.type, ...normalizeLegacyToolFields(input) }))
@@ -97,6 +145,7 @@ type ToolUpdatePayload = Record<string, unknown> & {
 };
 
 export const ToolUpdateSchema = toolShape<ToolUpdatePayload>(
+  'update_tool',
   withTargetId(z.looseObject({}), 'toolId', toolIdSchema),
   legacyUpdateToolInput.transform((input): ToolUpdatePayload => ({
     ...normalizeLegacyToolFields(input),

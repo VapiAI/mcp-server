@@ -79,7 +79,7 @@ test.each([
   { type: 'unknown' }, { type: 'apiRequest', method: 'GET' },
   { type: 'apiRequest', method: 'GET', url: 'https://example.test', timeoutSeconds: 301 },
   { type: 'function', function: { name: 'invalid name with spaces' } },
-  { type: 'dtmf', sipInfoDtmfEnabled: 'true' },
+  { type: 'dtmf', sipInfoDtmfEnabled: 'yes' },
   { type: 'endCall', messages: [{ type: 'request-start', content: 'x'.repeat(1001) }] },
   { type: 'endCall', rejectionPlan: { conditions: [{ type: 'liquid' }] } },
 ])('API tool contracts reject malformed fields: %j', input => {

@@ -334,3 +334,50 @@ test('real SDK preserves API tool payloads over a mocked HTTP transport', async 
     }
   } finally { await sdkClient.close(); await sdkServer.close(); }
 });
+
+// Some clients send object, array, number, and boolean fields as JSON text.
+test('create_tool decodes stringified API fields before validation', async () => {
+  const messages = [{ type: 'request-start', content: 'One moment.' }];
+  const server = { url: 'https://example.test/tools' };
+  const response = await client.callTool({ name: 'create_tool', arguments: {
+    type: 'function',
+    function: JSON.stringify({ name: 'lookup_order' }),
+    messages: JSON.stringify(messages),
+    server: ` ${JSON.stringify(server)} `,
+    async: 'true',
+  } });
+  expect(response.isError).not.toBe(true);
+  expect(create).toHaveBeenLastCalledWith({ type: 'function', function: { name: 'lookup_order' }, messages, server, async: true });
+});
+
+test('create_tool decodes stringified numbers and transfer destinations', async () => {
+  const destinations = [{ type: 'number', number: '+15555550100' }];
+  const created = await client.callTool({ name: 'create_tool', arguments: { type: 'transferCall', destinations: JSON.stringify(destinations) } });
+  expect(created.isError).not.toBe(true);
+  expect(create).toHaveBeenLastCalledWith({ type: 'transferCall', destinations });
+
+  const api = await client.callTool({ name: 'create_tool', arguments: { ...base.apiRequest, type: 'apiRequest', timeoutSeconds: '30' } });
+  expect(api.isError).not.toBe(true);
+  expect(create).toHaveBeenLastCalledWith({ ...base.apiRequest, type: 'apiRequest', timeoutSeconds: 30 });
+});
+
+test('update_tool decodes stringified fields without a type', async () => {
+  const messages = [{ type: 'request-start', content: 'One moment.' }];
+  saved = { id, type: 'endCall', createdAt: '', updatedAt: '' };
+  const response = await client.callTool({ name: 'update_tool', arguments: { id, messages: JSON.stringify(messages) } });
+  expect(response.isError).not.toBe(true);
+  expect(update).toHaveBeenLastCalledWith({ id, body: { messages } });
+});
+
+test('create_tool keeps string fields and invalid JSON text unchanged', async () => {
+  const strings = { name: '123', description: '{"not":"decoded"}' };
+  const named = await client.callTool({ name: 'create_tool', arguments: { ...base.apiRequest, type: 'apiRequest', ...strings } });
+  expect(named.isError).not.toBe(true);
+  expect(create).toHaveBeenLastCalledWith({ ...base.apiRequest, type: 'apiRequest', ...strings });
+
+  const writes = create.mock.calls.length;
+  const invalid = await client.callTool({ name: 'create_tool', arguments: { type: 'endCall', messages: '[not json' } });
+  expect(invalid.isError).toBe(true);
+  expect(JSON.stringify(invalid.structuredContent)).toContain('messages');
+  expect(create).toHaveBeenCalledTimes(writes);
+});

@@ -112,7 +112,7 @@ test.each([
 });
 
 test.each([
-  { type: 'dtmf', sipInfoDtmfEnabled: 'true' },
+  { type: 'dtmf', sipInfoDtmfEnabled: 'yes' },
   { type: 'endCall', messages: [{ type: 'wrong-message-type' }] },
 ])('rejects invalid native tool input before API dispatch: %j', async args => {
   const response = await client.callTool({ name: 'create_tool', arguments: args });

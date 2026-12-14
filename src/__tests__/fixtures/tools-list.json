@@ -1579,7 +1579,7 @@
             "minLength": 1,
             "type": "string"
           },
-          "maxItems": 6,
+          "maxItems": 20,
           "type": "array"
         },
         "id": {
@@ -1625,7 +1625,7 @@
             "minLength": 1,
             "type": "string"
           },
-          "maxItems": 6,
+          "maxItems": 20,
           "type": "array"
         },
         "id": {
@@ -1664,7 +1664,7 @@
             "minLength": 1,
             "type": "string"
           },
-          "maxItems": 6,
+          "maxItems": 20,
           "type": "array"
         },
         "id": {
@@ -1780,7 +1780,7 @@
             "minLength": 1,
             "type": "string"
           },
-          "maxItems": 6,
+          "maxItems": 20,
           "type": "array"
         },
         "id": {

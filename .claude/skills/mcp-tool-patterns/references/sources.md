@@ -1,4 +1,4 @@
-# Sources (checked 2026-12-02; repo references rechecked 2026-12-14)
+# Sources (checked 2026-12-02; repo references rechecked 2026-12-14 against the AX-100 stack)
 
 ## Spec and SDK
 
@@ -16,6 +16,7 @@
 - Low-level server guidance ("default to McpServer; drop down per method, never per program"): https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/advanced/low-level-server.md
 - SDK v2 schema libraries (`StandardSchemaWithJSON`, `fromJsonSchema`, raw shapes deprecated): https://github.com/modelcontextprotocol/typescript-sdk/blob/main/docs/advanced/schema-libraries.md
 - SDK v2 release: `@modelcontextprotocol/server` 2.0.0 on 2026-07-27, 2.4.0 on 2026-10-23. 1.x gets fixes for at least 6 months after the v2 release.
+- SDK v2.5.0 `Protocol.use(method, middleware)` (`server.server.use`): public, `@experimental`. The docs say middleware "may answer, transform or refuse" a request, and that it applies even when installed before the handler exists.
 - Open SDK requests:
   - typescript-sdk#1160 (validation-failure callback)
   - typescript-sdk#1238 (middleware; maintainers point to handler composition)

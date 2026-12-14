@@ -33,7 +33,7 @@ Where the code today breaks a rule, the deviation is listed under "Known debt" a
   - read SDK private state (`_registeredTools`, `_requestHandlers`);
   - replace a method's handler with `server.server.setRequestHandler` on an `McpServer`.
 
-  To act on a request before McpServer's own handler runs, use v2's request middleware: `server.server.use('tools/call', (request, ctx, next) => …)`. It is public API, though marked experimental. It may answer the request itself, transform it, or call `next`, and it works whether it is installed before or after the tools are registered. The SDK is pinned, so an experimental API is an acceptable dependency; a private field is not.
+  To act on a request before McpServer's own handler runs, use v2's request middleware: `server.server.use('tools/call', (request, ctx, next) => …)`. It is public API, though marked experimental. It may answer the request itself, transform it, or call `next`, and it works whether it is installed before or after the tools are registered. `interceptRemovedToolCalls` in `removed-tools.ts` is the reference example. The SDK is pinned, so an experimental API is an acceptable dependency; a private field is not.
 - Choose which tools a connection sees at registration time, from explicit options: `registerAllTools(server, client, { callHealth, legacyKnowledgeTools })`. Change them later with `RegisteredTool.update({ enabled })`; the SDK then sends `list_changed`. Never read environment variables inside `src/tools`. Only the entry point (or the hosted adapter) turns configuration into options.
 - Target shape, which we are moving toward: each tool is a data object built with an identity `defineTool({ name, title, description, inputSchema, annotations, recovery?, deprecated?, removedParameters?, handler })` and collected in a registry array. One loop registers all of them. This lets tests and filters read the whole catalog, and it makes the wrapper impossible to bypass. New tool families should be written in this shape once it exists.
 
@@ -165,7 +165,6 @@ Unit tests run in process: `Client` plus `InMemoryTransport`, with a stubbed `Va
 
 | Where | Deviation | Rule |
 | --- | --- | --- |
-| `tools/removed-tools.ts` `interceptRemovedToolCalls` | Reads the private `server.server._requestHandlers` map and replaces `tools/call` with `setRequestHandler`. It must also be called after the tools are registered. Use `server.server.use('tools/call', …)` instead. | 1 |
 | `tools/legacy-knowledge.ts` | Its `legacyResult` catch returns error text with no `structuredContent.error`. These are deprecated tools, so the alternative is to let them lapse. | 3 |
 | `tools/utils.ts` `createErrorResponse` | Branches on `context.tool === 'create_call'` and `'create_phone_number'`, although per-tool `recovery` exists. | 1 |
 | `tools/validation.ts` | `write` is inferred from `annotations.readOnlyHint === false` and not declared. | 1, 5 |

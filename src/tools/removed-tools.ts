@@ -41,27 +41,26 @@ export function removedToolResult(name: string, removed: RemovedTool): CallToolR
   };
 }
 
-type RequestHandler = (request: unknown, ctx: unknown) => Promise<unknown>;
-
 /**
  * Answers calls to removed tool names with their tombstone. Tombstones are not
  * registered, so they never appear in tools/list, and other unknown names keep
- * the SDK's own "not found" error. Call after the server's tools are registered.
+ * the SDK's own "not found" error. Returns a function that removes the hook.
  */
 export function interceptRemovedToolCalls(
   server: McpServer,
   registry: Readonly<Record<string, RemovedTool>> = removedTools
-): void {
+): () => void {
   // McpServer answers an unknown name inside its own tools/call handler and has
-  // no hook for it, so wrap that handler. It is installed on the first tool
-  // registration. Protocol keeps it in a private map; the SDK version is
-  // pinned, and the tests fail if this lookup stops finding it.
-  const handlers = (server.server as unknown as { _requestHandlers?: Map<string, RequestHandler> })._requestHandlers;
-  const callTool = handlers?.get('tools/call');
-  if (!callTool) throw new Error('Register tools before intercepting calls to removed tools.');
-  server.server.setRequestHandler('tools/call', async (request, ctx) => {
-    const { name } = request.params;
-    if (Object.prototype.hasOwnProperty.call(registry, name)) return removedToolResult(name, registry[name]);
-    return await callTool(request, ctx) as CallToolResult;
+  // no hook for it. Request middleware runs before that handler, whether it is
+  // installed before or after the tools are registered, so a removed name is
+  // answered here and every other call passes through unchanged. The SDK marks
+  // `use` experimental; the version is pinned and the tests cover this path.
+  return server.server.use('tools/call', (request, ctx, next) => {
+    // Middleware sees params before the SDK validates them.
+    const name = (request.params as { name?: unknown } | undefined)?.name;
+    if (typeof name === 'string' && Object.prototype.hasOwnProperty.call(registry, name)) {
+      return removedToolResult(name, registry[name]);
+    }
+    return next(request, ctx);
   });
 }

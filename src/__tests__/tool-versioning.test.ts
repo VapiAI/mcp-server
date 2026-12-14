@@ -302,9 +302,25 @@ describe('removed tools', () => {
       .rejects.toMatchObject({ code: -32602, message: 'Tool paint_widget not found' });
   });
 
-  test('intercepting before any tool is registered fails loudly', () => {
-    expect(() => interceptRemovedToolCalls(new McpServer({ name: 'empty', version: '0' }), tombstones))
-      .toThrow('Register tools before intercepting calls to removed tools.');
+  test('intercepting before the tools are registered works the same', async () => {
+    const client = await connect(server => {
+      interceptRemovedToolCalls(server, tombstones);
+      registerValidatedTool(server, 'create_widget', widgetConfig, widgetHandler);
+    });
+    const removed = await client.callTool({ name: 'make_widget', arguments: {} });
+    const registered = await client.callTool({ name: 'create_widget', arguments: { name: 'w' } });
+
+    expect(removed._meta).toEqual({ [REMOVED_META_KEY]: { removedOn: '2027-04-20', replacement: 'create_widget' } });
+    expect(registered.content).toEqual([{ type: 'text', text: '{"name":"w"}' }]);
+  });
+
+  test('removing the hook restores the normal not-found error', async () => {
+    const client = await connect(server => {
+      registerValidatedTool(server, 'create_widget', widgetConfig, widgetHandler);
+      interceptRemovedToolCalls(server, tombstones)();
+    });
+    await expect(client.callTool({ name: 'make_widget', arguments: {} }))
+      .rejects.toMatchObject({ code: -32602, message: 'Tool make_widget not found' });
   });
 
   test('registerAllTools answers removed names and keeps the normal error for unknown ones', async () => {

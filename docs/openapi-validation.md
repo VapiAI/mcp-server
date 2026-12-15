@@ -17,6 +17,14 @@ and request bodies. Builds and installs use it without network access. Refresh
 explicitly with `npm run schemas:snapshot`, or pass a saved spec with
 `npm run schemas:snapshot -- /path/spec.json`.
 
+`npm run schemas:refresh` does the whole refresh: it updates the snapshots,
+regenerates the `tools/list` test fixture, runs the typecheck, tests and package
+test, and writes a summary of provider and model changes (pass `--spec` to use a
+saved spec). Every Monday, `.github/workflows/refresh-schemas.yml` runs it and
+keeps one pull request open on `automation/refresh-api-schemas`, as a draft when
+a check fails. A later run updates that pull request instead of opening another,
+unless someone else has pushed to its branch.
+
 `src/schemas/simulation-openapi.json` bundles the full simulation DTOs and their
 referenced definitions from the same public spec. The same refresh command
 updates all three snapshots. Simulation validation includes names, folder paths,

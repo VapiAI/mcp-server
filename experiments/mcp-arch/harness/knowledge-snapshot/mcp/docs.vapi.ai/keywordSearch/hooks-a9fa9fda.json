@@ -1,0 +1,194 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Phone Number Hooks\",\n      \"url\": \"https://docs.vapi.ai/phone-numbers/phone-number-hooks\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Configure phone number hooks in Vapi to run actions on the call.ringing and call.ending events by defining them in a phone number's hooks array.\",\n      \"score\": 1,\n      \"excerpt\": \"Configure phone number hooks in Vapi to run actions on the call.ringing and call.ending events by defining them in a phone number's hooks array.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Assistant hooks\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-hooks\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Automate actions on Vapi call events like ending and speech interruptions, using assistant hooks to transfer calls, run functions, or send messages. Automate actions on call events and interruptions\",\n      \"score\": 0.5,\n      \"excerpt\": \"Automate actions on Vapi call events like ending and speech interruptions, using assistant hooks to transfer calls, run functions, or send messages.\\nAutomate actions on call events and interruptions\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Send a request from an assistant hook\",\n      \"url\": \"https://docs.vapi.ai/tools/sip-request/configure#send-a-request-from-an-assistant-hook\",\n      \"anchor\": \"send-a-request-from-an-assistant-hook\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"To send a SIP request when a call event happens, instead of when the assistant decides to, run the tool from an assistant hook. For example, this hook sends a timeout-transfer event to your platform after the caller has been silent twice: In a hook, header and body fields with a default value are sent as written. Any other field, including the method, is filled in by the assistant from the conver…\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"To send a SIP request when a call event happens, instead of when the assistant decides to, run the tool from an assistant hook. For example, this hook sends a timeout-transfer event to your platform after the caller has been silent twice:\\nIn a hook, header and body fields with a default value are sent as written. Any other field, including the method, is filled in by the assistant from the conversation, so the method warning still applies.\",\n      \"codeExample\": \"{\\n  \\\"hooks\\\": [\\n    {\\n      \\\"on\\\": \\\"customer.speech.timeout\\\",\\n      \\\"options\\\": {\\n        \\\"timeoutSeconds\\\": 10,\\n        \\\"triggerMaxCount\\\": 2\\n      },\\n      \\\"do\\\": [\\n        {\\n          \\\"type\\\": \\\"tool\\\",\\n          \\\"tool\\\": {\\n            \\\"type\\\": \\\"sipRequest\\\",\\n            \\\"verb\\\": \\\"INFO\\\",\\n            \\\"headers\\\": {\\n              \\\"type\\\": \\\"object\\\",\\n              \\\"properties\\\": {\\n                \\\"Content-Type\\\": {\\n                  \\\"type\\\": \\\"string\\\",\\n                  \\\"default\\\": \\\"application/json\\\"\\n                }\\n              }\\n            },\\n            \\\"body\\\": {\\n              \\\"type\\\": \\\"object\\\",\\n              \\\"properties\\\": {\\n                \\\"action\\\": {\\n                  \\\"type\\\": \\\"string\\\",\\n                  \\\"default\\\": \\\"timeout-transfer\\\"\\n                }\\n              }\\n            }\\n          }\\n        }\\n      ]\\n    }\\n  ]\\n}\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Hooks and call endings\",\n      \"url\": \"https://docs.vapi.ai/observability/simulations-advanced#hooks-and-call-endings\",\n      \"anchor\": \"hooks-and-call-endings\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Simulations run the hooks on the assistant or squad under test, just like a real call. For example, a call.ending hook runs in a voice simulation. The exception is customer.speech.timeout. Those hooks are removed from the assistant and every squad member so the assistant doesn't prompt the AI tester when the tester pauses. To test re-engagement, set targetOverrides.hooks on the scenario. Those ho…\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Supported idle-message hook actions\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration#supported-idle-message-hook-actions\",\n      \"anchor\": \"supported-idle-message-hook-actions\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Action GPT-Live behavior say with prompt Generates one spoken response guided by the prompt. The model chooses the wording. If the caller interrupts, it answers the caller without resuming the check-in message.add Adds context to the speaker and requests a response by default. Set triggerResponseEnabled: false to add context without requesting speech. System and developer messages become speaker …\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Call hooks\",\n      \"url\": \"https://docs.vapi.ai/calls/call-ended-reason#call-hooks\",\n      \"anchor\": \"call-hooks\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"call.ringing.hook-executed-say — A say hook executed during ringing ended the call. call.ringing.hook-executed-transfer — A transfer hook executed during ringing ended the call. call.ending.hook-executed-say — A say hook executed during the ending phase. call.ending.hook-executed-transfer — A transfer hook executed during the ending phase. call.forwarding.operator-busy — The destination of a blin…\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Step 3: Configure the assistant hook\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-hooks#step-3-configure-the-assistant-hook\",\n      \"anchor\": \"step-3-configure-the-assistant-hook\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Add this hook configuration to your assistant to trigger Slack notifications on call failures: Replace <your-slack-webhook-url> with your actual Slack webhook URL and <your-serverless-function-url> with your serverless function endpoint.\",\n      \"score\": 0.14285714285714285\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Multiple hooks for different ranges\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-hooks#multiple-hooks-for-different-ranges\",\n      \"anchor\": \"multiple-hooks-for-different-ranges\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"You can configure multiple hooks to handle different confidence ranges with different actions: The assistant.transcriber.endpointedSpeechLowConfidence hook supports these options: confidenceMin: Minimum confidence threshold (0-1, default: confidenceMax - 0.2) confidenceMax: Maximum confidence threshold (0-1, default: transcriber's confidenceThreshold) This hook is supported for transcribers that …\",\n      \"score\": 0.125\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"How hooks work\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-hooks#how-hooks-work\",\n      \"anchor\": \"how-hooks-work\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Hooks are defined in the hooks array of your assistant configuration. Each hook includes: on: The event that triggers the hook do: The actions to perform (supports tool and say) filters: (Optional) Conditions that must be met for the hook to trigger options: (Optional) Configuration options for certain hook types like call.timeElapsed, customer.speech.timeout, and assistant.transcriber.endpointed…\",\n      \"score\": 0.1111111111111111\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Create Scenario - hooks\",\n      \"url\": \"https://docs.vapi.ai/api-reference/simulation-scenarios/scenario-controller-create#request.body.hooks\",\n      \"anchor\": \"request.body.hooks\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Hooks to run on simulation lifecycle events\",\n      \"score\": 0.1\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Update Scenario - hooks\",\n      \"url\": \"https://docs.vapi.ai/api-reference/simulation-scenarios/scenario-controller-update#request.body.hooks\",\n      \"anchor\": \"request.body.hooks\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Hooks to run on simulation lifecycle events\",\n      \"score\": 0.09090909090909091\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Delete Scenario - hooks\",\n      \"url\": \"https://docs.vapi.ai/api-reference/simulation-scenarios/scenario-controller-remove#response.200.hooks\",\n      \"anchor\": \"response.200.hooks\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Hooks to run on simulation lifecycle events\",\n      \"score\": 0.08333333333333333\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Get Scenario - hooks\",\n      \"url\": \"https://docs.vapi.ai/api-reference/simulation-scenarios/scenario-controller-find-one#response.200.hooks\",\n      \"anchor\": \"response.200.hooks\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Hooks to run on simulation lifecycle events\",\n      \"score\": 0.07692307692307693\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Create Assistant - hooks\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/create#request.body.hooks\",\n      \"anchor\": \"request.body.hooks\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is a set of actions that will be performed on certain events.\",\n      \"score\": 0.07142857142857142\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Create Scenario - hooks\",\n      \"url\": \"https://docs.vapi.ai/api-reference/simulation-scenarios/scenario-controller-create#response.201.hooks\",\n      \"anchor\": \"response.201.hooks\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Hooks to run on simulation lifecycle events\",\n      \"score\": 0.06666666666666667\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Get Simulation Run Item - hooks\",\n      \"url\": \"https://docs.vapi.ai/api-reference/simulation-runs/simulation-run-controller-find-item#response.200.hooks\",\n      \"anchor\": \"response.200.hooks\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Hooks configured for this simulation run item\",\n      \"score\": 0.0625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Cancel Simulation Run Item - hooks\",\n      \"url\": \"https://docs.vapi.ai/api-reference/simulation-runs/simulation-run-controller-cancel-item#response.200.hooks\",\n      \"anchor\": \"response.200.hooks\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Hooks configured for this simulation run item\",\n      \"score\": 0.058823529411764705\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Update Assistant - hooks\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/update#request.body.hooks\",\n      \"anchor\": \"request.body.hooks\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is a set of actions that will be performed on certain events.\",\n      \"score\": 0.05555555555555555\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Get Assistant - hooks\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/get#response.200.hooks\",\n      \"anchor\": \"response.200.hooks\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is a set of actions that will be performed on certain events.\",\n      \"score\": 0.05263157894736842\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Delete Assistant - hooks\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/delete#response.200.hooks\",\n      \"anchor\": \"response.200.hooks\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is a set of actions that will be performed on certain events.\",\n      \"score\": 0.05\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Phone Number Hooks",
+        "url": "https://docs.vapi.ai/phone-numbers/phone-number-hooks",
+        "kind": "markdown",
+        "snippet": "Configure phone number hooks in Vapi to run actions on the call.ringing and call.ending events by defining them in a phone number's hooks array.",
+        "score": 1,
+        "excerpt": "Configure phone number hooks in Vapi to run actions on the call.ringing and call.ending events by defining them in a phone number's hooks array."
+      },
+      {
+        "rank": 2,
+        "title": "Assistant hooks",
+        "url": "https://docs.vapi.ai/assistants/assistant-hooks",
+        "kind": "markdown",
+        "snippet": "Automate actions on Vapi call events like ending and speech interruptions, using assistant hooks to transfer calls, run functions, or send messages. Automate actions on call events and interruptions",
+        "score": 0.5,
+        "excerpt": "Automate actions on Vapi call events like ending and speech interruptions, using assistant hooks to transfer calls, run functions, or send messages.\nAutomate actions on call events and interruptions"
+      },
+      {
+        "rank": 3,
+        "title": "Send a request from an assistant hook",
+        "url": "https://docs.vapi.ai/tools/sip-request/configure#send-a-request-from-an-assistant-hook",
+        "anchor": "send-a-request-from-an-assistant-hook",
+        "kind": "markdown",
+        "snippet": "To send a SIP request when a call event happens, instead of when the assistant decides to, run the tool from an assistant hook. For example, this hook sends a timeout-transfer event to your platform after the caller has been silent twice: In a hook, header and body fields with a default value are sent as written. Any other field, including the method, is filled in by the assistant from the conver…",
+        "score": 0.3333333333333333,
+        "excerpt": "To send a SIP request when a call event happens, instead of when the assistant decides to, run the tool from an assistant hook. For example, this hook sends a timeout-transfer event to your platform after the caller has been silent twice:\nIn a hook, header and body fields with a default value are sent as written. Any other field, including the method, is filled in by the assistant from the conversation, so the method warning still applies.",
+        "codeExample": "{\n  \"hooks\": [\n    {\n      \"on\": \"customer.speech.timeout\",\n      \"options\": {\n        \"timeoutSeconds\": 10,\n        \"triggerMaxCount\": 2\n      },\n      \"do\": [\n        {\n          \"type\": \"tool\",\n          \"tool\": {\n            \"type\": \"sipRequest\",\n            \"verb\": \"INFO\",\n            \"headers\": {\n              \"type\": \"object\",\n              \"properties\": {\n                \"Content-Type\": {\n                  \"type\": \"string\",\n                  \"default\": \"application/json\"\n                }\n              }\n            },\n            \"body\": {\n              \"type\": \"object\",\n              \"properties\": {\n                \"action\": {\n                  \"type\": \"string\",\n                  \"default\": \"timeout-transfer\"\n                }\n              }\n            }\n          }\n        }\n      ]\n    }\n  ]\n}"
+      },
+      {
+        "rank": 4,
+        "title": "Hooks and call endings",
+        "url": "https://docs.vapi.ai/observability/simulations-advanced#hooks-and-call-endings",
+        "anchor": "hooks-and-call-endings",
+        "kind": "markdown",
+        "snippet": "Simulations run the hooks on the assistant or squad under test, just like a real call. For example, a call.ending hook runs in a voice simulation. The exception is customer.speech.timeout. Those hooks are removed from the assistant and every squad member so the assistant doesn't prompt the AI tester when the tester pauses. To test re-engagement, set targetOverrides.hooks on the scenario. Those ho…",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "Supported idle-message hook actions",
+        "url": "https://docs.vapi.ai/gpt-live/configuration#supported-idle-message-hook-actions",
+        "anchor": "supported-idle-message-hook-actions",
+        "kind": "markdown",
+        "snippet": "Action GPT-Live behavior say with prompt Generates one spoken response guided by the prompt. The model chooses the wording. If the caller interrupts, it answers the caller without resuming the check-in message.add Adds context to the speaker and requests a response by default. Set triggerResponseEnabled: false to add context without requesting speech. System and developer messages become speaker …",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "Call hooks",
+        "url": "https://docs.vapi.ai/calls/call-ended-reason#call-hooks",
+        "anchor": "call-hooks",
+        "kind": "markdown",
+        "snippet": "call.ringing.hook-executed-say — A say hook executed during ringing ended the call. call.ringing.hook-executed-transfer — A transfer hook executed during ringing ended the call. call.ending.hook-executed-say — A say hook executed during the ending phase. call.ending.hook-executed-transfer — A transfer hook executed during the ending phase. call.forwarding.operator-busy — The destination of a blin…",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "Step 3: Configure the assistant hook",
+        "url": "https://docs.vapi.ai/assistants/assistant-hooks#step-3-configure-the-assistant-hook",
+        "anchor": "step-3-configure-the-assistant-hook",
+        "kind": "markdown",
+        "snippet": "Add this hook configuration to your assistant to trigger Slack notifications on call failures: Replace <your-slack-webhook-url> with your actual Slack webhook URL and <your-serverless-function-url> with your serverless function endpoint.",
+        "score": 0.14285714285714285
+      },
+      {
+        "rank": 8,
+        "title": "Multiple hooks for different ranges",
+        "url": "https://docs.vapi.ai/assistants/assistant-hooks#multiple-hooks-for-different-ranges",
+        "anchor": "multiple-hooks-for-different-ranges",
+        "kind": "markdown",
+        "snippet": "You can configure multiple hooks to handle different confidence ranges with different actions: The assistant.transcriber.endpointedSpeechLowConfidence hook supports these options: confidenceMin: Minimum confidence threshold (0-1, default: confidenceMax - 0.2) confidenceMax: Maximum confidence threshold (0-1, default: transcriber's confidenceThreshold) This hook is supported for transcribers that …",
+        "score": 0.125
+      },
+      {
+        "rank": 9,
+        "title": "How hooks work",
+        "url": "https://docs.vapi.ai/assistants/assistant-hooks#how-hooks-work",
+        "anchor": "how-hooks-work",
+        "kind": "markdown",
+        "snippet": "Hooks are defined in the hooks array of your assistant configuration. Each hook includes: on: The event that triggers the hook do: The actions to perform (supports tool and say) filters: (Optional) Conditions that must be met for the hook to trigger options: (Optional) Configuration options for certain hook types like call.timeElapsed, customer.speech.timeout, and assistant.transcriber.endpointed…",
+        "score": 0.1111111111111111
+      },
+      {
+        "rank": 10,
+        "title": "Create Scenario - hooks",
+        "url": "https://docs.vapi.ai/api-reference/simulation-scenarios/scenario-controller-create#request.body.hooks",
+        "anchor": "request.body.hooks",
+        "kind": "parameter",
+        "snippet": "Hooks to run on simulation lifecycle events",
+        "score": 0.1
+      },
+      {
+        "rank": 11,
+        "title": "Update Scenario - hooks",
+        "url": "https://docs.vapi.ai/api-reference/simulation-scenarios/scenario-controller-update#request.body.hooks",
+        "anchor": "request.body.hooks",
+        "kind": "parameter",
+        "snippet": "Hooks to run on simulation lifecycle events",
+        "score": 0.09090909090909091
+      },
+      {
+        "rank": 12,
+        "title": "Delete Scenario - hooks",
+        "url": "https://docs.vapi.ai/api-reference/simulation-scenarios/scenario-controller-remove#response.200.hooks",
+        "anchor": "response.200.hooks",
+        "kind": "parameter",
+        "snippet": "Hooks to run on simulation lifecycle events",
+        "score": 0.08333333333333333
+      },
+      {
+        "rank": 13,
+        "title": "Get Scenario - hooks",
+        "url": "https://docs.vapi.ai/api-reference/simulation-scenarios/scenario-controller-find-one#response.200.hooks",
+        "anchor": "response.200.hooks",
+        "kind": "parameter",
+        "snippet": "Hooks to run on simulation lifecycle events",
+        "score": 0.07692307692307693
+      },
+      {
+        "rank": 14,
+        "title": "Create Assistant - hooks",
+        "url": "https://docs.vapi.ai/api-reference/assistants/create#request.body.hooks",
+        "anchor": "request.body.hooks",
+        "kind": "parameter",
+        "snippet": "This is a set of actions that will be performed on certain events.",
+        "score": 0.07142857142857142
+      },
+      {
+        "rank": 15,
+        "title": "Create Scenario - hooks",
+        "url": "https://docs.vapi.ai/api-reference/simulation-scenarios/scenario-controller-create#response.201.hooks",
+        "anchor": "response.201.hooks",
+        "kind": "parameter",
+        "snippet": "Hooks to run on simulation lifecycle events",
+        "score": 0.06666666666666667
+      },
+      {
+        "rank": 16,
+        "title": "Get Simulation Run Item - hooks",
+        "url": "https://docs.vapi.ai/api-reference/simulation-runs/simulation-run-controller-find-item#response.200.hooks",
+        "anchor": "response.200.hooks",
+        "kind": "parameter",
+        "snippet": "Hooks configured for this simulation run item",
+        "score": 0.0625
+      },
+      {
+        "rank": 17,
+        "title": "Cancel Simulation Run Item - hooks",
+        "url": "https://docs.vapi.ai/api-reference/simulation-runs/simulation-run-controller-cancel-item#response.200.hooks",
+        "anchor": "response.200.hooks",
+        "kind": "parameter",
+        "snippet": "Hooks configured for this simulation run item",
+        "score": 0.058823529411764705
+      },
+      {
+        "rank": 18,
+        "title": "Update Assistant - hooks",
+        "url": "https://docs.vapi.ai/api-reference/assistants/update#request.body.hooks",
+        "anchor": "request.body.hooks",
+        "kind": "parameter",
+        "snippet": "This is a set of actions that will be performed on certain events.",
+        "score": 0.05555555555555555
+      },
+      {
+        "rank": 19,
+        "title": "Get Assistant - hooks",
+        "url": "https://docs.vapi.ai/api-reference/assistants/get#response.200.hooks",
+        "anchor": "response.200.hooks",
+        "kind": "parameter",
+        "snippet": "This is a set of actions that will be performed on certain events.",
+        "score": 0.05263157894736842
+      },
+      {
+        "rank": 20,
+        "title": "Delete Assistant - hooks",
+        "url": "https://docs.vapi.ai/api-reference/assistants/delete#response.200.hooks",
+        "anchor": "response.200.hooks",
+        "kind": "parameter",
+        "snippet": "This is a set of actions that will be performed on certain events.",
+        "score": 0.05
+      }
+    ]
+  }
+}

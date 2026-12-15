@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.03225806451612903\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.032018442622950824\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.031544957774465976\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.030798389007344232\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.030776515151515152\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.02919863597612958\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Handoff tool\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Handoff tool subtitle: >- Transfer the call to another assistant, squad, or dynamically determined destination slug: squads/handoff description: >- Transfer a Vapi call between assistants with the handoff tool, covering destination types, context management, and configuration for multi-agent squads. --- The Handoff tool transfers a live call from one assistant to another. This section covers where a handoff can go, what conversation context and variables travel with it, what the caller hears while it happens, and what to check when a handoff never fires. ## Overview The Handoff...\",\n      \"score\": 0.028370221327967807\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.028258706467661692\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.02736726874657909\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.02715098147128967\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Live call control\",\n      \"url\": \"https://docs.vapi.ai/calls/call-features\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Control settings Live call control is configured in the assistant's `monitorPlan`. It's on by default and doesn't require authentication by default. | Field | Default | Effect | | --- | --- | --- | | `controlEnabled` | `true` | Issues a `controlUrl` for the assistant's calls | | `controlAuthenticationEnabled` | `false` | Requires a public API key on every control command | For the Call Listen fields, see [Listen settings](/calls/call-listen#listen-settings). ### Turn live call control on or off Set `controlEnabled` to `false` to turn off live call control for an assistant. If any assistant...\",\n      \"score\": 0.025353016688061617\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Pass context and variables\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/context-and-variables\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Pass context and variables subtitle: Control the history and values available after a handoff description: >- Choose the conversation history a destination receives and pass variables through handoff arguments, tool results, or extraction. slug: squads/handoff/context-and-variables --- A handoff carries **conversation messages** and **variable values** separately. Set `contextEngineeringPlan` on the destination to choose which earlier messages its model sees. The destination gets its own system prompt in every mode. Values already collected in the call remain available to later...\",\n      \"score\": 0.023064687168610817\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Pass context and variables\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/context-and-variables\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Pass context and variables subtitle: Control the history and values available after a handoff description: >- Choose the conversation history a destination receives and pass variables through handoff arguments, tool results, or extraction. slug: squads/handoff/context-and-variables --- A handoff carries **conversation messages** and **variable values** separately. Set `contextEngineeringPlan` on the destination to choose which earlier messages its model sees. The destination gets its own system prompt in every mode. Values already collected in the call remain available to later...\",\n      \"score\": 0.023026315789473686\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Assistant overrides\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-overrides\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Assistant overrides subtitle: >- Change an assistant's settings for one call, customer, squad, or handoff without editing the assistant slug: assistants/assistant-overrides description: >- Use assistantOverrides to change a saved assistant's settings per call, batch customer, inbound request, squad member, or handoff, and learn how overrides merge and which level wins. --- Assistant overrides are a set of assistant settings that change an assistant for one call, customer, squad, or handoff. The saved assistant stays unchanged, and the next call without overrides uses its saved...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/observability/evals-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Tabs> <Tab title=\\\"Dashboard\\\"> Check each selected decision: 1. **Turn 1 - Initial request:** - User: \\\"I need to schedule an appointment\\\" - Assistant evaluation: AI judge checking acknowledgment 2. **Turn 2 - Provide details:** - User: \\\"January 20, 2027 at 2pm Pacific time\\\" - Assistant evaluation: Exact match on tool call `bookAppointment` 3. **Turn 3 - Tool response:** - Tool: `{\\\"status\\\": \\\"success\\\", \\\"confirmationId\\\": \\\"APT-12345\\\"}` 4. **Turn 4 - Confirmation:** - Assistant evaluation: AI judge checking that the reply accurately reports the tool result and confirmation ID 5. **Turn 5 -...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Advanced\",\n      \"url\": \"https://docs.vapi.ai/observability/simulations-advanced\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Handoffs and transfers in simulations In a simulation, a [**handoff**](/squads/handoff) with a fixed list of destinations runs only when the model picks one of them. If the model names no destination, asks for `dynamic`, or names an assistant that isn't on the list, the handoff is refused. The assistant doesn't switch, and the model is asked to try again with a listed destination. Your server isn't asked for a destination. On a live call, a missing or `dynamic` destination can instead trigger a request to your server. A [**dynamic handoff**](/squads/handoff/destinations#dynamic-handoffs)...\",\n      \"score\": 0.014084507042253521\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Handoff tool\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Handoff tool subtitle: >- Transfer the call to another assistant, squad, or dynamically determined destination slug: squads/handoff description: >- Transfer a Vapi call between assistants with the handoff tool, covering destination types, context management, and configuration for multi-agent squads. --- The Handoff tool transfers a live call from one assistant to another. This section covers where a handoff can go, what conversation context and variables travel with it, what the caller hears while it happens, and what to check when a handoff never fires. ## Overview The Handoff...\",\n      \"score\": 0.013888888888888888\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Clinic triage & scheduling (handoff tool)\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/clinic-triage-scheduling-handoff-tool\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Clinic triage with handoff tools subtitle: >- Route patients between triage, emergency, and scheduler assistants using handoff tools for seamless transfers slug: squads/examples/clinic-triage-scheduling-handoff-tool description: >- Build a multi-assistant clinic experience with specialized assistants for triage, emergency handling, and scheduling using handoff tools. --- ## Overview Build a multi-assistant clinic system using handoff tools for seamless patient routing: a triage assistant assesses symptoms and routes patients to either emergency care or appointment scheduling based...\",\n      \"score\": 0.013888888888888888\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.03225806451612903
+      },
+      {
+        "rank": 2,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.032018442622950824
+      },
+      {
+        "rank": 3,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.031544957774465976
+      },
+      {
+        "rank": 4,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.030798389007344232
+      },
+      {
+        "rank": 5,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.030776515151515152
+      },
+      {
+        "rank": 6,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.02919863597612958
+      },
+      {
+        "rank": 7,
+        "title": "Handoff tool",
+        "url": "https://docs.vapi.ai/squads/handoff",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Handoff tool subtitle: >- Transfer the call to another assistant, squad, or dynamically determined destination slug: squads/handoff description: >- Transfer a Vapi call between assistants with the handoff tool, covering destination types, context management, and configuration for multi-agent squads. --- The Handoff tool transfers a live call from one assistant to another. This section covers where a handoff can go, what conversation context and variables travel with it, what the caller hears while it happens, and what to check when a handoff never fires. ## Overview The Handoff...",
+        "score": 0.028370221327967807
+      },
+      {
+        "rank": 8,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.028258706467661692
+      },
+      {
+        "rank": 9,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.02736726874657909
+      },
+      {
+        "rank": 10,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.02715098147128967
+      },
+      {
+        "rank": 11,
+        "title": "Live call control",
+        "url": "https://docs.vapi.ai/calls/call-features",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Control settings Live call control is configured in the assistant's `monitorPlan`. It's on by default and doesn't require authentication by default. | Field | Default | Effect | | --- | --- | --- | | `controlEnabled` | `true` | Issues a `controlUrl` for the assistant's calls | | `controlAuthenticationEnabled` | `false` | Requires a public API key on every control command | For the Call Listen fields, see [Listen settings](/calls/call-listen#listen-settings). ### Turn live call control on or off Set `controlEnabled` to `false` to turn off live call control for an assistant. If any assistant...",
+        "score": 0.025353016688061617
+      },
+      {
+        "rank": 12,
+        "title": "Pass context and variables",
+        "url": "https://docs.vapi.ai/squads/handoff/context-and-variables",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Pass context and variables subtitle: Control the history and values available after a handoff description: >- Choose the conversation history a destination receives and pass variables through handoff arguments, tool results, or extraction. slug: squads/handoff/context-and-variables --- A handoff carries **conversation messages** and **variable values** separately. Set `contextEngineeringPlan` on the destination to choose which earlier messages its model sees. The destination gets its own system prompt in every mode. Values already collected in the call remain available to later...",
+        "score": 0.023064687168610817
+      },
+      {
+        "rank": 13,
+        "title": "Pass context and variables",
+        "url": "https://docs.vapi.ai/squads/handoff/context-and-variables",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Pass context and variables subtitle: Control the history and values available after a handoff description: >- Choose the conversation history a destination receives and pass variables through handoff arguments, tool results, or extraction. slug: squads/handoff/context-and-variables --- A handoff carries **conversation messages** and **variable values** separately. Set `contextEngineeringPlan` on the destination to choose which earlier messages its model sees. The destination gets its own system prompt in every mode. Values already collected in the call remain available to later...",
+        "score": 0.023026315789473686
+      },
+      {
+        "rank": 14,
+        "title": "Assistant overrides",
+        "url": "https://docs.vapi.ai/assistants/assistant-overrides",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Assistant overrides subtitle: >- Change an assistant's settings for one call, customer, squad, or handoff without editing the assistant slug: assistants/assistant-overrides description: >- Use assistantOverrides to change a saved assistant's settings per call, batch customer, inbound request, squad member, or handoff, and learn how overrides merge and which level wins. --- Assistant overrides are a set of assistant settings that change an assistant for one call, customer, squad, or handoff. The saved assistant stays unchanged, and the next call without overrides uses its saved...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 15,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 16,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/observability/evals-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Tabs> <Tab title=\"Dashboard\"> Check each selected decision: 1. **Turn 1 - Initial request:** - User: \"I need to schedule an appointment\" - Assistant evaluation: AI judge checking acknowledgment 2. **Turn 2 - Provide details:** - User: \"January 20, 2027 at 2pm Pacific time\" - Assistant evaluation: Exact match on tool call `bookAppointment` 3. **Turn 3 - Tool response:** - Tool: `{\"status\": \"success\", \"confirmationId\": \"APT-12345\"}` 4. **Turn 4 - Confirmation:** - Assistant evaluation: AI judge checking that the reply accurately reports the tool result and confirmation ID 5. **Turn 5 -...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 17,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 18,
+        "title": "Advanced",
+        "url": "https://docs.vapi.ai/observability/simulations-advanced",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Handoffs and transfers in simulations In a simulation, a [**handoff**](/squads/handoff) with a fixed list of destinations runs only when the model picks one of them. If the model names no destination, asks for `dynamic`, or names an assistant that isn't on the list, the handoff is refused. The assistant doesn't switch, and the model is asked to try again with a listed destination. Your server isn't asked for a destination. On a live call, a missing or `dynamic` destination can instead trigger a request to your server. A [**dynamic handoff**](/squads/handoff/destinations#dynamic-handoffs)...",
+        "score": 0.014084507042253521
+      },
+      {
+        "rank": 19,
+        "title": "Handoff tool",
+        "url": "https://docs.vapi.ai/squads/handoff",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Handoff tool subtitle: >- Transfer the call to another assistant, squad, or dynamically determined destination slug: squads/handoff description: >- Transfer a Vapi call between assistants with the handoff tool, covering destination types, context management, and configuration for multi-agent squads. --- The Handoff tool transfers a live call from one assistant to another. This section covers where a handoff can go, what conversation context and variables travel with it, what the caller hears while it happens, and what to check when a handoff never fires. ## Overview The Handoff...",
+        "score": 0.013888888888888888
+      },
+      {
+        "rank": 20,
+        "title": "Clinic triage & scheduling (handoff tool)",
+        "url": "https://docs.vapi.ai/squads/examples/clinic-triage-scheduling-handoff-tool",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Clinic triage with handoff tools subtitle: >- Route patients between triage, emergency, and scheduler assistants using handoff tools for seamless transfers slug: squads/examples/clinic-triage-scheduling-handoff-tool description: >- Build a multi-assistant clinic experience with specialized assistants for triage, emergency handling, and scheduling using handoff tools. --- ## Overview Build a multi-assistant clinic system using handoff tools for seamless patient routing: a triage assistant assesses symptoms and routes patients to either emergency care or appointment scheduling based...",
+        "score": 0.013888888888888888
+      }
+    ]
+  }
+}

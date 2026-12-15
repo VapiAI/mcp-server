@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Assistant hooks\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-hooks\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Note> Use `\\\"oneOf\\\": [\\\"pipeline-error\\\"]` as a catch-all filter for any pipeline-related error reason. </Note> If the call is ending because the voice failed and no [fallback voice](/voice-fallback-plan) is left, the hook's actions still run to the end. Tools such as `transferCall`, `endCall`, and functions run, and a `say` that plays an audio file still plays. A `say` with text is silent, because it uses the failed voice. If the hooks don't run, for example while voicemail detection is still active, the call ends with the reason that triggered the hooks. ## Example: Handle speech...\",\n      \"score\": 0.029877369007803793\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.02482636323333826\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Troubleshoot tool variables\",\n      \"url\": \"https://docs.vapi.ai/tools/static-variables-and-aliases/troubleshooting\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Troubleshoot tool variables subtitle: Diagnose the five common ways static parameters and aliases fail description: >- Fix static parameter and alias failures caused by trusted fields declared in function.parameters, values in body schema defaults, or system prompt passing. slug: tools/static-variables-and-aliases/troubleshooting --- Most static parameter and alias problems come from putting a trusted value in the wrong field, where the model can see or change it. Each failure mode below shows the mistake, why it breaks, and what to do instead. ## Common failure modes These are the...\",\n      \"score\": 0.02471590909090909\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"ElevenLabs\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/elevenlabs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: ElevenLabs subtitle: Use ElevenLabs text-to-speech voices in Vapi description: >- Configure ElevenLabs as your Vapi assistant's text-to-speech provider and select an ElevenLabs voice. slug: providers/voice/elevenlabs --- ElevenLabs provides text-to-speech for Vapi voice agents. You can use ElevenLabs through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). If you connect an ElevenLabs account, use an API key without endpoint access restrictions. See [set up a custom ElevenLabs voice](/customization/custom-voices/elevenlabs) to...\",\n      \"score\": 0.024152480721664482\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Reson8\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/reson8\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Reson8 subtitle: Use Reson8 for speech-to-text in Vapi description: >- Configure Reson8 as your Vapi assistant's transcriber, including supported languages, keyterms, custom models, and turn detection settings. slug: providers/transcriber/reson8 --- Reson8 provides speech-to-text with built-in turn detection for Vapi voice agents. You can use Reson8 through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `reson8` | ## Speech-to-text Set...\",\n      \"score\": 0.021110500274876307\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"The Grid\",\n      \"url\": \"https://docs.vapi.ai/customization/custom-llm/thegrid\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: The Grid subtitle: Use The Grid instruments in Vapi through the custom-llm provider description: >- Wire The Grid, an OpenAI-compatible inference marketplace, into Vapi with the custom-llm provider and Custom Credentials. slug: customization/custom-llm/thegrid --- The Grid is an inference marketplace that serves models from several labs behind one OpenAI-compatible API. Its instrument IDs describe capability tiers rather than specific lab models. `text-standard`, `code-prime`, and `agent-max` each route to a current model for that tier. When The Grid replaces an underlying model,...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Get Default Metrics Overview Board\",\n      \"url\": \"https://docs.vapi.ai/api-reference/board/board-controller-metrics-overview-ensure\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# Get Default Metrics Overview Board Get Default Metrics Overview Board is a GET endpoint at /reporting/board/default/metrics-overview. It returns items, id, orgId, createdAt, updatedAt, systemKey, name, layout, and timeRangeOverride (200). GET https://api.vapi.ai/reporting/board/default/metrics-overview Reference: https://docs.vapi.ai/api-reference/board/board-controller-metrics-overview-ensure ## OpenAPI Specification ```yaml openapi: 3.1.0 info: title: api version: '1.0' paths: /reporting/board/default/metrics-overview: get: operationId: board_BoardController_metricsOverviewEnsure summary:...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Understanding cost\",\n      \"url\": \"https://docs.vapi.ai/assistants/model-intelligence/understanding-cost\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: How voice agent component costs and estimates work subtitle: Learn what drives costs across the transcriber, model, and voice description: >- Understand how Vapi estimates transcriber, model, and voice costs per minute, including prompt caching assumptions and the effects of conversation history. slug: assistants/model-intelligence/understanding-cost --- The cost to run a voice agent mainly depends on the costs of the transcriber, LLM, and voice. Each component uses a different billing unit, so we've made some assumptions in order to provide a way for you to compare estimated cost...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Get Default Metrics Overview Board\",\n      \"url\": \"https://docs.vapi.ai/api-reference/board/board-controller-metrics-overview-ensure\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# Get Default Metrics Overview Board Get Default Metrics Overview Board is a GET endpoint at /reporting/board/default/metrics-overview. It returns items, id, orgId, createdAt, updatedAt, systemKey, name, layout, and timeRangeOverride (200). GET https://api.vapi.ai/reporting/board/default/metrics-overview Reference: https://docs.vapi.ai/api-reference/board/board-controller-metrics-overview-ensure ## OpenAPI Specification ```yaml openapi: 3.1.0 info: title: api version: '1.0' paths: /reporting/board/default/metrics-overview: get: operationId: board_BoardController_metricsOverviewEnsure summary:...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"OpenAI realtime speech-to-speech\",\n      \"url\": \"https://docs.vapi.ai/openai-realtime\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Available models The model picker offers three OpenAI realtime options: | Dashboard option | Model ID | Guidance | |------------------|----------|----------| | GPT Realtime Cluster | `gpt-realtime-2025-08-28` | Existing assistants | | GPT Realtime Mini | `gpt-realtime-mini-2025-12-15` | Cost-sensitive assistants | | GPT Realtime 2 | `gpt-realtime-2` | Recommended for new assistants | ## Voice options Realtime models support a specific set of OpenAI voices optimized for speech-to-speech: <Card title=\\\"Standard Voices\\\" > Available across all realtime models: - `alloy` - Neutral and balanced -...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Get Default Metrics Overview Board\",\n      \"url\": \"https://docs.vapi.ai/api-reference/board/board-controller-metrics-overview-ensure\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# Get Default Metrics Overview Board Get Default Metrics Overview Board is a GET endpoint at /reporting/board/default/metrics-overview. It returns items, id, orgId, createdAt, updatedAt, systemKey, name, layout, and timeRangeOverride (200). GET https://api.vapi.ai/reporting/board/default/metrics-overview Reference: https://docs.vapi.ai/api-reference/board/board-controller-metrics-overview-ensure ## OpenAPI Specification ```yaml openapi: 3.1.0 info: title: api version: '1.0' paths: /reporting/board/default/metrics-overview: get: operationId: board_BoardController_metricsOverviewEnsure summary:...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Project Integration\",\n      \"url\": \"https://docs.vapi.ai/cli/init\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Project integration description: Initialize Vapi in your existing projects with intelligent auto-detection slug: cli/init --- ## Overview The `vapi init` command intelligently integrates Vapi into your existing codebase. It automatically detects your framework, installs the appropriate SDK, and generates production-ready code examples tailored to your project structure. **In this guide, you'll learn to:** - Initialize Vapi in any project - Understand what files are generated - Customize the initialization process - Work with different frameworks ## Quick start Navigate to your...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Call recording\",\n      \"url\": \"https://docs.vapi.ai/assistants/call-recording\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"For more information about recording calls in your own Twilio account, see [Twilio outbound transport settings](/phone-numbers/import-twilio#outbound-transport-settings). ## Video recording Set `artifactPlan.videoRecordingEnabled` to `true`, or enable **Video Recording** in the assistant's Advanced settings. It defaults to `false` and applies only to web calls, not phone or Vapi WebSocket calls. After the call ends, find the video URL at `call.artifact.videoRecordingUrl`. Video recording is disabled if the organization or any participating assistant has Zero Data Retention (ZDR) or PCI...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Understanding cost\",\n      \"url\": \"https://docs.vapi.ai/assistants/model-intelligence/understanding-cost\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: How voice agent component costs and estimates work subtitle: Learn what drives costs across the transcriber, model, and voice description: >- Understand how Vapi estimates transcriber, model, and voice costs per minute, including prompt caching assumptions and the effects of conversation history. slug: assistants/model-intelligence/understanding-cost --- The cost to run a voice agent mainly depends on the costs of the transcriber, LLM, and voice. Each component uses a different billing unit, so we've made some assumptions in order to provide a way for you to compare estimated cost...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/assistants/structured-outputs-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Tab title=\\\"cURL\\\"> ```bash # Start a web call curl -X POST https://api.vapi.ai/call \\\\ -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\ -H \\\"Content-Type: application/json\\\" \\\\ -d '{ \\\"assistantId\\\": \\\"your-assistant-id\\\", \\\"type\\\": \\\"webCall\\\" }' # For phone calls: # curl -X POST https://api.vapi.ai/call \\\\ # -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\ # -H \\\"Content-Type: application/json\\\" \\\\ # -d '{ # \\\"assistantId\\\": \\\"your-assistant-id\\\", # \\\"type\\\": \\\"outboundPhoneCall\\\", # \\\"phoneNumberId\\\": \\\"your-phone-number-id\\\", # \\\"customer\\\": { # \\\"number\\\": \\\"+1234567890\\\" # } # }' ``` </Tab> </Tabs> <Tip> During the call, try saying...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Traffic splitting\",\n      \"url\": \"https://docs.vapi.ai/assistants/versioning/traffic-splitting\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Traffic splitting subtitle: Roll out assistant versions gradually with canary releases and experiments description: >- Split live call traffic between published assistant versions by percentage, so you can canary a new version, run experiments, and roll back instantly. slug: assistants/versioning/traffic-splitting --- Traffic splitting routes a percentage of an assistant's live calls to each published version you choose. Instead of every call moving to a new version the moment you publish, you decide how much traffic the new version takes, watch how it behaves on the [Traffic...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Understanding cost\",\n      \"url\": \"https://docs.vapi.ai/assistants/model-intelligence/understanding-cost\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: How voice agent component costs and estimates work subtitle: Learn what drives costs across the transcriber, model, and voice description: >- Understand how Vapi estimates transcriber, model, and voice costs per minute, including prompt caching assumptions and the effects of conversation history. slug: assistants/model-intelligence/understanding-cost --- The cost to run a voice agent mainly depends on the costs of the transcriber, LLM, and voice. Each component uses a different billing unit, so we've made some assumptions in order to provide a way for you to compare estimated cost...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"HIPAA compliance\",\n      \"url\": \"https://docs.vapi.ai/security-and-privacy/hipaa\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: HIPAA Compliance subtitle: Learn how to ensure privacy when using Vapi's voice assistant platform description: >- HIPAA on Vapi. Enable organization-wide compliance mode, use approved LLM, voice, and transcriber providers, and control how call recordings and logs are stored. slug: security-and-privacy/hipaa --- ## Introduction to Privacy at Vapi At Vapi, we are committed to delivering exceptional voice assistant services while upholding the highest standards of privacy and data protection for our users. We understand the importance of balancing service quality with the need to...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"JWT authentication\",\n      \"url\": \"https://docs.vapi.ai/customization/jwt-authentication\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: JWT authentication subtitle: Sign short-lived tokens on your server for Web SDK calls and API requests slug: customization/jwt-authentication description: >- Create public and private Vapi JWTs signed with HS256 and your private API key, set the required claims, restrict origins and assistants, and fix 401 and 403 errors. --- <Warning> Sign tokens only on your server. Never send your private API key to a browser, a mobile app, or any other client. </Warning> A Vapi JSON Web Token (JWT) is a short-lived credential that you sign on your server with your private API key. Vapi doesn't...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/squads\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Introduction to Squads (Multi-Assistant Conversations) subtitle: Use Squads to handle complex workflows and tasks slug: squads description: >- Break complex workflows into multiple specialized Vapi assistants that hand off during a call, reducing hallucination, cost, and latency versus one assistant. --- Squads let you break complex workflows into multiple specialized assistants that hand off to each other during a conversation. Each assistant in a Squad handles a specific part of your workflow; for example, one assistant for lead qualification that transfers to another for...\",\n      \"score\": 0.014285714285714285\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Assistant hooks",
+        "url": "https://docs.vapi.ai/assistants/assistant-hooks",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Note> Use `\"oneOf\": [\"pipeline-error\"]` as a catch-all filter for any pipeline-related error reason. </Note> If the call is ending because the voice failed and no [fallback voice](/voice-fallback-plan) is left, the hook's actions still run to the end. Tools such as `transferCall`, `endCall`, and functions run, and a `say` that plays an audio file still plays. A `say` with text is silent, because it uses the failed voice. If the hooks don't run, for example while voicemail detection is still active, the call ends with the reason that triggered the hooks. ## Example: Handle speech...",
+        "score": 0.029877369007803793
+      },
+      {
+        "rank": 2,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.02482636323333826
+      },
+      {
+        "rank": 3,
+        "title": "Troubleshoot tool variables",
+        "url": "https://docs.vapi.ai/tools/static-variables-and-aliases/troubleshooting",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Troubleshoot tool variables subtitle: Diagnose the five common ways static parameters and aliases fail description: >- Fix static parameter and alias failures caused by trusted fields declared in function.parameters, values in body schema defaults, or system prompt passing. slug: tools/static-variables-and-aliases/troubleshooting --- Most static parameter and alias problems come from putting a trusted value in the wrong field, where the model can see or change it. Each failure mode below shows the mistake, why it breaks, and what to do instead. ## Common failure modes These are the...",
+        "score": 0.02471590909090909
+      },
+      {
+        "rank": 4,
+        "title": "ElevenLabs",
+        "url": "https://docs.vapi.ai/providers/voice/elevenlabs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: ElevenLabs subtitle: Use ElevenLabs text-to-speech voices in Vapi description: >- Configure ElevenLabs as your Vapi assistant's text-to-speech provider and select an ElevenLabs voice. slug: providers/voice/elevenlabs --- ElevenLabs provides text-to-speech for Vapi voice agents. You can use ElevenLabs through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). If you connect an ElevenLabs account, use an API key without endpoint access restrictions. See [set up a custom ElevenLabs voice](/customization/custom-voices/elevenlabs) to...",
+        "score": 0.024152480721664482
+      },
+      {
+        "rank": 5,
+        "title": "Reson8",
+        "url": "https://docs.vapi.ai/providers/transcriber/reson8",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Reson8 subtitle: Use Reson8 for speech-to-text in Vapi description: >- Configure Reson8 as your Vapi assistant's transcriber, including supported languages, keyterms, custom models, and turn detection settings. slug: providers/transcriber/reson8 --- Reson8 provides speech-to-text with built-in turn detection for Vapi voice agents. You can use Reson8 through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `reson8` | ## Speech-to-text Set...",
+        "score": 0.021110500274876307
+      },
+      {
+        "rank": 6,
+        "title": "The Grid",
+        "url": "https://docs.vapi.ai/customization/custom-llm/thegrid",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: The Grid subtitle: Use The Grid instruments in Vapi through the custom-llm provider description: >- Wire The Grid, an OpenAI-compatible inference marketplace, into Vapi with the custom-llm provider and Custom Credentials. slug: customization/custom-llm/thegrid --- The Grid is an inference marketplace that serves models from several labs behind one OpenAI-compatible API. Its instrument IDs describe capability tiers rather than specific lab models. `text-standard`, `code-prime`, and `agent-max` each route to a current model for that tier. When The Grid replaces an underlying model,...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 7,
+        "title": "Get Default Metrics Overview Board",
+        "url": "https://docs.vapi.ai/api-reference/board/board-controller-metrics-overview-ensure",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# Get Default Metrics Overview Board Get Default Metrics Overview Board is a GET endpoint at /reporting/board/default/metrics-overview. It returns items, id, orgId, createdAt, updatedAt, systemKey, name, layout, and timeRangeOverride (200). GET https://api.vapi.ai/reporting/board/default/metrics-overview Reference: https://docs.vapi.ai/api-reference/board/board-controller-metrics-overview-ensure ## OpenAPI Specification ```yaml openapi: 3.1.0 info: title: api version: '1.0' paths: /reporting/board/default/metrics-overview: get: operationId: board_BoardController_metricsOverviewEnsure summary:...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 8,
+        "title": "Understanding cost",
+        "url": "https://docs.vapi.ai/assistants/model-intelligence/understanding-cost",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: How voice agent component costs and estimates work subtitle: Learn what drives costs across the transcriber, model, and voice description: >- Understand how Vapi estimates transcriber, model, and voice costs per minute, including prompt caching assumptions and the effects of conversation history. slug: assistants/model-intelligence/understanding-cost --- The cost to run a voice agent mainly depends on the costs of the transcriber, LLM, and voice. Each component uses a different billing unit, so we've made some assumptions in order to provide a way for you to compare estimated cost...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 9,
+        "title": "Get Default Metrics Overview Board",
+        "url": "https://docs.vapi.ai/api-reference/board/board-controller-metrics-overview-ensure",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# Get Default Metrics Overview Board Get Default Metrics Overview Board is a GET endpoint at /reporting/board/default/metrics-overview. It returns items, id, orgId, createdAt, updatedAt, systemKey, name, layout, and timeRangeOverride (200). GET https://api.vapi.ai/reporting/board/default/metrics-overview Reference: https://docs.vapi.ai/api-reference/board/board-controller-metrics-overview-ensure ## OpenAPI Specification ```yaml openapi: 3.1.0 info: title: api version: '1.0' paths: /reporting/board/default/metrics-overview: get: operationId: board_BoardController_metricsOverviewEnsure summary:...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 10,
+        "title": "OpenAI realtime speech-to-speech",
+        "url": "https://docs.vapi.ai/openai-realtime",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Available models The model picker offers three OpenAI realtime options: | Dashboard option | Model ID | Guidance | |------------------|----------|----------| | GPT Realtime Cluster | `gpt-realtime-2025-08-28` | Existing assistants | | GPT Realtime Mini | `gpt-realtime-mini-2025-12-15` | Cost-sensitive assistants | | GPT Realtime 2 | `gpt-realtime-2` | Recommended for new assistants | ## Voice options Realtime models support a specific set of OpenAI voices optimized for speech-to-speech: <Card title=\"Standard Voices\" > Available across all realtime models: - `alloy` - Neutral and balanced -...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 11,
+        "title": "Get Default Metrics Overview Board",
+        "url": "https://docs.vapi.ai/api-reference/board/board-controller-metrics-overview-ensure",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# Get Default Metrics Overview Board Get Default Metrics Overview Board is a GET endpoint at /reporting/board/default/metrics-overview. It returns items, id, orgId, createdAt, updatedAt, systemKey, name, layout, and timeRangeOverride (200). GET https://api.vapi.ai/reporting/board/default/metrics-overview Reference: https://docs.vapi.ai/api-reference/board/board-controller-metrics-overview-ensure ## OpenAPI Specification ```yaml openapi: 3.1.0 info: title: api version: '1.0' paths: /reporting/board/default/metrics-overview: get: operationId: board_BoardController_metricsOverviewEnsure summary:...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 12,
+        "title": "Project Integration",
+        "url": "https://docs.vapi.ai/cli/init",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Project integration description: Initialize Vapi in your existing projects with intelligent auto-detection slug: cli/init --- ## Overview The `vapi init` command intelligently integrates Vapi into your existing codebase. It automatically detects your framework, installs the appropriate SDK, and generates production-ready code examples tailored to your project structure. **In this guide, you'll learn to:** - Initialize Vapi in any project - Understand what files are generated - Customize the initialization process - Work with different frameworks ## Quick start Navigate to your...",
+        "score": 0.015625
+      },
+      {
+        "rank": 13,
+        "title": "Call recording",
+        "url": "https://docs.vapi.ai/assistants/call-recording",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "For more information about recording calls in your own Twilio account, see [Twilio outbound transport settings](/phone-numbers/import-twilio#outbound-transport-settings). ## Video recording Set `artifactPlan.videoRecordingEnabled` to `true`, or enable **Video Recording** in the assistant's Advanced settings. It defaults to `false` and applies only to web calls, not phone or Vapi WebSocket calls. After the call ends, find the video URL at `call.artifact.videoRecordingUrl`. Video recording is disabled if the organization or any participating assistant has Zero Data Retention (ZDR) or PCI...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 14,
+        "title": "Understanding cost",
+        "url": "https://docs.vapi.ai/assistants/model-intelligence/understanding-cost",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: How voice agent component costs and estimates work subtitle: Learn what drives costs across the transcriber, model, and voice description: >- Understand how Vapi estimates transcriber, model, and voice costs per minute, including prompt caching assumptions and the effects of conversation history. slug: assistants/model-intelligence/understanding-cost --- The cost to run a voice agent mainly depends on the costs of the transcriber, LLM, and voice. Each component uses a different billing unit, so we've made some assumptions in order to provide a way for you to compare estimated cost...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 15,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/assistants/structured-outputs-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Tab title=\"cURL\"> ```bash # Start a web call curl -X POST https://api.vapi.ai/call \\ -H \"Authorization: Bearer $VAPI_API_KEY\" \\ -H \"Content-Type: application/json\" \\ -d '{ \"assistantId\": \"your-assistant-id\", \"type\": \"webCall\" }' # For phone calls: # curl -X POST https://api.vapi.ai/call \\ # -H \"Authorization: Bearer $VAPI_API_KEY\" \\ # -H \"Content-Type: application/json\" \\ # -d '{ # \"assistantId\": \"your-assistant-id\", # \"type\": \"outboundPhoneCall\", # \"phoneNumberId\": \"your-phone-number-id\", # \"customer\": { # \"number\": \"+1234567890\" # } # }' ``` </Tab> </Tabs> <Tip> During the call, try saying...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 16,
+        "title": "Traffic splitting",
+        "url": "https://docs.vapi.ai/assistants/versioning/traffic-splitting",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Traffic splitting subtitle: Roll out assistant versions gradually with canary releases and experiments description: >- Split live call traffic between published assistant versions by percentage, so you can canary a new version, run experiments, and roll back instantly. slug: assistants/versioning/traffic-splitting --- Traffic splitting routes a percentage of an assistant's live calls to each published version you choose. Instead of every call moving to a new version the moment you publish, you decide how much traffic the new version takes, watch how it behaves on the [Traffic...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 17,
+        "title": "Understanding cost",
+        "url": "https://docs.vapi.ai/assistants/model-intelligence/understanding-cost",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: How voice agent component costs and estimates work subtitle: Learn what drives costs across the transcriber, model, and voice description: >- Understand how Vapi estimates transcriber, model, and voice costs per minute, including prompt caching assumptions and the effects of conversation history. slug: assistants/model-intelligence/understanding-cost --- The cost to run a voice agent mainly depends on the costs of the transcriber, LLM, and voice. Each component uses a different billing unit, so we've made some assumptions in order to provide a way for you to compare estimated cost...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 18,
+        "title": "HIPAA compliance",
+        "url": "https://docs.vapi.ai/security-and-privacy/hipaa",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: HIPAA Compliance subtitle: Learn how to ensure privacy when using Vapi's voice assistant platform description: >- HIPAA on Vapi. Enable organization-wide compliance mode, use approved LLM, voice, and transcriber providers, and control how call recordings and logs are stored. slug: security-and-privacy/hipaa --- ## Introduction to Privacy at Vapi At Vapi, we are committed to delivering exceptional voice assistant services while upholding the highest standards of privacy and data protection for our users. We understand the importance of balancing service quality with the need to...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 19,
+        "title": "JWT authentication",
+        "url": "https://docs.vapi.ai/customization/jwt-authentication",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: JWT authentication subtitle: Sign short-lived tokens on your server for Web SDK calls and API requests slug: customization/jwt-authentication description: >- Create public and private Vapi JWTs signed with HS256 and your private API key, set the required claims, restrict origins and assistants, and fix 401 and 403 errors. --- <Warning> Sign tokens only on your server. Never send your private API key to a browser, a mobile app, or any other client. </Warning> A Vapi JSON Web Token (JWT) is a short-lived credential that you sign on your server with your private API key. Vapi doesn't...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 20,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/squads",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Introduction to Squads (Multi-Assistant Conversations) subtitle: Use Squads to handle complex workflows and tasks slug: squads description: >- Break complex workflows into multiple specialized Vapi assistants that hand off during a call, reducing hallucination, cost, and latency versus one assistant. --- Squads let you break complex workflows into multiple specialized assistants that hand off to each other during a conversation. Each assistant in a Squad handles a specific part of your workflow; for example, one assistant for lead qualification that transfers to another for...",
+        "score": 0.014285714285714285
+      }
+    ]
+  }
+}

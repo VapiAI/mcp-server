@@ -1,0 +1,14 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Migrating from GPT-4.1
+
+## Docs
+
+- [Migrating from GPT-4.1](https://docs.vapi.ai/migrating-from-gpt-4-1.md): OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first.
+- [Vapi model migration guide](https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide.md): Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out.
+- [Migrate from GPT-4.1 to Sapien](https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien.md): Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing.
+- [Migrate from GPT-4.1 to 5.6 Terra or 6.1 Terra](https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra.md): Move a Vapi assistant from GPT-4.1 to gpt-5.6-terra or gpt-6.1-terra with recommended settings, behavior differences, and prompt changes that helped.
+- [Migrate from GPT-4.1 to 5.6 Luna or 6 Luna](https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna.md): Move a Vapi assistant from GPT-4.1 to gpt-5.6-luna or gpt-6-luna with recommended settings, behavior differences, and prompt changes that helped.

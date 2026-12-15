@@ -1,0 +1,225 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Assistant overrides
+
+> Use assistantOverrides to change a saved assistant's settings per call, batch customer, inbound request, squad member, or handoff, and learn how overrides merge and which level wins.
+
+Assistant overrides are a set of assistant settings that change an assistant for one call, customer, squad, or handoff. The saved assistant stays unchanged, and the next call without overrides uses its saved settings again. Send overrides in the `assistantOverrides` field.
+
+## How overrides merge with the assistant
+
+An override changes only the fields you send. Every other setting keeps its saved value. These rules decide what happens to each field:
+
+| Field type                                                     | What the override does                                                                                  |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Text, number, or boolean, such as `firstMessage`               | Replaces the saved value                                                                                |
+| `model`, `voice`, or `transcriber` with the same `provider`    | Changes only the fields you send inside the object                                                      |
+| `model`, `voice`, or `transcriber` with a different `provider` | Replaces the whole object                                                                               |
+| `model.messages`                                               | Replaces the saved message with the same `role`, so a `system` message replaces the saved system prompt |
+| `variableValues`                                               | Fills `{{variable}}` placeholders in the prompt, messages, and other text fields                        |
+
+> **Note**
+>
+> An override with a different `provider` replaces the whole `model`, `voice`, or `transcriber` object, not just the fields you send. The saved settings in that object are dropped, including the system prompt, tools, and `temperature` for a model. Include every setting the call needs in the override.
+
+This override keeps the saved model, provider, and tools, and changes only the system prompt:
+
+```json
+{
+  "assistantOverrides": {
+    "model": {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a billing specialist. Keep answers under two sentences."
+        }
+      ]
+    }
+  }
+}
+```
+
+For more information about variables, see [Variables](/assistants/dynamic-variables).
+
+### Tools in overrides
+
+Overrides can add tools or replace a saved tool, but they can't remove one. Use one of these fields:
+
+* **`tools:append`:** Adds tools to the assistant's saved tools.
+* **`model.tools` or `model.toolIds`:** Adds tools. A tool with the same type and function name as a saved tool replaces it.
+
+To run a call with fewer tools, define the assistant inline with the `assistant` field instead.
+
+## Where you can set overrides
+
+You can set overrides in a call request, a campaign, an `assistant-request` response, a squad, a handoff tool, or a chat. Overrides in a request apply only to the call or chat that request starts. Overrides saved on a squad or handoff tool apply every time the squad or tool runs.
+
+| Where                                                           | Field                                                                                                                                                                                                                          | Applies to                                                      |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------- |
+| Create call request                                             | [`assistantOverrides`](/api-reference/calls/create#request.body.assistantOverrides)                                                                                                                                            | The assistant for that call                                     |
+| Each entry in a batch `customers` list                          | [`customers[].assistantOverrides`](/api-reference/calls/create#request.body.customers)                                                                                                                                         | That customer's call only                                       |
+| Campaign                                                        | [`assistantOverrides`](/api-reference/campaigns/campaign-controller-create#request.body.assistantOverrides) and [`customers[].assistantOverrides`](/api-reference/campaigns/campaign-controller-create#request.body.customers) | Every call in the campaign, or one contact                      |
+| `assistant-request` response                                    | [`assistantOverrides`](/api-reference/webhooks/server-message#response.body.messageResponse)                                                                                                                                   | The assistant for that inbound call                             |
+| Squad member                                                    | [`members[].assistantOverrides`](/api-reference/squads/create#request.body.members)                                                                                                                                            | That member, only in this squad                                 |
+| Squad                                                           | [`membersOverrides`](/api-reference/squads/create#request.body.membersOverrides)                                                                                                                                               | Every member of the squad                                       |
+| Create call request or `assistant-request` response for a squad | [`squadOverrides`](/api-reference/calls/create#request.body.squadOverrides)                                                                                                                                                    | Every member of the squad, for that call                        |
+| Handoff destination                                             | [`assistantOverrides`](/api-reference/tools/create#request.body.handoff.destinations.Assistant.assistantOverrides) or [`squadOverrides`](/api-reference/tools/create#request.body.handoff.destinations.Squad.squadOverrides)   | The destination assistant or squad after the handoff            |
+| Chat                                                            | [`assistantOverrides`](/api-reference/chats/create#request.body.assistantOverrides)                                                                                                                                            | Only `variableValues`. Chats don't accept other override fields |
+
+## Override an outbound call
+
+Add `assistantOverrides` next to `assistantId` in the [create call](/api-reference/calls/create) request. This outbound call changes the first message and fills the `name` variable:
+
+```json
+{
+  "assistantId": "00000000-0000-4000-8000-000000000001",
+  "phoneNumberId": "00000000-0000-4000-8000-000000000002",
+  "customer": {
+    "number": "+14155550100"
+  },
+  "assistantOverrides": {
+    "firstMessage": "Hi {{name}}, thanks for taking my call.",
+    "variableValues": {
+      "name": "Jordan"
+    }
+  }
+}
+```
+
+Overrides also work with an inline `assistant`. Putting the settings directly in the `assistant` object is usually simpler, but `variableValues` is a common reason to send both.
+
+## Override each customer in a batch call
+
+Each entry in the `customers` list can have its own `assistantOverrides`. A customer's overrides replace the request-level `assistantOverrides` completely. The two aren't combined, so repeat any request-level settings and variables that the customer still needs.
+
+```json
+{
+  "assistantId": "00000000-0000-4000-8000-000000000001",
+  "phoneNumberId": "00000000-0000-4000-8000-000000000002",
+  "assistantOverrides": {
+    "variableValues": { "company": "Example Dental" }
+  },
+  "customers": [
+    {
+      "number": "+14155550101",
+      "assistantOverrides": {
+        "variableValues": { "company": "Example Dental", "name": "Jordan" }
+      }
+    },
+    {
+      "number": "+14155550102"
+    }
+  ]
+}
+```
+
+The second customer has no overrides, so that call uses the request-level `assistantOverrides`.
+
+## Override an inbound call
+
+For inbound calls, your server picks the assistant when it answers the `assistant-request` message. Return a saved `assistantId` with `assistantOverrides`:
+
+```json
+{
+  "assistantId": "00000000-0000-4000-8000-000000000001",
+  "assistantOverrides": {
+    "variableValues": {
+      "customerName": "Jordan",
+      "accountType": "premium"
+    }
+  }
+}
+```
+
+The phone number needs a server URL and no `assistantId` or `squadId`, so the request goes to your server. Respond within 7.5 seconds. For more information, see [Server events](/server-url/events) and [Personalization with user information](/assistants/personalization).
+
+## Override squad members
+
+Squads have three override levels. When two levels set the same field, the higher level wins:
+
+1. **Member `assistantOverrides`:** Applies to one member.
+2. **Squad `membersOverrides`:** Applies to every member. Wins over member overrides.
+3. **Call `squadOverrides`:** Applies to every member for one call. Wins over both.
+
+The winning level replaces the whole field. Lower levels aren't merged into it. Two fields are the exception:
+
+* **`variableValues`:** Combined key by key. A key set at more than one level takes the higher level's value.
+* **`tools:append`:** Combined across all levels.
+
+> **Warning**
+>
+> A squad-level `model` override replaces every member's `model` override. If a member overrides `model.messages` with its own prompt and the squad overrides `model` to change the model name, the member's prompt is dropped and the member uses its saved prompt.
+
+For a squad call, the `variableValues` in the call's `assistantOverrides` also apply to every member. They win over member and squad values and lose to `squadOverrides`.
+
+For more information about squads, see [Squads](/squads).
+
+## Override a handoff destination
+
+An assistant destination on a handoff tool accepts `assistantOverrides`, and a squad destination accepts `squadOverrides`. They change the destination when the call is handed off. For the order that handoff variables are applied in, see [Pass context and variables](/squads/handoff/context-and-variables#variable-extraction).
+
+## Overrides on restricted public keys
+
+A public API key or public JWT is restricted when it sets **Allowed Assistants** (`allowedAssistantIds`) or turns off **Transient Assistant** (`allowTransientAssistant: false`). A restricted key limits the configuration a web call starts with, not only which assistant it starts. When creating a call with `POST /call/web`, which the Vapi Web SDK uses, a restricted key can't send:
+
+* `assistantOverrides` or `squadOverrides` with any field other than `variableValues`
+* an inline `squad` or `workflow`
+
+A key that sets `allowedAssistantIds` also can't start a stored squad or workflow by `squadId` or `workflowId`. That request fails the assistant ID check first, with the `Key doesn't allow assistantId '...'.` message. For more information, see [JWT authentication](/customization/jwt-authentication#403-forbidden-restriction-errors).
+
+Without this limit, anyone who copies the key from your web page could replace a saved assistant's model, prompt, tools, server URL, or credentials for a call billed to your organization.
+
+Unrestricted public keys, private keys, and Dashboard sessions aren't affected. Chats aren't affected either, because they accept only `variableValues`.
+
+> **Note**
+>
+> This change is rolling out in phases.
+
+A rejected request returns a `403` response with this message:
+
+```text
+Key doesn't allow squads, workflows, or assistant overrides other than variableValues.
+```
+
+To avoid the rejection, use one of these approaches:
+
+* **Move the setting onto a saved assistant.** Set it on the assistant the key uses. If different pages need different settings, save one assistant per variant. If the key sets **Allowed Assistants**, add each variant to that list.
+* **Use variables.** Put per-call values in `assistantOverrides.variableValues` and reference them as `{{name}}` in the assistant's prompt, first message, or other text fields. For more information, see [Variables](/assistants/dynamic-variables).
+* **Move call creation to your server.** Moving it changes the transport: `POST /call` starts a phone or WebSocket call, not a Web SDK call. With your private API key, `POST /call` accepts every supported override. Never send your private API key to a browser or mobile app.
+
+## Use overrides with a pinned version
+
+The [`assistantVersion`](/api-reference/calls/create#request.body.assistantVersion) field runs the call on a specific published version of a saved assistant. It is separate from `assistantOverrides`, and you can send both. Overrides then apply on top of the pinned version.
+
+The `assistantVersion` field works only with a saved `assistantId`. A call request that uses an inline `assistant` or a squad can't include it. To pin a squad member's version, set `assistantVersion` on that member. For more information, see [Versioning with assistants](/assistants/versioning/versioning-assistants).
+
+## Limitations
+
+* **No changes to the running assistant:** Overrides apply only when an assistant starts. You can't send new overrides to the assistant during a call, and [live call control](/calls/call-features#what-live-call-control-cant-do) can't change its model, voice, or prompt. To use different settings mid-call, hand off to another assistant or squad with its own overrides. For more information, see [Handoff tool](/squads/handoff).
+* **No tool removal:** Overrides can add or replace tools but not remove saved ones.
+* **Unsupported fields:** `model.toolRefs` is rejected in overrides. Set it on the saved assistant.
+* **Chats:** Chats accept only `variableValues`.
+* **Restricted public keys:** In a web call created with a restricted public key, `variableValues` is the only supported field in `assistantOverrides` and `squadOverrides`. For more information, see [Overrides on restricted public keys](#overrides-on-restricted-public-keys).
+
+## Related
+
+#### [Transient vs permanent configurations](/assistants/concepts/transient-vs-permanent-configurations)
+
+Choose between inline and saved assistants
+
+#### [Variables](/assistants/dynamic-variables)
+
+Fill prompts and messages with variableValues
+
+#### [Squads](/squads)
+
+Build multi-assistant squads
+
+#### [Create call API](/api-reference/calls/create)
+
+See every assistantOverrides field

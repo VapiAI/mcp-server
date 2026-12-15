@@ -1,0 +1,18 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Phone systems
+
+## Docs
+
+- [Call forwarding](https://docs.vapi.ai/phone-systems/call-forwarding.md): Forward a US mobile, landline, cable, or business line to your agent in Vapi for CX with a forwarding code, and hand callers on to a second number of yours.
+- [Own SIP or phone system](https://docs.vapi.ai/phone-systems/own-phone-system.md): Connect your own phone system, such as Asterisk, 3CX, Cisco, or Mitel, to your agent in Vapi for CX through its SIP address, its number, or a SIP trunk.
+- [Microsoft Teams](https://docs.vapi.ai/phone-systems/microsoft-teams.md): Send calls from a Microsoft Teams Phone auto attendant, call queue, or user to your agent in Vapi for CX, and hand callers back to a Teams number.
+- [Google Voice](https://docs.vapi.ai/phone-systems/google-voice.md): Send Google Voice calls to your agent in Vapi for CX through a Workspace ring group or a linked number, and hand callers back to a Google Voice number.
+- [Zoom](https://docs.vapi.ai/phone-systems/zoom.md): Route calls from Zoom Phone or Zoom Contact Center to your agent's number in Vapi for CX, and hand callers back to a Zoom queue by its phone number.
+- [Dialpad](https://docs.vapi.ai/phone-systems/dialpad.md): Forward a Dialpad menu key or fallback to your agent's US number in Vapi for CX, and hand callers back to a Dialpad department or contact center number.
+- [RingCentral](https://docs.vapi.ai/phone-systems/ringcentral.md): Route calls from RingCentral's RingCX contact center or RingEX phone system to your agent in Vapi for CX, and hand callers back to a queue's own number.
+- [8x8](https://docs.vapi.ai/phone-systems/8x8.md): Send calls from an 8x8 Contact Center script or 8x8 Work to your agent in Vapi for CX, and hand callers back to your 8x8 script, a queue, or an 8x8 number.
+- [Aircall](https://docs.vapi.ai/phone-systems/aircall.md): Send calls from an Aircall call flow to your agent in Vapi for CX with the Redirect to widget, and hand callers to your team through a second Aircall number.

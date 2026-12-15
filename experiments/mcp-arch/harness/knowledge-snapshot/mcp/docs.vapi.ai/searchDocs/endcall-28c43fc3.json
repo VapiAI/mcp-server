@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Tool rejection plan\",\n      \"url\": \"https://docs.vapi.ai/tools/tool-rejection-plan\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Tool rejection plan subtitle: Prevent unintended tool calls using conditions based on conversation state slug: tools/tool-rejection-plan description: >- Prevent unintended Vapi tool calls with a rejection plan that evaluates recent conversation state and blocks a tool when your conditions are met. --- ## Overview A rejection plan lets you prevent a tool from executing when certain conditions are met. It is configuration attached to a tool or tool action, not a separate tool in the Dashboard. It evaluates the recent conversation state to decide whether to reject the call. - If all...\",\n      \"score\": 0.03007688828584351\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: GPT-Live quickstart subtitle: Make a first call and see how the speaker and reasoner work together description: >- Create a GPT-Live assistant in the Vapi dashboard or API with no custom backend, talk to it in the browser, and check the call record for the end-call action. slug: gpt-live/quickstart --- This quickstart creates a simple front-desk assistant and makes a browser call to it. It needs no server of your own. It uses one built-in tool, `endCall`, so you can see a delegation happen and find it in the call record. ## Before you start - A browser with a microphone. - For the...\",\n      \"score\": 0.02928692699490662\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Test and improve\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/testing\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"To test failures and slow tools on demand, point your tools at a test version of your service that can return errors or delay its responses. [Actions that change state](/gpt-live/tools#actions-that-change-state) covers what your service should check in each case. ## Repeat scenarios with Voice Simulations [Voice Simulations](/observability/simulations-quickstart) run scripted scenarios against your assistant with an AI tester, so you can repeat the set above without calling in yourself. GPT-Live can be the assistant under test, the tester, or both. | Setup | Support | | --- | --- | | GPT-Live...\",\n      \"score\": 0.02441520467836257\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Configure the Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...\",\n      \"score\": 0.024185517143263623\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...\",\n      \"score\": 0.021968787515006\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Settings and compatibility\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: GPT-Live quickstart subtitle: Make a first call and see how the speaker and reasoner work together description: >- Create a GPT-Live assistant in the Vapi dashboard or API with no custom backend, talk to it in the browser, and check the call record for the end-call action. slug: gpt-live/quickstart --- This quickstart creates a simple front-desk assistant and makes a browser call to it. It needs no server of your own. It uses one built-in tool, `endCall`, so you can see a delegation happen and find it in the call record. ## Before you start - A browser with a microphone. - For the...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Troubleshoot call connection errors\",\n      \"url\": \"https://docs.vapi.ai/calls/troubleshoot-call-connection-errors\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Outbound calls ### The call request is rejected Vapi validates the request before it creates a call. When validation fails, `POST /call` returns a `400` error and no call is created, so the call doesn't appear in your call logs. The most common cause is a customer number that isn't in E.164 format: ```text wordWrap customer.number must be a valid phone number in the E.164 format. Hot tip, you may be missing the country code (Eg. US: +1). ``` E.164 format is a `+`, the country code, and the subscriber number with no spaces or separators. For example, `+14155550100`. Numbers that come from a...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Troubleshoot call connection errors\",\n      \"url\": \"https://docs.vapi.ai/calls/troubleshoot-call-connection-errors\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"#### Telnyx The `endedMessage` starts with `Couldn't Make Telnyx Call. Error:` and is followed by the Telnyx response. If the message ends with `Request failed with status code 403`, Telnyx refused the request. Check these settings in Vapi and in your Telnyx account: - **API key:** The API key on your Telnyx credential in Vapi is still active. If you rotated or deleted it in Telnyx, update the credential in Vapi. - **Outbound voice profile:** The connection that Vapi uses is added to an outbound voice profile. Telnyx requires one to place outbound calls. See [Configuring outbound calling with...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: GPT-Live quickstart subtitle: Make a first call and see how the speaker and reasoner work together description: >- Create a GPT-Live assistant in the Vapi dashboard or API with no custom backend, talk to it in the browser, and check the call record for the end-call action. slug: gpt-live/quickstart --- This quickstart creates a simple front-desk assistant and makes a browser call to it. It needs no server of your own. It uses one built-in tool, `endCall`, so you can see a delegation happen and find it in the call record. ## Before you start - A browser with a microphone. - For the...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Server events\",\n      \"url\": \"https://docs.vapi.ai/server-url/events\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"```json { \\\"message\\\": { \\\"type\\\": \\\"assistant-request\\\", \\\"call\\\": { /* Call Object */ } } } ``` <Note> You must respond to the `assistant-request` webhook within <strong>7.5 seconds end-to-end</strong>. This limit is fixed and not configurable: the telephony provider enforces a 15-second cap, and Vapi reserves ~7.5 seconds for call setup. The timeout value shown elsewhere in the dashboard does not apply to this webhook. To avoid timeouts: - Return quickly with an existing <code>assistantId</code> or a minimal assistant, then enrich context asynchronously after the call starts using <a...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Settings and compatibility\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"WebSocket transport\",\n      \"url\": \"https://docs.vapi.ai/calls/websocket-transport\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: WebSocket Transport description: >- Stream audio directly via WebSockets for real-time, bidirectional communication slug: calls/websocket-transport --- Vapi's WebSocket transport enables real-time, bidirectional audio communication directly between your application and Vapi's AI assistants. Unlike traditional phone or web calls, this transport method lets you stream raw audio data instantly with minimal latency. ## Key Benefits - **Low Latency**: Direct streaming ensures minimal delays. - **Bidirectional Streaming**: Real-time audio flow in both directions. - **Easy Integration**:...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Migrate to GPT-Live\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/migrate\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"Three things changed besides the split: - **Explicit delegation triggers.** The speaker only starts work when it delegates, so every kind of task, including ending the call, is listed. - **Waiting is designed.** In the classic flow, the assistant read times out after a lookup and then asked for the name. The speaker now asks for the name while the lookup runs. - **Results are for speaking.** The reasoner returns short facts that the speaker can use directly. If the reasoner prompt grows to cover several distinct procedures, group them into [reasoner skills](/gpt-live/skills). ### 4. Map the...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"January 14, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/1/14\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"**End Call Message Support in ClientInboundMessage**: Developers can now programmatically end a call by sending an `end-call` message type within `ClientInboundMessage`. To use this feature, include a message with the `type` property set to `\\\"end-call\\\"` when sending inbound messages to the client.\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Troubleshoot call errors\",\n      \"url\": \"https://docs.vapi.ai/calls/troubleshoot-call-errors\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Troubleshoot call errors subtitle: Learn to diagnose failed calls based on what the caller experienced slug: calls/troubleshoot-call-errors description: >- Diagnose failed Vapi calls by what the caller experienced, with errors organized by symptom so you can jump to the right fix for each call failure. --- ## Overview When a call fails, the fastest path to a fix is identifying **what the caller experienced**. This guide organizes errors by symptom so you can jump to the right section and resolve the issue. **In this guide, you'll learn to:** - Match caller-reported symptoms to...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Settings and compatibility\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"End call phrases\",\n      \"url\": \"https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: End call phrases subtitle: End calls when an assistant says a configured phrase description: >- End call phrases let assistants end calls after saying configured text. Choose reliable phrases and prevent unintended transcript matches during calls. --- End call phrases are configured phrases that end a call after the assistant says them. A customer can initiate the closing exchange by saying goodbye, but the customer's words do not trigger the match directly. The assistant must respond with a configured phrase, such as \\\"have a good day.\\\" To let the model decide when to end the call...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Assistant hooks\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-hooks\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Example: Combine actions on pipeline error Perform multiple actions—say a message, call a function, and transfer the call—when a pipeline error occurs: ```json { \\\"hooks\\\": [ { \\\"on\\\": \\\"call.ending\\\", \\\"filters\\\": [ { \\\"type\\\": \\\"oneOf\\\", \\\"key\\\": \\\"call.endedReason\\\", \\\"oneOf\\\": [\\\"pipeline-error\\\"] } ], \\\"do\\\": [ { \\\"type\\\": \\\"say\\\", \\\"exact\\\": \\\"I apologize for the technical difficulty. Let me transfer you to our support team.\\\" }, { \\\"type\\\": \\\"tool\\\", \\\"tool\\\": { \\\"type\\\": \\\"function\\\", \\\"function\\\": { \\\"name\\\": \\\"log_error\\\", \\\"parameters\\\": { \\\"type\\\": \\\"object\\\", \\\"properties\\\": { \\\"error_type\\\": { \\\"type\\\": \\\"string\\\", \\\"value\\\":...\",\n      \"score\": 0.014492753623188406\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Tool rejection plan",
+        "url": "https://docs.vapi.ai/tools/tool-rejection-plan",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Tool rejection plan subtitle: Prevent unintended tool calls using conditions based on conversation state slug: tools/tool-rejection-plan description: >- Prevent unintended Vapi tool calls with a rejection plan that evaluates recent conversation state and blocks a tool when your conditions are met. --- ## Overview A rejection plan lets you prevent a tool from executing when certain conditions are met. It is configuration attached to a tool or tool action, not a separate tool in the Dashboard. It evaluates the recent conversation state to decide whether to reject the call. - If all...",
+        "score": 0.03007688828584351
+      },
+      {
+        "rank": 2,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/gpt-live/quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: GPT-Live quickstart subtitle: Make a first call and see how the speaker and reasoner work together description: >- Create a GPT-Live assistant in the Vapi dashboard or API with no custom backend, talk to it in the browser, and check the call record for the end-call action. slug: gpt-live/quickstart --- This quickstart creates a simple front-desk assistant and makes a browser call to it. It needs no server of your own. It uses one built-in tool, `endCall`, so you can see a delegation happen and find it in the call record. ## Before you start - A browser with a microphone. - For the...",
+        "score": 0.02928692699490662
+      },
+      {
+        "rank": 3,
+        "title": "Test and improve",
+        "url": "https://docs.vapi.ai/gpt-live/testing",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "To test failures and slow tools on demand, point your tools at a test version of your service that can return errors or delay its responses. [Actions that change state](/gpt-live/tools#actions-that-change-state) covers what your service should check in each case. ## Repeat scenarios with Voice Simulations [Voice Simulations](/observability/simulations-quickstart) run scripted scenarios against your assistant with an AI tester, so you can repeat the set above without calling in yourself. GPT-Live can be the assistant under test, the tester, or both. | Setup | Support | | --- | --- | | GPT-Live...",
+        "score": 0.02441520467836257
+      },
+      {
+        "rank": 4,
+        "title": "Configure the Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...",
+        "score": 0.024185517143263623
+      },
+      {
+        "rank": 5,
+        "title": "Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...",
+        "score": 0.021968787515006
+      },
+      {
+        "rank": 6,
+        "title": "Settings and compatibility",
+        "url": "https://docs.vapi.ai/gpt-live/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 7,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/gpt-live/quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: GPT-Live quickstart subtitle: Make a first call and see how the speaker and reasoner work together description: >- Create a GPT-Live assistant in the Vapi dashboard or API with no custom backend, talk to it in the browser, and check the call record for the end-call action. slug: gpt-live/quickstart --- This quickstart creates a simple front-desk assistant and makes a browser call to it. It needs no server of your own. It uses one built-in tool, `endCall`, so you can see a delegation happen and find it in the call record. ## Before you start - A browser with a microphone. - For the...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 8,
+        "title": "Troubleshoot call connection errors",
+        "url": "https://docs.vapi.ai/calls/troubleshoot-call-connection-errors",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Outbound calls ### The call request is rejected Vapi validates the request before it creates a call. When validation fails, `POST /call` returns a `400` error and no call is created, so the call doesn't appear in your call logs. The most common cause is a customer number that isn't in E.164 format: ```text wordWrap customer.number must be a valid phone number in the E.164 format. Hot tip, you may be missing the country code (Eg. US: +1). ``` E.164 format is a `+`, the country code, and the subscriber number with no spaces or separators. For example, `+14155550100`. Numbers that come from a...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 9,
+        "title": "Troubleshoot call connection errors",
+        "url": "https://docs.vapi.ai/calls/troubleshoot-call-connection-errors",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "#### Telnyx The `endedMessage` starts with `Couldn't Make Telnyx Call. Error:` and is followed by the Telnyx response. If the message ends with `Request failed with status code 403`, Telnyx refused the request. Check these settings in Vapi and in your Telnyx account: - **API key:** The API key on your Telnyx credential in Vapi is still active. If you rotated or deleted it in Telnyx, update the credential in Vapi. - **Outbound voice profile:** The connection that Vapi uses is added to an outbound voice profile. Telnyx requires one to place outbound calls. See [Configuring outbound calling with...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 10,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/gpt-live/quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: GPT-Live quickstart subtitle: Make a first call and see how the speaker and reasoner work together description: >- Create a GPT-Live assistant in the Vapi dashboard or API with no custom backend, talk to it in the browser, and check the call record for the end-call action. slug: gpt-live/quickstart --- This quickstart creates a simple front-desk assistant and makes a browser call to it. It needs no server of your own. It uses one built-in tool, `endCall`, so you can see a delegation happen and find it in the call record. ## Before you start - A browser with a microphone. - For the...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 11,
+        "title": "Server events",
+        "url": "https://docs.vapi.ai/server-url/events",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "```json { \"message\": { \"type\": \"assistant-request\", \"call\": { /* Call Object */ } } } ``` <Note> You must respond to the `assistant-request` webhook within <strong>7.5 seconds end-to-end</strong>. This limit is fixed and not configurable: the telephony provider enforces a 15-second cap, and Vapi reserves ~7.5 seconds for call setup. The timeout value shown elsewhere in the dashboard does not apply to this webhook. To avoid timeouts: - Return quickly with an existing <code>assistantId</code> or a minimal assistant, then enrich context asynchronously after the call starts using <a...",
+        "score": 0.015625
+      },
+      {
+        "rank": 12,
+        "title": "Settings and compatibility",
+        "url": "https://docs.vapi.ai/gpt-live/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...",
+        "score": 0.015625
+      },
+      {
+        "rank": 13,
+        "title": "WebSocket transport",
+        "url": "https://docs.vapi.ai/calls/websocket-transport",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: WebSocket Transport description: >- Stream audio directly via WebSockets for real-time, bidirectional communication slug: calls/websocket-transport --- Vapi's WebSocket transport enables real-time, bidirectional audio communication directly between your application and Vapi's AI assistants. Unlike traditional phone or web calls, this transport method lets you stream raw audio data instantly with minimal latency. ## Key Benefits - **Low Latency**: Direct streaming ensures minimal delays. - **Bidirectional Streaming**: Real-time audio flow in both directions. - **Easy Integration**:...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 14,
+        "title": "Migrate to GPT-Live",
+        "url": "https://docs.vapi.ai/gpt-live/migrate",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "Three things changed besides the split: - **Explicit delegation triggers.** The speaker only starts work when it delegates, so every kind of task, including ending the call, is listed. - **Waiting is designed.** In the classic flow, the assistant read times out after a lookup and then asked for the name. The speaker now asks for the name while the lookup runs. - **Results are for speaking.** The reasoner returns short facts that the speaker can use directly. If the reasoner prompt grows to cover several distinct procedures, group them into [reasoner skills](/gpt-live/skills). ### 4. Map the...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 15,
+        "title": "January 14, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/1/14",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "**End Call Message Support in ClientInboundMessage**: Developers can now programmatically end a call by sending an `end-call` message type within `ClientInboundMessage`. To use this feature, include a message with the `type` property set to `\"end-call\"` when sending inbound messages to the client.",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 16,
+        "title": "Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 17,
+        "title": "Troubleshoot call errors",
+        "url": "https://docs.vapi.ai/calls/troubleshoot-call-errors",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Troubleshoot call errors subtitle: Learn to diagnose failed calls based on what the caller experienced slug: calls/troubleshoot-call-errors description: >- Diagnose failed Vapi calls by what the caller experienced, with errors organized by symptom so you can jump to the right fix for each call failure. --- ## Overview When a call fails, the fastest path to a fix is identifying **what the caller experienced**. This guide organizes errors by symptom so you can jump to the right section and resolve the issue. **In this guide, you'll learn to:** - Match caller-reported symptoms to...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 18,
+        "title": "Settings and compatibility",
+        "url": "https://docs.vapi.ai/gpt-live/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 19,
+        "title": "End call phrases",
+        "url": "https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: End call phrases subtitle: End calls when an assistant says a configured phrase description: >- End call phrases let assistants end calls after saying configured text. Choose reliable phrases and prevent unintended transcript matches during calls. --- End call phrases are configured phrases that end a call after the assistant says them. A customer can initiate the closing exchange by saying goodbye, but the customer's words do not trigger the match directly. The assistant must respond with a configured phrase, such as \"have a good day.\" To let the model decide when to end the call...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 20,
+        "title": "Assistant hooks",
+        "url": "https://docs.vapi.ai/assistants/assistant-hooks",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Example: Combine actions on pipeline error Perform multiple actions—say a message, call a function, and transfer the call—when a pipeline error occurs: ```json { \"hooks\": [ { \"on\": \"call.ending\", \"filters\": [ { \"type\": \"oneOf\", \"key\": \"call.endedReason\", \"oneOf\": [\"pipeline-error\"] } ], \"do\": [ { \"type\": \"say\", \"exact\": \"I apologize for the technical difficulty. Let me transfer you to our support team.\" }, { \"type\": \"tool\", \"tool\": { \"type\": \"function\", \"function\": { \"name\": \"log_error\", \"parameters\": { \"type\": \"object\", \"properties\": { \"error_type\": { \"type\": \"string\", \"value\":...",
+        "score": 0.014492753623188406
+      }
+    ]
+  }
+}

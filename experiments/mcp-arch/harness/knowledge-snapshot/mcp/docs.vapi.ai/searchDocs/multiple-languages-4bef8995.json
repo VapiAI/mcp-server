@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Gladia\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/gladia\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Gladia subtitle: Use Gladia for real-time speech-to-text in your Vapi voice agent description: >- Configure a Gladia transcription model, language, and provider settings for a Vapi assistant. slug: providers/transcriber/gladia --- ## Speech-to-text Set `transcriber.provider` to `gladia`. Vapi supports Gladia's real-time transcription models, automatic or manual language selection, partial transcripts, audio enhancement, and custom vocabulary controls. ```bash curl -X PATCH \\\"https://api.vapi.ai/assistant/ASSISTANT_ID\\\" \\\\ -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\ -H \\\"Content-Type:...\",\n      \"score\": 0.03252247488101534\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"ElevenLabs\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/elevenlabs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: ElevenLabs subtitle: Use ElevenLabs for speech-to-text in Vapi description: >- Configure ElevenLabs as your Vapi assistant's transcriber, including Scribe models and supported languages. slug: providers/transcriber/elevenlabs --- ElevenLabs provides speech-to-text for Vapi voice agents. You can use ElevenLabs through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `11labs` | ## Speech-to-text Set `transcriber.provider` to `11labs` and...\",\n      \"score\": 0.02844551282051282\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...\",\n      \"score\": 0.026742734890354787\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Cartesia\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/cartesia\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Cartesia subtitle: Use Cartesia text-to-speech voices in Vapi description: >- Configure Cartesia as your Vapi assistant's text-to-speech provider, including supported languages and voice options. slug: providers/voice/cartesia --- Cartesia provides text-to-speech for Vapi voice agents. You can use Cartesia through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `cartesia` | ## Text-to-speech Set `voice.provider` to `cartesia` and...\",\n      \"score\": 0.025793650793650792\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram for text-to-speech in Vapi description: >- Configure Deepgram as your Vapi assistant's text-to-speech provider and select a Deepgram Aura voice. slug: providers/voice/deepgram --- Deepgram provides text-to-speech for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `deepgram` | ## Text-to-speech Set `voice.provider` to `deepgram` and `voice.voiceId` to a Deepgram...\",\n      \"score\": 0.0224009900990099\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"MiniMax\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/minimax\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: MiniMax subtitle: Use MiniMax for text-to-speech in Vapi description: >- Configure MiniMax as your Vapi assistant's text-to-speech provider, including voice models, voice IDs, and subtitle timing. slug: providers/voice/minimax --- MiniMax provides text-to-speech for Vapi voice agents. You can use MiniMax through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `minimax` | ## Text-to-speech MiniMax provides streaming text-to-speech over...\",\n      \"score\": 0.02234567901234568\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Hume\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/hume\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hume subtitle: Use Hume's expressive text-to-speech voices for your Vapi voice agent description: >- Connect Hume to Vapi to use its expressive Octave text-to-speech voices for your voice agent. Covers the models and how to select a voice in the API. slug: providers/voice/hume --- Hume is a text-to-speech provider you can use for your voice agent's voice. Connect Hume to use its Octave voices on a Vapi assistant. This page covers what Hume is and how to select a voice. ## What is Hume Hume is a text-to-speech provider whose Octave models generate expressive, emotionally aware...\",\n      \"score\": 0.02167291471415183\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"WellSaid\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/wellsaid\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: WellSaid subtitle: Use WellSaid Labs' text-to-speech voices for your Vapi voice agent description: >- Connect WellSaid Labs to Vapi to use its studio-quality text-to-speech voices for your voice agent. Covers the models and how to select a voice in the API. slug: providers/voice/wellsaid --- WellSaid is a text-to-speech provider you can use for your voice agent's voice. Connect WellSaid to use its voices on a Vapi assistant. This page covers what WellSaid is and how to select a voice. ## What is WellSaid WellSaid Labs is a text-to-speech provider that produces studio-quality...\",\n      \"score\": 0.021663577386468954\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Voice pipeline configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"**Aggressive (Fast Response):** ```json \\\"waitFunction\\\": \\\"2000 / (1 + exp(-10 * (x - 0.5)))\\\" ``` - **Behavior:** Responds quickly when confident user is done speaking - **Use case:** Customer service, gaming, real-time interactions - **Timing:** ~200ms wait at 50% confidence, ~50ms at 90% confidence **Normal (Balanced):** ```json \\\"waitFunction\\\": \\\"(20 + 500 * sqrt(x) + 2500 * x^3 + 700 + 4000 * max(0, x-0.5)) / 2\\\" ``` - **Behavior:** Waits for natural pauses in conversation - **Use case:** Most conversations, general purpose - **Timing:** ~800ms wait at 50% confidence, ~300ms at 90% confidence...\",\n      \"score\": 0.021595262974573322\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Voice pipeline configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Non-English languages ```json { \\\"startSpeakingPlan\\\": { \\\"transcriptionEndpointingPlan\\\": { \\\"onPunctuationSeconds\\\": 0.1, \\\"onNoPunctuationSeconds\\\": 1.5, \\\"onNumberSeconds\\\": 0.5 }, \\\"waitSeconds\\\": 0.4 }, \\\"stopSpeakingPlan\\\": { \\\"numWords\\\": 0, \\\"voiceSeconds\\\": 0.2, \\\"backoffSeconds\\\": 1.0 } } ``` **What this provides:** - Text-based endpointing works with any language - Punctuation detection for natural conversation flow - Same fast interruption and timing as English setup ## Voice pipeline flow ### Complete processing pipeline ```text User Audio → VAD → Transcription → Start Speaking Decision → LLM →...\",\n      \"score\": 0.021288515406162466\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"xAI\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/xai\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: xAI subtitle: Use xAI for speech-to-text in Vapi description: >- Configure xAI as your Vapi assistant's transcriber, including supported models, languages, and transcription options. slug: providers/transcriber/xai --- xAI provides speech-to-text for Vapi voice agents. You can use xAI through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `xai` | ## Speech-to-text Set `transcriber.provider` to `xai`. The optional `model` field currently...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/observability/scorecard-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Scorecard quickstart subtitle: Automatically grade calls against KPIs using structured outputs slug: observability/scorecard-quickstart description: >- Create a Vapi scorecard that grades completed calls from their structured outputs, awarding points per metric and filtering calls by score via the API. --- ## Overview This quickstart shows how to create a scorecard that automatically grades calls based on your structured outputs. You’ll create a scorecard, attach it to an assistant, run a call, and retrieve the score — using API only for now. ### What are scorecards? Scorecards...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"RimeAI\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/rimeai\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Rime AI subtitle: Use Rime AI text-to-speech voices with your Vapi voice agent description: >- Configure a Rime AI model and voice for a Vapi assistant and find its voice ID in the Vapi Voice Library. slug: providers/voice/rimeai --- Rime AI provides streaming text-to-speech models and voices that you can use as a Vapi assistant's voice. You can use Rime AI through Vapi's default integration, or use your own Rime AI account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `rime-ai`, `voice.model` to a Rime model, and...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/assistants/structured-outputs-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Multiple extractions You can attach multiple structured outputs to extract different types of data: ```javascript { artifactPlan: { structuredOutputIds: [ \\\"550e8400-e29b-41d4-a716-446655440001\\\", // Customer details extraction \\\"550e8400-e29b-41d4-a716-446655440002\\\", // Appointment requests extraction \\\"550e8400-e29b-41d4-a716-446655440003\\\" // Satisfaction feedback extraction ] } } ``` The `structuredOutputIds` are UUIDs returned when you create each structured output configuration.\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Vapi Voices\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Server authentication\",\n      \"url\": \"https://docs.vapi.ai/server-url/server-authentication\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"This is the recommended approach for modern API authentication and works with most authentication frameworks and libraries. #### Legacy X-Vapi-Secret Support For backward compatibility with existing implementations, you can configure a Bearer Token credential to use the `X-Vapi-Secret` header (matching the previous inline `secret` field behavior): <Steps> <Step title=\\\"Create X-Vapi-Secret credential\\\"> Configure a Bearer Token credential with: - **Header Name**: `X-Vapi-Secret` (instead of `Authorization`) - **Include Bearer Prefix**: Disabled (toggle off) - **Token**: Your secret token value...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"xAI\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/xai\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: xAI subtitle: Use xAI for text-to-speech in Vapi description: >- Configure xAI as your Vapi assistant's text-to-speech provider, including supported voices, languages, and voice options. slug: providers/voice/xai --- xAI provides text-to-speech for Vapi voice agents. You can use xAI through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `xai` | ## Text-to-speech Set `voice.provider` to `xai` and choose one of the five voices Vapi currently...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/observability/evals-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Tabs> <Tab title=\\\"Dashboard\\\"> Check each selected decision: 1. **Turn 1 - Initial request:** - User: \\\"I need to schedule an appointment\\\" - Assistant evaluation: AI judge checking acknowledgment 2. **Turn 2 - Provide details:** - User: \\\"January 20, 2027 at 2pm Pacific time\\\" - Assistant evaluation: Exact match on tool call `bookAppointment` 3. **Turn 3 - Tool response:** - Tool: `{\\\"status\\\": \\\"success\\\", \\\"confirmationId\\\": \\\"APT-12345\\\"}` 4. **Turn 4 - Confirmation:** - Assistant evaluation: AI judge checking that the reply accurately reports the tool result and confirmation ID 5. **Turn 5 -...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Migration guide\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...\",\n      \"score\": 0.014925373134328358\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Gladia",
+        "url": "https://docs.vapi.ai/providers/transcriber/gladia",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Gladia subtitle: Use Gladia for real-time speech-to-text in your Vapi voice agent description: >- Configure a Gladia transcription model, language, and provider settings for a Vapi assistant. slug: providers/transcriber/gladia --- ## Speech-to-text Set `transcriber.provider` to `gladia`. Vapi supports Gladia's real-time transcription models, automatic or manual language selection, partial transcripts, audio enhancement, and custom vocabulary controls. ```bash curl -X PATCH \"https://api.vapi.ai/assistant/ASSISTANT_ID\" \\ -H \"Authorization: Bearer $VAPI_API_KEY\" \\ -H \"Content-Type:...",
+        "score": 0.03252247488101534
+      },
+      {
+        "rank": 2,
+        "title": "ElevenLabs",
+        "url": "https://docs.vapi.ai/providers/transcriber/elevenlabs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: ElevenLabs subtitle: Use ElevenLabs for speech-to-text in Vapi description: >- Configure ElevenLabs as your Vapi assistant's transcriber, including Scribe models and supported languages. slug: providers/transcriber/elevenlabs --- ElevenLabs provides speech-to-text for Vapi voice agents. You can use ElevenLabs through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `11labs` | ## Speech-to-text Set `transcriber.provider` to `11labs` and...",
+        "score": 0.02844551282051282
+      },
+      {
+        "rank": 3,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...",
+        "score": 0.026742734890354787
+      },
+      {
+        "rank": 4,
+        "title": "Cartesia",
+        "url": "https://docs.vapi.ai/providers/voice/cartesia",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Cartesia subtitle: Use Cartesia text-to-speech voices in Vapi description: >- Configure Cartesia as your Vapi assistant's text-to-speech provider, including supported languages and voice options. slug: providers/voice/cartesia --- Cartesia provides text-to-speech for Vapi voice agents. You can use Cartesia through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `cartesia` | ## Text-to-speech Set `voice.provider` to `cartesia` and...",
+        "score": 0.025793650793650792
+      },
+      {
+        "rank": 5,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/voice/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram for text-to-speech in Vapi description: >- Configure Deepgram as your Vapi assistant's text-to-speech provider and select a Deepgram Aura voice. slug: providers/voice/deepgram --- Deepgram provides text-to-speech for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `deepgram` | ## Text-to-speech Set `voice.provider` to `deepgram` and `voice.voiceId` to a Deepgram...",
+        "score": 0.0224009900990099
+      },
+      {
+        "rank": 6,
+        "title": "MiniMax",
+        "url": "https://docs.vapi.ai/providers/voice/minimax",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: MiniMax subtitle: Use MiniMax for text-to-speech in Vapi description: >- Configure MiniMax as your Vapi assistant's text-to-speech provider, including voice models, voice IDs, and subtitle timing. slug: providers/voice/minimax --- MiniMax provides text-to-speech for Vapi voice agents. You can use MiniMax through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `minimax` | ## Text-to-speech MiniMax provides streaming text-to-speech over...",
+        "score": 0.02234567901234568
+      },
+      {
+        "rank": 7,
+        "title": "Hume",
+        "url": "https://docs.vapi.ai/providers/voice/hume",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hume subtitle: Use Hume's expressive text-to-speech voices for your Vapi voice agent description: >- Connect Hume to Vapi to use its expressive Octave text-to-speech voices for your voice agent. Covers the models and how to select a voice in the API. slug: providers/voice/hume --- Hume is a text-to-speech provider you can use for your voice agent's voice. Connect Hume to use its Octave voices on a Vapi assistant. This page covers what Hume is and how to select a voice. ## What is Hume Hume is a text-to-speech provider whose Octave models generate expressive, emotionally aware...",
+        "score": 0.02167291471415183
+      },
+      {
+        "rank": 8,
+        "title": "WellSaid",
+        "url": "https://docs.vapi.ai/providers/voice/wellsaid",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: WellSaid subtitle: Use WellSaid Labs' text-to-speech voices for your Vapi voice agent description: >- Connect WellSaid Labs to Vapi to use its studio-quality text-to-speech voices for your voice agent. Covers the models and how to select a voice in the API. slug: providers/voice/wellsaid --- WellSaid is a text-to-speech provider you can use for your voice agent's voice. Connect WellSaid to use its voices on a Vapi assistant. This page covers what WellSaid is and how to select a voice. ## What is WellSaid WellSaid Labs is a text-to-speech provider that produces studio-quality...",
+        "score": 0.021663577386468954
+      },
+      {
+        "rank": 9,
+        "title": "Voice pipeline configuration",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "**Aggressive (Fast Response):** ```json \"waitFunction\": \"2000 / (1 + exp(-10 * (x - 0.5)))\" ``` - **Behavior:** Responds quickly when confident user is done speaking - **Use case:** Customer service, gaming, real-time interactions - **Timing:** ~200ms wait at 50% confidence, ~50ms at 90% confidence **Normal (Balanced):** ```json \"waitFunction\": \"(20 + 500 * sqrt(x) + 2500 * x^3 + 700 + 4000 * max(0, x-0.5)) / 2\" ``` - **Behavior:** Waits for natural pauses in conversation - **Use case:** Most conversations, general purpose - **Timing:** ~800ms wait at 50% confidence, ~300ms at 90% confidence...",
+        "score": 0.021595262974573322
+      },
+      {
+        "rank": 10,
+        "title": "Voice pipeline configuration",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Non-English languages ```json { \"startSpeakingPlan\": { \"transcriptionEndpointingPlan\": { \"onPunctuationSeconds\": 0.1, \"onNoPunctuationSeconds\": 1.5, \"onNumberSeconds\": 0.5 }, \"waitSeconds\": 0.4 }, \"stopSpeakingPlan\": { \"numWords\": 0, \"voiceSeconds\": 0.2, \"backoffSeconds\": 1.0 } } ``` **What this provides:** - Text-based endpointing works with any language - Punctuation detection for natural conversation flow - Same fast interruption and timing as English setup ## Voice pipeline flow ### Complete processing pipeline ```text User Audio → VAD → Transcription → Start Speaking Decision → LLM →...",
+        "score": 0.021288515406162466
+      },
+      {
+        "rank": 11,
+        "title": "xAI",
+        "url": "https://docs.vapi.ai/providers/transcriber/xai",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: xAI subtitle: Use xAI for speech-to-text in Vapi description: >- Configure xAI as your Vapi assistant's transcriber, including supported models, languages, and transcription options. slug: providers/transcriber/xai --- xAI provides speech-to-text for Vapi voice agents. You can use xAI through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `xai` | ## Speech-to-text Set `transcriber.provider` to `xai`. The optional `model` field currently...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 12,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/observability/scorecard-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Scorecard quickstart subtitle: Automatically grade calls against KPIs using structured outputs slug: observability/scorecard-quickstart description: >- Create a Vapi scorecard that grades completed calls from their structured outputs, awarding points per metric and filtering calls by score via the API. --- ## Overview This quickstart shows how to create a scorecard that automatically grades calls based on your structured outputs. You’ll create a scorecard, attach it to an assistant, run a call, and retrieve the score — using API only for now. ### What are scorecards? Scorecards...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 13,
+        "title": "RimeAI",
+        "url": "https://docs.vapi.ai/providers/voice/rimeai",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Rime AI subtitle: Use Rime AI text-to-speech voices with your Vapi voice agent description: >- Configure a Rime AI model and voice for a Vapi assistant and find its voice ID in the Vapi Voice Library. slug: providers/voice/rimeai --- Rime AI provides streaming text-to-speech models and voices that you can use as a Vapi assistant's voice. You can use Rime AI through Vapi's default integration, or use your own Rime AI account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `rime-ai`, `voice.model` to a Rime model, and...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 14,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 15,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/assistants/structured-outputs-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Multiple extractions You can attach multiple structured outputs to extract different types of data: ```javascript { artifactPlan: { structuredOutputIds: [ \"550e8400-e29b-41d4-a716-446655440001\", // Customer details extraction \"550e8400-e29b-41d4-a716-446655440002\", // Appointment requests extraction \"550e8400-e29b-41d4-a716-446655440003\" // Satisfaction feedback extraction ] } } ``` The `structuredOutputIds` are UUIDs returned when you create each structured output configuration.",
+        "score": 0.015625
+      },
+      {
+        "rank": 16,
+        "title": "Vapi Voices",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 17,
+        "title": "Server authentication",
+        "url": "https://docs.vapi.ai/server-url/server-authentication",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "This is the recommended approach for modern API authentication and works with most authentication frameworks and libraries. #### Legacy X-Vapi-Secret Support For backward compatibility with existing implementations, you can configure a Bearer Token credential to use the `X-Vapi-Secret` header (matching the previous inline `secret` field behavior): <Steps> <Step title=\"Create X-Vapi-Secret credential\"> Configure a Bearer Token credential with: - **Header Name**: `X-Vapi-Secret` (instead of `Authorization`) - **Include Bearer Prefix**: Disabled (toggle off) - **Token**: Your secret token value...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 18,
+        "title": "xAI",
+        "url": "https://docs.vapi.ai/providers/voice/xai",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: xAI subtitle: Use xAI for text-to-speech in Vapi description: >- Configure xAI as your Vapi assistant's text-to-speech provider, including supported voices, languages, and voice options. slug: providers/voice/xai --- xAI provides text-to-speech for Vapi voice agents. You can use xAI through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `xai` | ## Text-to-speech Set `voice.provider` to `xai` and choose one of the five voices Vapi currently...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 19,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/observability/evals-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Tabs> <Tab title=\"Dashboard\"> Check each selected decision: 1. **Turn 1 - Initial request:** - User: \"I need to schedule an appointment\" - Assistant evaluation: AI judge checking acknowledgment 2. **Turn 2 - Provide details:** - User: \"January 20, 2027 at 2pm Pacific time\" - Assistant evaluation: Exact match on tool call `bookAppointment` 3. **Turn 3 - Tool response:** - Tool: `{\"status\": \"success\", \"confirmationId\": \"APT-12345\"}` 4. **Turn 4 - Confirmation:** - Assistant evaluation: AI judge checking that the reply accurately reports the tool result and confirmation ID 5. **Turn 5 -...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 20,
+        "title": "Migration guide",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...",
+        "score": 0.014925373134328358
+      }
+    ]
+  }
+}

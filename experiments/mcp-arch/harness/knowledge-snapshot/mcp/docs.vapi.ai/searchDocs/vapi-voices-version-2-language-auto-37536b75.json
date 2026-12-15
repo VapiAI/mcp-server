@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Vapi Voices\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...\",\n      \"score\": 0.032266458495966696\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Vapi Voices\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...\",\n      \"score\": 0.03128054740957967\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Vapi Voices\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...\",\n      \"score\": 0.03125\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Legacy migration\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices/legacy-migration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Legacy voice migration guide subtitle: >- Legacy Vapi Voices were retired on March 1, 2026. Here's what changed and how to update if needed slug: providers/voice/vapi-voices/legacy-migration description: >- Migrate from legacy Vapi Voices retired on March 1, 2026, seeing which voices were removed, the new human voice clones, and how to update your assistants. --- ## Voice availability update We've updated Vapi Voices. Some legacy voices have been retired while others continue to be available. We've also added new ultra-realistic human voice clones — Emma, Nico, Sagar, Kai, Neil,...\",\n      \"score\": 0.03057889822595705\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Vapi Voices\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...\",\n      \"score\": 0.02871794871794872\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Vapi Voices\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...\",\n      \"score\": 0.028309409888357256\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Vapi Voices\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...\",\n      \"score\": 0.028177225029148854\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Set up multilingual voices Configure your assistant to use appropriate voices for each detected language. <Tabs> <Tab title=\\\"Dashboard\\\"> 1. In the **Voice** section of your assistant: - **Provider**: Select `Azure` (best multilingual coverage) - **Voice**: Choose `multilingual-auto` for automatic voice selection 2. To add backup voices for a primary-voice failure, open the **Advanced** tab, expand **Fallbacks**, and select **Add** under **Fallback Voices**. Fallback voices are used when the primary voice fails; they do not select a voice based on the caller's language. 3. Select...\",\n      \"score\": 0.027757078986587184\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- ## 4. Configure Multilingual Voice Synthesis <Steps> <Step title=\\\"Set up automatic language synthesis\\\"> <Tabs> <Tab title=\\\"Dashboard\\\"> 1. In the **Voice** section of your assistant, select **Vapi**. 2. Choose a Vapi Voice. 3. Set **Version** to `2`. 4. Leave the language unset, or set it to `auto`. Voice fallbacks activate when synthesis fails. They do not select a different voice based on the detected language. </Tab> <Tab title=\\\"TypeScript (Server SDK)\\\" language=\\\"typescript\\\"> ```typescript import { VapiClient } from \\\"@vapi-ai/server-sdk\\\"; const apiKey = process.env.VAPI_API_KEY; if...\",\n      \"score\": 0.025987006496751626\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Vapi Voices\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...\",\n      \"score\": 0.025098039215686277\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Legacy migration\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices/legacy-migration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Legacy voice migration guide subtitle: >- Legacy Vapi Voices were retired on March 1, 2026. Here's what changed and how to update if needed slug: providers/voice/vapi-voices/legacy-migration description: >- Migrate from legacy Vapi Voices retired on March 1, 2026, seeing which voices were removed, the new human voice clones, and how to update your assistants. --- ## Voice availability update We've updated Vapi Voices. Some legacy voices have been retired while others continue to be available. We've also added new ultra-realistic human voice clones — Emma, Nico, Sagar, Kai, Neil,...\",\n      \"score\": 0.02454080096356519\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/overview\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: GPT-Live subtitle: Voice conversations that keep going while the work gets done description: >- Learn what GPT-Live changes for a Vapi assistant, how its speaker and reasoner work together, whether it fits your use case, and where to start. slug: gpt-live/overview --- GPT-Live is an OpenAI voice model that listens to the caller's audio and generates its own speech. It keeps listening while it speaks, so it can respond to an interruption or a new detail while it's talking. In Vapi, a GPT-Live assistant pairs that voice model with a second model that does the task work, so the...\",\n      \"score\": 0.01879964695498676\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Smallest AI\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/smallest-ai\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Smallest AI subtitle: Use Smallest AI's text-to-speech voices for your Vapi voice agent description: >- Connect Smallest AI to Vapi to use its low-latency text-to-speech voices for your voice agent. Covers the model and how to select a voice in the API. slug: providers/voice/smallest-ai --- Smallest AI is a text-to-speech provider you can use for your voice agent's voice. Connect Smallest AI to use its voices on a Vapi assistant. This page covers what Smallest AI is and how to select a voice. ## What is Smallest AI Smallest AI is a text-to-speech provider focused on low-latency...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"WellSaid\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/wellsaid\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: WellSaid subtitle: Use WellSaid Labs' text-to-speech voices for your Vapi voice agent description: >- Connect WellSaid Labs to Vapi to use its studio-quality text-to-speech voices for your voice agent. Covers the models and how to select a voice in the API. slug: providers/voice/wellsaid --- WellSaid is a text-to-speech provider you can use for your voice agent's voice. Connect WellSaid to use its voices on a Vapi assistant. This page covers what WellSaid is and how to select a voice. ## What is WellSaid WellSaid Labs is a text-to-speech provider that produces studio-quality...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Vapi Voices\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"RimeAI\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/rimeai\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Rime AI subtitle: Use Rime AI text-to-speech voices with your Vapi voice agent description: >- Configure a Rime AI model and voice for a Vapi assistant and find its voice ID in the Vapi Voice Library. slug: providers/voice/rimeai --- Rime AI provides streaming text-to-speech models and voices that you can use as a Vapi assistant's voice. You can use Rime AI through Vapi's default integration, or use your own Rime AI account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `rime-ai`, `voice.model` to a Rime model, and...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Inworld\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/inworld\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Inworld subtitle: Use Inworld text-to-speech voices with your Vapi voice agent description: >- Configure Inworld text-to-speech models, voices, languages, and synthesis options for a Vapi assistant. slug: providers/voice/inworld --- Inworld provides streaming text-to-speech voices that you can use as a Vapi assistant's voice. You can use Inworld through Vapi's default integration, or use your own Inworld account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `inworld`, `voice.model` to a supported model, and `voice.voiceId` to...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"LMNT\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/imnt\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: LMNT subtitle: Use LMNT text-to-speech voices with your Vapi voice agent description: >- Configure an LMNT voice for a Vapi assistant and find its voice ID in the Vapi Voice Library. slug: providers/voice/imnt --- LMNT provides streaming text-to-speech voices for Vapi assistants, including voices from its catalog and supported cloned voices. You can use LMNT through Vapi's default integration, or use your own LMNT account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `lmnt` and `voice.voiceId` to a voice. LMNT offers many...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Vapi Voices\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Hume\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/hume\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hume subtitle: Use Hume's expressive text-to-speech voices for your Vapi voice agent description: >- Connect Hume to Vapi to use its expressive Octave text-to-speech voices for your voice agent. Covers the models and how to select a voice in the API. slug: providers/voice/hume --- Hume is a text-to-speech provider you can use for your voice agent's voice. Connect Hume to use its Octave voices on a Vapi assistant. This page covers what Hume is and how to select a voice. ## What is Hume Hume is a text-to-speech provider whose Octave models generate expressive, emotionally aware...\",\n      \"score\": 0.014084507042253521\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Vapi Voices",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...",
+        "score": 0.032266458495966696
+      },
+      {
+        "rank": 2,
+        "title": "Vapi Voices",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...",
+        "score": 0.03128054740957967
+      },
+      {
+        "rank": 3,
+        "title": "Vapi Voices",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...",
+        "score": 0.03125
+      },
+      {
+        "rank": 4,
+        "title": "Legacy migration",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices/legacy-migration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Legacy voice migration guide subtitle: >- Legacy Vapi Voices were retired on March 1, 2026. Here's what changed and how to update if needed slug: providers/voice/vapi-voices/legacy-migration description: >- Migrate from legacy Vapi Voices retired on March 1, 2026, seeing which voices were removed, the new human voice clones, and how to update your assistants. --- ## Voice availability update We've updated Vapi Voices. Some legacy voices have been retired while others continue to be available. We've also added new ultra-realistic human voice clones — Emma, Nico, Sagar, Kai, Neil,...",
+        "score": 0.03057889822595705
+      },
+      {
+        "rank": 5,
+        "title": "Vapi Voices",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...",
+        "score": 0.02871794871794872
+      },
+      {
+        "rank": 6,
+        "title": "Vapi Voices",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...",
+        "score": 0.028309409888357256
+      },
+      {
+        "rank": 7,
+        "title": "Vapi Voices",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...",
+        "score": 0.028177225029148854
+      },
+      {
+        "rank": 8,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Set up multilingual voices Configure your assistant to use appropriate voices for each detected language. <Tabs> <Tab title=\"Dashboard\"> 1. In the **Voice** section of your assistant: - **Provider**: Select `Azure` (best multilingual coverage) - **Voice**: Choose `multilingual-auto` for automatic voice selection 2. To add backup voices for a primary-voice failure, open the **Advanced** tab, expand **Fallbacks**, and select **Add** under **Fallback Voices**. Fallback voices are used when the primary voice fails; they do not select a voice based on the caller's language. 3. Select...",
+        "score": 0.027757078986587184
+      },
+      {
+        "rank": 9,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- ## 4. Configure Multilingual Voice Synthesis <Steps> <Step title=\"Set up automatic language synthesis\"> <Tabs> <Tab title=\"Dashboard\"> 1. In the **Voice** section of your assistant, select **Vapi**. 2. Choose a Vapi Voice. 3. Set **Version** to `2`. 4. Leave the language unset, or set it to `auto`. Voice fallbacks activate when synthesis fails. They do not select a different voice based on the detected language. </Tab> <Tab title=\"TypeScript (Server SDK)\" language=\"typescript\"> ```typescript import { VapiClient } from \"@vapi-ai/server-sdk\"; const apiKey = process.env.VAPI_API_KEY; if...",
+        "score": 0.025987006496751626
+      },
+      {
+        "rank": 10,
+        "title": "Vapi Voices",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...",
+        "score": 0.025098039215686277
+      },
+      {
+        "rank": 11,
+        "title": "Legacy migration",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices/legacy-migration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Legacy voice migration guide subtitle: >- Legacy Vapi Voices were retired on March 1, 2026. Here's what changed and how to update if needed slug: providers/voice/vapi-voices/legacy-migration description: >- Migrate from legacy Vapi Voices retired on March 1, 2026, seeing which voices were removed, the new human voice clones, and how to update your assistants. --- ## Voice availability update We've updated Vapi Voices. Some legacy voices have been retired while others continue to be available. We've also added new ultra-realistic human voice clones — Emma, Nico, Sagar, Kai, Neil,...",
+        "score": 0.02454080096356519
+      },
+      {
+        "rank": 12,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/gpt-live/overview",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: GPT-Live subtitle: Voice conversations that keep going while the work gets done description: >- Learn what GPT-Live changes for a Vapi assistant, how its speaker and reasoner work together, whether it fits your use case, and where to start. slug: gpt-live/overview --- GPT-Live is an OpenAI voice model that listens to the caller's audio and generates its own speech. It keeps listening while it speaks, so it can respond to an interruption or a new detail while it's talking. In Vapi, a GPT-Live assistant pairs that voice model with a second model that does the task work, so the...",
+        "score": 0.01879964695498676
+      },
+      {
+        "rank": 13,
+        "title": "Smallest AI",
+        "url": "https://docs.vapi.ai/providers/voice/smallest-ai",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Smallest AI subtitle: Use Smallest AI's text-to-speech voices for your Vapi voice agent description: >- Connect Smallest AI to Vapi to use its low-latency text-to-speech voices for your voice agent. Covers the model and how to select a voice in the API. slug: providers/voice/smallest-ai --- Smallest AI is a text-to-speech provider you can use for your voice agent's voice. Connect Smallest AI to use its voices on a Vapi assistant. This page covers what Smallest AI is and how to select a voice. ## What is Smallest AI Smallest AI is a text-to-speech provider focused on low-latency...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 14,
+        "title": "WellSaid",
+        "url": "https://docs.vapi.ai/providers/voice/wellsaid",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: WellSaid subtitle: Use WellSaid Labs' text-to-speech voices for your Vapi voice agent description: >- Connect WellSaid Labs to Vapi to use its studio-quality text-to-speech voices for your voice agent. Covers the models and how to select a voice in the API. slug: providers/voice/wellsaid --- WellSaid is a text-to-speech provider you can use for your voice agent's voice. Connect WellSaid to use its voices on a Vapi assistant. This page covers what WellSaid is and how to select a voice. ## What is WellSaid WellSaid Labs is a text-to-speech provider that produces studio-quality...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 15,
+        "title": "Vapi Voices",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 16,
+        "title": "RimeAI",
+        "url": "https://docs.vapi.ai/providers/voice/rimeai",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Rime AI subtitle: Use Rime AI text-to-speech voices with your Vapi voice agent description: >- Configure a Rime AI model and voice for a Vapi assistant and find its voice ID in the Vapi Voice Library. slug: providers/voice/rimeai --- Rime AI provides streaming text-to-speech models and voices that you can use as a Vapi assistant's voice. You can use Rime AI through Vapi's default integration, or use your own Rime AI account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `rime-ai`, `voice.model` to a Rime model, and...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 17,
+        "title": "Inworld",
+        "url": "https://docs.vapi.ai/providers/voice/inworld",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Inworld subtitle: Use Inworld text-to-speech voices with your Vapi voice agent description: >- Configure Inworld text-to-speech models, voices, languages, and synthesis options for a Vapi assistant. slug: providers/voice/inworld --- Inworld provides streaming text-to-speech voices that you can use as a Vapi assistant's voice. You can use Inworld through Vapi's default integration, or use your own Inworld account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `inworld`, `voice.model` to a supported model, and `voice.voiceId` to...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 18,
+        "title": "LMNT",
+        "url": "https://docs.vapi.ai/providers/voice/imnt",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: LMNT subtitle: Use LMNT text-to-speech voices with your Vapi voice agent description: >- Configure an LMNT voice for a Vapi assistant and find its voice ID in the Vapi Voice Library. slug: providers/voice/imnt --- LMNT provides streaming text-to-speech voices for Vapi assistants, including voices from its catalog and supported cloned voices. You can use LMNT through Vapi's default integration, or use your own LMNT account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `lmnt` and `voice.voiceId` to a voice. LMNT offers many...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 19,
+        "title": "Vapi Voices",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 20,
+        "title": "Hume",
+        "url": "https://docs.vapi.ai/providers/voice/hume",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hume subtitle: Use Hume's expressive text-to-speech voices for your Vapi voice agent description: >- Connect Hume to Vapi to use its expressive Octave text-to-speech voices for your voice agent. Covers the models and how to select a voice in the API. slug: providers/voice/hume --- Hume is a text-to-speech provider you can use for your voice agent's voice. Connect Hume to use its Octave voices on a Vapi assistant. This page covers what Hume is and how to select a voice. ## What is Hume Hume is a text-to-speech provider whose Octave models generate expressive, emotionally aware...",
+        "score": 0.014084507042253521
+      }
+    ]
+  }
+}

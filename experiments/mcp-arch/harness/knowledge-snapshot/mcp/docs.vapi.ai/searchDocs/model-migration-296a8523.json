@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Migration guide\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...\",\n      \"score\": 0.0315136476426799\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Migration guide\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...\",\n      \"score\": 0.03131881575727918\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Migration guide\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...\",\n      \"score\": 0.03125\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Agent skills\",\n      \"url\": \"https://docs.vapi.ai/agent-skills\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Agent skills subtitle: >- Use agent skills to build and test voice assistants with an AI coding assistant description: >- Learn how to install agent skills for Vapi and use them with AI coding assistants to create assistants, configure tools, place calls, and run Simulations. slug: agent-skills --- Agent skills for Vapi are instruction packages that help compatible AI coding assistants build and test voice assistants. This page explains how to install agent skills and choose one for tasks such as creating an assistant, configuring a tool, or testing a Squad. ## Install agent skills...\",\n      \"score\": 0.031099324975891997\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Migration guide\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...\",\n      \"score\": 0.0304147465437788\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Agent skills\",\n      \"url\": \"https://docs.vapi.ai/agent-skills\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Agent skills subtitle: >- Use agent skills to build and test voice assistants with an AI coding assistant description: >- Learn how to install agent skills for Vapi and use them with AI coding assistants to create assistants, configure tools, place calls, and run Simulations. slug: agent-skills --- Agent skills for Vapi are instruction packages that help compatible AI coding assistants build and test voice assistants. This page explains how to install agent skills and choose one for tasks such as creating an assistant, configuring a tool, or testing a Squad. ## Install agent skills...\",\n      \"score\": 0.029957522915269395\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Agent skills\",\n      \"url\": \"https://docs.vapi.ai/agent-skills\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Agent skills subtitle: >- Use agent skills to build and test voice assistants with an AI coding assistant description: >- Learn how to install agent skills for Vapi and use them with AI coding assistants to create assistants, configure tools, place calls, and run Simulations. slug: agent-skills --- Agent skills for Vapi are instruction packages that help compatible AI coding assistants build and test voice assistants. This page explains how to install agent skills and choose one for tasks such as creating an assistant, configuring a tool, or testing a Squad. ## Install agent skills...\",\n      \"score\": 0.029083245521601686\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Migration guide\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...\",\n      \"score\": 0.028438886647841874\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"OpenAI realtime speech-to-speech\",\n      \"url\": \"https://docs.vapi.ai/openai-realtime\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Available models The model picker offers three OpenAI realtime options: | Dashboard option | Model ID | Guidance | |------------------|----------|----------| | GPT Realtime Cluster | `gpt-realtime-2025-08-28` | Existing assistants | | GPT Realtime Mini | `gpt-realtime-mini-2025-12-15` | Cost-sensitive assistants | | GPT Realtime 2 | `gpt-realtime-2` | Recommended for new assistants | ## Voice options Realtime models support a specific set of OpenAI voices optimized for speech-to-speech: <Card title=\\\"Standard Voices\\\" > Available across all realtime models: - `alloy` - Neutral and balanced -...\",\n      \"score\": 0.027479766610201392\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"September 29, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/9/29\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# Breaking Changes & API Cleanup 1. **Legacy Endpoint Removal**: The following deprecated endpoints have been removed as part of our API modernization effort: - `/logs` - Use call artifacts and monitoring instead - `/workflow/{id}` - Access workflows through the main workflow endpoints - `/test-suite` and related paths - Replaced by the new evaluation system - `/knowledge-base` and related paths - Integrated into model configurations 2. **Knowledge Base Architecture Change**: The `knowledgeBaseId` property has been removed from all model configurations. This affects: -...\",\n      \"score\": 0.027443609022556388\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Migration guide\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...\",\n      \"score\": 0.027346637102734665\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrating from GPT-4.1 subtitle: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch description: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first. slug: migrating-from-gpt-4-1 --- The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available. ## GPT-4.1 deprecation OpenAI is...\",\n      \"score\": 0.027212143650499815\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"OpenAI compatibility\",\n      \"url\": \"https://docs.vapi.ai/chat/openai-compatibility\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"**What You'll Build:** * Drop-in replacement for OpenAI chat endpoints using Vapi assistants * Migration path from OpenAI to Vapi with existing codebases * Integration with popular frameworks like LangChain and Vercel AI SDK * Production-ready server implementations with both streaming and non-streaming ## Prerequisites * Completed [Chat quickstart](/chat/quickstart) tutorial * Existing OpenAI integration or familiarity with OpenAI SDK ## Scenario We'll migrate \\\"TechFlow's\\\" existing OpenAI-powered customer support chat to use Vapi assistants, maintaining all existing functionality while...\",\n      \"score\": 0.02666666666666667\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Migrate to Squads\",\n      \"url\": \"https://docs.vapi.ai/workflows/legacy-migration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Workflows migration guide subtitle: Learn how to migrate from Workflows to Squads before August 18, 2026 slug: workflows/legacy-migration description: >- Migrate your Vapi Workflows to Squads before Workflows is retired on August 18, 2026. --- <Warning> Workflows will be retired on **August 18, 2026**. From August 19, 2026 onward, existing workflows will no longer run. You will no longer be able to create new workflows on the dashboard. Migrate existing workflows to **Assistants** or **Squads** before the retirement date to avoid disruption. </Warning> ## What's changing Workflows...\",\n      \"score\": 0.02318454363757495\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Server authentication\",\n      \"url\": \"https://docs.vapi.ai/server-url/server-authentication\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"This is the recommended approach for modern API authentication and works with most authentication frameworks and libraries. #### Legacy X-Vapi-Secret Support For backward compatibility with existing implementations, you can configure a Bearer Token credential to use the `X-Vapi-Secret` header (matching the previous inline `secret` field behavior): <Steps> <Step title=\\\"Create X-Vapi-Secret credential\\\"> Configure a Bearer Token credential with: - **Header Name**: `X-Vapi-Secret` (instead of `Authorization`) - **Include Bearer Prefix**: Disabled (toggle off) - **Token**: Your secret token value...\",\n      \"score\": 0.022866632600919774\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Legacy migration\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices/legacy-migration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Legacy voice migration guide subtitle: >- Legacy Vapi Voices were retired on March 1, 2026. Here's what changed and how to update if needed slug: providers/voice/vapi-voices/legacy-migration description: >- Migrate from legacy Vapi Voices retired on March 1, 2026, seeing which voices were removed, the new human voice clones, and how to update your assistants. --- ## Voice availability update We've updated Vapi Voices. Some legacy voices have been retired while others continue to be available. We've also added new ultra-realistic human voice clones — Emma, Nico, Sagar, Kai, Neil,...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Structured outputs\",\n      \"url\": \"https://docs.vapi.ai/assistants/structured-outputs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Schema types ### Primitive types Extract simple values directly: <CodeBlocks> ```json title=\\\"String\\\" { \\\"type\\\": \\\"string\\\", \\\"minLength\\\": 1, \\\"maxLength\\\": 100, \\\"pattern\\\": \\\"^[A-Z][a-z]+$\\\" } ``` ```json title=\\\"Number\\\" { \\\"type\\\": \\\"number\\\", \\\"minimum\\\": 0, \\\"maximum\\\": 100, \\\"multipleOf\\\": 0.5 } ``` ```json title=\\\"Boolean\\\" { \\\"type\\\": \\\"boolean\\\", \\\"description\\\": \\\"Whether customer agreed to terms\\\" } ``` ```json title=\\\"Enum\\\" { \\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"small\\\", \\\"medium\\\", \\\"large\\\", \\\"extra-large\\\"] } ``` </CodeBlocks> ### Object types Extract structured data with multiple fields: ```json { \\\"type\\\": \\\"object\\\",...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrating from GPT-4.1 subtitle: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch description: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first. slug: migrating-from-gpt-4-1 --- The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available. ## GPT-4.1 deprecation OpenAI is...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"March 31, 2026\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2026/3/31\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# What's New: October 2025 – March 2026 Here's a summary of major items shipped from October 2025 through March 2026. --- ## Platform 1. **Squads v2**: Visual builder to simplify sophisticated multi-assistant orchestration with seamless handoffs between specialized agents. 2. **Composer (Alpha)**: Intelligent assistant inside the dashboard that allows you to describe what you need through plain text prompts to help build, adjust, and debug voice agents. 3. **Simulations (Alpha)**: Voice agent testing feature to build confidence through enabling systematic, AI-powered testing in specific...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"OpenAI compatibility\",\n      \"url\": \"https://docs.vapi.ai/chat/openai-compatibility\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"**What You'll Build:** * Drop-in replacement for OpenAI chat endpoints using Vapi assistants * Migration path from OpenAI to Vapi with existing codebases * Integration with popular frameworks like LangChain and Vercel AI SDK * Production-ready server implementations with both streaming and non-streaming ## Prerequisites * Completed [Chat quickstart](/chat/quickstart) tutorial * Existing OpenAI integration or familiarity with OpenAI SDK ## Scenario We'll migrate \\\"TechFlow's\\\" existing OpenAI-powered customer support chat to use Vapi assistants, maintaining all existing functionality while...\",\n      \"score\": 0.014084507042253521\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Migration guide",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...",
+        "score": 0.0315136476426799
+      },
+      {
+        "rank": 2,
+        "title": "Migration guide",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...",
+        "score": 0.03131881575727918
+      },
+      {
+        "rank": 3,
+        "title": "Migration guide",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...",
+        "score": 0.03125
+      },
+      {
+        "rank": 4,
+        "title": "Agent skills",
+        "url": "https://docs.vapi.ai/agent-skills",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Agent skills subtitle: >- Use agent skills to build and test voice assistants with an AI coding assistant description: >- Learn how to install agent skills for Vapi and use them with AI coding assistants to create assistants, configure tools, place calls, and run Simulations. slug: agent-skills --- Agent skills for Vapi are instruction packages that help compatible AI coding assistants build and test voice assistants. This page explains how to install agent skills and choose one for tasks such as creating an assistant, configuring a tool, or testing a Squad. ## Install agent skills...",
+        "score": 0.031099324975891997
+      },
+      {
+        "rank": 5,
+        "title": "Migration guide",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...",
+        "score": 0.0304147465437788
+      },
+      {
+        "rank": 6,
+        "title": "Agent skills",
+        "url": "https://docs.vapi.ai/agent-skills",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Agent skills subtitle: >- Use agent skills to build and test voice assistants with an AI coding assistant description: >- Learn how to install agent skills for Vapi and use them with AI coding assistants to create assistants, configure tools, place calls, and run Simulations. slug: agent-skills --- Agent skills for Vapi are instruction packages that help compatible AI coding assistants build and test voice assistants. This page explains how to install agent skills and choose one for tasks such as creating an assistant, configuring a tool, or testing a Squad. ## Install agent skills...",
+        "score": 0.029957522915269395
+      },
+      {
+        "rank": 7,
+        "title": "Agent skills",
+        "url": "https://docs.vapi.ai/agent-skills",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Agent skills subtitle: >- Use agent skills to build and test voice assistants with an AI coding assistant description: >- Learn how to install agent skills for Vapi and use them with AI coding assistants to create assistants, configure tools, place calls, and run Simulations. slug: agent-skills --- Agent skills for Vapi are instruction packages that help compatible AI coding assistants build and test voice assistants. This page explains how to install agent skills and choose one for tasks such as creating an assistant, configuring a tool, or testing a Squad. ## Install agent skills...",
+        "score": 0.029083245521601686
+      },
+      {
+        "rank": 8,
+        "title": "Migration guide",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...",
+        "score": 0.028438886647841874
+      },
+      {
+        "rank": 9,
+        "title": "OpenAI realtime speech-to-speech",
+        "url": "https://docs.vapi.ai/openai-realtime",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Available models The model picker offers three OpenAI realtime options: | Dashboard option | Model ID | Guidance | |------------------|----------|----------| | GPT Realtime Cluster | `gpt-realtime-2025-08-28` | Existing assistants | | GPT Realtime Mini | `gpt-realtime-mini-2025-12-15` | Cost-sensitive assistants | | GPT Realtime 2 | `gpt-realtime-2` | Recommended for new assistants | ## Voice options Realtime models support a specific set of OpenAI voices optimized for speech-to-speech: <Card title=\"Standard Voices\" > Available across all realtime models: - `alloy` - Neutral and balanced -...",
+        "score": 0.027479766610201392
+      },
+      {
+        "rank": 10,
+        "title": "September 29, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/9/29",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# Breaking Changes & API Cleanup 1. **Legacy Endpoint Removal**: The following deprecated endpoints have been removed as part of our API modernization effort: - `/logs` - Use call artifacts and monitoring instead - `/workflow/{id}` - Access workflows through the main workflow endpoints - `/test-suite` and related paths - Replaced by the new evaluation system - `/knowledge-base` and related paths - Integrated into model configurations 2. **Knowledge Base Architecture Change**: The `knowledgeBaseId` property has been removed from all model configurations. This affects: -...",
+        "score": 0.027443609022556388
+      },
+      {
+        "rank": 11,
+        "title": "Migration guide",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...",
+        "score": 0.027346637102734665
+      },
+      {
+        "rank": 12,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrating from GPT-4.1 subtitle: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch description: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first. slug: migrating-from-gpt-4-1 --- The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available. ## GPT-4.1 deprecation OpenAI is...",
+        "score": 0.027212143650499815
+      },
+      {
+        "rank": 13,
+        "title": "OpenAI compatibility",
+        "url": "https://docs.vapi.ai/chat/openai-compatibility",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "**What You'll Build:** * Drop-in replacement for OpenAI chat endpoints using Vapi assistants * Migration path from OpenAI to Vapi with existing codebases * Integration with popular frameworks like LangChain and Vercel AI SDK * Production-ready server implementations with both streaming and non-streaming ## Prerequisites * Completed [Chat quickstart](/chat/quickstart) tutorial * Existing OpenAI integration or familiarity with OpenAI SDK ## Scenario We'll migrate \"TechFlow's\" existing OpenAI-powered customer support chat to use Vapi assistants, maintaining all existing functionality while...",
+        "score": 0.02666666666666667
+      },
+      {
+        "rank": 14,
+        "title": "Migrate to Squads",
+        "url": "https://docs.vapi.ai/workflows/legacy-migration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Workflows migration guide subtitle: Learn how to migrate from Workflows to Squads before August 18, 2026 slug: workflows/legacy-migration description: >- Migrate your Vapi Workflows to Squads before Workflows is retired on August 18, 2026. --- <Warning> Workflows will be retired on **August 18, 2026**. From August 19, 2026 onward, existing workflows will no longer run. You will no longer be able to create new workflows on the dashboard. Migrate existing workflows to **Assistants** or **Squads** before the retirement date to avoid disruption. </Warning> ## What's changing Workflows...",
+        "score": 0.02318454363757495
+      },
+      {
+        "rank": 15,
+        "title": "Server authentication",
+        "url": "https://docs.vapi.ai/server-url/server-authentication",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "This is the recommended approach for modern API authentication and works with most authentication frameworks and libraries. #### Legacy X-Vapi-Secret Support For backward compatibility with existing implementations, you can configure a Bearer Token credential to use the `X-Vapi-Secret` header (matching the previous inline `secret` field behavior): <Steps> <Step title=\"Create X-Vapi-Secret credential\"> Configure a Bearer Token credential with: - **Header Name**: `X-Vapi-Secret` (instead of `Authorization`) - **Include Bearer Prefix**: Disabled (toggle off) - **Token**: Your secret token value...",
+        "score": 0.022866632600919774
+      },
+      {
+        "rank": 16,
+        "title": "Legacy migration",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices/legacy-migration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Legacy voice migration guide subtitle: >- Legacy Vapi Voices were retired on March 1, 2026. Here's what changed and how to update if needed slug: providers/voice/vapi-voices/legacy-migration description: >- Migrate from legacy Vapi Voices retired on March 1, 2026, seeing which voices were removed, the new human voice clones, and how to update your assistants. --- ## Voice availability update We've updated Vapi Voices. Some legacy voices have been retired while others continue to be available. We've also added new ultra-realistic human voice clones — Emma, Nico, Sagar, Kai, Neil,...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 17,
+        "title": "Structured outputs",
+        "url": "https://docs.vapi.ai/assistants/structured-outputs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Schema types ### Primitive types Extract simple values directly: <CodeBlocks> ```json title=\"String\" { \"type\": \"string\", \"minLength\": 1, \"maxLength\": 100, \"pattern\": \"^[A-Z][a-z]+$\" } ``` ```json title=\"Number\" { \"type\": \"number\", \"minimum\": 0, \"maximum\": 100, \"multipleOf\": 0.5 } ``` ```json title=\"Boolean\" { \"type\": \"boolean\", \"description\": \"Whether customer agreed to terms\" } ``` ```json title=\"Enum\" { \"type\": \"string\", \"enum\": [\"small\", \"medium\", \"large\", \"extra-large\"] } ``` </CodeBlocks> ### Object types Extract structured data with multiple fields: ```json { \"type\": \"object\",...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 18,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrating from GPT-4.1 subtitle: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch description: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first. slug: migrating-from-gpt-4-1 --- The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available. ## GPT-4.1 deprecation OpenAI is...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 19,
+        "title": "March 31, 2026",
+        "url": "https://docs.vapi.ai/whats-new/2026/3/31",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# What's New: October 2025 – March 2026 Here's a summary of major items shipped from October 2025 through March 2026. --- ## Platform 1. **Squads v2**: Visual builder to simplify sophisticated multi-assistant orchestration with seamless handoffs between specialized agents. 2. **Composer (Alpha)**: Intelligent assistant inside the dashboard that allows you to describe what you need through plain text prompts to help build, adjust, and debug voice agents. 3. **Simulations (Alpha)**: Voice agent testing feature to build confidence through enabling systematic, AI-powered testing in specific...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 20,
+        "title": "OpenAI compatibility",
+        "url": "https://docs.vapi.ai/chat/openai-compatibility",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "**What You'll Build:** * Drop-in replacement for OpenAI chat endpoints using Vapi assistants * Migration path from OpenAI to Vapi with existing codebases * Integration with popular frameworks like LangChain and Vercel AI SDK * Production-ready server implementations with both streaming and non-streaming ## Prerequisites * Completed [Chat quickstart](/chat/quickstart) tutorial * Existing OpenAI integration or familiarity with OpenAI SDK ## Scenario We'll migrate \"TechFlow's\" existing OpenAI-powered customer support chat to use Vapi assistants, maintaining all existing functionality while...",
+        "score": 0.014084507042253521
+      }
+    ]
+  }
+}

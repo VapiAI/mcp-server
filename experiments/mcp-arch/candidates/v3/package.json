@@ -1,0 +1,25 @@
+{
+  "name": "vapi-mcp-v3-prototype",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "description": "Prototype of the MCP v3 layered design (search/describe/read/write over a generated catalog) for the MCP architecture comparison.",
+  "scripts": {
+    "build:spec": "node scripts/build-spec.mjs",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "mock": "node test/mock-upstream.mjs",
+    "verify": "npm run build && node test/verify.mjs",
+    "setup": "npm ci --no-audit --no-fund && npm run build"
+  },
+  "dependencies": {
+    "@jmespath-community/jmespath": "^1.1.5",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "yaml": "^2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "typescript": "^5.8.3"
+  }
+}

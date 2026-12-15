@@ -30,7 +30,7 @@ npm run build-candidates -- --candidate v2   # npm ci + transpile src/ for the v
 | `npm run pilot -- [--candidate …] [--cases W01,R03] [--split dev\|held-out\|all]` | 2 trials × case × candidate; report recommends the comparison trial count | yes |
 | `npm run compare -- --trials N [...]` | N trials × case × candidate, candidate order rotated per trial and case | yes |
 | `npm run report -- <run-id or path>` | Regenerates `report.md` from `manifest.json` | no |
-| `npm run fixture -- [--seed 1] [--world base\|pm\|e2e\|knowledge]` | Starts a fixture and prints its URL, token, and control header for poking by hand | no |
+| `npm run fixture -- [--seed 1] [--world base\|pm\|e2e\|knowledge\|providers]` | Starts a fixture and prints its URL, token, and control header for poking by hand | no |
 
 Common flags: `--seed N` (default 1), `--no-build`, `--run-id <id>`.
 
@@ -54,6 +54,43 @@ Example:
 MCPJAM_MODEL=anthropic/claude-sonnet-4-5 ANTHROPIC_API_KEY=… npm run pilot -- --split dev
 MCPJAM_MODEL=anthropic/claude-sonnet-4-5 ANTHROPIC_API_KEY=… npm run compare -- --trials 6
 ```
+
+## Live mode (real Vapi API)
+
+`--live` on `pilot` or `compare` runs a small set of cases against the real Vapi API instead of the mock, to
+catch what the mock's hand-written validation misses: rejections, defaults the API fills in, response shapes.
+
+```sh
+VAPI_LIVE_TOKEN=… MCPJAM_MODEL=anthropic/claude-sonnet-5-5 MCPJAM_ANTHROPIC_AUTH=ant \
+  npm run pilot -- --live --candidate pr113 --no-build
+```
+
+| Variable | Meaning |
+| -- | -- |
+| `VAPI_LIVE_TOKEN` | **Required.** Private key of a **dedicated test org**. Never use a production org's key. |
+| `VAPI_LIVE_BASE_URL` | Optional; default `https://api.vapi.ai`. Must be https (plain http only to loopback, for tests). |
+
+Cases: `LIVE_CASES` in `src/live/live.ts` (V01–V04, W01–W04, R05, R07, R08, P02, P03). Their seed is only
+assistants, tools and structured outputs, and their writes are free and easy to undo. `--cases` outside that
+set is an error. No calls, phone numbers, squads, simulations or files.
+
+How a live trial runs (`src/live/live.ts`):
+
+- **Recording proxy.** The candidate still gets a loopback URL and a throwaway token, so the candidates' loopback
+  rule stands and the real key never reaches the candidate process. The proxy forwards to the API with the real
+  key and writes the same request log the scorers read.
+- **Seed.** The case world's tools, structured outputs and assistants are created in the org (references
+  rewritten to the real ids), then read back, so scorers compare against what the API stored. Ids in the facts
+  are remapped, so prompts and scorers are unchanged.
+- **Isolation.** List responses show only this trial's resources; other ids return 404; every other route
+  returns 403 before reaching the API, and is logged.
+- **Clean up.** After the trial the final state is read, then everything the trial seeded or created is
+  deleted. Every created id is recorded in `results/live-ledger.json` first, and the next live run deletes
+  anything a crashed run left behind. The manifest records `backend` (never the key) and that sweep.
+
+A seed the API rejects is a `harness-error` with the API's message, and is cleaned up. Run it by hand or nightly,
+not on every change: it is slower than the mock and can be flaky (rate limits, timing). `npm test` covers live
+mode offline, with the mock standing in for the API (`test/live.test.ts`, `test/e2e-live.test.ts`).
 
 ## Output
 

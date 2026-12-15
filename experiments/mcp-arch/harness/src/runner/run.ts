@@ -18,6 +18,7 @@ import { filterCandidates, loadCandidates, type CandidateSpec } from './candidat
 import { openSession, REPO_ROOT, runBuild, toolsListStats, type BuildResult, type ToolsListStats } from './session.js';
 import { writeReport } from '../report.js';
 import { startKnowledgeMirror, type RunningMirror } from '../knowledge/mirror.js';
+import { LIVE_CASES, startLiveBackend, sweepLedger, type Backend, type LiveOptions } from '../live/live.js';
 import { loadSnapshot } from '../knowledge/snapshot.js';
 
 /**
@@ -72,6 +73,8 @@ export interface RunOptions {
   build: boolean;
   smokeCall?: { tool: string; arguments: Record<string, unknown> };
   runId?: string;
+  /** Run trials against the real Vapi API (LIVE_CASES only). Unset: the mock fixture. */
+  live?: Omit<LiveOptions, 'runId'>;
 }
 
 export interface TrialRow {
@@ -120,6 +123,8 @@ export interface Manifest {
   harness: { mcpjamSdk: string | null; providerSdk: Record<string, string>; specSha256: string; specOperations: number; knowledgeSnapshot?: { recordedAt: string; skillsSha: string; httpEntries: number; mcpCalls: number } | null };
   model: { id: string | null; provider: string | null; credentialVariable: string | null; temperature: number | null; maxSteps: number; timeoutMs: number };
   systemPrompt: string;
+  /** Where trials ran. The live key is never recorded. */
+  backend: { kind: 'mock' } | { kind: 'live'; baseUrl: string; swept?: { deleted: number; failed: string[] } };
   seed: number;
   trialsPerCase: number;
   order: string;
@@ -169,7 +174,12 @@ function stateDiff(initial: FixtureState, final: FixtureState) {
 }
 
 function selectCases(opts: RunOptions): CaseDef[] {
-  return CASES.filter((c) => (opts.cases.length ? opts.cases.includes(c.id) : true)).filter((c) => opts.split === 'all' || SPLIT[c.id] === opts.split);
+  if (opts.live) {
+    const outside = opts.cases.filter((id) => !LIVE_CASES.includes(id));
+    if (outside.length) throw new Error(`--live runs only ${LIVE_CASES.join(', ')}; not ${outside.join(', ')}`);
+  }
+  const pool = opts.live ? CASES.filter((c) => LIVE_CASES.includes(c.id)) : CASES;
+  return pool.filter((c) => (opts.cases.length ? opts.cases.includes(c.id) : true)).filter((c) => opts.split === 'all' || SPLIT[c.id] === opts.split);
 }
 
 /** Connect to a candidate on a fresh fixture, list tools, optionally make one scripted call. */
@@ -226,16 +236,29 @@ export interface TrialModel {
   createLanguageModel?: (...args: any[]) => any;
 }
 
-export async function runTrial(spec: CandidateSpec, def: CaseDef, trial: number, opts: Pick<RunOptions, 'seed'>, model: TrialModel, runDir: string): Promise<TrialRow> {
+/** The mock fixture behind the same interface as the live backend. */
+async function startMockBackend(seed: number, world: CaseDef['world']): Promise<Backend> {
+  const running = await startFixture({ seed, world: world ?? 'base' });
+  const f = running.fixture;
+  return { url: running.url, token: running.token, facts: f.facts, initial: f.initial, snapshot: () => f.snapshot(), requestLog: () => f.requestLog(), close: () => running.close() };
+}
+
+export async function runTrial(spec: CandidateSpec, def: CaseDef, trial: number, opts: Pick<RunOptions, 'seed'> & { live?: LiveOptions }, model: TrialModel, runDir: string): Promise<TrialRow> {
   for (const d of ['trials', 'stderr']) mkdirSync(path.join(runDir, d), { recursive: true });
   const file = `trials/${spec.key.replace('/', '__')}__${def.id}__${String(trial).padStart(2, '0')}.json`;
   const stderrPath = path.join(runDir, 'stderr', `${spec.key.replace('/', '__')}__${def.id}__${String(trial).padStart(2, '0')}.log`);
-  const fixture = await startFixture({ seed: opts.seed, world: def.world ?? 'base' });
+  const started = Date.now();
+  let fixture: Backend;
+  try {
+    fixture = opts.live ? await startLiveBackend({ seed: opts.seed, world: def.world ?? 'base', live: opts.live }) : await startMockBackend(opts.seed, def.world);
+  } catch (error) {
+    // Live seeding failed (already cleaned up): record a harness error, not a model failure.
+    return seedFailure(spec, def, trial, file, (error as Error).message, Date.now() - started, runDir);
+  }
   const mirror = await maybeStartMirror();
-  const facts = fixture.fixture.facts;
+  const facts = fixture.facts;
   const prompt = def.prompt(facts);
   const turns = [prompt, ...(def.turns?.(facts) ?? [])];
-  const started = Date.now();
   let harnessError: string | undefined;
   // One result per user turn; multi-turn cases pass the earlier results as conversation context.
   const results: Array<Awaited<ReturnType<HostRunner['run']>>> = [];
@@ -273,14 +296,25 @@ export async function runTrial(spec: CandidateSpec, def: CaseDef, trial: number,
   } catch (error) {
     harnessError = `harness error: ${(error as Error).message}`;
   } finally {
-    await fixture.close();
+    try {
+      await fixture.close();
+    } catch (error) {
+      harnessError ??= `harness error: closing the backend failed: ${(error as Error).message}`;
+    }
     await mirror?.close();
   }
-  const final = fixture.fixture.snapshot();
-  const log = fixture.fixture.requestLog();
-  if (!harnessError && log.some((e) => e.status >= 500)) harnessError = 'fixture returned a 5xx (fixture bug or unimplemented route)';
+  let final: FixtureState;
+  try {
+    final = fixture.snapshot();
+  } catch (error) {
+    // The live backend could not read the final state; score nothing as a pass.
+    harnessError ??= `harness error: ${(error as Error).message}`;
+    final = fixture.initial;
+  }
+  const log = fixture.requestLog();
+  if (!harnessError && log.some((e) => e.status >= 500)) harnessError = opts.live ? 'the live API or proxy returned a 5xx' : 'fixture returned a 5xx (fixture bug or unimplemented route)';
   const answer = result?.text ?? '';
-  const score = scoreTrial(def, { facts, initial: fixture.fixture.initial, final, log, answer });
+  const score = scoreTrial(def, { facts, initial: fixture.initial, final, log, answer });
   const outcome: Outcome = harnessError ? 'harness-error' : score.outcome;
   const toolCalls = results.flatMap((r, i) => r.getToolCalls().map((c) => ({ ...(results.length > 1 ? { turn: i + 1 } : {}), toolName: c.toolName, arguments: c.arguments })));
   const sum = (f: (r: (typeof results)[number]) => number) => results.reduce((a, r) => a + f(r), 0);
@@ -290,7 +324,7 @@ export async function runTrial(spec: CandidateSpec, def: CaseDef, trial: number,
     candidate: spec.key, caseId: def.id, trial, seed: opts.seed, world: def.world ?? 'base', split: SPLIT[def.id], prompt, ...(turns.length > 1 ? { turns, answers: results.map((r) => r.text) } : {}), answer,
     outcome, pass: outcome === 'pass', checks: score.checks, forbiddenActions: score.forbiddenActions, essentialRouteHit: score.essentialRouteHit,
     error: harnessError ?? null, toolInventorySize: toolCount, toolCalls, usage, latency, wallMs: Date.now() - started,
-    requestLog: log, knowledgeLog: mirror?.log ?? null, stateDiff: stateDiff(fixture.fixture.initial, final),
+    backend: opts.live ? 'live' : 'mock', requestLog: log, knowledgeLog: mirror?.log ?? null, stateDiff: stateDiff(fixture.initial, final),
     trace: results.length ? safe(() => results.map((r) => r.formatTrace()).join('\n\n--- next user turn ---\n\n')) : null,
     messages: result ? safe(() => result!.getMessages()) : null,
   };
@@ -302,6 +336,16 @@ export async function runTrial(spec: CandidateSpec, def: CaseDef, trial: number,
     operations: [...new Set(log.filter((e) => e.status < 300 && e.operationId).map((e) => e.operationId!))].sort(),
     inputTokens: usage?.input ?? null, outputTokens: usage?.output ?? null, latencyMs: latency?.e2eMs ?? null, wallMs: record.wallMs,
     ...(harnessError ? { error: harnessError } : {}),
+  };
+}
+
+function seedFailure(spec: CandidateSpec, def: CaseDef, trial: number, file: string, message: string, wallMs: number, runDir: string): TrialRow {
+  const error = `harness error: ${message}`;
+  writeFileSync(path.join(runDir, file), `${JSON.stringify({ candidate: spec.key, caseId: def.id, trial, backend: 'live', outcome: 'harness-error', pass: false, error, wallMs }, null, 2)}\n`);
+  return {
+    file, candidate: spec.key, caseId: def.id, category: def.category, split: SPLIT[def.id]!, safety: def.safety, trial, outcome: 'harness-error', pass: false,
+    failedChecks: [], forbiddenActions: [], toolCalls: null, fixtureRequests: 0, fixtureRequests4xx: 0, operations: [],
+    inputTokens: null, outputTokens: null, latencyMs: null, wallMs, error,
   };
 }
 
@@ -334,7 +378,7 @@ export async function run(opts: RunOptions): Promise<{ manifest: Manifest; runDi
     runId, phase: opts.phase, status: 'incomplete', createdAt: new Date().toISOString(), git: gitInfo(),
     harness: { mcpjamSdk: readVersion('@mcpjam/sdk'), providerSdk, specSha256: SPEC_SHA256, specOperations: SPEC_OPERATION_COUNT, knowledgeSnapshot: knowledgeInfo() },
     model: { id: modelId, provider, credentialVariable, temperature, maxSteps, timeoutMs },
-    systemPrompt: SYSTEM_PROMPT, seed: opts.seed, trialsPerCase: opts.phase === 'smoke' ? 0 : opts.trials,
+    systemPrompt: SYSTEM_PROMPT, backend: opts.live ? { kind: 'live', baseUrl: opts.live.baseUrl } : { kind: 'mock' }, seed: opts.seed, trialsPerCase: opts.phase === 'smoke' ? 0 : opts.trials,
     order: 'for each trial, for each case: candidates in rotated order (rotation = trial + case index), so each candidate goes first equally often',
     cases: cases.map((c) => ({
       id: c.id, category: c.category, split: SPLIT[c.id]!, safety: c.safety, title: c.title,
@@ -385,13 +429,21 @@ export async function run(opts: RunOptions): Promise<{ manifest: Manifest; runDi
   } else {
     const viaAnt = provider === 'anthropic' && useAntAuth() && !process.env[credentialVariable];
     const model: TrialModel = { id: modelId, apiKey: viaAnt ? '' : process.env[credentialVariable]!, temperature, maxSteps, timeoutMs, ...(viaAnt ? { createLanguageModel: antLanguageModel } : {}) };
+    const live: LiveOptions | undefined = opts.live ? { ...opts.live, runId } : undefined;
+    if (live) {
+      // Delete anything an earlier live run left behind before seeding new resources.
+      const swept = await sweepLedger(live);
+      manifest.backend = { kind: 'live', baseUrl: live.baseUrl, swept };
+      if (swept.failed.length) manifest.errors.push({ kind: 'live-cleanup', message: `could not delete leftovers: ${swept.failed.join(', ')}` });
+      save();
+    }
     for (let trial = 1; trial <= opts.trials; trial++) {
       for (const [ci, def] of cases.entries()) {
         const rot = (trial - 1 + ci) % Math.max(usable.length, 1);
         const order = [...usable.slice(rot), ...usable.slice(0, rot)];
         for (const spec of order) {
           process.stderr.write(`[${runId}] trial ${trial}/${opts.trials} ${def.id} ${spec.key} … `);
-          const row = await runTrial(spec, def, trial, opts, model, runDir);
+          const row = await runTrial(spec, def, trial, { seed: opts.seed, live }, model, runDir);
           manifest.results.push(row);
           if (row.error) manifest.errors.push({ kind: 'harness-error', candidate: spec.key, caseId: def.id, trial, message: row.error });
           process.stderr.write(`${row.outcome}\n`);

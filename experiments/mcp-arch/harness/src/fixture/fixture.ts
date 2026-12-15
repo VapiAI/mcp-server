@@ -52,6 +52,11 @@ const ROUTES: CompiledRoute[] = (routesFile.routes as Array<{ method: string; te
   // Prefer the most literal match: /eval/simulation/run beats /eval/simulation/{id}.
   .sort((a, b) => b.literalSegments - a.literalSegments || a.params.length - b.params.length);
 
+/** operationId of the spec route a request matches, or null. Shared with the live proxy. */
+export function operationIdFor(method: string, pathname: string): string | null {
+  return ROUTES.find((r) => r.method === method && r.regex.test(pathname))?.operationId ?? null;
+}
+
 export const SPEC_OPERATION_COUNT = routesFile.operations as number;
 export const SPEC_SHA256 = routesFile.sha256 as string;
 

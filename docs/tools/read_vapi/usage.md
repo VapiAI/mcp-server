@@ -12,7 +12,7 @@ Use `read_vapi` for Vapi product guidance, source documentation, and exact API s
 | `keyword_search` | Find an exact field, endpoint, or identifier | `query`, optional `topK`, up to two `additionalQueries`, and optional `includeExcerpts` for longer passages and code examples |
 | `fetch_page` | Read source Markdown from a Vapi docs URL | `url` and optional `offset`. Pass the returned `nextOffset` as `offset` to continue a long page. |
 | `ask_docs` | Request a broad, AI-generated overview from Fern | `query`. Use source search when the answer lacks usable evidence. |
-| `search_api_schema` | Find OpenAPI component names | Optional name fragment `query` and optional `tool` (`create_tool` or `update_tool`) to browse the bundled contract |
+| `search_api_schema` | Find OpenAPI component names | Optional name fragment `query` and optional `tool` (`create_tool`, `update_tool`, `create_assistant` or `update_assistant`) to browse the bundled contract |
 | `get_api_schema` | Verify exact fields, types, and enums | Exact component `name`, with `tool` for bundled lookups. Follow `referencedSchemas` using the same `tool` to inspect nested fields. |
 
 ## Examples

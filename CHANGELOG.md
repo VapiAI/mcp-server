@@ -22,6 +22,20 @@ counts as a breaking change and how it affects the version number.
   end with a deprecation notice that says how to move.
 - `get_assistant`, `get_call`, `get_tool`, and `get_phone_number` accept up to
   20 `fields` paths, up from 6.
+- `create_assistant` and `update_assistant` accept every field the API defines
+  for the chosen `llm`, `voice` or `transcriber` provider, such as
+  `transcriber.language`, `voice.speed` and `llm.temperature`, instead of only
+  the provider, model and voice ID. Custom voices, custom transcribers, custom
+  LLMs, Neuphonic and Speechmatics, which need extra required fields, are now
+  available. `llm.messages` and `llm.toolIds` errors point to `instructions`
+  and `toolIds`.
+- `create_assistant` and `update_assistant` list each field's providers in
+  their input schemas and name each provider's schema, which
+  `read_vapi` serves with `tool` set to `create_assistant` or
+  `update_assistant`.
+- The bundled API schema is refreshed. Assistant tools accept current models
+  such as Soniox `stt-rt-v6`, which Vapi saves for the default transcriber, and
+  `claude-sonnet-5-5`.
 
 ## 0.5.0 (unreleased)
 

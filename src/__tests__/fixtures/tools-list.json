@@ -56,13 +56,47 @@
         "llm": {
           "anyOf": [
             {
-              "additionalProperties": false,
+              "additionalProperties": true,
+              "description": "Valid models and other settings depend on the provider. Look up its schema with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"create_assistant\",\"name\":\"<schema>\"}): anthropic AnthropicModel, anthropic-bedrock AnthropicBedrockModel, anyscale AnyscaleModel, cerebras CerebrasModel, custom-llm CustomLLMModel, deepinfra DeepInfraModel, deep-seek DeepSeekModel, google GoogleModel, groq GroqModel, inflection-ai InflectionAIModel, minimax MinimaxLLMModel, openai OpenAIModel, openrouter OpenRouterModel, perplexity-ai PerplexityAIModel, phonic PhonicModel, rime-ai RimeAIModel, together-ai TogetherAIModel, xai XaiModel, vapi VapiModel.",
               "properties": {
+                "emotionRecognitionEnabled": {
+                  "type": "boolean"
+                },
+                "maxTokens": {
+                  "type": "number"
+                },
                 "model": {
                   "type": "string"
                 },
+                "numFastTurns": {
+                  "type": "number"
+                },
                 "provider": {
+                  "enum": [
+                    "anthropic",
+                    "anthropic-bedrock",
+                    "anyscale",
+                    "cerebras",
+                    "custom-llm",
+                    "deepinfra",
+                    "deep-seek",
+                    "google",
+                    "groq",
+                    "inflection-ai",
+                    "minimax",
+                    "openai",
+                    "openrouter",
+                    "perplexity-ai",
+                    "phonic",
+                    "rime-ai",
+                    "together-ai",
+                    "xai",
+                    "vapi"
+                  ],
                   "type": "string"
+                },
+                "temperature": {
+                  "type": "number"
                 }
               },
               "required": [
@@ -89,22 +123,33 @@
           "type": "array"
         },
         "transcriber": {
-          "additionalProperties": false,
-          "description": "Transcription configuration",
+          "additionalProperties": true,
+          "description": "Transcription configuration. Valid models and other settings depend on the provider. Look up its schema with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"create_assistant\",\"name\":\"<schema>\"}): assembly-ai AssemblyAITranscriber, azure AzureSpeechTranscriber, custom-transcriber CustomTranscriber, deepgram DeepgramTranscriber, 11labs ElevenLabsTranscriber, gladia GladiaTranscriber, google GoogleTranscriber, speechmatics SpeechmaticsTranscriber, talkscriber TalkscriberTranscriber, openai OpenAITranscriber, cartesia CartesiaTranscriber, soniox SonioxTranscriber, xai XaiTranscriber, reson8 Reson8Transcriber, vapi VapiTranscriber.",
           "properties": {
-            "keyterm": {
-              "type": "array"
-            },
             "language": {
               "type": "string"
             },
             "model": {
               "type": "string"
             },
-            "numerals": {
-              "type": "boolean"
-            },
             "provider": {
+              "enum": [
+                "assembly-ai",
+                "azure",
+                "custom-transcriber",
+                "deepgram",
+                "11labs",
+                "gladia",
+                "google",
+                "speechmatics",
+                "talkscriber",
+                "openai",
+                "cartesia",
+                "soniox",
+                "xai",
+                "reson8",
+                "vapi"
+              ],
               "type": "string"
             }
           },
@@ -114,22 +159,49 @@
           "type": "object"
         },
         "voice": {
-          "additionalProperties": false,
-          "description": "Voice configuration",
+          "additionalProperties": true,
+          "description": "Voice configuration. Valid models and other settings depend on the provider. Look up its schema with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"create_assistant\",\"name\":\"<schema>\"}): assembly-ai AssemblyAIVoice, azure AzureVoice, cartesia CartesiaVoice, custom-voice CustomVoice, deepgram DeepgramVoice, 11labs ElevenLabsVoice, hume HumeVoice, lmnt LMNTVoice, neuphonic NeuphonicVoice, openai OpenAIVoice, playht PlayHTVoice, wellsaid WellSaidVoice, rime-ai RimeAIVoice, smallest-ai SmallestAIVoice, vapi VapiVoice, sesame SesameVoice, inworld InworldVoice, minimax MinimaxVoice, xai XaiVoice, microsoft MicrosoftVoice.",
           "properties": {
+            "cachingEnabled": {
+              "type": "boolean"
+            },
             "model": {
               "type": "string"
             },
             "provider": {
+              "enum": [
+                "assembly-ai",
+                "azure",
+                "cartesia",
+                "custom-voice",
+                "deepgram",
+                "11labs",
+                "hume",
+                "lmnt",
+                "neuphonic",
+                "openai",
+                "playht",
+                "wellsaid",
+                "rime-ai",
+                "smallest-ai",
+                "vapi",
+                "sesame",
+                "inworld",
+                "minimax",
+                "xai",
+                "microsoft"
+              ],
               "type": "string"
+            },
+            "speed": {
+              "type": "number"
             },
             "voiceId": {
               "type": "string"
             }
           },
           "required": [
-            "provider",
-            "voiceId"
+            "provider"
           ],
           "type": "object"
         }
@@ -303,7 +375,7 @@
           "type": "object"
         },
         "evaluations": {
-          "description": "This is the structured output-based evaluation plan for the simulation.\nEach item defines a structured output to extract and evaluate against an expected value.",
+          "description": "This is the evaluation plan for the simulation. At least one is required. With `transcriptReplay`, only `metric` evaluations are allowed, and none are required.",
           "items": {
             "properties": {
               "comparator": {
@@ -314,6 +386,12 @@
                   "<",
                   ">=",
                   "<="
+                ],
+                "type": "string"
+              },
+              "metric": {
+                "enum": [
+                  "wer"
                 ],
                 "type": "string"
               },
@@ -359,7 +437,7 @@
           "type": "array"
         },
         "instructions": {
-          "description": "This is the script/instructions for the tester to follow during the simulation.",
+          "description": "This is the script/instructions for the tester to follow during the simulation. Optional when `transcriptReplay` is set, which has no tester.",
           "maxLength": 10000,
           "type": "string"
         },
@@ -476,7 +554,14 @@
               "type": "string"
             },
             "name": {
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "parameters": {
               "items": {
@@ -1313,7 +1398,10 @@
         },
         "name": {
           "description": "The tool name for tool types that take it at the top level. For a function tool, use function.name.",
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "parameters": {
           "items": {
@@ -1926,7 +2014,7 @@
   },
   {
     "name": "read_vapi",
-    "description": "Search Vapi documentation, read guides and skills, or inspect the OpenAPI reference. Use this tool first for questions about Vapi features, configuration, APIs, and troubleshooting. Choose one mode per call. Use search_skills (query) for recommended workflows and practices, such as designing assistants or simulation scenarios. Use load_skill (name, optional path) to read the instructions or a supporting file. search_docs (query) finds ranked sources for a topic; keyword_search (query) finds exact identifiers, fields, or endpoints and can return examples. fetch_page (url) reads source Markdown. Use it when snippets lack needed details or the user asks for a page. Continue with nextOffset as needed. Cite source URLs. ask_docs (query) requests a slower AI synthesis for broad orientation. If it yields no usable evidence, use source search. search_api_schema (query) finds OpenAPI components. Use get_api_schema (name) for fields and enums. Pass tool=create_tool or update_tool for bundled configuration contracts, and reuse tool when following referencedSchemas. Use docs for endpoint guidance. Look up product details yourself. Ask the user only for a missing fact or choice specific to their task. Send no credentials or private customer data to knowledge sources.",
+    "description": "Search Vapi documentation, read guides and skills, or inspect the OpenAPI reference. Use this tool first for questions about Vapi features, configuration, APIs, and troubleshooting. Choose one mode per call. Use search_skills (query) for recommended workflows and practices, such as designing assistants or simulation scenarios. Use load_skill (name, optional path) to read the instructions or a supporting file. search_docs (query) finds ranked sources for a topic; keyword_search (query) finds exact identifiers, fields, or endpoints and can return examples. fetch_page (url) reads source Markdown. Use it when snippets lack needed details or the user asks for a page. Continue with nextOffset as needed. Cite source URLs. ask_docs (query) requests a slower AI synthesis for broad orientation. If it yields no usable evidence, use source search. search_api_schema (query) finds OpenAPI components. Use get_api_schema (name) for fields and enums. Pass tool=create_tool, update_tool, create_assistant or update_assistant for the bundled contracts those tools validate against, and reuse tool when following referencedSchemas. Use docs for endpoint guidance. Look up product details yourself. Ask the user only for a missing fact or choice specific to their task. Send no credentials or private customer data to knowledge sources.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": false,
@@ -1991,7 +2079,9 @@
           "description": "Use the bundled schema for this tool operation.",
           "enum": [
             "create_tool",
-            "update_tool"
+            "update_tool",
+            "create_assistant",
+            "update_assistant"
           ],
           "type": "string"
         },
@@ -2182,13 +2272,47 @@
         "llm": {
           "anyOf": [
             {
-              "additionalProperties": false,
+              "additionalProperties": true,
+              "description": "Valid models and other settings depend on the provider. Look up its schema with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"update_assistant\",\"name\":\"<schema>\"}): anthropic AnthropicModel, anthropic-bedrock AnthropicBedrockModel, anyscale AnyscaleModel, cerebras CerebrasModel, custom-llm CustomLLMModel, deepinfra DeepInfraModel, deep-seek DeepSeekModel, google GoogleModel, groq GroqModel, inflection-ai InflectionAIModel, minimax MinimaxLLMModel, openai OpenAIModel, openrouter OpenRouterModel, perplexity-ai PerplexityAIModel, phonic PhonicModel, rime-ai RimeAIModel, together-ai TogetherAIModel, xai XaiModel, vapi VapiModel.",
               "properties": {
+                "emotionRecognitionEnabled": {
+                  "type": "boolean"
+                },
+                "maxTokens": {
+                  "type": "number"
+                },
                 "model": {
                   "type": "string"
                 },
+                "numFastTurns": {
+                  "type": "number"
+                },
                 "provider": {
+                  "enum": [
+                    "anthropic",
+                    "anthropic-bedrock",
+                    "anyscale",
+                    "cerebras",
+                    "custom-llm",
+                    "deepinfra",
+                    "deep-seek",
+                    "google",
+                    "groq",
+                    "inflection-ai",
+                    "minimax",
+                    "openai",
+                    "openrouter",
+                    "perplexity-ai",
+                    "phonic",
+                    "rime-ai",
+                    "together-ai",
+                    "xai",
+                    "vapi"
+                  ],
                   "type": "string"
+                },
+                "temperature": {
+                  "type": "number"
                 }
               },
               "required": [
@@ -2215,22 +2339,33 @@
           "type": "array"
         },
         "transcriber": {
-          "additionalProperties": false,
-          "description": "Changing provider or model replaces transcription settings. Sparse edits on the same provider and model keep omitted settings. Check support for language, numerals, and keyterms.",
+          "additionalProperties": true,
+          "description": "Changing provider or model replaces transcription settings. Sparse edits on the same provider and model keep omitted settings. Check support for language, numerals, and keyterms. Valid models and other settings depend on the provider. Look up its schema with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"update_assistant\",\"name\":\"<schema>\"}): assembly-ai AssemblyAITranscriber, azure AzureSpeechTranscriber, custom-transcriber CustomTranscriber, deepgram DeepgramTranscriber, 11labs ElevenLabsTranscriber, gladia GladiaTranscriber, google GoogleTranscriber, speechmatics SpeechmaticsTranscriber, talkscriber TalkscriberTranscriber, openai OpenAITranscriber, cartesia CartesiaTranscriber, soniox SonioxTranscriber, xai XaiTranscriber, reson8 Reson8Transcriber, vapi VapiTranscriber.",
           "properties": {
-            "keyterm": {
-              "type": "array"
-            },
             "language": {
               "type": "string"
             },
             "model": {
               "type": "string"
             },
-            "numerals": {
-              "type": "boolean"
-            },
             "provider": {
+              "enum": [
+                "assembly-ai",
+                "azure",
+                "custom-transcriber",
+                "deepgram",
+                "11labs",
+                "gladia",
+                "google",
+                "speechmatics",
+                "talkscriber",
+                "openai",
+                "cartesia",
+                "soniox",
+                "xai",
+                "reson8",
+                "vapi"
+              ],
               "type": "string"
             }
           },
@@ -2240,22 +2375,49 @@
           "type": "object"
         },
         "voice": {
-          "additionalProperties": false,
-          "description": "Changing provider, model, or voice ID replaces voice settings. Sparse edits preserve omitted settings when all three stay the same. Check language and pronunciation support.",
+          "additionalProperties": true,
+          "description": "Changing provider, model, or voice ID replaces voice settings. Sparse edits preserve omitted settings when all three stay the same. Check language and pronunciation support. Valid models and other settings depend on the provider. Look up its schema with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"update_assistant\",\"name\":\"<schema>\"}): assembly-ai AssemblyAIVoice, azure AzureVoice, cartesia CartesiaVoice, custom-voice CustomVoice, deepgram DeepgramVoice, 11labs ElevenLabsVoice, hume HumeVoice, lmnt LMNTVoice, neuphonic NeuphonicVoice, openai OpenAIVoice, playht PlayHTVoice, wellsaid WellSaidVoice, rime-ai RimeAIVoice, smallest-ai SmallestAIVoice, vapi VapiVoice, sesame SesameVoice, inworld InworldVoice, minimax MinimaxVoice, xai XaiVoice, microsoft MicrosoftVoice.",
           "properties": {
+            "cachingEnabled": {
+              "type": "boolean"
+            },
             "model": {
               "type": "string"
             },
             "provider": {
+              "enum": [
+                "assembly-ai",
+                "azure",
+                "cartesia",
+                "custom-voice",
+                "deepgram",
+                "11labs",
+                "hume",
+                "lmnt",
+                "neuphonic",
+                "openai",
+                "playht",
+                "wellsaid",
+                "rime-ai",
+                "smallest-ai",
+                "vapi",
+                "sesame",
+                "inworld",
+                "minimax",
+                "xai",
+                "microsoft"
+              ],
               "type": "string"
+            },
+            "speed": {
+              "type": "number"
             },
             "voiceId": {
               "type": "string"
             }
           },
           "required": [
-            "provider",
-            "voiceId"
+            "provider"
           ],
           "type": "object"
         }
@@ -2374,7 +2536,14 @@
               "type": "string"
             },
             "name": {
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "parameters": {
               "items": {
@@ -3175,7 +3344,10 @@
         },
         "name": {
           "description": "The tool name for tool types that take it at the top level. For a function tool, use function.name.",
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "parameters": {
           "items": {

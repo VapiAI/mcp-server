@@ -8,6 +8,12 @@ import {
   UpdateAssistantNameSchema, LLMInputSchema, apiField, fieldContract, providerContract, providersRequiringExpandedInputs,
 } from '../schemas/assistant-openapi.js';
 
+const requiredSamples: Record<string, unknown> = {
+  server: { url: 'https://provider.example.test' },
+  url: 'https://llm.example.test/v1',
+  customVocabulary: [],
+};
+
 describe.each([
   { field: 'voice' as const, validator: VoiceInputSchema },
   { field: 'transcriber' as const, validator: TranscriberInputSchema },
@@ -18,10 +24,13 @@ describe.each([
     const reference = new Ajv({ strict: false, allErrors: true }).compile(contract);
     const cases: unknown[] = [null, {}, { provider: 'unknown' }];
     for (const branch of contract.oneOf ?? []) {
-      const properties = branch.properties as Record<string, { enum?: string[] }>;
+      const properties = branch.properties as Record<string, { enum?: string[]; anyOf?: { enum?: string[] }[] }>;
       const base: Record<string, unknown> = { provider: properties.provider.enum![0] };
-      if (properties.voiceId) base.voiceId = properties.voiceId.enum?.[0] ?? 'external-voice-id';
+      if (properties.voiceId) base.voiceId = properties.voiceId.enum?.[0] ?? properties.voiceId.anyOf?.find(option => option.enum)?.enum?.[0] ?? 'external-voice-id';
       if (branch.required?.includes('model')) base.model = properties.model.enum?.[0] ?? 'test-model';
+      // Providers that require more than provider, voice and model. NeuphonicVoice
+      // publishes its required language as an object.
+      for (const key of branch.required ?? []) if (!(key in base)) base[key] = properties[key].enum?.[0] ?? requiredSamples[key] ?? {};
       expect(reference(base)).toBe(true);
       expect(validator.safeParse(base).success).toBe(true);
       cases.push(base, { ...base, model: null }, { ...base, model: 123 }, { ...base, unexpectedField: true });
@@ -48,12 +57,8 @@ test('name validation agrees with the published constraints for create and updat
   }
 });
 
-test('projection does not relax providers that require fields outside the current MCP interface', () => {
-  expect(providersRequiringExpandedInputs).toEqual({
-    voice: ['CustomVoice', 'NeuphonicVoice'],
-    transcriber: ['CustomTranscriber', 'SpeechmaticsTranscriber'],
-    llm: ['CustomLLMModel'],
-  });
+test('every provider keeps the fields its API schema requires', () => {
+  expect(providersRequiringExpandedInputs).toEqual({ voice: [], transcriber: [], llm: [] });
 });
 
 const fieldCases: Record<string, unknown[]> = {

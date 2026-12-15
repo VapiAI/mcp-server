@@ -28,10 +28,7 @@ export function transformAssistantInput(
     name: input.name,
   };
 
-  assistantDto.model = {
-    provider: input.llm.provider as any,
-    model: input.llm.model,
-  };
+  assistantDto.model = { ...input.llm };
 
   if (input.toolIds && input.toolIds.length > 0) {
     assistantDto.model.toolIds = input.toolIds;
@@ -48,11 +45,7 @@ export function transformAssistantInput(
 
   assistantDto.transcriber = { ...input.transcriber };
 
-  assistantDto.voice = {
-    provider: input.voice.provider as any,
-    voiceId: input.voice.voiceId,
-    ...(input.voice.model ? { model: input.voice.model } : {}),
-  };
+  assistantDto.voice = { ...input.voice };
 
   if (input.firstMessage) {
     assistantDto.firstMessage = input.firstMessage;
@@ -90,10 +83,7 @@ export function transformUpdateAssistantInput(
       : { ...existingModel };
 
     if (input.llm) {
-      model.provider = input.llm.provider as any;
-      if (input.llm.model !== undefined) {
-        model.model = input.llm.model;
-      }
+      Object.assign(model, input.llm);
     }
 
     if (hasToolIds) {

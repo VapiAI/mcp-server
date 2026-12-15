@@ -8,6 +8,7 @@ type ProviderDefinition = {
   properties: Record<string, JsonSchema>;
 };
 type Snapshot = {
+  source: { url: string; sha256: string };
   name: { create: JsonSchema; update: JsonSchema };
   voice: ProviderDefinition[];
   transcriber: ProviderDefinition[];
@@ -35,6 +36,12 @@ export function inputContract(value: unknown, schemaMap = false): unknown {
   // An empty published preset enum denotes no preset values. Represent that
   // branch as an always-failing schema so it remains valid JSON Schema.
   if (Array.isArray(schema.enum) && schema.enum.length === 0) return { not: {} };
+  // OpenAPI 3.0 nullable needs a type. The spec also marks referenced
+  // schemas nullable through allOf; express that as an explicit null branch.
+  if (schema.nullable === true && schema.type === undefined) {
+    const { nullable: _nullable, description, ...rest } = schema;
+    return inputContract({ ...(description ? { description } : {}), anyOf: [rest, { type: 'null' }] });
+  }
   const alternatives = Array.isArray(schema.oneOf) ? schema.oneOf as JsonSchema[] : undefined;
   const overlap = alternatives?.some(branch => branch.type === 'string' &&
     Object.keys(branch).every(key => ['type', 'title', 'description'].includes(key))) &&
@@ -60,19 +67,24 @@ export function inputContract(value: unknown, schemaMap = false): unknown {
     ]));
 }
 
+const localReferences = (schema: unknown): JsonSchema => JSON.parse(JSON.stringify(schema, (key, value) =>
+  key === '$ref' && typeof value === 'string' ? value.replace('#/components/schemas/', '#/definitions/') : value));
+
 export function providerContract(field: 'voice' | 'transcriber' | 'llm'): JsonSchema {
   const supported = snapshot[field].filter(definition =>
     definition.required.every(key => key in definition.properties));
-  return {
+  return localReferences({
     oneOf: supported.map(definition => ({
       type: 'object',
+      title: definition.name,
       required: definition.required,
       properties: inputContract(definition.properties, true) as Record<string, JsonSchema>,
       // API DTOs reject undeclared provider fields. In particular, a provider
       // without a model property must reject model, not silently accept it.
       additionalProperties: false,
     })),
-  };
+    definitions: inputContract(snapshot.definitions, true),
+  });
 }
 
 // Providers requiring fields outside the existing compact MCP surface stay
@@ -83,14 +95,9 @@ export const providersRequiringExpandedInputs = Object.fromEntries(
     .map(definition => definition.name)])
 );
 
-type VoiceConfiguration = { provider: string; voiceId: string; model?: string };
-type TranscriberConfiguration = {
-  provider: string;
-  model?: string;
-  language?: string;
-  numerals?: boolean;
-  keyterm?: string[];
-};
+// Other provider settings pass through to the API as validated.
+type VoiceConfiguration = { provider: string; voiceId: string; model?: string; [setting: string]: unknown };
+type TranscriberConfiguration = { provider: string; model?: string; language?: string; [setting: string]: unknown };
 
 // fromJSONSchema validates at runtime but intentionally returns an untyped
 // ZodType. These types describe the projected fields, not a second validator.
@@ -99,13 +106,23 @@ export const TranscriberInputSchema = z.fromJSONSchema(providerContract('transcr
 export const CreateAssistantNameSchema = z.fromJSONSchema(snapshot.name.create, { defaultTarget: 'openapi-3.0' }) as z.ZodType<string>;
 export const UpdateAssistantNameSchema = z.fromJSONSchema(snapshot.name.update, { defaultTarget: 'openapi-3.0' }) as z.ZodType<string>;
 
-export const LLMInputSchema = z.fromJSONSchema(providerContract('llm'), { defaultTarget: 'openapi-3.0' }) as z.ZodType<{ provider: string; model?: string }>;
+export const LLMInputSchema = z.fromJSONSchema(providerContract('llm'), { defaultTarget: 'openapi-3.0' }) as z.ZodType<{ provider: string; model?: string; [setting: string]: unknown }>;
+
+// read_vapi serves these with tool=create_assistant or update_assistant, so the
+// provider schemas an agent reads are the ones this server validates against.
+export const assistantSchemaSource = snapshot.source;
+export const assistantProviders = Object.fromEntries((['llm', 'voice', 'transcriber'] as const).map(field => [field,
+  snapshot[field].map(definition => ({ provider: definition.properties.provider?.enum?.[0], schema: definition.name }))]));
+export const assistantDefinitions: Record<string, JsonSchema> = {
+  ...snapshot.definitions,
+  ...Object.fromEntries((['llm', 'voice', 'transcriber'] as const).flatMap(field => snapshot[field].map(definition =>
+    [definition.name, { type: 'object', required: definition.required, properties: definition.properties }]))),
+};
 
 export function fieldContract(name: string): JsonSchema {
   const field = snapshot.fields[name];
   if (!field) throw new Error(`Unknown API input field: ${name}`);
-  return JSON.parse(JSON.stringify(inputContract({ ...field, definitions: snapshot.definitions }), (key, value) =>
-    key === '$ref' && typeof value === 'string' ? value.replace('#/components/schemas/', '#/definitions/') : value));
+  return localReferences(inputContract({ ...field, definitions: snapshot.definitions }));
 }
 
 export function apiField<T = unknown>(name: string, overrides: Partial<JsonSchema> = {}): z.ZodType<T> {

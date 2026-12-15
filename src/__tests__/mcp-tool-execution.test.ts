@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, jest, test } from '@jest/globals
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { VapiClient, VapiError } from '@vapi-ai/server-sdk';
 import { registerAllTools } from '../tools/index.js';
 import { parseToolResponse } from '../utils/response.js';
@@ -600,6 +601,37 @@ describe('MCP tool execution compatibility', () => {
   ])('create_assistant forwards Deepgram settings: %j', async transcriber => {
     await invoke('create_assistant', { name: 'Deepgram settings', transcriber });
     expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(expect.objectContaining({ transcriber }));
+  });
+
+  test('create_assistant forwards every provider setting the API accepts', async () => {
+    const llm = { provider: 'anthropic', model: 'claude-sonnet-5-5', temperature: 0.4, maxTokens: 400 };
+    const voice = { provider: '11labs', voiceId: 'sarah', model: 'eleven_turbo_v2_5', speed: 1.1, stability: 0.5 };
+    // The API saves the default Soniox transcriber with this model and language.
+    const transcriber = { provider: 'soniox', model: 'stt-rt-v6', language: 'en' };
+    await invoke('create_assistant', { name: 'Provider settings', llm, voice, transcriber });
+    expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(expect.objectContaining({
+      model: expect.objectContaining(llm), voice, transcriber,
+    }));
+  });
+
+  test('create_assistant points model fields with their own inputs to those inputs', async () => {
+    const calls = vapiOperations.assistants.create.mock.calls.length;
+    const response = await client.callTool({ name: 'create_assistant', arguments: {
+      name: 'Moved fields',
+      llm: { provider: 'openai', model: 'gpt-4.1', messages: [{ role: 'system', content: 'Help' }], toolIds: ['x'] },
+    } }) as CallToolResult;
+    expect(response.isError).toBe(true);
+    expect((response.content[0] as { text: string }).text).toContain('llm.messages: Put the system prompt in instructions instead.');
+    expect((response.content[0] as { text: string }).text).toContain('llm.toolIds: Pass saved tool IDs in toolIds instead.');
+    expect(vapiOperations.assistants.create).toHaveBeenCalledTimes(calls);
+  });
+
+  test('update_assistant applies LLM settings and keeps the stored prompt and tools', async () => {
+    await invoke('update_assistant', { assistantId: assistant.id, llm: { provider: 'openai', model: 'gpt-4o', temperature: 0.7, maxTokens: 250 } });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
+      id: assistant.id,
+      model: { ...assistant.model, temperature: 0.7, maxTokens: 250 },
+    });
   });
 
   test('update_assistant preserves stored transcriber settings and applies false and empty overrides', async () => {

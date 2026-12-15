@@ -56,13 +56,17 @@ The adapter documents published contract corrections: overlapping enum/string
 delimiters are removed; the contradictory object/string-enum annotation on
 `BackoffPlan.type` is corrected. Provider variants reject undeclared fields.
 Spec defaults do not inject request fields; MCP defaults remain separate.
-For the original compact assistant tools, variants requiring fields outside
-the current interface remain excluded: custom
-voice, Neuphonic voice, custom transcriber, Speechmatics transcriber, and custom
-LLM. Adding their required fields needs an explicit interface extension.
+The assistant tools' `llm`, `voice` and `transcriber` inputs accept every
+field the API defines for the chosen provider, so every provider is available,
+including those with extra required fields such as custom voices and custom
+LLMs. The exceptions are the LLM fields that other inputs set: put the system
+prompt in `instructions` and saved tool IDs in `toolIds`, not `llm.messages`,
+`llm.tools`, `llm.toolIds`, `llm.toolRefs` or `llm.knowledgeBase`.
 
-Accepted transcriber settings vary by provider and may include `language`,
-`numerals`, and `keyterm`.
+The advertised input schema lists each field's providers, the simple settings
+most of them share, and the name of each provider's schema. `read_vapi` serves
+those schemas with `tool` set to `create_assistant` or `update_assistant`, from
+the same snapshot the validator uses.
 `update_assistant` preserves omitted settings on the current provider and model
 when the voice ID also stays the same for voice updates. If the input allows
 omitting the model, it stays as-is for a sparse edit. Supplied values such as
@@ -75,9 +79,8 @@ independently. Before switching, inspect the full current configuration in the
 Vapi dashboard or Assistant API and check what the target supports with
 `read_vapi` with `get_api_schema` or `search_docs`. Explicitly include supported settings
 `update_assistant` accepts, such as `language: "es"` if the target accepts it.
-Use the dashboard or API for settings outside the MCP input, such as
-pronunciation dictionaries or a dedicated LLM `version` field. Call out
-important settings that cannot be retained.
+Use the dashboard or API for assistant settings outside the MCP input, such as
+analysis plans or hooks. Call out important settings that cannot be retained.
 
 MCP adapters preserve field aliases for assistant and simulation inputs.
 Response summaries use MCP-specific representations.

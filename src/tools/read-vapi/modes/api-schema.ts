@@ -1,9 +1,12 @@
 import { VapiClient, VapiError } from '@vapi-ai/server-sdk';
 import { resolveBaseUrl } from '../../../client.js';
 import { toolDefinitions, toolExamples, toolOperations, toolSchemaSource } from '../../../schemas/tool-openapi.js';
+import { assistantDefinitions, assistantProviders, assistantSchemaSource } from '../../../schemas/assistant-openapi.js';
 import { redactCredentials, redactSchemaExamples } from '../../../utils/credential-redaction.js';
 
-type ToolOperation = keyof typeof toolOperations;
+type ToolOperation = keyof typeof toolOperations | 'create_assistant' | 'update_assistant';
+const isAssistant = (tool?: ToolOperation) => tool === 'create_assistant' || tool === 'update_assistant';
+const bundled = (tool: ToolOperation): SchemaMap => isAssistant(tool) ? assistantDefinitions : toolDefinitions;
 type SchemaMap = Record<string, unknown>;
 
 // The OpenAPI spec is about 2 MB, so load it once per client and keep only
@@ -58,22 +61,28 @@ function findSchemaNames(schemas: SchemaMap, text: string): string[] {
 const MAX_MATCHES = 50;
 
 export function listToolSchemas(tool: ToolOperation) {
+  if (isAssistant(tool)) return {
+    source: assistantSchemaSource,
+    tool,
+    ...assistantProviders,
+    guidance: 'Look up a provider schema using read_vapi with mode get_api_schema and the same tool argument, then follow referencedSchemas. llm, voice and transcriber each take the fields of their provider schema.',
+  };
   return {
     source: toolSchemaSource,
     tool,
-    types: Object.entries(toolOperations[tool]).map(([type, schema]) => ({ type, schema })),
+    types: Object.entries(toolOperations[tool as keyof typeof toolOperations]).map(([type, schema]) => ({ type, schema })),
     guidance: 'Look up a schema name using read_vapi with mode get_api_schema and the same tool argument, then follow referencedSchemas. Published examples appear in schema properties. For worked examples, load the create-tool skill.',
   };
 }
 
 export async function searchApiSchemas(vapiClient: VapiClient, search: string, tool?: ToolOperation) {
-  const schemas = tool ? toolDefinitions : await loadSchemas(vapiClient);
+  const schemas = tool ? bundled(tool) : await loadSchemas(vapiClient);
   const matches = findSchemaNames(schemas, search);
   return { matches: matches.slice(0, MAX_MATCHES), total: matches.length };
 }
 
 export async function getApiSchema(vapiClient: VapiClient, name: string, tool?: ToolOperation) {
-  const schemas = tool ? toolDefinitions : await loadSchemas(vapiClient);
+  const schemas = tool ? bundled(tool) : await loadSchemas(vapiClient);
   const schema = Object.hasOwn(schemas, name) ? schemas[name] : undefined;
   if (!schema) return { similar: findSchemaNames(schemas, name).slice(0, 10) };
 
@@ -83,7 +92,7 @@ export async function getApiSchema(vapiClient: VapiClient, name: string, tool?: 
   return tool ? {
     ...result,
     schema: redactSchemaExamples(schema),
-    source: toolSchemaSource,
+    source: isAssistant(tool) ? assistantSchemaSource : toolSchemaSource,
     examples: redactCredentials(toolExamples[name] ?? []),
   } : result;
 }

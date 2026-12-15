@@ -7,7 +7,7 @@ specific tool names, parameters or response shapes. See
 [Tool changes and versioning](README.md#tool-changes-and-versioning) for what
 counts as a breaking change and how it affects the version number.
 
-## Unreleased
+## 0.5.1
 
 ### Tool changes
 
@@ -41,7 +41,7 @@ counts as a breaking change and how it affects the version number.
   such as Soniox `stt-rt-v6`, which Vapi saves for the default transcriber, and
   `claude-sonnet-5-5`.
 
-## 0.5.0 (unreleased)
+## 0.5.0
 
 ### Tool changes
 

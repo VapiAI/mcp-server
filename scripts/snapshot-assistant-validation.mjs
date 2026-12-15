@@ -14,16 +14,15 @@ const spec = JSON.parse(source);
 if (spec.openapi !== '3.0.0') throw new Error(`Unexpected dialect: ${spec.openapi}`);
 const schemas = spec.components.schemas;
 const fields = {};
-const managedModelFields = ['messages', 'tools', 'toolIds', 'toolRefs', 'knowledgeBase'];
+const excludedModelFields = ['messages', 'tools', 'toolIds', 'toolRefs', 'knowledgeBase', 'workflow'];
 for (const field of ['voice', 'transcriber', 'llm']) {
-  const keys = field === 'voice' ? ['provider', 'voiceId', 'model'] : ['provider', 'model'];
   const apiField = field === 'llm' ? 'model' : field;
   fields[field] = schemas.CreateAssistantDTO.properties[apiField].oneOf.map(({ $ref }) => {
     const name = $ref.split('/').at(-1);
     const schema = schemas[name];
-    // Providers accept every field the API defines, except LLM fields that
-    // instructions and toolIds set.
-    const providerKeys = Object.keys(schema.properties).filter(key => field !== 'llm' || !managedModelFields.includes(key));
+    // Instructions and tools have dedicated inputs. Preserve stored knowledge
+    // bases on update and reference workflows by ID instead of inlining them.
+    const providerKeys = Object.keys(schema.properties).filter(key => field !== 'llm' || !excludedModelFields.includes(key));
     return {
       name,
       // Keep the original required list, including fields outside the MCP

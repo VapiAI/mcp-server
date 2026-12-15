@@ -603,7 +603,65 @@ describe('MCP tool execution compatibility', () => {
     expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(expect.objectContaining({ transcriber }));
   });
 
-  test('create_assistant forwards every provider setting the API accepts', async () => {
+  const maskedServer = { url: 'https://provider.example.test', headers: { Authorization: '[REDACTED]' } };
+  test.each([
+    { llm: { provider: 'custom-llm', model: 'test', ...maskedServer } },
+    { voice: { provider: 'custom-voice', server: maskedServer } },
+    { transcriber: { provider: 'custom-transcriber', server: maskedServer } },
+  ])('assistant writes reject copied credential placeholders: %j', async settings => {
+    const { create, update } = vapiOperations.assistants;
+    const counts = [create.mock.calls.length, update.mock.calls.length];
+    for (const name of ['create_assistant', 'update_assistant']) {
+      const target = name === 'create_assistant' ? { name: 'Copy' } : { id: assistant.id };
+      const result = await client.callTool({ name, arguments: { ...target, ...settings } });
+      expect(result.structuredContent).toHaveProperty('error.code', 'REPLACEMENT_CREDENTIALS_REQUIRED');
+    }
+    expect([create.mock.calls.length, update.mock.calls.length]).toEqual(counts);
+  });
+
+  test('switching models keeps the stored knowledge base', async () => {
+    const knowledgeBase = { provider: 'custom-knowledge-base' as const, server: { url: 'https://kb.example.test' } };
+    const model = { ...assistant.model, knowledgeBase };
+    vapiOperations.assistants.get.mockResolvedValueOnce({ ...assistant, model });
+    await invoke('update_assistant', { id: assistant.id, llm: { provider: 'openai', model: 'gpt-4.1' } });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
+      id: assistant.id, model: expect.objectContaining({ knowledgeBase }),
+    });
+  });
+
+  test('custom voices without an ID keep omitted settings and omit the ID in summaries', async () => {
+    const voice = { provider: 'custom-voice' as const, server: { url: 'https://provider.example.test' } };
+    const stored = { ...assistant, voice: { ...voice, cachingEnabled: true } };
+    vapiOperations.assistants.get.mockResolvedValueOnce(stored);
+    const summary = await invoke('get_assistant', { id: assistant.id });
+    expect(summary.voice).toEqual({ provider: voice.provider });
+    vapiOperations.assistants.get.mockResolvedValueOnce(stored);
+    await invoke('update_assistant', { id: assistant.id, voice });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({ id: assistant.id, voice: stored.voice });
+  });
+
+  test('stringified transcribers get an object hint instead of empty choices', async () => {
+    const result = await client.callTool({ name: 'create_assistant', arguments: {
+      name: 'Test', transcriber: JSON.stringify({ provider: 'soniox' }),
+    } });
+    expect(result.structuredContent).toHaveProperty('validationError.issues.0.message', 'Expected object.');
+  });
+
+  test('uses a saved workflow and gives guidance for unsupported model fields', async () => {
+    const llm = { provider: 'vapi', workflowId: assistant.id };
+    await invoke('create_assistant', { name: 'Workflow', llm });
+    expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(expect.objectContaining({
+      model: expect.objectContaining(llm),
+    }));
+    const result = await client.callTool({ name: 'create_assistant', arguments: {
+      name: 'Workflow', llm: { ...llm, workflow: {}, knowledgeBase: {} },
+    } }) as CallToolResult;
+    const text = (result.content[0] as { text: string }).text;
+    expect(text).toContain('llm.workflowId');
+    expect(text).toContain('dashboard or Assistant API');
+  });
+
+  test('create_assistant forwards provider settings', async () => {
     const llm = { provider: 'anthropic', model: 'claude-sonnet-5-5', temperature: 0.4, maxTokens: 400 };
     const voice = { provider: '11labs', voiceId: 'sarah', model: 'eleven_turbo_v2_5', speed: 1.1, stability: 0.5 };
     // The API saves the default Soniox transcriber with this model and language.

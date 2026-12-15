@@ -42,31 +42,27 @@ export function summarizeInputSchema(schema: JsonSchema, tool?: string): JsonSch
 }
 
 // A provider union lists its providers and the simple settings most of them
-// share. Each provider's other settings stay in its API schema, which the
-// description names, so the catalog does not grow with every provider field.
+// share. Keep the provider-to-schema mapping in read_vapi.
 function providerSummary(schema: JsonSchema, alternatives: JsonSchema[], tool?: string): JsonSchema {
   const fields = (key: string) => alternatives.flatMap(branch => branch.properties?.[key] ? [branch.properties[key]] : []);
   const keys = [...new Set(alternatives.flatMap(branch => Object.keys(branch.properties!)))];
   const shared = keys.filter(key => key !== 'provider' && fields(key).length * 2 >= alternatives.length)
     .map(key => [key, typeSummary(fields(key))] as const)
     .filter(([, summary]) => ['string', 'number', 'integer', 'boolean'].includes(String(summary.type)));
-  const schemas = alternatives.flatMap(branch => {
-    const field = branch.properties!.provider as JsonSchema;
-    const provider = field.const ?? field.enum?.[0];
-    return typeof provider === 'string' ? [[provider, branch.title] as const] : [];
+  const providers = fields('provider').flatMap(field => {
+    if (typeof field === 'boolean') return [];
+    return typeof field.const === 'string' ? [field.const] : field.enum ?? [];
   });
-  const lookup = schemas.every(([, title]) => title)
-    ? ` ${keys.length > shared.length + 1 ? 'Valid models and other settings' : 'Valid models'} depend on the provider. Look up its schema with read_vapi({"mode":"get_api_schema",${tool ? `"tool":"${tool}",` : ''}"name":"<schema>"}): ${schemas.map(([provider, title]) => `${provider} ${title}`).join(', ')}.`
-    : '';
+  const lookup = tool ? `Provider schemas: read_vapi({"mode":"search_api_schema","tool":"${tool}"}).` : '';
   return {
     type: 'object',
     properties: {
-      provider: { type: 'string', enum: schemas.map(([provider]) => provider) },
+      provider: { type: 'string', enum: providers },
       ...Object.fromEntries(shared),
     },
     required: (alternatives[0].required ?? []).filter(key => alternatives.every(branch => branch.required?.includes(key))),
     additionalProperties: keys.length > shared.length + 1,
-    ...(schema.description || lookup ? { description: `${schema.description ? `${schema.description.replace(/\.?$/, '.')}` : ''}${lookup}`.trim() } : {}),
+    ...(schema.description || lookup ? { description: `${schema.description ? `${schema.description.replace(/\.?$/, '.')}` : ''} ${lookup}`.trim() } : {}),
   };
 }
 

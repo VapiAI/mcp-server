@@ -56,25 +56,28 @@ The adapter documents published contract corrections: overlapping enum/string
 delimiters are removed; the contradictory object/string-enum annotation on
 `BackoffPlan.type` is corrected. Provider variants reject undeclared fields.
 Spec defaults do not inject request fields; MCP defaults remain separate.
-The assistant tools' `llm`, `voice` and `transcriber` inputs accept every
-field the API defines for the chosen provider, so every provider is available,
-including those with extra required fields such as custom voices and custom
-LLMs. The exceptions are the LLM fields that other inputs set: put the system
-prompt in `instructions` and saved tool IDs in `toolIds`, not `llm.messages`,
-`llm.tools`, `llm.toolIds`, `llm.toolRefs` or `llm.knowledgeBase`.
+The assistant tools accept provider-specific `llm`, `voice` and `transcriber`
+settings. Neuphonic's `language` is an ISO language string such as `en`,
+despite the object type published for primary and fallback voices.
+Pass the prompt in `instructions` and saved tool IDs in `toolIds`. Use
+`llm.workflowId` for a saved Vapi workflow. Inline workflows and direct
+`llm.knowledgeBase` changes require the dashboard or Assistant API.
 
-The advertised input schema lists each field's providers, the simple settings
-most of them share, and the name of each provider's schema. `read_vapi` serves
-those schemas with `tool` set to `create_assistant` or `update_assistant`, from
-the same snapshot the validator uses.
+The advertised input schema lists providers and common settings. Use
+`read_vapi` with `search_api_schema` and `tool` set to `create_assistant` or
+`update_assistant` to find schema names, then `get_api_schema` to inspect one.
+To confirm saved settings, call `get_assistant` with `fields` such as
+`voice.speed` and `transcriber.language`. Replace masked credentials before
+copying a configuration into a write.
+
 `update_assistant` preserves omitted settings on the current provider and model
 when the voice ID also stays the same for voice updates. If the input allows
 omitting the model, it stays as-is for a sparse edit. Supplied values such as
 `false` and empty arrays override stored settings.
 
 Changing a provider, model (including a version in the model ID), or voice ID
-replaces that component's configuration. Instructions, messages, and attached
-tools carry over across LLM switches. Other assistant settings can be changed
+replaces that component's configuration. Instructions, messages, attached tools
+and the stored knowledge base carry over across LLM switches. Other settings can change
 independently. Before switching, inspect the full current configuration in the
 Vapi dashboard or Assistant API and check what the target supports with
 `read_vapi` with `get_api_schema` or `search_docs`. Explicitly include supported settings

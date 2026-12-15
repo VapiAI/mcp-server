@@ -20,6 +20,13 @@ type Snapshot = {
 };
 
 const snapshot: Snapshot = JSON.parse(readFileSync(new URL('./assistant-openapi.json', import.meta.url), 'utf8'));
+// Both Neuphonic voice schemas publish an ISO language string as an object.
+// Correct the shared snapshot so read_vapi and validation agree.
+for (const voice of [snapshot.voice.find(v => v.name === 'NeuphonicVoice'), snapshot.definitions.FallbackNeuphonicVoice]) {
+  const language = voice?.properties?.language;
+  if (typeof language === 'object' && language.type === 'object' && language.example === 'en') language.type = 'string';
+}
+
 export const requiredToolConfigurations = snapshot.requiredToolConfigurations;
 export const functionRequiresName = snapshot.functionRequiresName;
 
@@ -36,12 +43,6 @@ export function inputContract(value: unknown, schemaMap = false): unknown {
   // An empty published preset enum denotes no preset values. Represent that
   // branch as an always-failing schema so it remains valid JSON Schema.
   if (Array.isArray(schema.enum) && schema.enum.length === 0) return { not: {} };
-  // OpenAPI 3.0 nullable needs a type. The spec also marks referenced
-  // schemas nullable through allOf; express that as an explicit null branch.
-  if (schema.nullable === true && schema.type === undefined) {
-    const { nullable: _nullable, description, ...rest } = schema;
-    return inputContract({ ...(description ? { description } : {}), anyOf: [rest, { type: 'null' }] });
-  }
   const alternatives = Array.isArray(schema.oneOf) ? schema.oneOf as JsonSchema[] : undefined;
   const overlap = alternatives?.some(branch => branch.type === 'string' &&
     Object.keys(branch).every(key => ['type', 'title', 'description'].includes(key))) &&
@@ -67,14 +68,27 @@ export function inputContract(value: unknown, schemaMap = false): unknown {
     ]));
 }
 
-const localReferences = (schema: unknown): JsonSchema => JSON.parse(JSON.stringify(schema, (key, value) =>
-  key === '$ref' && typeof value === 'string' ? value.replace('#/components/schemas/', '#/definitions/') : value));
+// Each validator needs only the definitions reachable from its own root.
+// In particular, scalar fields should not compile every provider's schemas.
+function localReferences(schema: unknown): JsonSchema {
+  const names = new Set<string>();
+  const localize = (value: unknown): JsonSchema => JSON.parse(JSON.stringify(value, (key, ref) => {
+    if (key !== '$ref' || typeof ref !== 'string' || !ref.startsWith('#/components/schemas/')) return ref;
+    const name = ref.slice('#/components/schemas/'.length);
+    names.add(name);
+    return `#/definitions/${name}`;
+  }));
+  const root = localize(schema);
+  const definitions: Record<string, JsonSchema> = {};
+  // Set iteration also visits newly discovered references, including cycles only once.
+  for (const name of names) definitions[name] = localize(inputContract(snapshot.definitions[name]));
+  if (names.size) root.definitions = definitions;
+  return root;
+}
 
 export function providerContract(field: 'voice' | 'transcriber' | 'llm'): JsonSchema {
-  const supported = snapshot[field].filter(definition =>
-    definition.required.every(key => key in definition.properties));
   return localReferences({
-    oneOf: supported.map(definition => ({
+    oneOf: snapshot[field].map(definition => ({
       type: 'object',
       title: definition.name,
       required: definition.required,
@@ -83,20 +97,11 @@ export function providerContract(field: 'voice' | 'transcriber' | 'llm'): JsonSc
       // without a model property must reject model, not silently accept it.
       additionalProperties: false,
     })),
-    definitions: inputContract(snapshot.definitions, true),
   });
 }
 
-// Providers requiring fields outside the existing compact MCP surface stay
-// unsupported, rather than having those API-required fields silently dropped.
-export const providersRequiringExpandedInputs = Object.fromEntries(
-  (['voice', 'transcriber', 'llm'] as const).map(field => [field, snapshot[field]
-    .filter(definition => definition.required.some(key => !(key in definition.properties)))
-    .map(definition => definition.name)])
-);
-
 // Other provider settings pass through to the API as validated.
-type VoiceConfiguration = { provider: string; voiceId: string; model?: string; [setting: string]: unknown };
+type VoiceConfiguration = { provider: string; voiceId?: string; model?: string; [setting: string]: unknown };
 type TranscriberConfiguration = { provider: string; model?: string; language?: string; [setting: string]: unknown };
 
 // fromJSONSchema validates at runtime but intentionally returns an untyped
@@ -122,7 +127,7 @@ export const assistantDefinitions: Record<string, JsonSchema> = {
 export function fieldContract(name: string): JsonSchema {
   const field = snapshot.fields[name];
   if (!field) throw new Error(`Unknown API input field: ${name}`);
-  return localReferences(inputContract({ ...field, definitions: snapshot.definitions }));
+  return localReferences(inputContract(field));
 }
 
 export function apiField<T = unknown>(name: string, overrides: Partial<JsonSchema> = {}): z.ZodType<T> {

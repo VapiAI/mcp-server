@@ -57,7 +57,7 @@
           "anyOf": [
             {
               "additionalProperties": true,
-              "description": "Valid models and other settings depend on the provider. Look up its schema with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"create_assistant\",\"name\":\"<schema>\"}): anthropic AnthropicModel, anthropic-bedrock AnthropicBedrockModel, anyscale AnyscaleModel, cerebras CerebrasModel, custom-llm CustomLLMModel, deepinfra DeepInfraModel, deep-seek DeepSeekModel, google GoogleModel, groq GroqModel, inflection-ai InflectionAIModel, minimax MinimaxLLMModel, openai OpenAIModel, openrouter OpenRouterModel, perplexity-ai PerplexityAIModel, phonic PhonicModel, rime-ai RimeAIModel, together-ai TogetherAIModel, xai XaiModel, vapi VapiModel.",
+              "description": "Provider schemas: read_vapi({\"mode\":\"search_api_schema\",\"tool\":\"create_assistant\"}).",
               "properties": {
                 "emotionRecognitionEnabled": {
                   "type": "boolean"
@@ -124,7 +124,7 @@
         },
         "transcriber": {
           "additionalProperties": true,
-          "description": "Transcription configuration. Valid models and other settings depend on the provider. Look up its schema with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"create_assistant\",\"name\":\"<schema>\"}): assembly-ai AssemblyAITranscriber, azure AzureSpeechTranscriber, custom-transcriber CustomTranscriber, deepgram DeepgramTranscriber, 11labs ElevenLabsTranscriber, gladia GladiaTranscriber, google GoogleTranscriber, speechmatics SpeechmaticsTranscriber, talkscriber TalkscriberTranscriber, openai OpenAITranscriber, cartesia CartesiaTranscriber, soniox SonioxTranscriber, xai XaiTranscriber, reson8 Reson8Transcriber, vapi VapiTranscriber.",
+          "description": "Transcription configuration. Provider schemas: read_vapi({\"mode\":\"search_api_schema\",\"tool\":\"create_assistant\"}).",
           "properties": {
             "language": {
               "type": "string"
@@ -160,7 +160,7 @@
         },
         "voice": {
           "additionalProperties": true,
-          "description": "Voice configuration. Valid models and other settings depend on the provider. Look up its schema with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"create_assistant\",\"name\":\"<schema>\"}): assembly-ai AssemblyAIVoice, azure AzureVoice, cartesia CartesiaVoice, custom-voice CustomVoice, deepgram DeepgramVoice, 11labs ElevenLabsVoice, hume HumeVoice, lmnt LMNTVoice, neuphonic NeuphonicVoice, openai OpenAIVoice, playht PlayHTVoice, wellsaid WellSaidVoice, rime-ai RimeAIVoice, smallest-ai SmallestAIVoice, vapi VapiVoice, sesame SesameVoice, inworld InworldVoice, minimax MinimaxVoice, xai XaiVoice, microsoft MicrosoftVoice.",
+          "description": "Voice configuration. Provider schemas: read_vapi({\"mode\":\"search_api_schema\",\"tool\":\"create_assistant\"}).",
           "properties": {
             "cachingEnabled": {
               "type": "boolean"
@@ -375,7 +375,7 @@
           "type": "object"
         },
         "evaluations": {
-          "description": "This is the evaluation plan for the simulation. At least one is required. With `transcriptReplay`, only `metric` evaluations are allowed, and none are required.",
+          "description": "This is the structured output-based evaluation plan for the simulation.\nEach item defines a structured output to extract and evaluate against an expected value.",
           "items": {
             "properties": {
               "comparator": {
@@ -386,12 +386,6 @@
                   "<",
                   ">=",
                   "<="
-                ],
-                "type": "string"
-              },
-              "metric": {
-                "enum": [
-                  "wer"
                 ],
                 "type": "string"
               },
@@ -437,7 +431,7 @@
           "type": "array"
         },
         "instructions": {
-          "description": "This is the script/instructions for the tester to follow during the simulation. Optional when `transcriptReplay` is set, which has no tester.",
+          "description": "This is the script/instructions for the tester to follow during the simulation.",
           "maxLength": 10000,
           "type": "string"
         },
@@ -554,14 +548,7 @@
               "type": "string"
             },
             "name": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "type": "string"
             },
             "parameters": {
               "items": {
@@ -1398,10 +1385,7 @@
         },
         "name": {
           "description": "The tool name for tool types that take it at the top level. For a function tool, use function.name.",
-          "type": [
-            "string",
-            "null"
-          ]
+          "type": "string"
         },
         "parameters": {
           "items": {
@@ -2273,7 +2257,7 @@
           "anyOf": [
             {
               "additionalProperties": true,
-              "description": "Valid models and other settings depend on the provider. Look up its schema with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"update_assistant\",\"name\":\"<schema>\"}): anthropic AnthropicModel, anthropic-bedrock AnthropicBedrockModel, anyscale AnyscaleModel, cerebras CerebrasModel, custom-llm CustomLLMModel, deepinfra DeepInfraModel, deep-seek DeepSeekModel, google GoogleModel, groq GroqModel, inflection-ai InflectionAIModel, minimax MinimaxLLMModel, openai OpenAIModel, openrouter OpenRouterModel, perplexity-ai PerplexityAIModel, phonic PhonicModel, rime-ai RimeAIModel, together-ai TogetherAIModel, xai XaiModel, vapi VapiModel.",
+              "description": "Provider schemas: read_vapi({\"mode\":\"search_api_schema\",\"tool\":\"update_assistant\"}).",
               "properties": {
                 "emotionRecognitionEnabled": {
                   "type": "boolean"
@@ -2340,7 +2324,7 @@
         },
         "transcriber": {
           "additionalProperties": true,
-          "description": "Changing provider or model replaces transcription settings. Sparse edits on the same provider and model keep omitted settings. Check support for language, numerals, and keyterms. Valid models and other settings depend on the provider. Look up its schema with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"update_assistant\",\"name\":\"<schema>\"}): assembly-ai AssemblyAITranscriber, azure AzureSpeechTranscriber, custom-transcriber CustomTranscriber, deepgram DeepgramTranscriber, 11labs ElevenLabsTranscriber, gladia GladiaTranscriber, google GoogleTranscriber, speechmatics SpeechmaticsTranscriber, talkscriber TalkscriberTranscriber, openai OpenAITranscriber, cartesia CartesiaTranscriber, soniox SonioxTranscriber, xai XaiTranscriber, reson8 Reson8Transcriber, vapi VapiTranscriber.",
+          "description": "Changing provider or model replaces transcription settings. Sparse edits on the same provider and model keep omitted settings. Check support for language, numerals, and keyterms. Provider schemas: read_vapi({\"mode\":\"search_api_schema\",\"tool\":\"update_assistant\"}).",
           "properties": {
             "language": {
               "type": "string"
@@ -2376,7 +2360,7 @@
         },
         "voice": {
           "additionalProperties": true,
-          "description": "Changing provider, model, or voice ID replaces voice settings. Sparse edits preserve omitted settings when all three stay the same. Check language and pronunciation support. Valid models and other settings depend on the provider. Look up its schema with read_vapi({\"mode\":\"get_api_schema\",\"tool\":\"update_assistant\",\"name\":\"<schema>\"}): assembly-ai AssemblyAIVoice, azure AzureVoice, cartesia CartesiaVoice, custom-voice CustomVoice, deepgram DeepgramVoice, 11labs ElevenLabsVoice, hume HumeVoice, lmnt LMNTVoice, neuphonic NeuphonicVoice, openai OpenAIVoice, playht PlayHTVoice, wellsaid WellSaidVoice, rime-ai RimeAIVoice, smallest-ai SmallestAIVoice, vapi VapiVoice, sesame SesameVoice, inworld InworldVoice, minimax MinimaxVoice, xai XaiVoice, microsoft MicrosoftVoice.",
+          "description": "Changing provider, model, or voice ID replaces voice settings. Sparse edits preserve omitted settings when all three stay the same. Check language and pronunciation support. Provider schemas: read_vapi({\"mode\":\"search_api_schema\",\"tool\":\"update_assistant\"}).",
           "properties": {
             "cachingEnabled": {
               "type": "boolean"
@@ -2536,14 +2520,7 @@
               "type": "string"
             },
             "name": {
-              "anyOf": [
-                {
-                  "type": "string"
-                },
-                {
-                  "type": "null"
-                }
-              ]
+              "type": "string"
             },
             "parameters": {
               "items": {
@@ -3344,10 +3321,7 @@
         },
         "name": {
           "description": "The tool name for tool types that take it at the top level. For a function tool, use function.name.",
-          "type": [
-            "string",
-            "null"
-          ]
+          "type": "string"
         },
         "parameters": {
           "items": {

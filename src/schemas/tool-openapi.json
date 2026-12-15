@@ -1,7 +1,7 @@
 {
   "source": {
     "url": "https://api.vapi.ai/api-json",
-    "sha256": "c3386236c6c955dd68b1c49cc259a66f84c9b77cb2e65d79df2def37517830cc"
+    "sha256": "8f6a0dd91a03ac85a07833d48a31e82fad208a78c8e84837821e48a6d01a2b40"
   },
   "operations": {
     "create_tool": {
@@ -99,8 +99,7 @@
           "type": "string",
           "description": "This is the name of the tool. This will be passed to the model.\n\nMust be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 40.",
           "maxLength": 40,
-          "pattern": "^[a-zA-Z0-9_-]{1,40}$",
-          "nullable": true
+          "pattern": "/^[a-zA-Z0-9_-]{1,40}$/"
         },
         "method": {
           "type": "string",
@@ -742,19 +741,17 @@
       "type": "object",
       "properties": {
         "type": {
-          "type": "string",
+          "type": "object",
           "description": "This is the type of backoff plan to use. Defaults to fixed.\n\n@default fixed",
           "enum": [
             "fixed",
-            "exponential",
-            null
+            "exponential"
           ],
-          "nullable": true,
           "example": "fixed"
         },
         "maxRetries": {
-          "type": "integer",
-          "description": "This is the maximum number of retries to attempt if the request fails, after the initial request. Defaults to 0 (no retries). A fraction is rounded down.\n\nServer message retries stop once another attempt could not finish within 240 seconds of the first, counting its backoff delay and its full `timeoutSeconds`. With a `timeoutSeconds` near 240, no retry runs.\n\n@default 0",
+          "type": "number",
+          "description": "This is the maximum number of retries to attempt if the request fails. Defaults to 0 (no retries).\n\n@default 0",
           "minimum": 0,
           "maximum": 10,
           "example": 0
@@ -781,6 +778,7 @@
         }
       },
       "required": [
+        "type",
         "maxRetries",
         "baseDelaySeconds"
       ]
@@ -853,12 +851,6 @@
               }
             ]
           }
-        },
-        "message": {
-          "type": "string",
-          "description": "This is the message sent to the model as the tool result when this plan rejects a tool call.\n\nIf not set, the model receives \"Tool call rejected based on configured rejection plan\".\nThe text is sent as written; it is not rendered as a template.\nTakes effect only for orgs with the `enable-tool-rejection-custom-message` flag on.\nDo not put secrets here: it is sent to the model and logged.",
-          "example": "The endCall tool call is rejected because the user did not tell an ending phrase yet.",
-          "maxLength": 250
         }
       }
     },
@@ -1175,7 +1167,7 @@
           "type": "string",
           "description": "This is the the name of the function to be called.\n\nMust be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 64.",
           "maxLength": 64,
-          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          "pattern": "/^[a-zA-Z0-9_-]{1,64}$/"
         },
         "strict": {
           "type": "boolean",
@@ -2190,14 +2182,6 @@
               "title": "PerplexityAI"
             },
             {
-              "$ref": "#/components/schemas/PhonicModel",
-              "title": "Phonic"
-            },
-            {
-              "$ref": "#/components/schemas/RimeAIModel",
-              "title": "RimeAI"
-            },
-            {
               "$ref": "#/components/schemas/TogetherAIModel",
               "title": "Together"
             },
@@ -2214,10 +2198,6 @@
         "voice": {
           "description": "These are the options for the assistant's voice.",
           "oneOf": [
-            {
-              "$ref": "#/components/schemas/AssemblyAIVoice",
-              "title": "AssemblyAIVoice"
-            },
             {
               "$ref": "#/components/schemas/AzureVoice",
               "title": "AzureVoice"
@@ -2363,8 +2343,7 @@
             "user-interrupted",
             "voice-input",
             "workflow.node.started",
-            "assistant.started",
-            "guardrail-event"
+            "assistant.started"
           ],
           "example": [
             "conversation-update",
@@ -2403,8 +2382,7 @@
               "user-interrupted",
               "voice-input",
               "workflow.node.started",
-              "assistant.started",
-              "guardrail-event"
+              "assistant.started"
             ]
           }
         },
@@ -2421,7 +2399,6 @@
             "language-change-detected",
             "model-output",
             "phone-call-control",
-            "provider.failed",
             "speech-update",
             "status-update",
             "transcript",
@@ -2468,7 +2445,6 @@
               "language-change-detected",
               "model-output",
               "phone-call-control",
-              "provider.failed",
               "speech-update",
               "status-update",
               "transcript",
@@ -2626,10 +2602,6 @@
               {
                 "$ref": "#/components/schemas/CreateGoHighLevelCredentialDTO",
                 "title": "GhlCredential"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoogleVertexCredentialDTO",
-                "title": "GoogleVertexCredential"
               },
               {
                 "$ref": "#/components/schemas/CreateGoogleCredentialDTO",
@@ -2813,7 +2785,6 @@
                 "gcp": "#/components/schemas/CreateGcpCredentialDTO",
                 "gladia": "#/components/schemas/CreateGladiaCredentialDTO",
                 "gohighlevel": "#/components/schemas/CreateGoHighLevelCredentialDTO",
-                "google-vertex": "#/components/schemas/CreateGoogleVertexCredentialDTO",
                 "google": "#/components/schemas/CreateGoogleCredentialDTO",
                 "groq": "#/components/schemas/CreateGroqCredentialDTO",
                 "inflection-ai": "#/components/schemas/CreateInflectionAICredentialDTO",
@@ -3004,22 +2975,6 @@
             "en"
           ]
         },
-        "realtimeUrl": {
-          "type": "string",
-          "deprecated": true
-        },
-        "wordBoost": {
-          "deprecated": true,
-          "type": "array",
-          "items": {
-            "type": "string",
-            "maxLength": 2500
-          }
-        },
-        "endUtteranceSilenceThreshold": {
-          "type": "number",
-          "deprecated": true
-        },
         "confidenceThreshold": {
           "type": "number",
           "description": "Transcripts below this confidence threshold will be discarded.\n\nDefaults to 0.4 for legacy streaming models. Universal Pro models do not\nfilter by confidence unless this field is explicitly set.",
@@ -3064,7 +3019,7 @@
         },
         "mode": {
           "type": "string",
-          "description": "This is the transcription mode used by the Universal Pro and AssemblyAI STT 3.7 speech models.\n\n@default 'balanced'",
+          "description": "This is the transcription mode used by the Universal Pro speech models. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.\n\n@default 'balanced'",
           "enum": [
             "max_accuracy",
             "min_latency",
@@ -3073,22 +3028,22 @@
         },
         "prompt": {
           "type": "string",
-          "description": "This is a prompt that provides additional context to the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.",
+          "description": "This is a prompt that provides additional context to the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.",
           "maxLength": 1750
         },
         "agentContext": {
           "type": "string",
-          "description": "This is context about the voice agent that guides the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.",
+          "description": "This is context about the voice agent that guides the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.",
           "maxLength": 1750
         },
         "agentContextAutoUpdateEnabled": {
           "type": "boolean",
-          "description": "When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.\n`agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).\nOnly applies to the Universal Pro and AssemblyAI STT 3.7 models.\n\n@default false",
+          "description": "When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.\n`agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).\nOnly applies to `universal-3-5-pro` and `universal-3-6-pro`.\n\n@default false",
           "default": false
         },
         "languageCodes": {
           "type": "array",
-          "description": "These are language codes used to steer automatic language detection. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.\n`ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.",
+          "description": "These are language codes used to steer automatic language detection. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.\n`ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.",
           "items": {
             "type": "string",
             "enum": [
@@ -3129,23 +3084,37 @@
         },
         "speechModel": {
           "type": "string",
-          "description": "This is the speech model used for the streaming session.\nKeyterms prompting is supported on universal-streaming-english, the Universal Pro models, and both AssemblyAI STT 3.7 models.\nassemblyai-stt-3-7-realtime-agent is optimized for voice agents; assemblyai-stt-3-7-realtime is optimized for general real-time transcription.\n@default 'universal-streaming-english'",
+          "description": "This is the speech model used for the streaming session.\nKeyterms prompting is supported on universal-streaming-english, universal-3-5-pro and universal-3-6-pro.\nuniversal-3-6-pro is AssemblyAI's newest and most accurate voice-agent model.\n@default 'universal-streaming-english'",
           "enum": [
             "universal-streaming-english",
             "universal-streaming-multilingual",
             "universal-3-5-pro",
-            "universal-3-6-pro",
-            "assemblyai-stt-3-7-realtime-agent",
-            "assemblyai-stt-3-7-realtime"
+            "universal-3-6-pro"
           ]
         },
+        "realtimeUrl": {
+          "type": "string",
+          "description": "The WebSocket URL that the transcriber connects to."
+        },
+        "wordBoost": {
+          "description": "Add up to 2500 characters of custom vocabulary.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2500
+          }
+        },
         "keytermsPrompt": {
-          "description": "Keyterms prompting improves recognition accuracy for specific words and phrases.\nCan include up to 100 keyterms, each up to 50 characters.\nCosts an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro and AssemblyAI STT 3.7 models.",
+          "description": "Keyterms prompting improves recognition accuracy for specific words and phrases.\nCan include up to 100 keyterms, each up to 50 characters.\nCosts an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro models (universal-3-5-pro, universal-3-6-pro).",
           "type": "array",
           "items": {
             "type": "string",
             "maxLength": 50
           }
+        },
+        "endUtteranceSilenceThreshold": {
+          "type": "number",
+          "description": "The duration of the end utterance silence threshold in milliseconds."
         },
         "disablePartialTranscripts": {
           "type": "boolean",
@@ -3250,22 +3219,6 @@
             "en"
           ]
         },
-        "realtimeUrl": {
-          "type": "string",
-          "deprecated": true
-        },
-        "wordBoost": {
-          "deprecated": true,
-          "type": "array",
-          "items": {
-            "type": "string",
-            "maxLength": 2500
-          }
-        },
-        "endUtteranceSilenceThreshold": {
-          "type": "number",
-          "deprecated": true
-        },
         "confidenceThreshold": {
           "type": "number",
           "description": "Transcripts below this confidence threshold will be discarded.\n\nDefaults to 0.4 for legacy streaming models. Universal Pro models do not\nfilter by confidence unless this field is explicitly set.",
@@ -3310,7 +3263,7 @@
         },
         "mode": {
           "type": "string",
-          "description": "This is the transcription mode used by the Universal Pro and AssemblyAI STT 3.7 speech models.\n\n@default 'balanced'",
+          "description": "This is the transcription mode used by the Universal Pro speech models. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.\n\n@default 'balanced'",
           "enum": [
             "max_accuracy",
             "min_latency",
@@ -3319,22 +3272,22 @@
         },
         "prompt": {
           "type": "string",
-          "description": "This is a prompt that provides additional context to the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.",
+          "description": "This is a prompt that provides additional context to the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.",
           "maxLength": 1750
         },
         "agentContext": {
           "type": "string",
-          "description": "This is context about the voice agent that guides the transcription model. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.",
+          "description": "This is context about the voice agent that guides the transcription model. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.",
           "maxLength": 1750
         },
         "agentContextAutoUpdateEnabled": {
           "type": "boolean",
-          "description": "When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.\n`agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).\nOnly applies to the Universal Pro and AssemblyAI STT 3.7 models.\n\n@default false",
+          "description": "When true, the text the assistant just spoke is sent to AssemblyAI as `agent_context` after every assistant turn, replacing the previous value, so the user's reply is transcribed in the context of the question it answers.\n`agentContext` still seeds the first turn. Text longer than 1750 characters keeps its last 1750 characters. Turns the user interrupted are not sent when the interruption is detected by voice activity (the default, `stopSpeakingPlan.numWords: 0`).\nOnly applies to `universal-3-5-pro` and `universal-3-6-pro`.\n\n@default false",
           "default": false
         },
         "languageCodes": {
           "type": "array",
-          "description": "These are language codes used to steer automatic language detection. Only applies to the Universal Pro and AssemblyAI STT 3.7 models.\n`ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.",
+          "description": "These are language codes used to steer automatic language detection. Only applies to `universal-3-5-pro` and `universal-3-6-pro`.\n`ur`, `ru`, `ko`, `ca`, `gl`, `ro`, `et`, `fa`, `yue`, `af`, `mr`, `zu`, `xh` and `nn` were added with `universal-3-6-pro`.",
           "items": {
             "type": "string",
             "enum": [
@@ -3375,23 +3328,37 @@
         },
         "speechModel": {
           "type": "string",
-          "description": "This is the speech model used for the streaming session.\nKeyterms prompting is supported on universal-streaming-english, the Universal Pro models, and both AssemblyAI STT 3.7 models.\nassemblyai-stt-3-7-realtime-agent is optimized for voice agents; assemblyai-stt-3-7-realtime is optimized for general real-time transcription.\n@default 'universal-streaming-english'",
+          "description": "This is the speech model used for the streaming session.\nKeyterms prompting is supported on universal-streaming-english, universal-3-5-pro and universal-3-6-pro.\nuniversal-3-6-pro is AssemblyAI's newest and most accurate voice-agent model.\n@default 'universal-streaming-english'",
           "enum": [
             "universal-streaming-english",
             "universal-streaming-multilingual",
             "universal-3-5-pro",
-            "universal-3-6-pro",
-            "assemblyai-stt-3-7-realtime-agent",
-            "assemblyai-stt-3-7-realtime"
+            "universal-3-6-pro"
           ]
         },
+        "realtimeUrl": {
+          "type": "string",
+          "description": "The WebSocket URL that the transcriber connects to."
+        },
+        "wordBoost": {
+          "description": "Add up to 2500 characters of custom vocabulary.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 2500
+          }
+        },
         "keytermsPrompt": {
-          "description": "Keyterms prompting improves recognition accuracy for specific words and phrases.\nCan include up to 100 keyterms, each up to 50 characters.\nCosts an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro and AssemblyAI STT 3.7 models.",
+          "description": "Keyterms prompting improves recognition accuracy for specific words and phrases.\nCan include up to 100 keyterms, each up to 50 characters.\nCosts an additional $0.04/hour on universal-streaming-english and is included at no extra cost on the Universal Pro models (universal-3-5-pro, universal-3-6-pro).",
           "type": "array",
           "items": {
             "type": "string",
             "maxLength": 50
           }
+        },
+        "endUtteranceSilenceThreshold": {
+          "type": "number",
+          "description": "The duration of the end utterance silence threshold in milliseconds."
         },
         "disablePartialTranscripts": {
           "type": "boolean",
@@ -3623,7 +3590,7 @@
         },
         "model": {
           "description": "This is the Deepgram model that will be used. A list of models can be found here: https://developers.deepgram.com/docs/models-languages-overview",
-          "anyOf": [
+          "oneOf": [
             {
               "type": "string",
               "enum": [
@@ -3894,14 +3861,6 @@
                 "scribe_v3_live"
               ]
             }
-          ]
-        },
-        "commitStrategy": {
-          "type": "string",
-          "description": "How ElevenLabs commits transcripts. Defaults to turn_prediction for scribe_v3_live and vad for other models.\nturn_prediction lets ElevenLabs' turn model decide the end of a turn (scribe_v3_live only).\nVAD parameters still apply as a silence fallback with turn_prediction.\nAn explicit startSpeakingPlan.smartEndpointingPlan or enabled legacy smartEndpointingEnabled takes precedence over native turn endpointing.\nWhen native turn endpointing is active, startSpeakingPlan.customEndpointingRules and transcriptionEndpointingPlan delays are bypassed.\nMember/squad overrides inherit the model; if the effective model is not scribe_v3_live, an inherited native strategy is normalized to vad.",
-          "enum": [
-            "vad",
-            "turn_prediction"
           ]
         },
         "language": {
@@ -5421,30 +5380,6 @@
             "zh",
             "zu"
           ]
-        },
-        "turnStartThreshold": {
-          "type": "number",
-          "minimum": 0.5,
-          "maximum": 0.9,
-          "description": "Ink 2 speech likelihood above which a turn starts. Higher values require stronger speech evidence. Must exceed turnEagerEndThreshold, which is 0.4 when unset. When unset, the Cartesia server default (currently 0.8) applies. With startSpeakingPlan.smartEndpointingPlan unset, this affects when the assistant replies. A smart endpointing plan decides reply timing itself from Ink 2's partial and final transcripts, so with one set this only shapes the plan's input."
-        },
-        "turnEagerEndThreshold": {
-          "type": "number",
-          "minimum": 0.3,
-          "maximum": 0.6,
-          "description": "Ink 2 speech likelihood below which an eager end fires. Higher values fire sooner. Must be below turnStartThreshold (0.8 when unset) and above turnEndThreshold (0.2 when unset). Eager ends are emitted as partial transcripts. With startSpeakingPlan.smartEndpointingPlan unset they do not start a model request, so tuning this changes when the event is observed rather than when the assistant replies. A smart endpointing plan receives them with Ink 2's other transcripts and decides reply timing itself. When unset, the Cartesia server default (currently 0.4) applies."
-        },
-        "turnEndThreshold": {
-          "type": "number",
-          "minimum": 0.05,
-          "maximum": 0.5,
-          "description": "Ink 2 speech likelihood below which a turn ends. Higher values end the turn sooner. Must be below turnEagerEndThreshold, which is 0.4 when unset; values at or above that therefore require raising turnEagerEndThreshold as well. When unset, the Cartesia server default (currently 0.2) applies. With startSpeakingPlan.smartEndpointingPlan unset, this affects when the assistant replies. A smart endpointing plan decides reply timing itself from Ink 2's partial and final transcripts, so with one set this only shapes the plan's input."
-        },
-        "turnEndTimeoutMs": {
-          "type": "integer",
-          "minimum": 640,
-          "maximum": 11200,
-          "description": "Maximum Ink 2 wait after speech stops, in milliseconds. Lower values force an earlier end. When unset, the Cartesia server default (currently 5600) applies. With startSpeakingPlan.smartEndpointingPlan unset, this affects when the assistant replies. A smart endpointing plan decides reply timing itself from Ink 2's partial and final transcripts, so with one set this only shapes the plan's input."
         }
       },
       "required": [
@@ -6033,7 +5968,7 @@
         },
         "finalTurnProbability": {
           "type": "number",
-          "description": "Threshold (0-1) at which Reson8 confirms the end of a turn. Defaults to 0.75.",
+          "description": "Threshold (0-1) at which Reson8 confirms the end of a turn. Provider default 0.5.",
           "minimum": 0,
           "maximum": 1
         },
@@ -6288,7 +6223,7 @@
         },
         "model": {
           "description": "This is the Deepgram model that will be used. A list of models can be found here: https://developers.deepgram.com/docs/models-languages-overview",
-          "anyOf": [
+          "oneOf": [
             {
               "type": "string",
               "enum": [
@@ -6567,14 +6502,6 @@
                 "scribe_v3_live"
               ]
             }
-          ]
-        },
-        "commitStrategy": {
-          "type": "string",
-          "description": "How ElevenLabs commits transcripts. Defaults to turn_prediction for scribe_v3_live and vad for other models.\nturn_prediction lets ElevenLabs' turn model decide the end of a turn (scribe_v3_live only).\nVAD parameters still apply as a silence fallback with turn_prediction.\nAn explicit startSpeakingPlan.smartEndpointingPlan or enabled legacy smartEndpointingEnabled takes precedence over native turn endpointing.\nWhen native turn endpointing is active, startSpeakingPlan.customEndpointingRules and transcriptionEndpointingPlan delays are bypassed.\nMember/squad overrides inherit the model; if the effective model is not scribe_v3_live, an inherited native strategy is normalized to vad.",
-          "enum": [
-            "vad",
-            "turn_prediction"
           ]
         },
         "language": {
@@ -8061,30 +7988,6 @@
             "zu"
           ]
         },
-        "turnStartThreshold": {
-          "type": "number",
-          "minimum": 0.5,
-          "maximum": 0.9,
-          "description": "Ink 2 speech likelihood above which a turn starts. Higher values require stronger speech evidence. Must exceed turnEagerEndThreshold, which is 0.4 when unset. When unset, the Cartesia server default (currently 0.8) applies. With startSpeakingPlan.smartEndpointingPlan unset, this affects when the assistant replies. A smart endpointing plan decides reply timing itself from Ink 2's partial and final transcripts, so with one set this only shapes the plan's input."
-        },
-        "turnEagerEndThreshold": {
-          "type": "number",
-          "minimum": 0.3,
-          "maximum": 0.6,
-          "description": "Ink 2 speech likelihood below which an eager end fires. Higher values fire sooner. Must be below turnStartThreshold (0.8 when unset) and above turnEndThreshold (0.2 when unset). Eager ends are emitted as partial transcripts. With startSpeakingPlan.smartEndpointingPlan unset they do not start a model request, so tuning this changes when the event is observed rather than when the assistant replies. A smart endpointing plan receives them with Ink 2's other transcripts and decides reply timing itself. When unset, the Cartesia server default (currently 0.4) applies."
-        },
-        "turnEndThreshold": {
-          "type": "number",
-          "minimum": 0.05,
-          "maximum": 0.5,
-          "description": "Ink 2 speech likelihood below which a turn ends. Higher values end the turn sooner. Must be below turnEagerEndThreshold, which is 0.4 when unset; values at or above that therefore require raising turnEagerEndThreshold as well. When unset, the Cartesia server default (currently 0.2) applies. With startSpeakingPlan.smartEndpointingPlan unset, this affects when the assistant replies. A smart endpointing plan decides reply timing itself from Ink 2's partial and final transcripts, so with one set this only shapes the plan's input."
-        },
-        "turnEndTimeoutMs": {
-          "type": "integer",
-          "minimum": 640,
-          "maximum": 11200,
-          "description": "Maximum Ink 2 wait after speech stops, in milliseconds. Lower values force an earlier end. When unset, the Cartesia server default (currently 5600) applies. With startSpeakingPlan.smartEndpointingPlan unset, this affects when the assistant replies. A smart endpointing plan decides reply timing itself from Ink 2's partial and final transcripts, so with one set this only shapes the plan's input."
-        },
         "fallbackPlan": {
           "description": "This is the plan for transcriber provider fallbacks in the event that the primary transcriber provider fails.",
           "allOf": [
@@ -8675,7 +8578,7 @@
         },
         "finalTurnProbability": {
           "type": "number",
-          "description": "Threshold (0-1) at which Reson8 confirms the end of a turn. Defaults to 0.75.",
+          "description": "Threshold (0-1) at which Reson8 confirms the end of a turn. Provider default 0.5.",
           "minimum": 0,
           "maximum": 1
         },
@@ -9461,14 +9364,13 @@
             "claude-sonnet-4-5-20250929",
             "claude-sonnet-4-6",
             "claude-sonnet-5",
-            "claude-sonnet-5-5",
             "claude-haiku-4-5-20251001",
             "claude-haiku-5-5"
           ]
         },
         "reasoningEffort": {
           "type": "string",
-          "description": "Reasoning effort for claude-haiku-5-5 and claude-sonnet-5-5. `none` turns\nthinking off. `low` to `max` use adaptive thinking at that effort; higher\neffort can add latency before the model speaks. Unset means `none`.\nRejected for every other model.",
+          "description": "Reasoning effort for claude-haiku-5-5. `none` turns thinking off. `low` to `max`\nuse adaptive thinking at that effort; higher effort can add latency before the\nmodel speaks. Unset means `none`. Rejected for every other model.",
           "enum": [
             "none",
             "low",
@@ -9501,7 +9403,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -10856,7 +10758,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -11026,7 +10928,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -11200,7 +11102,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -11359,16 +11261,6 @@
             "custom-llm"
           ]
         },
-        "defaultsOmitEnabled": {
-          "type": "boolean",
-          "description": "On live HTTPS calls, send temperature and max_tokens only when the model\nconfiguration sets temperature and maxTokens, respectively.\nThis overrides top-level values from destructured metadata.\nDoes not apply to chat, Evals, WebSocket, or workflow requests.",
-          "default": false
-        },
-        "extraBody": {
-          "type": "object",
-          "description": "Additional top-level request fields for live HTTPS calls. Allowed fields\noverride destructured metadata. Reserved keys: assistant, call, customer,\nfunction_call, functions, max_tokens, messages, metadata, model, n,\nparallel_tool_calls, phoneNumber, store, stream, stream_options,\ntemperature, timestamp, tool_choice, tools. Use defaultsOmitEnabled to omit unset\ntemperature and max_tokens. Null is not a deletion instruction; null\nand empty values may not survive an API read or dashboard publish.\nAn assistant override replaces the saved extraBody entirely. Use {} in an\noverride to clear it.\nDo not include secrets: the assembled request is logged.\nDoes not apply to chat, Evals, WebSocket, or workflow requests.",
-          "additionalProperties": true
-        },
         "metadataSendMode": {
           "type": "string",
           "description": "This determines whether metadata is sent in requests to the custom provider.\n\n- `off` will not send any metadata. payload will look like `{ messages }`\n- `variable` will send `assistant.metadata` as a variable on the payload. payload will look like `{ messages, metadata }`\n- `destructured` will send `assistant.metadata` fields directly on the payload. payload will look like `{ messages, ...metadata }`\n\nFurther, `variable` and `destructured` will send `call`, `phoneNumber`, and `customer` objects in the payload.\n\nDefault is `variable`.",
@@ -11414,7 +11306,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -11585,7 +11477,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -11761,7 +11653,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -11917,7 +11809,6 @@
           "type": "string",
           "description": "This is the Google model that will be used.",
           "enum": [
-            "gemini-4-live",
             "gemini-3.8-flash",
             "gemini-3.5-flash",
             "gemini-3.1-flash-lite",
@@ -11938,18 +11829,18 @@
             "gemini-1.0-pro"
           ]
         },
-        "realtimeConfig": {
-          "description": "This is the session configuration for the Gemini Flash 2.0 Multimodal Live API.\nOnly applicable to Gemini Live models.",
-          "allOf": [
-            {
-              "$ref": "#/components/schemas/GoogleRealtimeConfig"
-            }
-          ]
-        },
         "provider": {
           "type": "string",
           "enum": [
             "google"
+          ]
+        },
+        "realtimeConfig": {
+          "description": "This is the session configuration for the Gemini Flash 2.0 Multimodal Live API.\nOnly applicable if the model `gemini-2.0-flash-realtime-exp` is selected.",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/GoogleRealtimeConfig"
+            }
           ]
         },
         "temperature": {
@@ -11960,7 +11851,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -11982,14 +11873,6 @@
     "GoogleRealtimeConfig": {
       "type": "object",
       "properties": {
-        "speechConfig": {
-          "description": "This is the speech configuration object that defines the voice settings to be used for the model's speech output.\nOnly applicable with the Gemini Flash 2.0 Multimodal Live API.",
-          "allOf": [
-            {
-              "$ref": "#/components/schemas/GeminiMultimodalLiveSpeechConfig"
-            }
-          ]
-        },
         "topP": {
           "type": "number",
           "description": "This is the nucleus sampling parameter that controls the cumulative probability of tokens considered during text generation.\nOnly applicable with the Gemini Flash 2.0 Multimodal Live API."
@@ -12005,19 +11888,27 @@
         "frequencyPenalty": {
           "type": "number",
           "description": "This is the frequency penalty parameter that influences the model's likelihood to repeat tokens by penalizing them based on their frequency in the text.\nOnly applicable with the Gemini Flash 2.0 Multimodal Live API."
+        },
+        "speechConfig": {
+          "description": "This is the speech configuration object that defines the voice settings to be used for the model's speech output.\nOnly applicable with the Gemini Flash 2.0 Multimodal Live API.",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/GeminiMultimodalLiveSpeechConfig"
+            }
+          ]
         }
       }
     },
     "GeminiMultimodalLiveSpeechConfig": {
       "type": "object",
       "properties": {
-        "languageCode": {
-          "type": "string"
-        },
         "voiceConfig": {
           "$ref": "#/components/schemas/GeminiMultimodalLiveVoiceConfig"
         }
-      }
+      },
+      "required": [
+        "voiceConfig"
+      ]
     },
     "GeminiMultimodalLiveVoiceConfig": {
       "type": "object",
@@ -12215,7 +12106,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -12388,7 +12279,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -12561,7 +12452,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -12898,10 +12789,7 @@
             "gpt-4.1:australiaeast",
             "gpt-4o:australiaeast",
             "gpt-5.4-mini:australiaeast",
-            "gpt-5.6-luna:australiaeast",
-            "gpt-6-luna:australiaeast",
-            "gpt-live-1",
-            "gpt-live-1.1"
+            "gpt-live-1"
           ]
         },
         "fallbackModels": {
@@ -13071,9 +12959,7 @@
               "gpt-3.5-turbo-1106:westus",
               "gpt-4.1:australiaeast",
               "gpt-4o:australiaeast",
-              "gpt-5.4-mini:australiaeast",
-              "gpt-5.6-luna:australiaeast",
-              "gpt-6-luna:australiaeast"
+              "gpt-5.4-mini:australiaeast"
             ]
           }
         },
@@ -13128,7 +13014,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -13432,7 +13318,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -13602,7 +13488,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -13619,358 +13505,6 @@
       "required": [
         "provider",
         "model"
-      ]
-    },
-    "PhonicModel": {
-      "type": "object",
-      "properties": {
-        "messages": {
-          "description": "This is the starting state for the conversation.",
-          "type": "array",
-          "items": {
-            "$ref": "#/components/schemas/OpenAIMessage"
-          }
-        },
-        "tools": {
-          "type": "array",
-          "description": "These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`.\n\nBoth `tools` and `toolIds` can be used together.",
-          "items": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/CreateApiRequestToolDTO",
-                "title": "ApiRequestTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateBashToolDTO",
-                "title": "BashTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateCodeToolDTO",
-                "title": "CodeTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateComputerToolDTO",
-                "title": "ComputerTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateDtmfToolDTO",
-                "title": "DtmfTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateEndCallToolDTO",
-                "title": "EndCallTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateFunctionToolDTO",
-                "title": "FunctionTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoHighLevelCalendarAvailabilityToolDTO",
-                "title": "GoHighLevelCalendarAvailabilityTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoHighLevelCalendarEventCreateToolDTO",
-                "title": "GoHighLevelCalendarEventCreateTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoHighLevelContactCreateToolDTO",
-                "title": "GoHighLevelContactCreateTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoHighLevelContactGetToolDTO",
-                "title": "GoHighLevelContactGetTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoogleCalendarCheckAvailabilityToolDTO",
-                "title": "GoogleCalendarCheckAvailabilityTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoogleCalendarCreateEventToolDTO",
-                "title": "GoogleCalendarCreateEventTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoogleSheetsRowAppendToolDTO",
-                "title": "GoogleSheetsRowAppendTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateHandoffToolDTO",
-                "title": "HandoffTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateMcpToolDTO",
-                "title": "McpTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateQueryToolDTO",
-                "title": "QueryTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateSlackSendMessageToolDTO",
-                "title": "SlackSendMessageTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateSmsToolDTO",
-                "title": "SmsTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateTextEditorToolDTO",
-                "title": "TextEditorTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateTransferCallToolDTO",
-                "title": "TransferCallTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateSipRequestToolDTO",
-                "title": "SipRequestTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateVoicemailToolDTO",
-                "title": "VoicemailTool"
-              }
-            ]
-          }
-        },
-        "toolIds": {
-          "description": "These are the tools that the assistant can use during the call. To use transient tools, use `tools`.\n\nBoth `tools` and `toolIds` can be used together.",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "toolRefs": {
-          "description": "These are version-pinned references to tools. Each entry pins a specific\nversion of a tool by `(toolId, version)`. When the same `toolId` appears\nin both `toolIds` and `toolRefs[]`, the `toolRefs` pin wins (the\n`toolIds` entry is dropped at write time).",
-          "type": "array",
-          "items": {
-            "$ref": "#/components/schemas/ToolRef"
-          }
-        },
-        "knowledgeBase": {
-          "description": "These are the options for the knowledge base.",
-          "oneOf": [
-            {
-              "$ref": "#/components/schemas/CreateCustomKnowledgeBaseDTO",
-              "title": "Custom"
-            }
-          ]
-        },
-        "provider": {
-          "type": "string",
-          "enum": [
-            "phonic"
-          ]
-        },
-        "model": {
-          "type": "string",
-          "description": "This is the name of the model. Ex. cognitivecomputations/dolphin-mixtral-8x7b",
-          "default": "phonic-1.1",
-          "enum": [
-            "phonic-1.1",
-            "phonic-1"
-          ]
-        },
-        "voiceId": {
-          "type": "string",
-          "maxLength": 128,
-          "description": "Phonic voice ID. Defaults to the Phonic account default."
-        },
-        "temperature": {
-          "type": "number",
-          "description": "This is the temperature that will be used for calls. Default is 0.5.",
-          "minimum": 0,
-          "maximum": 2
-        },
-        "maxTokens": {
-          "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
-          "minimum": 50,
-          "maximum": 10000
-        },
-        "emotionRecognitionEnabled": {
-          "type": "boolean",
-          "description": "This determines whether we detect user's emotion while they speak and send it as an additional info to model.\n\nDefault `false` because the model is usually are good at understanding the user's emotion from text.\n\n@default false"
-        },
-        "numFastTurns": {
-          "type": "number",
-          "description": "This sets how many turns at the start of the conversation to use a smaller, faster model from the same provider before switching to the primary model. Example, gpt-3.5-turbo if provider is openai.\n\nDefault is 0.\n\n@default 0",
-          "minimum": 0
-        }
-      },
-      "required": [
-        "provider"
-      ]
-    },
-    "RimeAIModel": {
-      "type": "object",
-      "properties": {
-        "messages": {
-          "description": "This is the starting state for the conversation.",
-          "type": "array",
-          "items": {
-            "$ref": "#/components/schemas/OpenAIMessage"
-          }
-        },
-        "tools": {
-          "type": "array",
-          "description": "These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`.\n\nBoth `tools` and `toolIds` can be used together.",
-          "items": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/CreateApiRequestToolDTO",
-                "title": "ApiRequestTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateBashToolDTO",
-                "title": "BashTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateCodeToolDTO",
-                "title": "CodeTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateComputerToolDTO",
-                "title": "ComputerTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateDtmfToolDTO",
-                "title": "DtmfTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateEndCallToolDTO",
-                "title": "EndCallTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateFunctionToolDTO",
-                "title": "FunctionTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoHighLevelCalendarAvailabilityToolDTO",
-                "title": "GoHighLevelCalendarAvailabilityTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoHighLevelCalendarEventCreateToolDTO",
-                "title": "GoHighLevelCalendarEventCreateTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoHighLevelContactCreateToolDTO",
-                "title": "GoHighLevelContactCreateTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoHighLevelContactGetToolDTO",
-                "title": "GoHighLevelContactGetTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoogleCalendarCheckAvailabilityToolDTO",
-                "title": "GoogleCalendarCheckAvailabilityTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoogleCalendarCreateEventToolDTO",
-                "title": "GoogleCalendarCreateEventTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoogleSheetsRowAppendToolDTO",
-                "title": "GoogleSheetsRowAppendTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateHandoffToolDTO",
-                "title": "HandoffTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateMcpToolDTO",
-                "title": "McpTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateQueryToolDTO",
-                "title": "QueryTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateSlackSendMessageToolDTO",
-                "title": "SlackSendMessageTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateSmsToolDTO",
-                "title": "SmsTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateTextEditorToolDTO",
-                "title": "TextEditorTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateTransferCallToolDTO",
-                "title": "TransferCallTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateSipRequestToolDTO",
-                "title": "SipRequestTool"
-              },
-              {
-                "$ref": "#/components/schemas/CreateVoicemailToolDTO",
-                "title": "VoicemailTool"
-              }
-            ]
-          }
-        },
-        "toolIds": {
-          "description": "These are the tools that the assistant can use during the call. To use transient tools, use `tools`.\n\nBoth `tools` and `toolIds` can be used together.",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "toolRefs": {
-          "description": "These are version-pinned references to tools. Each entry pins a specific\nversion of a tool by `(toolId, version)`. When the same `toolId` appears\nin both `toolIds` and `toolRefs[]`, the `toolRefs` pin wins (the\n`toolIds` entry is dropped at write time).",
-          "type": "array",
-          "items": {
-            "$ref": "#/components/schemas/ToolRef"
-          }
-        },
-        "knowledgeBase": {
-          "description": "These are the options for the knowledge base.",
-          "oneOf": [
-            {
-              "$ref": "#/components/schemas/CreateCustomKnowledgeBaseDTO",
-              "title": "Custom"
-            }
-          ]
-        },
-        "model": {
-          "type": "string",
-          "description": "This is the Rime speech-to-speech model that will be used. Requires a Rime AI voice.",
-          "enum": [
-            "prism"
-          ]
-        },
-        "provider": {
-          "type": "string",
-          "enum": [
-            "rime-ai"
-          ]
-        },
-        "temperature": {
-          "type": "number",
-          "description": "This is the temperature that will be used for calls. Default is 0.5.",
-          "minimum": 0,
-          "maximum": 2
-        },
-        "maxTokens": {
-          "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
-          "minimum": 50,
-          "maximum": 10000
-        },
-        "emotionRecognitionEnabled": {
-          "type": "boolean",
-          "description": "This determines whether we detect user's emotion while they speak and send it as an additional info to model.\n\nDefault `false` because the model is usually are good at understanding the user's emotion from text.\n\n@default false"
-        },
-        "numFastTurns": {
-          "type": "number",
-          "description": "This sets how many turns at the start of the conversation to use a smaller, faster model from the same provider before switching to the primary model. Example, gpt-3.5-turbo if provider is openai.\n\nDefault is 0.\n\n@default 0",
-          "minimum": 0
-        }
-      },
-      "required": [
-        "model",
-        "provider"
       ]
     },
     "TogetherAIModel": {
@@ -14124,7 +13658,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -14287,8 +13821,7 @@
             "grok-4-fast-non-reasoning",
             "grok-4.20-0309-reasoning",
             "grok-4.20-0309-non-reasoning",
-            "grok-4.3",
-            "grok-voice-3.0"
+            "grok-4.3"
           ]
         },
         "provider": {
@@ -14305,7 +13838,7 @@
         },
         "maxTokens": {
           "type": "number",
-          "description": "This is the max number of tokens that the assistant will be allowed to generate\nin each turn of the conversation. Default is 250.\nOn gpt-6-luna, claude-haiku-5-5, and claude-sonnet-5-5 no cap is applied\nunless you set one. The Claude models send their 128,000-token maximum.\nReasoning uses output tokens, so a small cap can leave the reply empty.",
+          "description": "This is the max number of tokens that the assistant will be allowed to generate in each turn of the conversation. Default is 250. On gpt-6-luna and claude-haiku-5-5 no cap is applied unless you set one (claude-haiku-5-5 sends its 128,000-token maximum), because reasoning uses output tokens and a small cap can leave the reply empty.",
           "minimum": 50,
           "maximum": 10000
         },
@@ -14459,7 +13992,7 @@
         },
         "model": {
           "type": "string",
-          "description": "This is the Vapi model: `sapien`."
+          "description": "This is the Vapi model: `sapien` or `sapien-lite`."
         },
         "provider": {
           "type": "string",
@@ -14610,10 +14143,6 @@
         "voice": {
           "description": "This is the voice for the workflow.\n\nThis can be overridden at node level using `nodes[n].voice`.",
           "oneOf": [
-            {
-              "$ref": "#/components/schemas/AssemblyAIVoice",
-              "title": "AssemblyAIVoice"
-            },
             {
               "$ref": "#/components/schemas/AzureVoice",
               "title": "AzureVoice"
@@ -14834,10 +14363,6 @@
                 "title": "GhlCredential"
               },
               {
-                "$ref": "#/components/schemas/CreateGoogleVertexCredentialDTO",
-                "title": "GoogleVertexCredential"
-              },
-              {
                 "$ref": "#/components/schemas/CreateGoogleCredentialDTO",
                 "title": "GoogleCredential"
               },
@@ -15019,7 +14544,6 @@
                 "gcp": "#/components/schemas/CreateGcpCredentialDTO",
                 "gladia": "#/components/schemas/CreateGladiaCredentialDTO",
                 "gohighlevel": "#/components/schemas/CreateGoHighLevelCredentialDTO",
-                "google-vertex": "#/components/schemas/CreateGoogleVertexCredentialDTO",
                 "google": "#/components/schemas/CreateGoogleCredentialDTO",
                 "groq": "#/components/schemas/CreateGroqCredentialDTO",
                 "inflection-ai": "#/components/schemas/CreateInflectionAICredentialDTO",
@@ -15306,10 +14830,6 @@
         "voice": {
           "description": "This is the voice for the node.\n\nThis overrides `workflow.voice`.",
           "oneOf": [
-            {
-              "$ref": "#/components/schemas/AssemblyAIVoice",
-              "title": "AssemblyAIVoice"
-            },
             {
               "$ref": "#/components/schemas/AzureVoice",
               "title": "AzureVoice"
@@ -15706,9 +15226,7 @@
             "gpt-3.5-turbo-1106:westus",
             "gpt-4.1:australiaeast",
             "gpt-4o:australiaeast",
-            "gpt-5.4-mini:australiaeast",
-            "gpt-5.6-luna:australiaeast",
-            "gpt-6-luna:australiaeast"
+            "gpt-5.4-mini:australiaeast"
           ]
         },
         "reasoningEffort": {
@@ -15777,7 +15295,6 @@
             "claude-sonnet-4-5-20250929",
             "claude-sonnet-4-6",
             "claude-sonnet-5",
-            "claude-sonnet-5-5",
             "claude-haiku-4-5-20251001",
             "claude-haiku-5-5"
           ]
@@ -15999,7 +15516,7 @@
         "model"
       ]
     },
-    "AssemblyAIVoice": {
+    "AzureVoice": {
       "type": "object",
       "properties": {
         "cachingEnabled": {
@@ -16010,32 +15527,27 @@
         },
         "provider": {
           "type": "string",
+          "description": "This is the voice provider that will be used.",
           "enum": [
-            "assembly-ai"
+            "azure"
           ]
         },
         "voiceId": {
-          "type": "string",
-          "maxLength": 256,
-          "pattern": "/\\S/",
-          "default": "aai-kyla"
-        },
-        "model": {
-          "type": "string",
-          "enum": [
-            "assemblyai-tts-1"
-          ],
-          "default": "assemblyai-tts-1"
-        },
-        "language": {
-          "type": "string",
-          "enum": [
-            "en",
-            "es",
-            "fr",
-            "de",
-            "it",
-            "pt"
+          "description": "This is the provider-specific ID that will be used.",
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [
+                "andrew",
+                "brian",
+                "emma"
+              ],
+              "title": "Preset Voice Options"
+            },
+            {
+              "type": "string",
+              "title": "Azure Voice ID"
+            }
           ]
         },
         "chunkPlan": {
@@ -16045,6 +15557,12 @@
               "$ref": "#/components/schemas/ChunkPlan"
             }
           ]
+        },
+        "speed": {
+          "type": "number",
+          "description": "This is the speed multiplier that will be used.",
+          "minimum": 0.5,
+          "maximum": 2
         },
         "fallbackPlan": {
           "description": "This is the plan for voice provider fallbacks in the event that the primary voice provider fails.",
@@ -16056,7 +15574,8 @@
         }
       },
       "required": [
-        "provider"
+        "provider",
+        "voiceId"
       ]
     },
     "ChunkPlan": {
@@ -16313,10 +15832,6 @@
           "items": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/FallbackAssemblyAIVoice",
-                "title": "AssemblyAI"
-              },
-              {
                 "$ref": "#/components/schemas/FallbackAzureVoice",
                 "title": "Azure"
               },
@@ -16396,58 +15911,6 @@
         "voices"
       ]
     },
-    "FallbackAssemblyAIVoice": {
-      "type": "object",
-      "properties": {
-        "cachingEnabled": {
-          "type": "boolean",
-          "description": "This is the flag to toggle voice caching for the assistant.",
-          "example": true,
-          "default": true
-        },
-        "provider": {
-          "type": "string",
-          "enum": [
-            "assembly-ai"
-          ]
-        },
-        "voiceId": {
-          "type": "string",
-          "maxLength": 256,
-          "pattern": "/\\S/",
-          "default": "aai-kyla"
-        },
-        "model": {
-          "type": "string",
-          "enum": [
-            "assemblyai-tts-1"
-          ],
-          "default": "assemblyai-tts-1"
-        },
-        "language": {
-          "type": "string",
-          "enum": [
-            "en",
-            "es",
-            "fr",
-            "de",
-            "it",
-            "pt"
-          ]
-        },
-        "chunkPlan": {
-          "description": "This is the plan for chunking the model output before it is sent to the voice provider.",
-          "allOf": [
-            {
-              "$ref": "#/components/schemas/ChunkPlan"
-            }
-          ]
-        }
-      },
-      "required": [
-        "provider"
-      ]
-    },
     "FallbackAzureVoice": {
       "type": "object",
       "properties": {
@@ -16466,8 +15929,7 @@
         },
         "voiceId": {
           "description": "This is the provider-specific ID that will be used.",
-          "title": "Azure voice ID",
-          "anyOf": [
+          "oneOf": [
             {
               "type": "string",
               "enum": [
@@ -16475,11 +15937,11 @@
                 "brian",
                 "emma"
               ],
-              "title": "Preset voice"
+              "title": "Preset Voice Options"
             },
             {
               "type": "string",
-              "title": "Custom voice ID"
+              "title": "Azure Voice ID"
             }
           ]
         },
@@ -16911,8 +16373,11 @@
             "andromeda",
             "helena",
             "apollo",
+            "arcas",
             "aries",
             "amalthea",
+            "asteria",
+            "athena",
             "atlas",
             "aurora",
             "callista",
@@ -16922,17 +16387,21 @@
             "draco",
             "electra",
             "harmonia",
+            "hera",
             "hermes",
             "hyperion",
             "iris",
             "janus",
             "juno",
             "jupiter",
+            "luna",
             "mars",
             "minerva",
             "neptune",
             "odysseus",
             "ophelia",
+            "orion",
+            "orpheus",
             "pandora",
             "phoebe",
             "pluto",
@@ -16940,6 +16409,7 @@
             "selene",
             "theia",
             "vesta",
+            "zeus",
             "celeste",
             "estrella",
             "nestor",
@@ -17060,8 +16530,7 @@
         },
         "voiceId": {
           "description": "This is the provider-specific ID that will be used. Ensure the Voice is present in your 11Labs Voice Library.",
-          "title": "ElevenLabs voice ID",
-          "anyOf": [
+          "oneOf": [
             {
               "type": "string",
               "enum": [
@@ -17081,11 +16550,11 @@
                 "matilda",
                 "mark"
               ],
-              "title": "Preset voice"
+              "title": "Preset Voice Options"
             },
             {
               "type": "string",
-              "title": "Custom voice ID"
+              "title": "11Labs Voice ID"
             }
           ]
         },
@@ -17215,52 +16684,9 @@
           ]
         },
         "voiceId": {
-          "description": "The voice to use: a built-in Vapi voice name, or a cloned voice ID with version 2 or latest.",
-          "example": "Clara",
-          "title": "Vapi voice ID",
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": [
-                "Clara",
-                "Godfrey",
-                "Elliot",
-                "Savannah",
-                "Nico",
-                "Kai",
-                "Emma",
-                "Sagar",
-                "Neil",
-                "Layla",
-                "Sid",
-                "Gustavo",
-                "Kylie",
-                "Rohan",
-                "Lily",
-                "Hana",
-                "Neha",
-                "Cole",
-                "Harry",
-                "Paige",
-                "Spencer",
-                "Naina",
-                "Leah",
-                "Tara",
-                "Jess",
-                "Leo",
-                "Dan",
-                "Mia",
-                "Zac",
-                "Zoe"
-              ],
-              "title": "Preset voice"
-            },
-            {
-              "type": "string",
-              "title": "Custom voice ID",
-              "pattern": "^[a-z0-9]{8,64}$"
-            }
-          ]
+          "type": "string",
+          "description": "The voice to use: a built-in Vapi voice name, or a cloned voice id (used with version 2).",
+          "example": "Clara"
         },
         "version": {
           "description": "The Vapi voice routing generation. `latest` auto-updates to the newest generation; version 1 uses legacy mappings; version 2 can use xAI-backed voices when available. When omitted, Version 1 is used. Accepts the string channel ('latest', '1', '2'); legacy numeric values (1, 2) are also accepted and coerced to their string form.",
@@ -17423,8 +16849,7 @@
         },
         "voiceId": {
           "description": "This is the provider-specific ID that will be used.",
-          "title": "LMNT voice ID",
-          "anyOf": [
+          "oneOf": [
             {
               "type": "string",
               "enum": [
@@ -17471,11 +16896,11 @@
                 "zeke",
                 "zoe"
               ],
-              "title": "Preset voice"
+              "title": "Preset Voice Options"
             },
             {
               "type": "string",
-              "title": "Custom voice ID"
+              "title": "LMNT Voice ID"
             }
           ]
         },
@@ -17910,7 +17335,6 @@
         },
         "voiceId": {
           "description": "This is the provider-specific ID that will be used.\nVoice availability depends on the selected model: voices offered only by GPT-Live are rejected for other models.",
-          "title": "OpenAI voice ID",
           "anyOf": [
             {
               "type": "string",
@@ -17950,11 +17374,11 @@
                 "vesper",
                 "willow"
               ],
-              "title": "Preset voice"
+              "title": "Preset Voice Options"
             },
             {
               "type": "string",
-              "title": "Custom voice ID"
+              "title": "OpenAI Voice ID"
             }
           ]
         },
@@ -18011,8 +17435,7 @@
         },
         "voiceId": {
           "description": "This is the provider-specific ID that will be used.",
-          "title": "PlayHT voice ID",
-          "anyOf": [
+          "oneOf": [
             {
               "type": "string",
               "enum": [
@@ -18027,11 +17450,11 @@
                 "donna",
                 "michael"
               ],
-              "title": "Preset voice"
+              "title": "Preset Voice Options"
             },
             {
               "type": "string",
-              "title": "Custom voice ID"
+              "title": "PlayHT Voice ID"
             }
           ]
         },
@@ -18226,9 +17649,8 @@
           ]
         },
         "voiceId": {
-          "description": "Preset suggestions cover mist, mistv2, mistv3, arcana, and coda. Any valid Rime AI voice ID is accepted. See https://docs.rime.ai/docs/voices for the full catalog.",
-          "title": "Rime AI voice ID",
-          "anyOf": [
+          "description": "This is the provider-specific ID that will be used.",
+          "oneOf": [
             {
               "type": "string",
               "enum": [
@@ -18290,11 +17712,13 @@
                 "beatty",
                 "godfrey"
               ],
-              "title": "Preset voice"
+              "title": "Suggested Voice Options",
+              "description": "Popular Rime AI voices across mist, mistv2, mistv3, arcana, and coda models. Any valid Rime AI voice ID is accepted, not just these suggestions."
             },
             {
               "type": "string",
-              "title": "Custom or other voice ID"
+              "title": "Any Rime AI Voice ID",
+              "description": "Any valid Rime AI voice ID. See https://docs.rime.ai/docs/voices for the full catalog."
             }
           ]
         },
@@ -18386,8 +17810,7 @@
         },
         "voiceId": {
           "description": "This is the provider-specific ID that will be used.",
-          "title": "Smallest AI voice ID",
-          "anyOf": [
+          "oneOf": [
             {
               "type": "string",
               "enum": [
@@ -18417,11 +17840,11 @@
                 "saina",
                 "sanya"
               ],
-              "title": "Preset voice"
+              "title": "Preset Voice Options"
             },
             {
               "type": "string",
-              "title": "Custom voice ID"
+              "title": "Smallest AI Voice ID"
             }
           ]
         },
@@ -18468,9 +17891,18 @@
           ]
         },
         "voiceId": {
-          "type": "string",
           "description": "This is the provider-specific ID that will be used.",
-          "title": "Neuphonic Voice ID"
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [],
+              "title": "Preset Voice Options"
+            },
+            {
+              "type": "string",
+              "title": "Neuphonic Voice ID"
+            }
+          ]
         },
         "model": {
           "type": "string",
@@ -18525,31 +17957,9 @@
           ]
         },
         "voiceId": {
-          "description": "Use a built-in Sesame voice name or a custom voice UUID.",
-          "title": "Sesame voice ID",
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": [
-                "Elliot",
-                "Cole",
-                "Hana",
-                "Harry",
-                "Lily",
-                "Neha",
-                "Paige",
-                "Rohan",
-                "Savannah",
-                "Spencer"
-              ],
-              "title": "Preset voice"
-            },
-            {
-              "type": "string",
-              "title": "Custom voice ID",
-              "format": "uuid"
-            }
-          ]
+          "type": "string",
+          "description": "This is the provider-specific ID that will be used.",
+          "title": "Sesame Voice ID. This should be either a name (a built-in voice) or a UUID (a custom voice)."
         },
         "model": {
           "type": "string",
@@ -18590,87 +18000,78 @@
           ]
         },
         "voiceId": {
+          "type": "string",
           "description": "Available voices by language:\n• en: Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna\n• zh: Yichen, Xiaoyin, Xinyi, Jing\n• nl: Erik, Katrien, Lennart, Lore\n• fr: Alain, Hélène, Mathieu, Étienne\n• de: Johanna, Josef\n• it: Gianni, Orietta\n• ja: Asuka, Satoshi\n• ko: Hyunwoo, Minji, Seojun, Yoona\n• pl: Szymon, Wojciech\n• pt: Heitor, Maitê\n• es: Diego, Lupita, Miguel, Rafael\n• ru: Svetlana, Elena, Dmitry, Nikolai\n• hi: Riya, Manoj\n• he: Yael, Oren\n• ar: Nour, Omar",
           "maxLength": 120,
-          "example": "Alex",
-          "title": "Inworld voice ID",
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": [
-                "Alex",
-                "Ashley",
-                "Craig",
-                "Deborah",
-                "Dennis",
-                "Edward",
-                "Elizabeth",
-                "Hades",
-                "Julia",
-                "Pixie",
-                "Mark",
-                "Olivia",
-                "Priya",
-                "Ronald",
-                "Sarah",
-                "Shaun",
-                "Theodore",
-                "Timothy",
-                "Wendy",
-                "Dominus",
-                "Hana",
-                "Clive",
-                "Carter",
-                "Blake",
-                "Luna",
-                "Yichen",
-                "Xiaoyin",
-                "Xinyi",
-                "Jing",
-                "Erik",
-                "Katrien",
-                "Lennart",
-                "Lore",
-                "Alain",
-                "Hélène",
-                "Mathieu",
-                "Étienne",
-                "Johanna",
-                "Josef",
-                "Gianni",
-                "Orietta",
-                "Asuka",
-                "Satoshi",
-                "Hyunwoo",
-                "Minji",
-                "Seojun",
-                "Yoona",
-                "Szymon",
-                "Wojciech",
-                "Heitor",
-                "Maitê",
-                "Diego",
-                "Lupita",
-                "Miguel",
-                "Rafael",
-                "Svetlana",
-                "Elena",
-                "Dmitry",
-                "Nikolai",
-                "Riya",
-                "Manoj",
-                "Yael",
-                "Oren",
-                "Nour",
-                "Omar"
-              ],
-              "title": "Preset voice"
-            },
-            {
-              "type": "string",
-              "title": "Custom voice ID"
-            }
-          ]
+          "title": "Inworld Voice ID",
+          "enum": [
+            "Alex",
+            "Ashley",
+            "Craig",
+            "Deborah",
+            "Dennis",
+            "Edward",
+            "Elizabeth",
+            "Hades",
+            "Julia",
+            "Pixie",
+            "Mark",
+            "Olivia",
+            "Priya",
+            "Ronald",
+            "Sarah",
+            "Shaun",
+            "Theodore",
+            "Timothy",
+            "Wendy",
+            "Dominus",
+            "Hana",
+            "Clive",
+            "Carter",
+            "Blake",
+            "Luna",
+            "Yichen",
+            "Xiaoyin",
+            "Xinyi",
+            "Jing",
+            "Erik",
+            "Katrien",
+            "Lennart",
+            "Lore",
+            "Alain",
+            "Hélène",
+            "Mathieu",
+            "Étienne",
+            "Johanna",
+            "Josef",
+            "Gianni",
+            "Orietta",
+            "Asuka",
+            "Satoshi",
+            "Hyunwoo",
+            "Minji",
+            "Seojun",
+            "Yoona",
+            "Szymon",
+            "Wojciech",
+            "Heitor",
+            "Maitê",
+            "Diego",
+            "Lupita",
+            "Miguel",
+            "Rafael",
+            "Svetlana",
+            "Elena",
+            "Dmitry",
+            "Nikolai",
+            "Riya",
+            "Manoj",
+            "Yael",
+            "Oren",
+            "Nour",
+            "Omar"
+          ],
+          "example": "Alex"
         },
         "model": {
           "type": "string",
@@ -18749,27 +18150,18 @@
           ]
         },
         "voiceId": {
+          "type": "string",
           "description": "Built-in voices: eve, ara, rex, sal, leo. Cloned voice IDs are also accepted.",
           "maxLength": 120,
-          "example": "eve",
-          "title": "xAI voice ID",
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": [
-                "eve",
-                "ara",
-                "rex",
-                "sal",
-                "leo"
-              ],
-              "title": "Preset voice"
-            },
-            {
-              "type": "string",
-              "title": "Custom voice ID"
-            }
-          ]
+          "title": "xAI Voice ID",
+          "enum": [
+            "eve",
+            "ara",
+            "rex",
+            "sal",
+            "leo"
+          ],
+          "example": "eve"
         },
         "language": {
           "type": "string",
@@ -18958,69 +18350,6 @@
           "allOf": [
             {
               "$ref": "#/components/schemas/ChunkPlan"
-            }
-          ]
-        }
-      },
-      "required": [
-        "provider",
-        "voiceId"
-      ]
-    },
-    "AzureVoice": {
-      "type": "object",
-      "properties": {
-        "cachingEnabled": {
-          "type": "boolean",
-          "description": "This is the flag to toggle voice caching for the assistant.",
-          "example": true,
-          "default": true
-        },
-        "provider": {
-          "type": "string",
-          "description": "This is the voice provider that will be used.",
-          "enum": [
-            "azure"
-          ]
-        },
-        "voiceId": {
-          "description": "This is the provider-specific ID that will be used.",
-          "title": "Azure voice ID",
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": [
-                "andrew",
-                "brian",
-                "emma"
-              ],
-              "title": "Preset voice"
-            },
-            {
-              "type": "string",
-              "title": "Custom voice ID"
-            }
-          ]
-        },
-        "chunkPlan": {
-          "description": "This is the plan for chunking the model output before it is sent to the voice provider.",
-          "allOf": [
-            {
-              "$ref": "#/components/schemas/ChunkPlan"
-            }
-          ]
-        },
-        "speed": {
-          "type": "number",
-          "description": "This is the speed multiplier that will be used.",
-          "minimum": 0.5,
-          "maximum": 2
-        },
-        "fallbackPlan": {
-          "description": "This is the plan for voice provider fallbacks in the event that the primary voice provider fails.",
-          "allOf": [
-            {
-              "$ref": "#/components/schemas/FallbackPlan"
             }
           ]
         }
@@ -19306,8 +18635,11 @@
             "andromeda",
             "helena",
             "apollo",
+            "arcas",
             "aries",
             "amalthea",
+            "asteria",
+            "athena",
             "atlas",
             "aurora",
             "callista",
@@ -19317,17 +18649,21 @@
             "draco",
             "electra",
             "harmonia",
+            "hera",
             "hermes",
             "hyperion",
             "iris",
             "janus",
             "juno",
             "jupiter",
+            "luna",
             "mars",
             "minerva",
             "neptune",
             "odysseus",
             "ophelia",
+            "orion",
+            "orpheus",
             "pandora",
             "phoebe",
             "pluto",
@@ -19335,6 +18671,7 @@
             "selene",
             "theia",
             "vesta",
+            "zeus",
             "celeste",
             "estrella",
             "nestor",
@@ -19463,8 +18800,7 @@
         },
         "voiceId": {
           "description": "This is the provider-specific ID that will be used. Ensure the Voice is present in your 11Labs Voice Library.",
-          "title": "ElevenLabs voice ID",
-          "anyOf": [
+          "oneOf": [
             {
               "type": "string",
               "enum": [
@@ -19484,11 +18820,11 @@
                 "matilda",
                 "mark"
               ],
-              "title": "Preset voice"
+              "title": "Preset Voice Options"
             },
             {
               "type": "string",
-              "title": "Custom voice ID"
+              "title": "11Labs Voice ID"
             }
           ]
         },
@@ -19669,8 +19005,7 @@
         },
         "voiceId": {
           "description": "This is the provider-specific ID that will be used.",
-          "title": "LMNT voice ID",
-          "anyOf": [
+          "oneOf": [
             {
               "type": "string",
               "enum": [
@@ -19717,11 +19052,11 @@
                 "zeke",
                 "zoe"
               ],
-              "title": "Preset voice"
+              "title": "Preset Voice Options"
             },
             {
               "type": "string",
-              "title": "Custom voice ID"
+              "title": "LMNT Voice ID"
             }
           ]
         },
@@ -20163,9 +19498,18 @@
           ]
         },
         "voiceId": {
-          "type": "string",
           "description": "This is the provider-specific ID that will be used.",
-          "title": "Neuphonic Voice ID"
+          "oneOf": [
+            {
+              "type": "string",
+              "enum": [],
+              "title": "Preset Voice Options"
+            },
+            {
+              "type": "string",
+              "title": "Neuphonic Voice ID"
+            }
+          ]
         },
         "model": {
           "type": "string",
@@ -20229,7 +19573,6 @@
         },
         "voiceId": {
           "description": "This is the provider-specific ID that will be used.\nVoice availability depends on the selected model: voices offered only by GPT-Live are rejected for other models.",
-          "title": "OpenAI voice ID",
           "anyOf": [
             {
               "type": "string",
@@ -20269,11 +19612,11 @@
                 "vesper",
                 "willow"
               ],
-              "title": "Preset voice"
+              "title": "Preset Voice Options"
             },
             {
               "type": "string",
-              "title": "Custom voice ID"
+              "title": "OpenAI Voice ID"
             }
           ]
         },
@@ -20338,8 +19681,7 @@
         },
         "voiceId": {
           "description": "This is the provider-specific ID that will be used.",
-          "title": "PlayHT voice ID",
-          "anyOf": [
+          "oneOf": [
             {
               "type": "string",
               "enum": [
@@ -20354,11 +19696,11 @@
                 "donna",
                 "michael"
               ],
-              "title": "Preset voice"
+              "title": "Preset Voice Options"
             },
             {
               "type": "string",
-              "title": "Custom voice ID"
+              "title": "PlayHT Voice ID"
             }
           ]
         },
@@ -20569,9 +19911,8 @@
           ]
         },
         "voiceId": {
-          "description": "Preset suggestions cover mist, mistv2, mistv3, arcana, and coda. Any valid Rime AI voice ID is accepted. See https://docs.rime.ai/docs/voices for the full catalog.",
-          "title": "Rime AI voice ID",
-          "anyOf": [
+          "description": "This is the provider-specific ID that will be used.",
+          "oneOf": [
             {
               "type": "string",
               "enum": [
@@ -20633,11 +19974,13 @@
                 "beatty",
                 "godfrey"
               ],
-              "title": "Preset voice"
+              "title": "Suggested Voice Options",
+              "description": "Popular Rime AI voices across mist, mistv2, mistv3, arcana, and coda models. Any valid Rime AI voice ID is accepted, not just these suggestions."
             },
             {
               "type": "string",
-              "title": "Custom or other voice ID"
+              "title": "Any Rime AI Voice ID",
+              "description": "Any valid Rime AI voice ID. See https://docs.rime.ai/docs/voices for the full catalog."
             }
           ]
         },
@@ -20737,8 +20080,7 @@
         },
         "voiceId": {
           "description": "This is the provider-specific ID that will be used.",
-          "title": "Smallest AI voice ID",
-          "anyOf": [
+          "oneOf": [
             {
               "type": "string",
               "enum": [
@@ -20768,11 +20110,11 @@
                 "saina",
                 "sanya"
               ],
-              "title": "Preset voice"
+              "title": "Preset Voice Options"
             },
             {
               "type": "string",
-              "title": "Custom voice ID"
+              "title": "Smallest AI Voice ID"
             }
           ]
         },
@@ -20827,52 +20169,9 @@
           ]
         },
         "voiceId": {
-          "description": "The voice to use: a built-in Vapi voice name, or a cloned voice ID with version 2 or latest.",
-          "example": "Clara",
-          "title": "Vapi voice ID",
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": [
-                "Clara",
-                "Godfrey",
-                "Elliot",
-                "Savannah",
-                "Nico",
-                "Kai",
-                "Emma",
-                "Sagar",
-                "Neil",
-                "Layla",
-                "Sid",
-                "Gustavo",
-                "Kylie",
-                "Rohan",
-                "Lily",
-                "Hana",
-                "Neha",
-                "Cole",
-                "Harry",
-                "Paige",
-                "Spencer",
-                "Naina",
-                "Leah",
-                "Tara",
-                "Jess",
-                "Leo",
-                "Dan",
-                "Mia",
-                "Zac",
-                "Zoe"
-              ],
-              "title": "Preset voice"
-            },
-            {
-              "type": "string",
-              "title": "Custom voice ID",
-              "pattern": "^[a-z0-9]{8,64}$"
-            }
-          ]
+          "type": "string",
+          "description": "The voice to use: a built-in Vapi voice name, or a cloned voice id (used with version 2).",
+          "example": "Clara"
         },
         "version": {
           "description": "The Vapi voice routing generation. `latest` auto-updates to the newest generation; version 1 uses legacy mappings; version 2 can use xAI-backed voices when available. When omitted, Version 1 is used. Accepts the string channel ('latest', '1', '2'); legacy numeric values (1, 2) are also accepted and coerced to their string form.",
@@ -21007,31 +20306,9 @@
           ]
         },
         "voiceId": {
-          "description": "Use a built-in Sesame voice name or a custom voice UUID.",
-          "title": "Sesame voice ID",
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": [
-                "Elliot",
-                "Cole",
-                "Hana",
-                "Harry",
-                "Lily",
-                "Neha",
-                "Paige",
-                "Rohan",
-                "Savannah",
-                "Spencer"
-              ],
-              "title": "Preset voice"
-            },
-            {
-              "type": "string",
-              "title": "Custom voice ID",
-              "format": "uuid"
-            }
-          ]
+          "type": "string",
+          "description": "This is the provider-specific ID that will be used.",
+          "title": "Sesame Voice ID. This should be either a name (a built-in voice) or a UUID (a custom voice)."
         },
         "model": {
           "type": "string",
@@ -21080,87 +20357,78 @@
           ]
         },
         "voiceId": {
+          "type": "string",
           "description": "Available voices by language:\n• en: Alex, Ashley, Craig, Deborah, Dennis, Edward, Elizabeth, Hades, Julia, Pixie, Mark, Olivia, Priya, Ronald, Sarah, Shaun, Theodore, Timothy, Wendy, Dominus, Hana, Clive, Carter, Blake, Luna\n• zh: Yichen, Xiaoyin, Xinyi, Jing\n• nl: Erik, Katrien, Lennart, Lore\n• fr: Alain, Hélène, Mathieu, Étienne\n• de: Johanna, Josef\n• it: Gianni, Orietta\n• ja: Asuka, Satoshi\n• ko: Hyunwoo, Minji, Seojun, Yoona\n• pl: Szymon, Wojciech\n• pt: Heitor, Maitê\n• es: Diego, Lupita, Miguel, Rafael\n• ru: Svetlana, Elena, Dmitry, Nikolai\n• hi: Riya, Manoj\n• he: Yael, Oren\n• ar: Nour, Omar",
           "maxLength": 120,
-          "example": "Alex",
-          "title": "Inworld voice ID",
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": [
-                "Alex",
-                "Ashley",
-                "Craig",
-                "Deborah",
-                "Dennis",
-                "Edward",
-                "Elizabeth",
-                "Hades",
-                "Julia",
-                "Pixie",
-                "Mark",
-                "Olivia",
-                "Priya",
-                "Ronald",
-                "Sarah",
-                "Shaun",
-                "Theodore",
-                "Timothy",
-                "Wendy",
-                "Dominus",
-                "Hana",
-                "Clive",
-                "Carter",
-                "Blake",
-                "Luna",
-                "Yichen",
-                "Xiaoyin",
-                "Xinyi",
-                "Jing",
-                "Erik",
-                "Katrien",
-                "Lennart",
-                "Lore",
-                "Alain",
-                "Hélène",
-                "Mathieu",
-                "Étienne",
-                "Johanna",
-                "Josef",
-                "Gianni",
-                "Orietta",
-                "Asuka",
-                "Satoshi",
-                "Hyunwoo",
-                "Minji",
-                "Seojun",
-                "Yoona",
-                "Szymon",
-                "Wojciech",
-                "Heitor",
-                "Maitê",
-                "Diego",
-                "Lupita",
-                "Miguel",
-                "Rafael",
-                "Svetlana",
-                "Elena",
-                "Dmitry",
-                "Nikolai",
-                "Riya",
-                "Manoj",
-                "Yael",
-                "Oren",
-                "Nour",
-                "Omar"
-              ],
-              "title": "Preset voice"
-            },
-            {
-              "type": "string",
-              "title": "Custom voice ID"
-            }
-          ]
+          "title": "Inworld Voice ID",
+          "enum": [
+            "Alex",
+            "Ashley",
+            "Craig",
+            "Deborah",
+            "Dennis",
+            "Edward",
+            "Elizabeth",
+            "Hades",
+            "Julia",
+            "Pixie",
+            "Mark",
+            "Olivia",
+            "Priya",
+            "Ronald",
+            "Sarah",
+            "Shaun",
+            "Theodore",
+            "Timothy",
+            "Wendy",
+            "Dominus",
+            "Hana",
+            "Clive",
+            "Carter",
+            "Blake",
+            "Luna",
+            "Yichen",
+            "Xiaoyin",
+            "Xinyi",
+            "Jing",
+            "Erik",
+            "Katrien",
+            "Lennart",
+            "Lore",
+            "Alain",
+            "Hélène",
+            "Mathieu",
+            "Étienne",
+            "Johanna",
+            "Josef",
+            "Gianni",
+            "Orietta",
+            "Asuka",
+            "Satoshi",
+            "Hyunwoo",
+            "Minji",
+            "Seojun",
+            "Yoona",
+            "Szymon",
+            "Wojciech",
+            "Heitor",
+            "Maitê",
+            "Diego",
+            "Lupita",
+            "Miguel",
+            "Rafael",
+            "Svetlana",
+            "Elena",
+            "Dmitry",
+            "Nikolai",
+            "Riya",
+            "Manoj",
+            "Yael",
+            "Oren",
+            "Nour",
+            "Omar"
+          ],
+          "example": "Alex"
         },
         "model": {
           "type": "string",
@@ -21253,15 +20521,11 @@
         },
         "model": {
           "type": "string",
-          "description": "This is the model that will be used.\nThe -hd models are optimized for high-fidelity applications like voiceovers and audiobooks.\nThe -turbo models are designed for real-time applications with low latency.\n\n@default \"speech-02-turbo\"",
+          "description": "This is the model that will be used. Options are 'speech-02-hd' and 'speech-02-turbo'.\nspeech-02-hd is optimized for high-fidelity applications like voiceovers and audiobooks.\nspeech-02-turbo is designed for real-time applications with low latency.\n\n@default \"speech-02-turbo\"",
           "enum": [
             "speech-02-hd",
             "speech-02-turbo",
-            "speech-2.5-turbo-preview",
-            "speech-2.6-hd",
-            "speech-2.6-turbo",
-            "speech-2.8-hd",
-            "speech-2.8-turbo"
+            "speech-2.5-turbo-preview"
           ],
           "example": "speech-02-turbo",
           "default": "speech-02-turbo"
@@ -21404,27 +20668,18 @@
           ]
         },
         "voiceId": {
+          "type": "string",
           "description": "Built-in voices: eve, ara, rex, sal, leo. Cloned voice IDs are also accepted.",
           "maxLength": 120,
-          "example": "eve",
-          "title": "xAI voice ID",
-          "anyOf": [
-            {
-              "type": "string",
-              "enum": [
-                "eve",
-                "ara",
-                "rex",
-                "sal",
-                "leo"
-              ],
-              "title": "Preset voice"
-            },
-            {
-              "type": "string",
-              "title": "Custom voice ID"
-            }
-          ]
+          "title": "xAI Voice ID",
+          "enum": [
+            "eve",
+            "ara",
+            "rex",
+            "sal",
+            "leo"
+          ],
+          "example": "eve"
         },
         "language": {
           "type": "string",
@@ -22269,13 +21524,6 @@
     "UserMessageMetadata": {
       "type": "object",
       "properties": {
-        "detectedLanguages": {
-          "description": "Distinct language codes reported by the transcriber for this message's\nfinal transcript fragments, in first-reported order. Absent when the\ntranscriber did not report a language. Does not include configured defaults.",
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
         "wordLevelConfidence": {
           "description": "Per-word confidence scores from the transcriber. After consecutive\ntranscript fragments are merged into one message the list covers the whole\nmerged message, or is absent when any fragment lacked word scores.",
           "type": "array",
@@ -22290,10 +21538,6 @@
         "source": {
           "type": "string",
           "description": "The channel or address the out-of-band message arrived from (e.g. the\nsender's phone number for an SMS)."
-        },
-        "keypadEntry": {
-          "type": "boolean",
-          "description": "Marks a completed keypad entry (`User's Keypad Entry: <digits>`) when\n`keypadInputPlan.triggerResponseEnabled` is `false`. Tagged entries stay\nseparate in transcripts and in OpenAI-format message history. Anthropic,\nGoogle, Mistral, and Perplexity use a newline between the entry and adjacent\nspeech when they share a turn. Workflow conversation nodes and smart\nendpointing use the latest speech without the tagged entry."
         }
       }
     },
@@ -22956,9 +22200,7 @@
         "models": {
           "type": "array",
           "enum": [
-            "gpt-6-sol",
             "gpt-6-luna",
-            "gpt-6-luna-2026-09-22",
             "gpt-5.6-luna-2026-07-09",
             "gpt-5.6-terra-2026-07-09",
             "gpt-5.6-sol-2026-07-09",
@@ -22997,9 +22239,7 @@
           "items": {
             "type": "string",
             "enum": [
-              "gpt-6-sol",
               "gpt-6-luna",
-              "gpt-6-luna-2026-09-22",
               "gpt-5.6-luna-2026-07-09",
               "gpt-5.6-terra-2026-07-09",
               "gpt-5.6-sol-2026-07-09",
@@ -23042,13 +22282,6 @@
           "type": "string",
           "description": "This is not returned in the API."
         },
-        "deployments": {
-          "description": "These are the names of your Azure deployments, one entry for every model in `models`. Omit the field when every deployment is named after its model; once it has any entry, a model with no entry is rejected, so a deployment named after its model takes `{ \"model\": \"<model>\", \"name\": \"<model>\" }`. Requests use the first of the org's keys that matches the region (on a live call, also the model), so an org holding two keys for the same region and model should pin `credentialIds` on its assistants.",
-          "type": "array",
-          "items": {
-            "$ref": "#/components/schemas/AzureOpenAIDeployment"
-          }
-        },
         "openAIEndpoint": {
           "type": "string",
           "maxLength": 10000
@@ -23066,61 +22299,6 @@
         "models",
         "openAIKey",
         "openAIEndpoint"
-      ]
-    },
-    "AzureOpenAIDeployment": {
-      "type": "object",
-      "properties": {
-        "model": {
-          "type": "string",
-          "description": "This is the model the deployment serves. It must be one of the credential's `models`.",
-          "enum": [
-            "gpt-6-sol",
-            "gpt-6-luna",
-            "gpt-6-luna-2026-09-22",
-            "gpt-5.6-luna-2026-07-09",
-            "gpt-5.6-terra-2026-07-09",
-            "gpt-5.6-sol-2026-07-09",
-            "gpt-5.5",
-            "gpt-5.4",
-            "gpt-5.4-mini",
-            "gpt-5.4-nano",
-            "gpt-5.2",
-            "gpt-5.2-chat",
-            "gpt-5.1",
-            "gpt-5.1-chat",
-            "gpt-5",
-            "gpt-5-mini",
-            "gpt-5-nano",
-            "gpt-4.1-2025-04-14",
-            "gpt-4.1-mini-2025-04-14",
-            "gpt-4.1-nano-2025-04-14",
-            "gpt-4o-2024-11-20",
-            "gpt-4o-2024-08-06",
-            "gpt-4o-2024-05-13",
-            "gpt-4o-mini-2024-07-18",
-            "gpt-4-turbo-2024-04-09",
-            "gpt-4-0125-preview",
-            "gpt-4-1106-preview",
-            "gpt-4-0613",
-            "gpt-35-turbo-0125",
-            "gpt-35-turbo-1106",
-            "gpt-4o",
-            "gpt-4.1",
-            "gpt-5.4-mini-2026-03-17"
-          ]
-        },
-        "name": {
-          "type": "string",
-          "description": "This is the name of the deployment in your Azure resource, exactly as Azure shows it.",
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$",
-          "maxLength": 64,
-          "example": "gpt-5.4-clinic-a"
-        }
-      },
-      "required": [
-        "model",
-        "name"
       ]
     },
     "CreateByoSipTrunkCredentialDTO": {
@@ -23745,36 +22923,6 @@
       "required": [
         "provider",
         "apiKey"
-      ]
-    },
-    "CreateGoogleVertexCredentialDTO": {
-      "type": "object",
-      "properties": {
-        "provider": {
-          "type": "string",
-          "enum": [
-            "google-vertex"
-          ]
-        },
-        "apiKey": {
-          "type": "string",
-          "description": "Principal-bound Vertex authorization API key. This is not returned in the API."
-        },
-        "projectId": {
-          "type": "string",
-          "description": "Target Google Cloud project ID for regional Vertex inference."
-        },
-        "name": {
-          "type": "string",
-          "description": "This is the name of credential. This is just for your reference.",
-          "minLength": 1,
-          "maxLength": 40
-        }
-      },
-      "required": [
-        "provider",
-        "apiKey",
-        "projectId"
       ]
     },
     "CreateGoogleCredentialDTO": {
@@ -25563,10 +24711,6 @@
           "description": "This is the voice to use for the consent message. If not specified, inherits from the assistant's voice.\nUse a different voice for the consent message for a better user experience.",
           "oneOf": [
             {
-              "$ref": "#/components/schemas/AssemblyAIVoice",
-              "title": "AssemblyAIVoice"
-            },
-            {
               "$ref": "#/components/schemas/AzureVoice",
               "title": "AzureVoice"
             },
@@ -25691,10 +24835,6 @@
         "voice": {
           "description": "This is the voice to use for the consent message. If not specified, inherits from the assistant's voice.\nUse a different voice for the consent message for a better user experience.",
           "oneOf": [
-            {
-              "$ref": "#/components/schemas/AssemblyAIVoice",
-              "title": "AssemblyAIVoice"
-            },
             {
               "$ref": "#/components/schemas/AzureVoice",
               "title": "AzureVoice"
@@ -25971,15 +25111,6 @@
           "type": "boolean",
           "description": "This determines whether the video is recorded during the call. Defaults to false. Only relevant for `webCall` type.\n\nYou can find the video recording at `call.artifact.videoRecordingUrl` after the call is ended.\n\n@default false",
           "example": false
-        },
-        "videoRecordingResolution": {
-          "type": "string",
-          "description": "Resolution of web call video recordings. Defaults to `720p`.\nOlder web SDKs still use `720p` when retrying from the client.",
-          "enum": [
-            "720p",
-            "1080p"
-          ],
-          "default": "720p"
         },
         "fullMessageHistoryEnabled": {
           "type": "boolean",
@@ -26471,7 +25602,7 @@
         },
         "customEndpointingRules": {
           "type": "array",
-          "description": "These are the custom endpointing rules to set an endpointing timeout based on a regex on the customer's speech or the assistant's last message. Customer regexes match speech fragments across a silent keypad entry and exclude the entry itself.\n\nUsage:\n- If you have yes/no questions like \"are you interested in a loan?\", you can set a shorter timeout.\n- If you have questions where the customer may pause to look up information like \"what's my account number?\", you can set a longer timeout.\n- If you want to wait longer while customer is enumerating a list of numbers, you can set a longer timeout.\n\nThese rules have the highest precedence and will override both `smartEndpointingPlan` and `transcriptionEndpointingPlan` when a rule is matched.\n\nThe rules are evaluated in order and the first one that matches will be used.\n\nOrder of precedence for endpointing:\n1. customEndpointingRules (if any match)\n2. smartEndpointingPlan (if set)\n3. transcriptionEndpointingPlan\n\n@default []",
+          "description": "These are the custom endpointing rules to set an endpointing timeout based on a regex on the customer's speech or the assistant's last message.\n\nUsage:\n- If you have yes/no questions like \"are you interested in a loan?\", you can set a shorter timeout.\n- If you have questions where the customer may pause to look up information like \"what's my account number?\", you can set a longer timeout.\n- If you want to wait longer while customer is enumerating a list of numbers, you can set a longer timeout.\n\nThese rules have the highest precedence and will override both `smartEndpointingPlan` and `transcriptionEndpointingPlan` when a rule is matched.\n\nThe rules are evaluated in order and the first one that matches will be used.\n\nOrder of precedence for endpointing:\n1. customEndpointingRules (if any match)\n2. smartEndpointingPlan (if set)\n3. transcriptionEndpointingPlan\n\n@default []",
           "items": {
             "oneOf": [
               {
@@ -26906,14 +26037,6 @@
           "type": "boolean",
           "description": "Whether smart denoising using Krisp is enabled.",
           "default": true
-        },
-        "intensity": {
-          "type": "number",
-          "description": "Intensity of the applied noise suppression, in the range [0, 100].\n- 0 indicates no noise suppression (audio passes through Krisp unchanged).\n- 100 indicates full noise suppression and is the historical default.\nLower values are gentler; useful for narrowband telephony audio where\naggressive suppression can over-attenuate brief or quiet user utterances.\n\nPer-call intensity is in beta, rolling out to select organizations and\nregions. Where it is not available, or the intensity-aware denoiser cannot\nbe reached for a call, the standard denoiser runs at full suppression\n(100) whatever this is set to, so 0 does not turn suppression off there;\nset `enabled` to false for that. If the standard denoiser cannot be\nreached either, the call's audio passes through without smart denoising.\n\n@default 100",
-          "example": 100,
-          "minimum": 0,
-          "maximum": 100,
-          "default": 100
         }
       }
     },
@@ -26996,7 +26119,7 @@
         },
         "triggerResponseEnabled": {
           "type": "boolean",
-          "description": "This determines whether a completed keypad entry triggers an assistant response.\n\nUsage:\n- Use `true` to have the assistant respond to the entry.\n- Use `false` to add the entry to the conversation history silently. The model reads it on its next turn, for example to pass an ID to a tool. OpenAI Realtime and Gemini speech-to-speech models never receive keypad entries.\n\nWith `false`, the entry is tagged with `metadata.keypadEntry` and stays separate from speech in the transcript and in OpenAI-format message history. Anthropic, Google, Mistral, and Perplexity use a newline between the entry and adjacent speech when they share a turn.\n\nIn a squad, this follows the active assistant when the entry completes. A half-typed entry carries over and completes under the new assistant's setting. `enabled`, `timeoutSeconds` and `delimiters` come from the first assistant for the whole call.\n\n@default true"
+          "description": "This determines whether a completed keypad entry triggers an assistant response.\n\nUsage:\n- Use `true` to have the assistant respond to the entry.\n- Use `false` to add the entry to the conversation history silently. The model reads it on its next turn, for example to pass an ID to a tool. OpenAI Realtime and Gemini speech-to-speech models never receive keypad entries.\n\nIn a squad, this follows the active assistant when the entry completes. A half-typed entry carries over and completes under the new assistant's setting. `enabled`, `timeoutSeconds` and `delimiters` come from the first assistant for the whole call.\n\n@default true"
         }
       }
     },
@@ -27132,14 +26255,6 @@
               "title": "PerplexityAI"
             },
             {
-              "$ref": "#/components/schemas/PhonicModel",
-              "title": "Phonic"
-            },
-            {
-              "$ref": "#/components/schemas/RimeAIModel",
-              "title": "RimeAI"
-            },
-            {
               "$ref": "#/components/schemas/TogetherAIModel",
               "title": "Together"
             },
@@ -27156,10 +26271,6 @@
         "voice": {
           "description": "These are the options for the assistant's voice.",
           "oneOf": [
-            {
-              "$ref": "#/components/schemas/AssemblyAIVoice",
-              "title": "AssemblyAIVoice"
-            },
             {
               "$ref": "#/components/schemas/AzureVoice",
               "title": "AzureVoice"
@@ -27305,8 +26416,7 @@
             "user-interrupted",
             "voice-input",
             "workflow.node.started",
-            "assistant.started",
-            "guardrail-event"
+            "assistant.started"
           ],
           "example": [
             "conversation-update",
@@ -27345,8 +26455,7 @@
               "user-interrupted",
               "voice-input",
               "workflow.node.started",
-              "assistant.started",
-              "guardrail-event"
+              "assistant.started"
             ]
           }
         },
@@ -27363,7 +26472,6 @@
             "language-change-detected",
             "model-output",
             "phone-call-control",
-            "provider.failed",
             "speech-update",
             "status-update",
             "transcript",
@@ -27410,7 +26518,6 @@
               "language-change-detected",
               "model-output",
               "phone-call-control",
-              "provider.failed",
               "speech-update",
               "status-update",
               "transcript",
@@ -27568,10 +26675,6 @@
               {
                 "$ref": "#/components/schemas/CreateGoHighLevelCredentialDTO",
                 "title": "GhlCredential"
-              },
-              {
-                "$ref": "#/components/schemas/CreateGoogleVertexCredentialDTO",
-                "title": "GoogleVertexCredential"
               },
               {
                 "$ref": "#/components/schemas/CreateGoogleCredentialDTO",
@@ -27755,7 +26858,6 @@
                 "gcp": "#/components/schemas/CreateGcpCredentialDTO",
                 "gladia": "#/components/schemas/CreateGladiaCredentialDTO",
                 "gohighlevel": "#/components/schemas/CreateGoHighLevelCredentialDTO",
-                "google-vertex": "#/components/schemas/CreateGoogleVertexCredentialDTO",
                 "google": "#/components/schemas/CreateGoogleCredentialDTO",
                 "groq": "#/components/schemas/CreateGroqCredentialDTO",
                 "inflection-ai": "#/components/schemas/CreateInflectionAICredentialDTO",
@@ -28308,8 +27410,7 @@
           "type": "string",
           "description": "This is the name of the tool. This will be passed to the model.\n\nMust be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 40.",
           "maxLength": 40,
-          "pattern": "^[a-zA-Z0-9_-]{1,40}$",
-          "nullable": true
+          "pattern": "/^[a-zA-Z0-9_-]{1,40}$/"
         },
         "method": {
           "type": "string",
@@ -28727,7 +27828,7 @@
           "type": "string",
           "description": "This is the the name of the function to be called.\n\nMust be a-z, A-Z, 0-9, or contain underscores and dashes, with a maximum length of 64.",
           "maxLength": 64,
-          "pattern": "^[a-zA-Z0-9_-]{1,64}$"
+          "pattern": "/^[a-zA-Z0-9_-]{1,64}$/"
         },
         "strict": {
           "type": "boolean",

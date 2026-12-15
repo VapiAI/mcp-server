@@ -152,7 +152,7 @@ export const AssistantOutputSchema = BaseResponseSchema.extend({
   }),
   voice: z.object({
     provider: z.string(),
-    voiceId: z.string(),
+    voiceId: z.string().optional(),
     model: z.string().optional(),
   }),
   transcriber: z.object({

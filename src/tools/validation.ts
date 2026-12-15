@@ -11,10 +11,11 @@ type FieldIssue = {
   expected?: string; minimum?: number; maximum?: number; format?: string;
 };
 const MAX_ISSUES = 12;
-// Assistant tools set these API model fields from their own inputs.
+// Guidance for model fields that cannot be written through llm.
 const movedFields: Record<string, string> = {
   'llm.messages': 'Put the system prompt in instructions instead.',
-  'llm.systemPrompt': 'Put the system prompt in instructions instead.',
+  'llm.knowledgeBase': 'Use the dashboard or Assistant API to change the knowledge base.',
+  'llm.workflow': 'Pass a saved workflow ID in llm.workflowId instead.',
   'llm.toolIds': 'Pass saved tool IDs in toolIds instead.',
   'llm.tools': 'Create the tool with create_tool and pass its ID in toolIds instead.',
   'llm.toolRefs': 'Pass saved tool IDs in toolIds instead.',
@@ -56,7 +57,7 @@ export function validationIssues(issues: Issue[], input: unknown, prefix: Proper
         if (matches.length === 1) return validationIssues(matches[0], input, path);
         if (matches.length === 0) {
           const options = compatible.flatMap(branch => branch.flatMap(child => child.code === 'invalid_value' && child.path[0] === discriminator ? child.values : []));
-          return [optionIssue([...path, discriminator], options)];
+          if (options.length) return [optionIssue([...path, discriminator], options)];
         }
       }
       if (compatible.length && compatible.every(branch => branch.every(child => child.path.length === 0 && child.code === 'invalid_value'))) {

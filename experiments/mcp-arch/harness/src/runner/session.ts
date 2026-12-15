@@ -6,7 +6,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { MCPClientManager } from '@mcpjam/sdk';
 import { countTokens } from 'gpt-tokenizer/encoding/o200k_base';
-import type { RunningFixture } from '../fixture/fixture.js';
+/** The backend a candidate talks to: the mock fixture or the live proxy. */
+type BackendAddress = { url: string; token: string };
 import { substitute, type CandidateSpec } from './candidates.js';
 
 export const REPO_ROOT = path.resolve(import.meta.dirname, '../../../../..');
@@ -29,7 +30,7 @@ async function freePort(): Promise<number> {
   });
 }
 
-function vars(spec: CandidateSpec, fixture: RunningFixture, port?: number, knowledgeUrl?: string): Record<string, string> {
+function vars(spec: CandidateSpec, fixture: BackendAddress, port?: number, knowledgeUrl?: string): Record<string, string> {
   return {
     VAPI_BASE_URL: fixture.url,
     VAPI_TOKEN: fixture.token,
@@ -55,7 +56,7 @@ function candidateEnv(spec: CandidateSpec, v: Record<string, string>): Record<st
 }
 
 /** `knowledgeUrl`: the trial's knowledge mirror, passed to every candidate as KNOWLEDGE_MIRROR_URL. */
-export async function openSession(spec: CandidateSpec, fixture: RunningFixture, stderrPath: string, knowledgeUrl?: string): Promise<Session> {
+export async function openSession(spec: CandidateSpec, fixture: BackendAddress, stderrPath: string, knowledgeUrl?: string): Promise<Session> {
   const serverId = 'candidate';
   const manager = new MCPClientManager();
   const timeout = spec.readyTimeoutMs ?? 20_000;

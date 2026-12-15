@@ -6,6 +6,7 @@
  *   tsx src/cli.ts smoke   [--candidate v2 ...] [--call <tool> --args '<json>'] [--no-build]
  *   tsx src/cli.ts pilot   [--candidate ...] [--cases W01,R03] [--split dev|held-out|all] [--trials 2]
  *   tsx src/cli.ts compare --trials N [--candidate ...] [--cases ...] [--split ...]
+ *   (pilot/compare) --live   run LIVE_CASES against the real API: VAPI_LIVE_TOKEN (test org key), VAPI_LIVE_BASE_URL (default https://api.vapi.ai)
  *   tsx src/cli.ts report  <results/run-id>
  *   tsx src/cli.ts fixture [--seed 1] [--world base|pm|e2e|knowledge]   # start a fixture and print URL/token, for poking by hand
  */
@@ -16,6 +17,7 @@ import { writeReport } from './report.js';
 import { filterCandidates, loadCandidates } from './runner/candidates.js';
 import { EXPERIMENT_DIR, loadManifest, RESULTS_DIR, run, type RunOptions } from './runner/run.js';
 import { runBuild } from './runner/session.js';
+import { liveOptionsFromEnv } from './live/env.js';
 
 const argv = process.argv.slice(2);
 const command = argv[0];
@@ -66,7 +68,9 @@ async function main() {
         build: flag('no-build') !== 'true',
         ...(call ? { smokeCall: { tool: call, arguments: JSON.parse(flag('args') ?? '{}') } } : {}),
         ...(flag('run-id') ? { runId: flag('run-id') } : {}),
+        ...(flag('live') === 'true' ? { live: liveOptionsFromEnv(process.env, path.join(RESULTS_DIR, 'live-ledger.json')) } : {}),
       };
+      if (opts.live && command === 'smoke') throw new Error('--live applies to pilot and compare; smoke always uses the mock');
       const { manifest, runDir } = await run(opts);
       console.log(JSON.stringify({
         runId: manifest.runId, status: manifest.status, output: path.relative(process.cwd(), runDir),

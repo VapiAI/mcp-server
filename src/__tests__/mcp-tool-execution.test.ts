@@ -603,6 +603,55 @@ describe('MCP tool execution compatibility', () => {
     expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(expect.objectContaining({ transcriber }));
   });
 
+  test('copies saved vocabulary and prompt cache keys without exposing credentials', async () => {
+    const model = { ...assistant.model, promptCacheKey: 'support', apiKey: 'private' };
+    vapiOperations.assistants.get.mockResolvedValueOnce({ ...assistant, model });
+    const details = await invoke('get_assistant', {
+      id: assistant.id, fields: ['transcriber', 'model.promptCacheKey', 'model.apiKey'],
+    });
+    expect(details.model).toEqual({ promptCacheKey: 'support', apiKey: '[REDACTED]' });
+    expect(details.transcriber).toEqual(assistant.transcriber);
+    const llm = { provider: 'openai', model: 'gpt-4.1', promptCacheKey: details.model.promptCacheKey };
+    await invoke('create_assistant', { name: 'Copy', llm, transcriber: details.transcriber });
+    expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(expect.objectContaining({
+      model: expect.objectContaining(llm), transcriber: assistant.transcriber,
+    }));
+  });
+
+  test('only unmasks vocabulary and cache settings in their provider objects', () => {
+    const terms = { keyterms: ['Vapi'], keywords: ['Soniox'], keytermsPrompt: ['Support'] };
+    expect(redactCredentials({
+      transcriber: { ...terms, apiKey: 'private' },
+      headers: { keywords: 'private' },
+      url: 'https://example.test/?promptCacheKey=private',
+    })).toEqual({
+      transcriber: { ...terms, apiKey: '[REDACTED]' },
+      headers: { keywords: '[REDACTED]' },
+      url: 'https://example.test/?promptCacheKey=[REDACTED]',
+    });
+  });
+
+  test('custom LLMs only inherit stored headers on the same origin', async () => {
+    const model = {
+      provider: 'custom-llm' as const, model: 'test', url: 'https://one.example.test',
+      headers: { 'X-Auth': 'private' },
+    };
+    const llm = { provider: model.provider, model: model.model, url: 'https://two.example.test' };
+    const { get, update } = vapiOperations.assistants;
+    const before = update.mock.calls.length;
+    get.mockResolvedValueOnce({ ...assistant, model });
+    const result = await client.callTool({ name: 'update_assistant', arguments: { id: assistant.id, llm } });
+    expect(result.structuredContent).toHaveProperty('error.code', 'REPLACEMENT_CREDENTIALS_REQUIRED');
+    expect(update.mock.calls).toHaveLength(before);
+
+    for (const edit of [{ ...llm, url: model.url + '/new' }, { ...llm, headers: {} },
+      { ...llm, headers: { 'X-New': 'replacement' } }]) {
+      get.mockResolvedValueOnce({ ...assistant, model });
+      await invoke('update_assistant', { id: assistant.id, llm: edit });
+      expect(update).toHaveBeenLastCalledWith({ id: assistant.id, model: { ...model, ...edit } });
+    }
+  });
+
   const maskedServer = { url: 'https://provider.example.test', headers: { Authorization: '[REDACTED]' } };
   test.each([
     { llm: { provider: 'custom-llm', model: 'test', ...maskedServer } },
@@ -629,12 +678,15 @@ describe('MCP tool execution compatibility', () => {
     });
   });
 
-  test('custom voices without an ID keep omitted settings and omit the ID in summaries', async () => {
+  test('custom voices without an ID keep omitted settings and the summary ID fallback', async () => {
     const voice = { provider: 'custom-voice' as const, server: { url: 'https://provider.example.test' } };
     const stored = { ...assistant, voice: { ...voice, cachingEnabled: true } };
     vapiOperations.assistants.get.mockResolvedValueOnce(stored);
     const summary = await invoke('get_assistant', { id: assistant.id });
-    expect(summary.voice).toEqual({ provider: voice.provider });
+    expect(summary.voice).toEqual({ provider: voice.provider, voiceId: '' });
+    vapiOperations.assistants.get.mockResolvedValueOnce(stored);
+    const details = await invoke('get_assistant', { id: assistant.id, fields: ['voice'] });
+    expect(details.voice).toEqual(stored.voice);
     vapiOperations.assistants.get.mockResolvedValueOnce(stored);
     await invoke('update_assistant', { id: assistant.id, voice });
     expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({ id: assistant.id, voice: stored.voice });

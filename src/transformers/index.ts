@@ -85,6 +85,14 @@ export function transformUpdateAssistantInput(
 
     if (input.llm) {
       Object.assign(model, input.llm);
+      if (
+        model.provider === 'custom-llm' && model.headers && Object.keys(model.headers).length &&
+        input.llm.headers === undefined && !sameServerDestination(model.url, existingModel.url)
+      ) {
+        throw new ReplacementCredentialsRequiredError(
+          'When changing the custom LLM origin, supply new llm.headers or set llm.headers to {} to clear them.'
+        );
+      }
     }
 
     if (hasToolIds) {
@@ -160,7 +168,7 @@ export function transformAssistantOutput(
     },
     voice: {
       provider: assistant.voice?.provider || '11labs',
-      ...(voiceId ? { voiceId } : {}),
+      voiceId: voiceId ?? '',
       ...(voiceModel ? { model: voiceModel } : {}),
     },
     transcriber: {

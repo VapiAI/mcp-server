@@ -30,7 +30,9 @@ counts as a breaking change and how it affects the version number.
   available. `llm.messages` and `llm.toolIds` errors point to `instructions`
   and `toolIds`. Use `llm.workflowId` for saved workflows. Model changes keep
   the stored knowledge base. Writes reject masked credential placeholders.
-  Custom voice summaries omit `voiceId` when the voice has no ID.
+  `get_assistant` field reads preserve transcription vocabulary and
+  `model.promptCacheKey`. When changing a custom LLM's origin, replace
+  stored headers or clear them with `llm.headers: {}`.
 - `create_assistant` and `update_assistant` list each field's providers in
   their input schemas. Find provider schema names through `read_vapi` with
   `mode` set to `search_api_schema` and `tool` set to `create_assistant` or

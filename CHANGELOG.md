@@ -3,7 +3,7 @@
 See [GitHub Releases](https://github.com/VapiAI/mcp-server/releases) for new releases.
 This file preserves the tool changes recorded before automated releases.
 
-## Changes after 0.5.0 before automation
+## Unreleased
 
 ### Tool changes
 
@@ -19,7 +19,7 @@ This file preserves the tool changes recorded before automated releases.
 - `get_assistant`, `get_call`, `get_tool`, and `get_phone_number` accept up to
   20 `fields` paths, up from 6.
 
-## 0.5.0
+## 0.5.0 (unreleased)
 
 ### Tool changes
 

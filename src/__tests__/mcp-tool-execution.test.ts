@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, jest, test } from '@jest/globals
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
 import { VapiClient, VapiError } from '@vapi-ai/server-sdk';
 import { registerAllTools } from '../tools/index.js';
 import { parseToolResponse } from '../utils/response.js';
@@ -600,6 +601,147 @@ describe('MCP tool execution compatibility', () => {
   ])('create_assistant forwards Deepgram settings: %j', async transcriber => {
     await invoke('create_assistant', { name: 'Deepgram settings', transcriber });
     expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(expect.objectContaining({ transcriber }));
+  });
+
+  test('copies saved vocabulary and prompt cache keys without exposing credentials', async () => {
+    const model = { ...assistant.model, promptCacheKey: 'support', apiKey: 'private' };
+    vapiOperations.assistants.get.mockResolvedValueOnce({ ...assistant, model });
+    const details = await invoke('get_assistant', {
+      id: assistant.id, fields: ['transcriber', 'model.promptCacheKey', 'model.apiKey'],
+    });
+    expect(details.model).toEqual({ promptCacheKey: 'support', apiKey: '[REDACTED]' });
+    expect(details.transcriber).toEqual(assistant.transcriber);
+    const llm = { provider: 'openai', model: 'gpt-4.1', promptCacheKey: details.model.promptCacheKey };
+    await invoke('create_assistant', { name: 'Copy', llm, transcriber: details.transcriber });
+    expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(expect.objectContaining({
+      model: expect.objectContaining(llm), transcriber: assistant.transcriber,
+    }));
+  });
+
+  test('only unmasks vocabulary and cache settings in their provider objects', () => {
+    const terms = { keyterms: ['Vapi'], keywords: ['Soniox'], keytermsPrompt: ['Support'] };
+    expect(redactCredentials({
+      transcriber: { ...terms, apiKey: 'private' },
+      headers: { keywords: 'private' },
+      url: 'https://example.test/?promptCacheKey=private',
+    })).toEqual({
+      transcriber: { ...terms, apiKey: '[REDACTED]' },
+      headers: { keywords: '[REDACTED]' },
+      url: 'https://example.test/?promptCacheKey=[REDACTED]',
+    });
+  });
+
+  test('custom LLMs only inherit stored headers on the same origin', async () => {
+    const model = {
+      provider: 'custom-llm' as const, model: 'test', url: 'https://one.example.test',
+      headers: { 'X-Auth': 'private' },
+    };
+    const llm = { provider: model.provider, model: model.model, url: 'https://two.example.test' };
+    const { get, update } = vapiOperations.assistants;
+    const before = update.mock.calls.length;
+    get.mockResolvedValueOnce({ ...assistant, model });
+    const result = await client.callTool({ name: 'update_assistant', arguments: { id: assistant.id, llm } });
+    expect(result.structuredContent).toHaveProperty('error.code', 'REPLACEMENT_CREDENTIALS_REQUIRED');
+    expect(update.mock.calls).toHaveLength(before);
+
+    for (const edit of [{ ...llm, url: model.url + '/new' }, { ...llm, headers: {} },
+      { ...llm, headers: { 'X-New': 'replacement' } }]) {
+      get.mockResolvedValueOnce({ ...assistant, model });
+      await invoke('update_assistant', { id: assistant.id, llm: edit });
+      expect(update).toHaveBeenLastCalledWith({ id: assistant.id, model: { ...model, ...edit } });
+    }
+  });
+
+  const maskedServer = { url: 'https://provider.example.test', headers: { Authorization: '[REDACTED]' } };
+  test.each([
+    { llm: { provider: 'custom-llm', model: 'test', ...maskedServer } },
+    { voice: { provider: 'custom-voice', server: maskedServer } },
+    { transcriber: { provider: 'custom-transcriber', server: maskedServer } },
+  ])('assistant writes reject copied credential placeholders: %j', async settings => {
+    const { create, update } = vapiOperations.assistants;
+    const counts = [create.mock.calls.length, update.mock.calls.length];
+    for (const name of ['create_assistant', 'update_assistant']) {
+      const target = name === 'create_assistant' ? { name: 'Copy' } : { id: assistant.id };
+      const result = await client.callTool({ name, arguments: { ...target, ...settings } });
+      expect(result.structuredContent).toHaveProperty('error.code', 'REPLACEMENT_CREDENTIALS_REQUIRED');
+    }
+    expect([create.mock.calls.length, update.mock.calls.length]).toEqual(counts);
+  });
+
+  test('switching models keeps the stored knowledge base', async () => {
+    const knowledgeBase = { provider: 'custom-knowledge-base' as const, server: { url: 'https://kb.example.test' } };
+    const model = { ...assistant.model, knowledgeBase };
+    vapiOperations.assistants.get.mockResolvedValueOnce({ ...assistant, model });
+    await invoke('update_assistant', { id: assistant.id, llm: { provider: 'openai', model: 'gpt-4.1' } });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
+      id: assistant.id, model: expect.objectContaining({ knowledgeBase }),
+    });
+  });
+
+  test('custom voices without an ID keep omitted settings and the summary ID fallback', async () => {
+    const voice = { provider: 'custom-voice' as const, server: { url: 'https://provider.example.test' } };
+    const stored = { ...assistant, voice: { ...voice, cachingEnabled: true } };
+    vapiOperations.assistants.get.mockResolvedValueOnce(stored);
+    const summary = await invoke('get_assistant', { id: assistant.id });
+    expect(summary.voice).toEqual({ provider: voice.provider, voiceId: '' });
+    vapiOperations.assistants.get.mockResolvedValueOnce(stored);
+    const details = await invoke('get_assistant', { id: assistant.id, fields: ['voice'] });
+    expect(details.voice).toEqual(stored.voice);
+    vapiOperations.assistants.get.mockResolvedValueOnce(stored);
+    await invoke('update_assistant', { id: assistant.id, voice });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({ id: assistant.id, voice: stored.voice });
+  });
+
+  test('stringified transcribers get an object hint instead of empty choices', async () => {
+    const result = await client.callTool({ name: 'create_assistant', arguments: {
+      name: 'Test', transcriber: JSON.stringify({ provider: 'soniox' }),
+    } });
+    expect(result.structuredContent).toHaveProperty('validationError.issues.0.message', 'Expected object.');
+  });
+
+  test('uses a saved workflow and gives guidance for unsupported model fields', async () => {
+    const llm = { provider: 'vapi', workflowId: assistant.id };
+    await invoke('create_assistant', { name: 'Workflow', llm });
+    expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(expect.objectContaining({
+      model: expect.objectContaining(llm),
+    }));
+    const result = await client.callTool({ name: 'create_assistant', arguments: {
+      name: 'Workflow', llm: { ...llm, workflow: {}, knowledgeBase: {} },
+    } }) as CallToolResult;
+    const text = (result.content[0] as { text: string }).text;
+    expect(text).toContain('llm.workflowId');
+    expect(text).toContain('dashboard or Assistant API');
+  });
+
+  test('create_assistant forwards provider settings', async () => {
+    const llm = { provider: 'anthropic', model: 'claude-sonnet-5-5', temperature: 0.4, maxTokens: 400 };
+    const voice = { provider: '11labs', voiceId: 'sarah', model: 'eleven_turbo_v2_5', speed: 1.1, stability: 0.5 };
+    // The API saves the default Soniox transcriber with this model and language.
+    const transcriber = { provider: 'soniox', model: 'stt-rt-v6', language: 'en' };
+    await invoke('create_assistant', { name: 'Provider settings', llm, voice, transcriber });
+    expect(vapiOperations.assistants.create).toHaveBeenLastCalledWith(expect.objectContaining({
+      model: expect.objectContaining(llm), voice, transcriber,
+    }));
+  });
+
+  test('create_assistant points model fields with their own inputs to those inputs', async () => {
+    const calls = vapiOperations.assistants.create.mock.calls.length;
+    const response = await client.callTool({ name: 'create_assistant', arguments: {
+      name: 'Moved fields',
+      llm: { provider: 'openai', model: 'gpt-4.1', messages: [{ role: 'system', content: 'Help' }], toolIds: ['x'] },
+    } }) as CallToolResult;
+    expect(response.isError).toBe(true);
+    expect((response.content[0] as { text: string }).text).toContain('llm.messages: Put the system prompt in instructions instead.');
+    expect((response.content[0] as { text: string }).text).toContain('llm.toolIds: Pass saved tool IDs in toolIds instead.');
+    expect(vapiOperations.assistants.create).toHaveBeenCalledTimes(calls);
+  });
+
+  test('update_assistant applies LLM settings and keeps the stored prompt and tools', async () => {
+    await invoke('update_assistant', { assistantId: assistant.id, llm: { provider: 'openai', model: 'gpt-4o', temperature: 0.7, maxTokens: 250 } });
+    expect(vapiOperations.assistants.update).toHaveBeenLastCalledWith({
+      id: assistant.id,
+      model: { ...assistant.model, temperature: 0.7, maxTokens: 250 },
+    });
   });
 
   test('update_assistant preserves stored transcriber settings and applies false and empty overrides', async () => {

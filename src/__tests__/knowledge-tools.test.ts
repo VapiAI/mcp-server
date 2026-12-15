@@ -156,6 +156,27 @@ test('reuses public skill snapshots and OpenAPI components across modes', async 
   expect(calls).toEqual([]);
 });
 
+test('serves assistant provider schemas from the bundled snapshot the validator uses', async () => {
+  const catalog = await knowledge({ mode: 'search_api_schema', tool: 'create_assistant' });
+  expect(catalog.structuredContent).toMatchObject({
+    status: 'found', tool: 'create_assistant',
+    transcriber: expect.arrayContaining([{ provider: 'soniox', schema: 'SonioxTranscriber' }]),
+    voice: expect.arrayContaining([{ provider: '11labs', schema: 'ElevenLabsVoice' }]),
+    llm: expect.arrayContaining([{ provider: 'anthropic', schema: 'AnthropicModel' }]),
+  });
+  const soniox = await knowledge({ mode: 'get_api_schema', tool: 'update_assistant', name: 'SonioxTranscriber' });
+  expect(soniox.structuredContent).toMatchObject({
+    status: 'found', name: 'SonioxTranscriber',
+    schema: { properties: { model: { enum: expect.arrayContaining(['stt-rt-v6']) }, language: expect.any(Object) } },
+  });
+  // The LLM schema omits the fields instructions and toolIds set.
+  const openai = await knowledge({ mode: 'get_api_schema', tool: 'create_assistant', name: 'OpenAIModel' });
+  expect(Object.keys((openai.structuredContent as { schema: { properties: object } }).schema.properties))
+    .toEqual(expect.arrayContaining(['temperature', 'reasoningEffort']));
+  expect((openai.structuredContent as { schema: { properties: object } }).schema.properties).not.toHaveProperty('messages');
+  expect(vapiFetch).not.toHaveBeenCalled();
+});
+
 test('validates mode-specific inputs before calling a source', async () => {
   for (const args of [
     {}, { mode: 'wrong' }, { mode: 'search_docs' }, { mode: 'search_docs', query: '  ' },

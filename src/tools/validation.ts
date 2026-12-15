@@ -11,6 +11,15 @@ type FieldIssue = {
   expected?: string; minimum?: number; maximum?: number; format?: string;
 };
 const MAX_ISSUES = 12;
+// Guidance for model fields that cannot be written through llm.
+const movedFields: Record<string, string> = {
+  'llm.messages': 'Put the system prompt in instructions instead.',
+  'llm.knowledgeBase': 'Use the dashboard or Assistant API to change the knowledge base.',
+  'llm.workflow': 'Pass a saved workflow ID in llm.workflowId instead.',
+  'llm.toolIds': 'Pass saved tool IDs in toolIds instead.',
+  'llm.tools': 'Create the tool with create_tool and pass its ID in toolIds instead.',
+  'llm.toolRefs': 'Pass saved tool IDs in toolIds instead.',
+};
 const MAX_OPTIONS = 8;
 const at = (input: unknown, path: PropertyKey[]) => path.reduce<unknown>((value, key) =>
   value !== null && typeof value === 'object' ? (value as Record<PropertyKey, unknown>)[key] : undefined, input);
@@ -48,7 +57,7 @@ export function validationIssues(issues: Issue[], input: unknown, prefix: Proper
         if (matches.length === 1) return validationIssues(matches[0], input, path);
         if (matches.length === 0) {
           const options = compatible.flatMap(branch => branch.flatMap(child => child.code === 'invalid_value' && child.path[0] === discriminator ? child.values : []));
-          return [optionIssue([...path, discriminator], options)];
+          if (options.length) return [optionIssue([...path, discriminator], options)];
         }
       }
       if (compatible.length && compatible.every(branch => branch.every(child => child.path.length === 0 && child.code === 'invalid_value'))) {
@@ -59,7 +68,7 @@ export function validationIssues(issues: Issue[], input: unknown, prefix: Proper
     }
     if (issue.code === 'unrecognized_keys') return issue.keys.map(key => ({
       path: fieldPath([...path, key]), code: 'unrecognized_key',
-      message: 'This field is not supported for the selected provider or configuration; remove it.',
+      message: movedFields[fieldPath([...path, key])] ?? 'This field is not supported for the selected provider or configuration; remove it.',
     }));
     if (issue.code === 'invalid_value') return [optionIssue(path, issue.values)];
     const detail: FieldIssue = { path: fieldPath(path), code: issue.code, message: issue.message.slice(0, 300) };
@@ -114,7 +123,7 @@ export function registerValidatedTool<Schema extends z.ZodType>(
   // boundary lets us format validation failures before the SDK stringifies a
   // raw ZodError. No request reaches the API handler before parsing succeeds.
   const transportSchema = z.object({}).passthrough().meta(advertisedInputSchema ?? summarizeInputSchema(
-    z.toJSONSchema(schema, { io: 'input', target: 'draft-07' })
+    z.toJSONSchema(schema, { io: 'input', target: 'draft-07' }), name
   ));
   return server.registerTool(name, { ...toolConfig, inputSchema: transportSchema }, async raw => {
     const parsed = await schema.safeParseAsync(raw);

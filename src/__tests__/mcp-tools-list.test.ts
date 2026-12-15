@@ -132,10 +132,18 @@ describe('MCP tools/list compatibility baseline', () => {
       // establish description quality or agent task performance.
       for (const name of ['create_assistant', 'update_assistant']) {
         const tool = response.tools.find(tool => tool.name === name)!;
-        expect(tool.inputSchema.properties?.voice).toEqual(expect.objectContaining({
-          type: 'object', required: ['provider', 'voiceId'],
-          properties: { provider: { type: 'string' }, voiceId: { type: 'string' }, model: { type: 'string' } },
-        }));
+        // Provider unions list their providers and shared settings, and point
+        // to the provider catalog in read_vapi.
+        const { voice, transcriber } = tool.inputSchema.properties as Record<string, { properties: Record<string, { type?: string; enum?: string[] }>; description: string; additionalProperties: boolean }>;
+        expect(voice.properties.provider.enum).toEqual(expect.arrayContaining(['11labs', 'vapi']));
+        expect(voice.properties).toMatchObject({ voiceId: { type: 'string' }, model: { type: 'string' } });
+        expect(transcriber.properties.provider.enum).toEqual(expect.arrayContaining(['deepgram', 'soniox']));
+        expect(transcriber.properties).toMatchObject({ model: { type: 'string' }, language: { type: 'string' } });
+        for (const field of [voice, transcriber]) {
+          expect(field.additionalProperties).toBe(true);
+          expect(field.description).toContain(`"tool":"${name}"`);
+        }
+        expect(transcriber.description).toContain('search_api_schema');
       }
       expect(JSON.stringify(response.tools)).not.toMatch(/"(?:definitions|\$defs|\$ref)":/);
 

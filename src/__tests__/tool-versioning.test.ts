@@ -1,0 +1,166 @@
+import { afterEach, describe, expect, test } from '@jest/globals';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import type { VapiClient } from '@vapi-ai/server-sdk';
+import { z } from 'zod';
+import { registerAllTools } from '../tools/index.js';
+import { registerValidatedTool } from '../tools/validation.js';
+import { DEPRECATED_META_KEY, deprecateParameter, deprecateTool } from '../tools/versioning.js';
+
+const annotations = { title: 'Widget', readOnlyHint: true };
+const deprecation = { since: '2027-01-15', removeAfter: '2027-04-15', replacement: 'create_widget', reason: 'Widgets are created, not made.' };
+const clients: Client[] = [];
+
+async function connect(register: (server: McpServer) => void): Promise<Client> {
+  const server = new McpServer({ name: 'tool-versioning', version: '0' });
+  register(server);
+  const client = new Client({ name: 'tool-versioning-client', version: '0' });
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+  await server.connect(serverTransport);
+  await client.connect(clientTransport);
+  clients.push(client);
+  return client;
+}
+
+afterEach(async () => {
+  await Promise.all(clients.splice(0).map(client => client.close()));
+});
+
+// A rename: the new name, plus the old name delegating to the same schema and
+// handler and marked deprecated.
+function registerRenamedWidgetTool(server: McpServer) {
+  const config = {
+    description: 'Creates a widget.',
+    inputSchema: z.strictObject({
+      name: z.string().describe('Widget name.'),
+      dimensions: z.string().optional().describe('Width x height.'),
+      size: deprecateParameter(z.number().optional().describe('Widget size in pixels.'), { replacement: 'dimensions' }),
+    }),
+    annotations,
+  };
+  const handler = async ({ name }: { name: string }): Promise<CallToolResult> => ({
+    content: [{ type: 'text', text: JSON.stringify({ name }) }],
+  });
+  registerValidatedTool(server, 'create_widget', config, handler);
+  registerValidatedTool(server, 'make_widget', { ...config, deprecated: deprecation }, handler);
+}
+
+describe('deprecated tools', () => {
+  test('tools/list marks the old name in its description and _meta', async () => {
+    const client = await connect(registerRenamedWidgetTool);
+    const { tools } = await client.listTools();
+    const current = tools.find(tool => tool.name === 'create_widget')!;
+    const deprecated = tools.find(tool => tool.name === 'make_widget')!;
+
+    expect(deprecated.description).toBe(
+      'DEPRECATED: use create_widget instead. Removed after 2027-04-15. Widgets are created, not made. Creates a widget.'
+    );
+    expect(deprecated._meta).toEqual({
+      [DEPRECATED_META_KEY]: { since: '2027-01-15', removeAfter: '2027-04-15', replacement: 'create_widget', reason: 'Widgets are created, not made.' },
+    });
+    expect(deprecated.inputSchema).toEqual(current.inputSchema);
+    expect(current.description).toBe('Creates a widget.');
+    expect(current._meta).toBeUndefined();
+  });
+
+  test('a call to the old name succeeds and ends with one line naming the replacement', async () => {
+    const client = await connect(registerRenamedWidgetTool);
+    const current = await client.callTool({ name: 'create_widget', arguments: { name: 'w' } });
+    const deprecated = await client.callTool({ name: 'make_widget', arguments: { name: 'w' } });
+
+    expect(deprecated.isError).not.toBe(true);
+    expect(deprecated.content).toEqual([
+      ...(current.content as unknown[]),
+      { type: 'text', text: 'make_widget is deprecated and will be removed after 2027-04-15. Use create_widget instead.' },
+    ]);
+  });
+
+  test('a validation error from the old name also names the replacement', async () => {
+    const client = await connect(registerRenamedWidgetTool);
+    const result = await client.callTool({ name: 'make_widget', arguments: {} });
+
+    expect(result.isError).toBe(true);
+    expect((result.content as { text: string }[]).at(-1)?.text).toContain('Use create_widget instead.');
+  });
+
+  test('a deprecation without a replacement says so', async () => {
+    const client = await connect(server => registerValidatedTool(server, 'old_widget', {
+      description: 'Lists widgets.',
+      inputSchema: z.strictObject({}),
+      annotations,
+      deprecated: { since: '2027-01-15', removeAfter: '2027-04-15' },
+    }, async () => ({ content: [{ type: 'text', text: '[]' }] })));
+
+    const tool = (await client.listTools()).tools[0];
+    expect(tool.description).toBe('DEPRECATED: no replacement. Removed after 2027-04-15. Lists widgets.');
+    expect(tool._meta).toEqual({ [DEPRECATED_META_KEY]: { since: '2027-01-15', removeAfter: '2027-04-15' } });
+    const result = await client.callTool({ name: 'old_widget', arguments: {} });
+    expect((result.content as { text: string }[]).at(-1)?.text)
+      .toBe('old_widget is deprecated and will be removed after 2027-04-15. It has no replacement.');
+  });
+
+  test.each([
+    [{ since: '2027-01-15', removeAfter: '2027-04-14' }, 'at least 90 days after since'],
+    [{ since: '2027-02-30', removeAfter: '2027-06-01' }, 'since must be a YYYY-MM-DD date'],
+    [{ since: '2027-01-15', removeAfter: 'April 2027' }, 'removeAfter must be a YYYY-MM-DD date'],
+    [{ since: '2027-01-15', removeAfter: '2027-04-15', replacement: 'make_widget' }, 'cannot replace itself'],
+  ])('rejects an invalid deprecation %#', (invalid, message) => {
+    expect(() => deprecateTool('make_widget', { description: 'x' }, invalid)).toThrow(message);
+  });
+});
+
+describe('deprecated parameters', () => {
+  test('tools/list keeps the parameter, marked deprecated with its replacement', async () => {
+    const client = await connect(registerRenamedWidgetTool);
+    const tool = (await client.listTools()).tools.find(tool => tool.name === 'create_widget')!;
+
+    expect(tool.inputSchema.properties?.size).toEqual({
+      type: 'number',
+      deprecated: true,
+      description: 'DEPRECATED: use dimensions instead. Widget size in pixels.',
+    });
+  });
+
+  test('a call that passes it still succeeds', async () => {
+    const client = await connect(registerRenamedWidgetTool);
+    const result = await client.callTool({ name: 'create_widget', arguments: { name: 'w', size: 10 } });
+
+    expect(result.isError).not.toBe(true);
+  });
+
+  test('a long description is kept whole', async () => {
+    const description = 'Widget size. '.repeat(20).trim();
+    const client = await connect(server => registerValidatedTool(server, 'create_widget', {
+      description: 'Creates a widget.',
+      inputSchema: z.strictObject({ size: deprecateParameter(z.number().optional().describe(description), {}) }),
+      annotations,
+    }, async () => ({ content: [] })));
+
+    const size = (await client.listTools()).tools[0].inputSchema.properties?.size as { description: string };
+    expect(size.description).toBe(`DEPRECATED: will be removed; omit it. ${description}`);
+  });
+
+  test('deprecated API and legacy fields stay out of tools/list', async () => {
+    const client = await connect(server => registerValidatedTool(server, 'create_widget', {
+      description: 'Creates a widget.',
+      inputSchema: z.strictObject({ legacy: z.unknown().optional().meta({ deprecated: true }) }),
+      annotations,
+    }, async () => ({ content: [] })));
+
+    expect((await client.listTools()).tools[0].inputSchema.properties).toEqual({});
+  });
+});
+
+test('only the legacy knowledge tools are deprecated in the catalog', async () => {
+  const client = await connect(server => registerAllTools(server, {} as VapiClient, { callHealth: true }));
+  const { tools } = await client.listTools();
+  const deprecatedTools = tools.filter(tool => tool._meta?.[DEPRECATED_META_KEY]);
+  expect(deprecatedTools.map(tool => tool.name).sort()).toEqual([
+    'ask_vapi_docs', 'get_api_schema', 'load_skill', 'search_skills',
+  ]);
+  for (const tool of tools) {
+    expect(tool.description?.startsWith('DEPRECATED:') ?? false).toBe(deprecatedTools.includes(tool));
+  }
+});

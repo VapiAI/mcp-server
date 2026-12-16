@@ -100,7 +100,7 @@ jobs:
 
           if git diff --quiet; then
             for number in "${untouched[@]}"; do
-              gh pr close "$number" --delete-branch --comment "$BASE already matches the published spec."
+              gh pr close "$number" --comment "$BASE already matches the published spec."
             done
             exit 0
           fi
@@ -145,5 +145,5 @@ jobs:
           echo "Opened $url"
 
           for number in "${untouched[@]}"; do
-            gh pr close "$number" --delete-branch --comment "Replaced by #${url##*/}."
+            gh pr close "$number" --comment "Replaced by #${url##*/}."
           done

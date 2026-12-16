@@ -161,11 +161,14 @@ describe('MCP tools/list compatibility baseline', () => {
           annotations: expect.objectContaining({
             title: expect.any(String),
             readOnlyHint: readOnly,
-            destructiveHint: name.startsWith('update_'),
+            destructiveHint: name.startsWith('update_') || name === 'run_simulations',
             openWorldHint: expect.any(Boolean),
           }),
         });
       }
+      expect(response.tools.find(tool => tool.name === 'run_simulations')!.annotations).toMatchObject({
+        openWorldHint: true, idempotentHint: false,
+      });
       expect(response.tools.find(tool => tool.name === 'create_call')!.annotations?.openWorldHint).toBe(true);
       expect(response.tools.find(tool => tool.name === 'create_phone_number')!.annotations).toMatchObject({
         readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true,

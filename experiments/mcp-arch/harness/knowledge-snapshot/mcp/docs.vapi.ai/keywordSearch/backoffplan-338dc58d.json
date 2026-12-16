@@ -1,0 +1,190 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Handle API Request Tool latency and retries\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when backoffPlan is set. Set a timeout and tool messages so the assistant can handle a slow or failed request.\",\n      \"score\": 1,\n      \"excerpt\": \"API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when backoffPlan is set. Set a timeout and tool messages so the assistant can handle a slow or failed request.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"August 27, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/8/27\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"Enhanced Tool Retry Logic with Backoff Plans: You can now use Assistant.hooks.do[type=tool].tool.backoffPlan and Assistant.hooks.do[type=tool].tool.server.backoffPlan to configure retry behavior for tool calls. Options include: fixed backoff (default): Consistent delay between retries. exponential backoff: Increasing delays for subsequent retries Configurable retry limits: Set maxRetries (0-10, d…\",\n      \"score\": 0.5,\n      \"excerpt\": \"Enhanced Tool Retry Logic with Backoff Plans: You can now use Assistant.hooks.do[type=tool].tool.backoffPlan and Assistant.hooks.do[type=tool].tool.server.backoffPlan to configure retry behavior for tool calls. Options include:\\n\\n\\nfixed backoff (default): Consistent delay between retries.\\n\\nexponential backoff: Increasing delays for subsequent retries\\n\\nConfigurable retry limits: Set maxRetries (0-10, default: 0)\\n\\nFlexible timing: Adjust baseDelaySeconds (0-10 seconds)\\n\\nSmart status code handling: Exclude specific HTTP status codes from retry attempts.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"May 20, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/5/20\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"… has increased from 120 to 300 seconds, allowing server requests to take up to 5 minutes. Removal of secret Property in Server Schema: The secret property has been removed from the Server schema. Adjust your server configurations by removing any references to server.secret. New Voice Option Kylie: The voice ID Kylie is now available for use in VapiVoice and FallbackVapiVoice, providing an additi…\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"… has increased from 120 to 300 seconds, allowing server requests to take up to 5 minutes.\\n\\nRemoval of secret Property in Server Schema: The secret property has been removed from the Server schema. Adjust your server configurations by removing any references to server.secret.\\n\\nNew Voice Option Kylie: The voice ID Kylie is now available for use in VapiVoice and FallbackVapiVoice, providing an additional voice option for your assistants.\\n\\nWorkflows in Server Message Responses: You can now specify workflow and workflowId in ServerMessageResponseAssistantRequest, enabling the use of workflows when responding to server messages.\\n\\nassistantId No Longer Nullable: The assistantId property in ServerMessageResponseAssistantRequest is no longer nullable, which may require you to always provide an assistantId or adjust your logic accordingly.\\n\\nPattern Constraint on Variable Titles: The VariableExtractionSchema now includes a regex pattern for title, restricting it to letters, numbers, and underscores. Ensure your variable titles conform to this pattern.\\n\\nUpdated Server Property Descriptions: Descriptions for url, headers, backoffPlan, and timeoutSeconds in the Server schema have been updated for clarity, helping you better understand their purposes and how to configure them.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"April 27, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/4/27\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"New Assistant Hook for Call Ending Events: You can now define actions to execute when a call is ending using Assistant.hooks\\\\[\\\"AssistantHookCallEnding\\\"\\\\]. This allows you to specify actions like transferring the call, saying a message, or invoking a function at the end of a call. Enhanced Voicemail Detection Configuration: Configure voicemail detection more precisely with new Assistant.voicemailD…\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"February 1, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/2/1\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"API Request Node, Improved Retries, and Enhanced Message Controls HttpRequest Node Renamed to ApiRequest: The HttpRequest workflow node has been renamed to ApiRequest, and can be accessed through Assistant.model.workflow.nodes[type=\\\"api-request\\\"]. Key changes: New support for POST requests with customizable headers and body New async request support with isAsync flag Task status messages for wait…\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Design the response contract\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/response-handling#design-the-response-contract\",\n      \"anchor\": \"design-the-response-contract\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Return a 2xx status only when the requested action succeeds. The coffee-order quickstart endpoint returns 201 Created with the server-calculated total and a mock order number: Return a non-2xx status when the action does not complete. Keep the error body machine-readable and consistent: The API Request Tool treats a non-2xx response as a failed request. It does not automatically retry the request…\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Understand retries and timeouts\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability#understand-retries-and-timeouts\",\n      \"anchor\": \"understand-retries-and-timeouts\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"An API Request Tool accepts a backoffPlan in its configuration, but the current execution path does not use it for automatic retries. A non-2xx response or a timeoutSeconds timeout ends that tool invocation without a retry. Values such as maxRetries and excludedStatusCodes do not change this behavior for API Request Tools. Result What happens Non-2xx HTTP response The assistant receives a failed …\",\n      \"score\": 0.14285714285714285\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Protect the coffee-order request\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability#protect-the-coffee-order-request\",\n      \"anchor\": \"protect-the-coffee-order-request\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"… 20-second timeout to the coffee-order quickstart and adds messages for the caller. Open the Dashboard, select Tools, then select createCoffeeOrder. Expand Messages. Set Request Start to Custom, then add the remaining message stages with Add Message: Stage Configuration Request Start Let me submit that order. Request Response Delayed After 5000 milliseconds: The order system is taking a little l…\",\n      \"score\": 0.125\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Retries\",\n      \"url\": \"https://docs.vapi.ai/server-url/events#retries\",\n      \"anchor\": \"retries\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"By default, Vapi doesn't retry a server message request that fails or times out. Retries can be set only through the API, not the Dashboard. To retry, add a backoffPlan to the server configuration: This example makes up to three attempts: the first request, then two retries after 1 second and 2 seconds. Field Description type fixed waits baseDelaySeconds between retries. exponential starts at bas…\",\n      \"score\": 0.1111111111111111\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Timeouts and retries\",\n      \"url\": \"https://docs.vapi.ai/server-url/end-of-call-report#timeouts-and-retries\",\n      \"anchor\": \"timeouts-and-retries\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Timeout: Vapi waits for your response for server.timeoutSeconds, 20 seconds by default. Success: Any 2xx status. Vapi ignores the response body. Retries: By default, Vapi tries once. If your server times out or returns an error, Vapi doesn't send the report again, and you can't request it again later. To turn on retries, set server.backoffPlan. The maxRetries value is the total number of attempts…\",\n      \"score\": 0.1\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Advanced Configuration Options\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#advanced-configuration-options\",\n      \"anchor\": \"advanced-configuration-options\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"For each detection method, you can fine-tune the following parameters: Important: frequencySeconds has a minimum allowed value of 2.5 seconds. Parameter Description type Detection method: audio (default, best for Google/Vapi) or transcript (ASR-based, best for OpenAI). Only transcript is supported for Google and OpenAI providers. backoffPlan.startAtSeconds How long to wait (in seconds) before sta…\",\n      \"score\": 0.09090909090909091\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Receive campaign events\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/webhooks#receive-campaign-events\",\n      \"anchor\": \"receive-campaign-events\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"… send: campaign.started campaign.ended campaign.cancelled campaign.archived contact.dispatched contact.completed contact.failed contact.skipped contact.predial-failed Every selected event uses the same envelope. For example, contact.completed sends: The data object depends on eventType: Events data fields campaign.started workflowId campaign.ended, campaign.cancelled endedReason campaign.archive…\",\n      \"score\": 0.08333333333333333\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"One webhook per issue\",\n      \"url\": \"https://docs.vapi.ai/observability/monitoring-quickstart#one-webhook-per-issue\",\n      \"anchor\": \"one-webhook-per-issue\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Vapi sends the webhook once, when the issue is first created. There are no issue.updated or issue.resolved webhooks. If the problem persists across evaluation windows, Vapi updates the same non-resolved issue with newly affected calls and does not send another webhook. After that issue is resolved, a later threshold breach creates a new issue and sends a new issue.created webhook. Acknowledging o…\",\n      \"score\": 0.07692307692307693\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Vapi Provider (Recommended)\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#vapi-provider-recommended\",\n      \"anchor\": \"vapi-provider-recommended\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Best balance of speed and accuracy:\",\n      \"score\": 0.07142857142857142\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Slow Detection\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#slow-detection\",\n      \"anchor\": \"slow-detection\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Symptoms: Takes too long to detect voicemail Solutions: Use Vapi provider for fastest detection Decrease startAtSeconds (frequencySeconds minimum is 2.5) Ensure good audio quality By using Vapi's detection system, you'll avoid the common pitfalls of voicemail detection, while creating a faster, smarter, and more professional experience for your users.\",\n      \"score\": 0.06666666666666667\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Sales Outreach Assistant\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#sales-outreach-assistant\",\n      \"anchor\": \"sales-outreach-assistant\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"This configuration optimizes for fast detection and professional voicemail delivery in sales scenarios:\",\n      \"score\": 0.0625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"OpenAI Provider\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#openai-provider\",\n      \"anchor\": \"openai-provider\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"High accuracy with cost consideration (best with transcript detection):\",\n      \"score\": 0.058823529411764705\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Missed Voicemails (Not detecting actual voicemail)\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#missed-voicemails-not-detecting-actual-voicemail\",\n      \"anchor\": \"missed-voicemails-not-detecting-actual-voicemail\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Symptoms: Assistant continues talking to voicemail recording Solutions: Decrease startAtSeconds to 1-2 seconds Increase maxRetries to 8-10 Keep frequencySeconds at minimum value (2.5 seconds)\",\n      \"score\": 0.05555555555555555\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Google Provider\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#google-provider\",\n      \"anchor\": \"google-provider\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Maximum accuracy for critical calls (best with audio detection):\",\n      \"score\": 0.05263157894736842\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"False Positives (Detecting voicemail when human answers)\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#false-positives-detecting-voicemail-when-human-answers\",\n      \"anchor\": \"false-positives-detecting-voicemail-when-human-answers\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Symptoms: Assistant leaves voicemail message when human picks up Solutions: Increase startAtSeconds to 3-4 seconds Switch to Google or OpenAI provider Increase frequencySeconds to 3-4 seconds\",\n      \"score\": 0.05\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Handle API Request Tool latency and retries",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability",
+        "kind": "markdown",
+        "snippet": "API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when backoffPlan is set. Set a timeout and tool messages so the assistant can handle a slow or failed request.",
+        "score": 1,
+        "excerpt": "API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when backoffPlan is set. Set a timeout and tool messages so the assistant can handle a slow or failed request."
+      },
+      {
+        "rank": 2,
+        "title": "August 27, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/8/27",
+        "kind": "changelog",
+        "snippet": "Enhanced Tool Retry Logic with Backoff Plans: You can now use Assistant.hooks.do[type=tool].tool.backoffPlan and Assistant.hooks.do[type=tool].tool.server.backoffPlan to configure retry behavior for tool calls. Options include: fixed backoff (default): Consistent delay between retries. exponential backoff: Increasing delays for subsequent retries Configurable retry limits: Set maxRetries (0-10, d…",
+        "score": 0.5,
+        "excerpt": "Enhanced Tool Retry Logic with Backoff Plans: You can now use Assistant.hooks.do[type=tool].tool.backoffPlan and Assistant.hooks.do[type=tool].tool.server.backoffPlan to configure retry behavior for tool calls. Options include:\n\n\nfixed backoff (default): Consistent delay between retries.\n\nexponential backoff: Increasing delays for subsequent retries\n\nConfigurable retry limits: Set maxRetries (0-10, default: 0)\n\nFlexible timing: Adjust baseDelaySeconds (0-10 seconds)\n\nSmart status code handling: Exclude specific HTTP status codes from retry attempts."
+      },
+      {
+        "rank": 3,
+        "title": "May 20, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/5/20",
+        "kind": "changelog",
+        "snippet": "… has increased from 120 to 300 seconds, allowing server requests to take up to 5 minutes. Removal of secret Property in Server Schema: The secret property has been removed from the Server schema. Adjust your server configurations by removing any references to server.secret. New Voice Option Kylie: The voice ID Kylie is now available for use in VapiVoice and FallbackVapiVoice, providing an additi…",
+        "score": 0.3333333333333333,
+        "excerpt": "… has increased from 120 to 300 seconds, allowing server requests to take up to 5 minutes.\n\nRemoval of secret Property in Server Schema: The secret property has been removed from the Server schema. Adjust your server configurations by removing any references to server.secret.\n\nNew Voice Option Kylie: The voice ID Kylie is now available for use in VapiVoice and FallbackVapiVoice, providing an additional voice option for your assistants.\n\nWorkflows in Server Message Responses: You can now specify workflow and workflowId in ServerMessageResponseAssistantRequest, enabling the use of workflows when responding to server messages.\n\nassistantId No Longer Nullable: The assistantId property in ServerMessageResponseAssistantRequest is no longer nullable, which may require you to always provide an assistantId or adjust your logic accordingly.\n\nPattern Constraint on Variable Titles: The VariableExtractionSchema now includes a regex pattern for title, restricting it to letters, numbers, and underscores. Ensure your variable titles conform to this pattern.\n\nUpdated Server Property Descriptions: Descriptions for url, headers, backoffPlan, and timeoutSeconds in the Server schema have been updated for clarity, helping you better understand their purposes and how to configure them."
+      },
+      {
+        "rank": 4,
+        "title": "April 27, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/4/27",
+        "kind": "changelog",
+        "snippet": "New Assistant Hook for Call Ending Events: You can now define actions to execute when a call is ending using Assistant.hooks\\[\"AssistantHookCallEnding\"\\]. This allows you to specify actions like transferring the call, saying a message, or invoking a function at the end of a call. Enhanced Voicemail Detection Configuration: Configure voicemail detection more precisely with new Assistant.voicemailD…",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "February 1, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/2/1",
+        "kind": "changelog",
+        "snippet": "API Request Node, Improved Retries, and Enhanced Message Controls HttpRequest Node Renamed to ApiRequest: The HttpRequest workflow node has been renamed to ApiRequest, and can be accessed through Assistant.model.workflow.nodes[type=\"api-request\"]. Key changes: New support for POST requests with customizable headers and body New async request support with isAsync flag Task status messages for wait…",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "Design the response contract",
+        "url": "https://docs.vapi.ai/tools/api-request/response-handling#design-the-response-contract",
+        "anchor": "design-the-response-contract",
+        "kind": "markdown",
+        "snippet": "Return a 2xx status only when the requested action succeeds. The coffee-order quickstart endpoint returns 201 Created with the server-calculated total and a mock order number: Return a non-2xx status when the action does not complete. Keep the error body machine-readable and consistent: The API Request Tool treats a non-2xx response as a failed request. It does not automatically retry the request…",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "Understand retries and timeouts",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability#understand-retries-and-timeouts",
+        "anchor": "understand-retries-and-timeouts",
+        "kind": "markdown",
+        "snippet": "An API Request Tool accepts a backoffPlan in its configuration, but the current execution path does not use it for automatic retries. A non-2xx response or a timeoutSeconds timeout ends that tool invocation without a retry. Values such as maxRetries and excludedStatusCodes do not change this behavior for API Request Tools. Result What happens Non-2xx HTTP response The assistant receives a failed …",
+        "score": 0.14285714285714285
+      },
+      {
+        "rank": 8,
+        "title": "Protect the coffee-order request",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability#protect-the-coffee-order-request",
+        "anchor": "protect-the-coffee-order-request",
+        "kind": "markdown",
+        "snippet": "… 20-second timeout to the coffee-order quickstart and adds messages for the caller. Open the Dashboard, select Tools, then select createCoffeeOrder. Expand Messages. Set Request Start to Custom, then add the remaining message stages with Add Message: Stage Configuration Request Start Let me submit that order. Request Response Delayed After 5000 milliseconds: The order system is taking a little l…",
+        "score": 0.125
+      },
+      {
+        "rank": 9,
+        "title": "Retries",
+        "url": "https://docs.vapi.ai/server-url/events#retries",
+        "anchor": "retries",
+        "kind": "markdown",
+        "snippet": "By default, Vapi doesn't retry a server message request that fails or times out. Retries can be set only through the API, not the Dashboard. To retry, add a backoffPlan to the server configuration: This example makes up to three attempts: the first request, then two retries after 1 second and 2 seconds. Field Description type fixed waits baseDelaySeconds between retries. exponential starts at bas…",
+        "score": 0.1111111111111111
+      },
+      {
+        "rank": 10,
+        "title": "Timeouts and retries",
+        "url": "https://docs.vapi.ai/server-url/end-of-call-report#timeouts-and-retries",
+        "anchor": "timeouts-and-retries",
+        "kind": "markdown",
+        "snippet": "Timeout: Vapi waits for your response for server.timeoutSeconds, 20 seconds by default. Success: Any 2xx status. Vapi ignores the response body. Retries: By default, Vapi tries once. If your server times out or returns an error, Vapi doesn't send the report again, and you can't request it again later. To turn on retries, set server.backoffPlan. The maxRetries value is the total number of attempts…",
+        "score": 0.1
+      },
+      {
+        "rank": 11,
+        "title": "Advanced Configuration Options",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#advanced-configuration-options",
+        "anchor": "advanced-configuration-options",
+        "kind": "markdown",
+        "snippet": "For each detection method, you can fine-tune the following parameters: Important: frequencySeconds has a minimum allowed value of 2.5 seconds. Parameter Description type Detection method: audio (default, best for Google/Vapi) or transcript (ASR-based, best for OpenAI). Only transcript is supported for Google and OpenAI providers. backoffPlan.startAtSeconds How long to wait (in seconds) before sta…",
+        "score": 0.09090909090909091
+      },
+      {
+        "rank": 12,
+        "title": "Receive campaign events",
+        "url": "https://docs.vapi.ai/outbound-campaigns/webhooks#receive-campaign-events",
+        "anchor": "receive-campaign-events",
+        "kind": "markdown",
+        "snippet": "… send: campaign.started campaign.ended campaign.cancelled campaign.archived contact.dispatched contact.completed contact.failed contact.skipped contact.predial-failed Every selected event uses the same envelope. For example, contact.completed sends: The data object depends on eventType: Events data fields campaign.started workflowId campaign.ended, campaign.cancelled endedReason campaign.archive…",
+        "score": 0.08333333333333333
+      },
+      {
+        "rank": 13,
+        "title": "One webhook per issue",
+        "url": "https://docs.vapi.ai/observability/monitoring-quickstart#one-webhook-per-issue",
+        "anchor": "one-webhook-per-issue",
+        "kind": "markdown",
+        "snippet": "Vapi sends the webhook once, when the issue is first created. There are no issue.updated or issue.resolved webhooks. If the problem persists across evaluation windows, Vapi updates the same non-resolved issue with newly affected calls and does not send another webhook. After that issue is resolved, a later threshold breach creates a new issue and sends a new issue.created webhook. Acknowledging o…",
+        "score": 0.07692307692307693
+      },
+      {
+        "rank": 14,
+        "title": "Vapi Provider (Recommended)",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#vapi-provider-recommended",
+        "anchor": "vapi-provider-recommended",
+        "kind": "markdown",
+        "snippet": "Best balance of speed and accuracy:",
+        "score": 0.07142857142857142
+      },
+      {
+        "rank": 15,
+        "title": "Slow Detection",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#slow-detection",
+        "anchor": "slow-detection",
+        "kind": "markdown",
+        "snippet": "Symptoms: Takes too long to detect voicemail Solutions: Use Vapi provider for fastest detection Decrease startAtSeconds (frequencySeconds minimum is 2.5) Ensure good audio quality By using Vapi's detection system, you'll avoid the common pitfalls of voicemail detection, while creating a faster, smarter, and more professional experience for your users.",
+        "score": 0.06666666666666667
+      },
+      {
+        "rank": 16,
+        "title": "Sales Outreach Assistant",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#sales-outreach-assistant",
+        "anchor": "sales-outreach-assistant",
+        "kind": "markdown",
+        "snippet": "This configuration optimizes for fast detection and professional voicemail delivery in sales scenarios:",
+        "score": 0.0625
+      },
+      {
+        "rank": 17,
+        "title": "OpenAI Provider",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#openai-provider",
+        "anchor": "openai-provider",
+        "kind": "markdown",
+        "snippet": "High accuracy with cost consideration (best with transcript detection):",
+        "score": 0.058823529411764705
+      },
+      {
+        "rank": 18,
+        "title": "Missed Voicemails (Not detecting actual voicemail)",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#missed-voicemails-not-detecting-actual-voicemail",
+        "anchor": "missed-voicemails-not-detecting-actual-voicemail",
+        "kind": "markdown",
+        "snippet": "Symptoms: Assistant continues talking to voicemail recording Solutions: Decrease startAtSeconds to 1-2 seconds Increase maxRetries to 8-10 Keep frequencySeconds at minimum value (2.5 seconds)",
+        "score": 0.05555555555555555
+      },
+      {
+        "rank": 19,
+        "title": "Google Provider",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#google-provider",
+        "anchor": "google-provider",
+        "kind": "markdown",
+        "snippet": "Maximum accuracy for critical calls (best with audio detection):",
+        "score": 0.05263157894736842
+      },
+      {
+        "rank": 20,
+        "title": "False Positives (Detecting voicemail when human answers)",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#false-positives-detecting-voicemail-when-human-answers",
+        "anchor": "false-positives-detecting-voicemail-when-human-answers",
+        "kind": "markdown",
+        "snippet": "Symptoms: Assistant leaves voicemail message when human picks up Solutions: Increase startAtSeconds to 3-4 seconds Switch to Google or OpenAI provider Increase frequencySeconds to 3-4 seconds",
+        "score": 0.05
+      }
+    ]
+  }
+}

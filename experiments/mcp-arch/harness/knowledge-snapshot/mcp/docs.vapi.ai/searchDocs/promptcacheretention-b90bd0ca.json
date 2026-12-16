@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"OpenAI\",\n      \"url\": \"https://docs.vapi.ai/providers/model/openai\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: OpenAI subtitle: Use OpenAI GPT models with your Vapi voice agent description: >- Configure OpenAI as your Vapi assistant's language model and choose from the GPT models Vapi supports. slug: providers/model/openai --- OpenAI provides language models for Vapi voice agents. You can use OpenAI through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Language model | `openai` | ## Language model Set `model.provider` to `openai` and `model.model` to a GPT model....\",\n      \"score\": 0.03278688524590164\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Recording replay\",\n      \"url\": \"https://docs.vapi.ai/observability/simulations-recording-replay\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"Write the answer key the way your transcriber writes, or add the other forms as accepted variants on the key values that matter. WER for languages written without spaces between words, such as Chinese, Japanese, and Thai, isn't meaningful. ### How key values are matched A key value is `exact` when its words appear in the transcript in the same order, after normalization, or when any accepted variant does. The value can appear anywhere in the transcript. - A value spelled out letter by letter counts: `M A R I A` matches `Maria`. - A possessive counts: `Maria's` matches `Maria`. - Digits match...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"List Campaigns V2\",\n      \"url\": \"https://docs.vapi.ai/api-reference/campaigns/campaign-controller-find-all-v-2\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Call recording\",\n      \"url\": \"https://docs.vapi.ai/assistants/call-recording\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"For more information about recording calls in your own Twilio account, see [Twilio outbound transport settings](/phone-numbers/import-twilio#outbound-transport-settings). ## Video recording Set `artifactPlan.videoRecordingEnabled` to `true`, or enable **Video Recording** in the assistant's Advanced settings. It defaults to `false` and applies only to web calls, not phone or Vapi WebSocket calls. After the call ends, find the video URL at `call.artifact.videoRecordingUrl`. Video recording is disabled if the organization or any participating assistant has Zero Data Retention (ZDR) or PCI...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"List Tools\",\n      \"url\": \"https://docs.vapi.ai/api-reference/tools/list\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Zero Data Retention (ZDR)\",\n      \"url\": \"https://docs.vapi.ai/security-and-privacy/zero-data-retention\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Zero Data Retention (ZDR) subtitle: Understand what Vapi retains and where to retrieve your call data description: >- Learn what Zero Data Retention keeps in Vapi, how to retrieve recordings, transcripts, and logs from your own storage, and what to check when files are missing. slug: security-and-privacy/zero-data-retention --- **Zero Data Retention (ZDR)** stops Vapi from retaining call content after a call ends. Enable it in the Dashboard. ZDR applies to every call in the organization. Plan availability depends on your package; see [Pricing](https://vapi.ai/pricing) for details....\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Update Call\",\n      \"url\": \"https://docs.vapi.ai/api-reference/calls/update\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Customer join timeout\",\n      \"url\": \"https://docs.vapi.ai/calls/customer-join-timeout\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"List Squads\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/list\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/assistants/structured-outputs-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Tab title=\\\"cURL\\\"> ```bash # Start a web call curl -X POST https://api.vapi.ai/call \\\\ -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\ -H \\\"Content-Type: application/json\\\" \\\\ -d '{ \\\"assistantId\\\": \\\"your-assistant-id\\\", \\\"type\\\": \\\"webCall\\\" }' # For phone calls: # curl -X POST https://api.vapi.ai/call \\\\ # -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\ # -H \\\"Content-Type: application/json\\\" \\\\ # -d '{ # \\\"assistantId\\\": \\\"your-assistant-id\\\", # \\\"type\\\": \\\"outboundPhoneCall\\\", # \\\"phoneNumberId\\\": \\\"your-phone-number-id\\\", # \\\"customer\\\": { # \\\"number\\\": \\\"+1234567890\\\" # } # }' ``` </Tab> </Tabs> <Tip> During the call, try saying...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Delete Personality\",\n      \"url\": \"https://docs.vapi.ai/api-reference/simulation-personalities/personality-controller-remove\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"April 24, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/4/24\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"1. **Per-Voice Caching Control Added**: Developers can now enable or disable voice caching for each assistant's voice using the new `cachingEnabled` property in voice configurations. This allows you to optimize performance or comply with data policies by controlling whether voice responses are cached. 2. **'Condition' Value Now Accepts Strings**: When specifying conditions, the `value` property should now be provided as a string instead of an object. This simplifies condition definitions and makes it easier to set and interpret condition values.\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Server Message\",\n      \"url\": \"https://docs.vapi.ai/api-reference/webhooks/server-message\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Webhook Testing\",\n      \"url\": \"https://docs.vapi.ai/cli/webhook\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Local webhook testing description: Forward webhooks to your local development server with vapi listen slug: cli/webhook --- ## Overview The `vapi listen` command provides a local webhook forwarding service that receives events and forwards them to your local development server. This helps you debug webhook integrations during development. **Important:** `vapi listen` does NOT provide a public URL or tunnel. You'll need to use a separate tunneling solution like ngrok to expose your local server to the internet. **In this guide, you'll learn to:** - Set up local webhook forwarding...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Update Squad\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/update\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/squads\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Introduction to Squads (Multi-Assistant Conversations) subtitle: Use Squads to handle complex workflows and tasks slug: squads description: >- Break complex workflows into multiple specialized Vapi assistants that hand off during a call, reducing hallucination, cost, and latency versus one assistant. --- Squads let you break complex workflows into multiple specialized assistants that hand off to each other during a conversation. Each assistant in a Squad handles a specific part of your workflow; for example, one assistant for lead qualification that transfers to another for...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Client Message\",\n      \"url\": \"https://docs.vapi.ai/api-reference/webhooks/client-message\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Transient vs permanent configurations\",\n      \"url\": \"https://docs.vapi.ai/assistants/concepts/transient-vs-permanent-configurations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### When to use transient <Card title=\\\"Dynamic personalization\\\" > **Best for:** Customer-specific data Embed user information directly in system messages </Card> <Card title=\\\"A/B testing\\\" > **Best for:** Configuration experiments Test different setups without permanent storage </Card> <Card title=\\\"Temporary campaigns\\\" > **Best for:** Short-term promotions Event-specific assistants that don't need persistence </Card> <Card title=\\\"Development testing\\\" > **Best for:** Rapid prototyping Iterate quickly without managing stored configs </Card> ### Customer service with pre-filled data <CodeBlocks>...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Create Call\",\n      \"url\": \"https://docs.vapi.ai/api-reference/calls/create\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/overview\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Logs overview subtitle: Find the right log for what you need to know slug: observability/logs/overview description: >- Compare Calls, Chat, Sessions, Webhooks, and API in Vapi Logs to choose the right log, understand what it records, and find the available access method. --- The **Logs** section of the [Dashboard](https://dashboard.vapi.ai) brings together retained activity across five tabs: - **Calls**: voice calls, including transcripts, messages, recordings, analysis, latency, and cost when available. - **Chat**: text conversations with an assistant. - **Sessions**: conversation...\",\n      \"score\": 0.014084507042253521\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "OpenAI",
+        "url": "https://docs.vapi.ai/providers/model/openai",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: OpenAI subtitle: Use OpenAI GPT models with your Vapi voice agent description: >- Configure OpenAI as your Vapi assistant's language model and choose from the GPT models Vapi supports. slug: providers/model/openai --- OpenAI provides language models for Vapi voice agents. You can use OpenAI through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Language model | `openai` | ## Language model Set `model.provider` to `openai` and `model.model` to a GPT model....",
+        "score": 0.03278688524590164
+      },
+      {
+        "rank": 2,
+        "title": "Recording replay",
+        "url": "https://docs.vapi.ai/observability/simulations-recording-replay",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "Write the answer key the way your transcriber writes, or add the other forms as accepted variants on the key values that matter. WER for languages written without spaces between words, such as Chinese, Japanese, and Thai, isn't meaningful. ### How key values are matched A key value is `exact` when its words appear in the transcript in the same order, after normalization, or when any accepted variant does. The value can appear anywhere in the transcript. - A value spelled out letter by letter counts: `M A R I A` matches `Maria`. - A possessive counts: `Maria's` matches `Maria`. - Digits match...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 3,
+        "title": "List Campaigns V2",
+        "url": "https://docs.vapi.ai/api-reference/campaigns/campaign-controller-find-all-v-2",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 4,
+        "title": "Call recording",
+        "url": "https://docs.vapi.ai/assistants/call-recording",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "For more information about recording calls in your own Twilio account, see [Twilio outbound transport settings](/phone-numbers/import-twilio#outbound-transport-settings). ## Video recording Set `artifactPlan.videoRecordingEnabled` to `true`, or enable **Video Recording** in the assistant's Advanced settings. It defaults to `false` and applies only to web calls, not phone or Vapi WebSocket calls. After the call ends, find the video URL at `call.artifact.videoRecordingUrl`. Video recording is disabled if the organization or any participating assistant has Zero Data Retention (ZDR) or PCI...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 5,
+        "title": "List Tools",
+        "url": "https://docs.vapi.ai/api-reference/tools/list",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 6,
+        "title": "Zero Data Retention (ZDR)",
+        "url": "https://docs.vapi.ai/security-and-privacy/zero-data-retention",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Zero Data Retention (ZDR) subtitle: Understand what Vapi retains and where to retrieve your call data description: >- Learn what Zero Data Retention keeps in Vapi, how to retrieve recordings, transcripts, and logs from your own storage, and what to check when files are missing. slug: security-and-privacy/zero-data-retention --- **Zero Data Retention (ZDR)** stops Vapi from retaining call content after a call ends. Enable it in the Dashboard. ZDR applies to every call in the organization. Plan availability depends on your package; see [Pricing](https://vapi.ai/pricing) for details....",
+        "score": 0.015625
+      },
+      {
+        "rank": 7,
+        "title": "Update Call",
+        "url": "https://docs.vapi.ai/api-reference/calls/update",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...",
+        "score": 0.015625
+      },
+      {
+        "rank": 8,
+        "title": "Customer join timeout",
+        "url": "https://docs.vapi.ai/calls/customer-join-timeout",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 9,
+        "title": "List Squads",
+        "url": "https://docs.vapi.ai/api-reference/squads/list",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 10,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/assistants/structured-outputs-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Tab title=\"cURL\"> ```bash # Start a web call curl -X POST https://api.vapi.ai/call \\ -H \"Authorization: Bearer $VAPI_API_KEY\" \\ -H \"Content-Type: application/json\" \\ -d '{ \"assistantId\": \"your-assistant-id\", \"type\": \"webCall\" }' # For phone calls: # curl -X POST https://api.vapi.ai/call \\ # -H \"Authorization: Bearer $VAPI_API_KEY\" \\ # -H \"Content-Type: application/json\" \\ # -d '{ # \"assistantId\": \"your-assistant-id\", # \"type\": \"outboundPhoneCall\", # \"phoneNumberId\": \"your-phone-number-id\", # \"customer\": { # \"number\": \"+1234567890\" # } # }' ``` </Tab> </Tabs> <Tip> During the call, try saying...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 11,
+        "title": "Delete Personality",
+        "url": "https://docs.vapi.ai/api-reference/simulation-personalities/personality-controller-remove",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 12,
+        "title": "April 24, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/4/24",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "1. **Per-Voice Caching Control Added**: Developers can now enable or disable voice caching for each assistant's voice using the new `cachingEnabled` property in voice configurations. This allows you to optimize performance or comply with data policies by controlling whether voice responses are cached. 2. **'Condition' Value Now Accepts Strings**: When specifying conditions, the `value` property should now be provided as a string instead of an object. This simplifies condition definitions and makes it easier to set and interpret condition values.",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 13,
+        "title": "Server Message",
+        "url": "https://docs.vapi.ai/api-reference/webhooks/server-message",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 14,
+        "title": "Webhook Testing",
+        "url": "https://docs.vapi.ai/cli/webhook",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Local webhook testing description: Forward webhooks to your local development server with vapi listen slug: cli/webhook --- ## Overview The `vapi listen` command provides a local webhook forwarding service that receives events and forwards them to your local development server. This helps you debug webhook integrations during development. **Important:** `vapi listen` does NOT provide a public URL or tunnel. You'll need to use a separate tunneling solution like ngrok to expose your local server to the internet. **In this guide, you'll learn to:** - Set up local webhook forwarding...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 15,
+        "title": "Update Squad",
+        "url": "https://docs.vapi.ai/api-reference/squads/update",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 16,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/squads",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Introduction to Squads (Multi-Assistant Conversations) subtitle: Use Squads to handle complex workflows and tasks slug: squads description: >- Break complex workflows into multiple specialized Vapi assistants that hand off during a call, reducing hallucination, cost, and latency versus one assistant. --- Squads let you break complex workflows into multiple specialized assistants that hand off to each other during a conversation. Each assistant in a Squad handles a specific part of your workflow; for example, one assistant for lead qualification that transfers to another for...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 17,
+        "title": "Client Message",
+        "url": "https://docs.vapi.ai/api-reference/webhooks/client-message",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 18,
+        "title": "Transient vs permanent configurations",
+        "url": "https://docs.vapi.ai/assistants/concepts/transient-vs-permanent-configurations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### When to use transient <Card title=\"Dynamic personalization\" > **Best for:** Customer-specific data Embed user information directly in system messages </Card> <Card title=\"A/B testing\" > **Best for:** Configuration experiments Test different setups without permanent storage </Card> <Card title=\"Temporary campaigns\" > **Best for:** Short-term promotions Event-specific assistants that don't need persistence </Card> <Card title=\"Development testing\" > **Best for:** Rapid prototyping Iterate quickly without managing stored configs </Card> ### Customer service with pre-filled data <CodeBlocks>...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 19,
+        "title": "Create Call",
+        "url": "https://docs.vapi.ai/api-reference/calls/create",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "OpenAIModel: type: object properties: messages: type: array items: $ref: '#/components/schemas/OpenAIMessage' description: This is the starting state for the conversation. tools: type: array items: $ref: '#/components/schemas/OpenAiModelToolsItems' description: >- These are the tools that the assistant can use during the call. To use existing tools, use `toolIds`. Both `tools` and `toolIds` can be used together. toolIds: type: array items: type: string description: >- These are the tools that the assistant can use during the call. To use transient tools, use `tools`. Both `tools` and...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 20,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/observability/logs/overview",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Logs overview subtitle: Find the right log for what you need to know slug: observability/logs/overview description: >- Compare Calls, Chat, Sessions, Webhooks, and API in Vapi Logs to choose the right log, understand what it records, and find the available access method. --- The **Logs** section of the [Dashboard](https://dashboard.vapi.ai) brings together retained activity across five tabs: - **Calls**: voice calls, including transcripts, messages, recordings, analysis, latency, and cost when available. - **Chat**: text conversations with an assistant. - **Sessions**: conversation...",
+        "score": 0.014084507042253521
+      }
+    ]
+  }
+}

@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- ## 2. Create a Multilingual Assistant <Tabs> <Tab title=\\\"Dashboard\\\"> <Steps> <Step title=\\\"Navigate to Assistants\\\"> Open the [Vapi Dashboard](https://dashboard.vapi.ai) and select **Assistants** in the sidebar. </Step> <Step title=\\\"Create a new assistant\\\"> - Select **Create Assistant**. - Select **Edit** next to the new assistant's name and rename it `GlobalTech Support Agent`. </Step> </Steps> </Tab> <Tab title=\\\"TypeScript (Server SDK)\\\" language=\\\"typescript\\\"> ```typescript import { VapiClient } from \\\"@vapi-ai/server-sdk\\\"; const apiKey = process.env.VAPI_API_KEY; if (!apiKey) throw new...\",\n      \"score\": 0.031544957774465976\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Multilingual support agent subtitle: >- Configure transcription, a multilingual voice, and file-based support answers in English, Spanish, and French slug: assistants/examples/multilingual-agent description: >- Build a multilingual Vapi support demo with transcription, voice settings, prompts, and a Query tool for sample customer, product, and support article data. --- <Warning> Use sample customer records only. A knowledge-base lookup does not authenticate callers or enforce access to real customer accounts. </Warning> ## Overview Build a support assistant for GlobalTech...\",\n      \"score\": 0.03057889822595705\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/multilingual-support\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Multilingual support squad subtitle: Use language‑specific assistants with selection and seamless context handoff slug: squads/examples/multilingual-support description: >- Build a Squad with dedicated English, Spanish, and French assistants and a language selection entrance flow. --- ## Overview Provide structured multilingual support using a Squad: present a short language selection, then route to dedicated EN/ES/FR assistants with tuned prompts and voices. **Squad Capabilities:** * Explicit language choice for clarity * Language‑specific prompts and voices * Seamless handoffs...\",\n      \"score\": 0.030309988518943745\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Configure automatic language detection Set up your transcriber to automatically detect and process multiple languages. <Tabs> <Tab title=\\\"Dashboard\\\"> 1. Navigate to **Assistants** in your [Vapi Dashboard](https://dashboard.vapi.ai/) 2. Create a new assistant or edit an existing one 3. In the **Transcriber** section: - **Provider**: Select `Deepgram` (recommended), `Google`, or `Gladia` - **Model**: For Deepgram, choose `Nova 3`; for Google, choose `Gemini 3.8 Flash`; for Gladia, choose `Solaria` - **Language / Mode**: Set `Multi` (Deepgram), `Multilingual` (Google), or choose the language...\",\n      \"score\": 0.030158730158730156\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.02946236559139785\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Multilingual support subtitle: Enable voice assistants to speak multiple languages fluently slug: customization/multilingual description: >- Configure multilingual voice AI agents with automatic language detection, cross-language conversation, and localized voices --- ## Overview Configure your voice assistant to communicate in multiple languages with automatic language detection, native voice quality, and cultural context awareness. **In this guide, you'll learn to:** - Set up automatic language detection for speech recognition - Configure multilingual voice synthesis - Design...\",\n      \"score\": 0.029418126757516764\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- ## 3. Configure Multilingual Transcription <Steps> <Step title=\\\"Set up automatic language detection\\\"> Use Deepgram `nova-3` with `language: \\\"multi\\\"` for English, Spanish, and French. Choose one transcriber configuration below. <Tabs> <Tab title=\\\"Dashboard\\\"> 1. In your assistant configuration, find the **Transcriber** section 2. **Provider**: Select `Deepgram` (recommended for speed and accuracy) 3. **Model**: Choose `Nova 3` 4. **Language**: Select `Multi` (enables automatic language detection) 5. **Alternative**: Use `Google` provider with `Multilingual` language setting </Tab> <Tab...\",\n      \"score\": 0.028371628371628373\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- ## 4. Configure Multilingual Voice Synthesis <Steps> <Step title=\\\"Set up automatic language synthesis\\\"> <Tabs> <Tab title=\\\"Dashboard\\\"> 1. In the **Voice** section of your assistant, select **Vapi**. 2. Choose a Vapi Voice. 3. Set **Version** to `2`. 4. Leave the language unset, or set it to `auto`. Voice fallbacks activate when synthesis fails. They do not select a different voice based on the detected language. </Tab> <Tab title=\\\"TypeScript (Server SDK)\\\" language=\\\"typescript\\\"> ```typescript import { VapiClient } from \\\"@vapi-ai/server-sdk\\\"; const apiKey = process.env.VAPI_API_KEY; if...\",\n      \"score\": 0.02832415420928403\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"ElevenLabs\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/elevenlabs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: ElevenLabs subtitle: Use ElevenLabs for speech-to-text in Vapi description: >- Configure ElevenLabs as your Vapi assistant's transcriber, including Scribe models and supported languages. slug: providers/transcriber/elevenlabs --- ElevenLabs provides speech-to-text for Vapi voice agents. You can use ElevenLabs through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `11labs` | ## Speech-to-text Set `transcriber.provider` to `11labs` and...\",\n      \"score\": 0.027479766610201392\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Set up multilingual voices Configure your assistant to use appropriate voices for each detected language. <Tabs> <Tab title=\\\"Dashboard\\\"> 1. In the **Voice** section of your assistant: - **Provider**: Select `Azure` (best multilingual coverage) - **Voice**: Choose `multilingual-auto` for automatic voice selection 2. To add backup voices for a primary-voice failure, open the **Advanced** tab, expand **Fallbacks**, and select **Add** under **Fallback Voices**. Fallback voices are used when the primary voice fails; they do not select a voice based on the caller's language. 3. Select...\",\n      \"score\": 0.027106227106227107\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"// Option 2: Specific voices with fallbacks const voiceWithFallbacks = { provider: \\\"azure\\\", voiceId: \\\"en-US-AriaNeural\\\", // Primary voice fallbackPlan: { voices: [ { provider: \\\"azure\\\", voiceId: \\\"es-ES-ElviraNeural\\\" }, { provider: \\\"azure\\\", voiceId: \\\"fr-FR-DeniseNeural\\\" }, { provider: \\\"azure\\\", voiceId: \\\"de-DE-KatjaNeural\\\" } ] } }; await vapi.assistants.update(assistantId, { voice }); ``` </Tab> <Tab title=\\\"Python (Server SDK)\\\"> ```python # Option 1: Automatic voice selection (recommended) voice = { \\\"provider\\\": \\\"azure\\\", \\\"voiceId\\\": \\\"multilingual-auto\\\" } # Option 2: Specific voices with fallbacks...\",\n      \"score\": 0.026916221033868093\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"// Option 2: Specific voices with fallbacks const voiceWithFallbacks = { provider: \\\"azure\\\", voiceId: \\\"en-US-AriaNeural\\\", // Primary voice fallbackPlan: { voices: [ { provider: \\\"azure\\\", voiceId: \\\"es-ES-ElviraNeural\\\" }, { provider: \\\"azure\\\", voiceId: \\\"fr-FR-DeniseNeural\\\" }, { provider: \\\"azure\\\", voiceId: \\\"de-DE-KatjaNeural\\\" } ] } }; await vapi.assistants.update(assistantId, { voice }); ``` </Tab> <Tab title=\\\"Python (Server SDK)\\\"> ```python # Option 1: Automatic voice selection (recommended) voice = { \\\"provider\\\": \\\"azure\\\", \\\"voiceId\\\": \\\"multilingual-auto\\\" } # Option 2: Specific voices with fallbacks...\",\n      \"score\": 0.026736111111111113\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Vapi Voices\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...\",\n      \"score\": 0.02531645569620253\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...\",\n      \"score\": 0.023863636363636365\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/multilingual-support\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Multilingual support squad subtitle: Use language‑specific assistants with selection and seamless context handoff slug: squads/examples/multilingual-support description: >- Build a Squad with dedicated English, Spanish, and French assistants and a language selection entrance flow. --- ## Overview Provide structured multilingual support using a Squad: present a short language selection, then route to dedicated EN/ES/FR assistants with tuned prompts and voices. **Squad Capabilities:** * Explicit language choice for clarity * Language‑specific prompts and voices * Seamless handoffs...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Migrate to GPT-Live\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/migrate\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## From a single assistant ### 1. Take inventory Write down what the assistant does and what it depends on: | Area | What to record | | --- | --- | | Caller's goal | What a successful call achieves | | Prompt | The system prompt, and which parts are about conversation and which are procedures | | Tools | Each tool, its type, and when it should be used | | Voice | The current provider and voice, and what matters about it | | Call connection | Browser, Twilio, SIP, WebSocket, or another provider | | Hooks | Idle messages and any other hooks | | Transfers | Destinations, and whether any are warm...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Scenario GlobalTech International serves customers across North America, Europe, and Latin America. This example uses one assistant for all three languages, without a language-selection menu. Test transcription, spoken responses, and knowledge-base answers in each language before connecting callers. --- ## 1. Upload the sample files The CSV files contain fictional example data for this tutorial. Do not call or email the sample customers. <Steps> <Step title=\\\"Download the spreadsheets\\\"> <div > <Download src=\\\"file:static/spreadsheets/multilingual-support/customers.csv\\\"> <Button>Download...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/multilingual-support\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Multilingual support squad subtitle: Use language‑specific assistants with selection and seamless context handoff slug: squads/examples/multilingual-support description: >- Build a Squad with dedicated English, Spanish, and French assistants and a language selection entrance flow. --- ## Overview Provide structured multilingual support using a Squad: present a short language selection, then route to dedicated EN/ES/FR assistants with tuned prompts and voices. **Squad Capabilities:** * Explicit language choice for clarity * Language‑specific prompts and voices * Seamless handoffs...\",\n      \"score\": 0.014084507042253521\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- ## 6. Create and attach a Query tool Create one [Query tool](/knowledge-base/using-query-tool) with three knowledge bases. The assistant selects the relevant knowledge bases for each question. Vapi retrieves from the uploaded files, so you don't need a custom `tool-calls` webhook handler. The API examples use the default function name, `defaultQueryTool`. Use that name in the Dashboard and in the [system prompt from step 5](#5-configure-system-prompt). Replace the file ID placeholders with the IDs from [step 1](#1-upload-the-sample-files). For complete request schemas, see the [Create...\",\n      \"score\": 0.014084507042253521\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Overview Configure your voice assistant to communicate in multiple languages with automatic language detection, native voice quality, and cultural context awareness. **In this guide, you'll learn to:** - Set up automatic language detection for speech recognition - Configure multilingual voice synthesis - Design language-aware system prompts - Test and optimize multilingual performance **Multilingual Support:** Multiple providers support automatic language detection. **Deepgram** (Nova 3 with \\\"Multi\\\" setting), **Google STT** (with \\\"Multilingual\\\" setting), and **Gladia** (automatic language...\",\n      \"score\": 0.013888888888888888\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- ## 2. Create a Multilingual Assistant <Tabs> <Tab title=\"Dashboard\"> <Steps> <Step title=\"Navigate to Assistants\"> Open the [Vapi Dashboard](https://dashboard.vapi.ai) and select **Assistants** in the sidebar. </Step> <Step title=\"Create a new assistant\"> - Select **Create Assistant**. - Select **Edit** next to the new assistant's name and rename it `GlobalTech Support Agent`. </Step> </Steps> </Tab> <Tab title=\"TypeScript (Server SDK)\" language=\"typescript\"> ```typescript import { VapiClient } from \"@vapi-ai/server-sdk\"; const apiKey = process.env.VAPI_API_KEY; if (!apiKey) throw new...",
+        "score": 0.031544957774465976
+      },
+      {
+        "rank": 2,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Multilingual support agent subtitle: >- Configure transcription, a multilingual voice, and file-based support answers in English, Spanish, and French slug: assistants/examples/multilingual-agent description: >- Build a multilingual Vapi support demo with transcription, voice settings, prompts, and a Query tool for sample customer, product, and support article data. --- <Warning> Use sample customer records only. A knowledge-base lookup does not authenticate callers or enforce access to real customer accounts. </Warning> ## Overview Build a support assistant for GlobalTech...",
+        "score": 0.03057889822595705
+      },
+      {
+        "rank": 3,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/squads/examples/multilingual-support",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Multilingual support squad subtitle: Use language‑specific assistants with selection and seamless context handoff slug: squads/examples/multilingual-support description: >- Build a Squad with dedicated English, Spanish, and French assistants and a language selection entrance flow. --- ## Overview Provide structured multilingual support using a Squad: present a short language selection, then route to dedicated EN/ES/FR assistants with tuned prompts and voices. **Squad Capabilities:** * Explicit language choice for clarity * Language‑specific prompts and voices * Seamless handoffs...",
+        "score": 0.030309988518943745
+      },
+      {
+        "rank": 4,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Configure automatic language detection Set up your transcriber to automatically detect and process multiple languages. <Tabs> <Tab title=\"Dashboard\"> 1. Navigate to **Assistants** in your [Vapi Dashboard](https://dashboard.vapi.ai/) 2. Create a new assistant or edit an existing one 3. In the **Transcriber** section: - **Provider**: Select `Deepgram` (recommended), `Google`, or `Gladia` - **Model**: For Deepgram, choose `Nova 3`; for Google, choose `Gemini 3.8 Flash`; for Gladia, choose `Solaria` - **Language / Mode**: Set `Multi` (Deepgram), `Multilingual` (Google), or choose the language...",
+        "score": 0.030158730158730156
+      },
+      {
+        "rank": 5,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.02946236559139785
+      },
+      {
+        "rank": 6,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Multilingual support subtitle: Enable voice assistants to speak multiple languages fluently slug: customization/multilingual description: >- Configure multilingual voice AI agents with automatic language detection, cross-language conversation, and localized voices --- ## Overview Configure your voice assistant to communicate in multiple languages with automatic language detection, native voice quality, and cultural context awareness. **In this guide, you'll learn to:** - Set up automatic language detection for speech recognition - Configure multilingual voice synthesis - Design...",
+        "score": 0.029418126757516764
+      },
+      {
+        "rank": 7,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- ## 3. Configure Multilingual Transcription <Steps> <Step title=\"Set up automatic language detection\"> Use Deepgram `nova-3` with `language: \"multi\"` for English, Spanish, and French. Choose one transcriber configuration below. <Tabs> <Tab title=\"Dashboard\"> 1. In your assistant configuration, find the **Transcriber** section 2. **Provider**: Select `Deepgram` (recommended for speed and accuracy) 3. **Model**: Choose `Nova 3` 4. **Language**: Select `Multi` (enables automatic language detection) 5. **Alternative**: Use `Google` provider with `Multilingual` language setting </Tab> <Tab...",
+        "score": 0.028371628371628373
+      },
+      {
+        "rank": 8,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- ## 4. Configure Multilingual Voice Synthesis <Steps> <Step title=\"Set up automatic language synthesis\"> <Tabs> <Tab title=\"Dashboard\"> 1. In the **Voice** section of your assistant, select **Vapi**. 2. Choose a Vapi Voice. 3. Set **Version** to `2`. 4. Leave the language unset, or set it to `auto`. Voice fallbacks activate when synthesis fails. They do not select a different voice based on the detected language. </Tab> <Tab title=\"TypeScript (Server SDK)\" language=\"typescript\"> ```typescript import { VapiClient } from \"@vapi-ai/server-sdk\"; const apiKey = process.env.VAPI_API_KEY; if...",
+        "score": 0.02832415420928403
+      },
+      {
+        "rank": 9,
+        "title": "ElevenLabs",
+        "url": "https://docs.vapi.ai/providers/transcriber/elevenlabs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: ElevenLabs subtitle: Use ElevenLabs for speech-to-text in Vapi description: >- Configure ElevenLabs as your Vapi assistant's transcriber, including Scribe models and supported languages. slug: providers/transcriber/elevenlabs --- ElevenLabs provides speech-to-text for Vapi voice agents. You can use ElevenLabs through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `11labs` | ## Speech-to-text Set `transcriber.provider` to `11labs` and...",
+        "score": 0.027479766610201392
+      },
+      {
+        "rank": 10,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Set up multilingual voices Configure your assistant to use appropriate voices for each detected language. <Tabs> <Tab title=\"Dashboard\"> 1. In the **Voice** section of your assistant: - **Provider**: Select `Azure` (best multilingual coverage) - **Voice**: Choose `multilingual-auto` for automatic voice selection 2. To add backup voices for a primary-voice failure, open the **Advanced** tab, expand **Fallbacks**, and select **Add** under **Fallback Voices**. Fallback voices are used when the primary voice fails; they do not select a voice based on the caller's language. 3. Select...",
+        "score": 0.027106227106227107
+      },
+      {
+        "rank": 11,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "// Option 2: Specific voices with fallbacks const voiceWithFallbacks = { provider: \"azure\", voiceId: \"en-US-AriaNeural\", // Primary voice fallbackPlan: { voices: [ { provider: \"azure\", voiceId: \"es-ES-ElviraNeural\" }, { provider: \"azure\", voiceId: \"fr-FR-DeniseNeural\" }, { provider: \"azure\", voiceId: \"de-DE-KatjaNeural\" } ] } }; await vapi.assistants.update(assistantId, { voice }); ``` </Tab> <Tab title=\"Python (Server SDK)\"> ```python # Option 1: Automatic voice selection (recommended) voice = { \"provider\": \"azure\", \"voiceId\": \"multilingual-auto\" } # Option 2: Specific voices with fallbacks...",
+        "score": 0.026916221033868093
+      },
+      {
+        "rank": 12,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "// Option 2: Specific voices with fallbacks const voiceWithFallbacks = { provider: \"azure\", voiceId: \"en-US-AriaNeural\", // Primary voice fallbackPlan: { voices: [ { provider: \"azure\", voiceId: \"es-ES-ElviraNeural\" }, { provider: \"azure\", voiceId: \"fr-FR-DeniseNeural\" }, { provider: \"azure\", voiceId: \"de-DE-KatjaNeural\" } ] } }; await vapi.assistants.update(assistantId, { voice }); ``` </Tab> <Tab title=\"Python (Server SDK)\"> ```python # Option 1: Automatic voice selection (recommended) voice = { \"provider\": \"azure\", \"voiceId\": \"multilingual-auto\" } # Option 2: Specific voices with fallbacks...",
+        "score": 0.026736111111111113
+      },
+      {
+        "rank": 13,
+        "title": "Vapi Voices",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...",
+        "score": 0.02531645569620253
+      },
+      {
+        "rank": 14,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...",
+        "score": 0.023863636363636365
+      },
+      {
+        "rank": 15,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/squads/examples/multilingual-support",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Multilingual support squad subtitle: Use language‑specific assistants with selection and seamless context handoff slug: squads/examples/multilingual-support description: >- Build a Squad with dedicated English, Spanish, and French assistants and a language selection entrance flow. --- ## Overview Provide structured multilingual support using a Squad: present a short language selection, then route to dedicated EN/ES/FR assistants with tuned prompts and voices. **Squad Capabilities:** * Explicit language choice for clarity * Language‑specific prompts and voices * Seamless handoffs...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 16,
+        "title": "Migrate to GPT-Live",
+        "url": "https://docs.vapi.ai/gpt-live/migrate",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## From a single assistant ### 1. Take inventory Write down what the assistant does and what it depends on: | Area | What to record | | --- | --- | | Caller's goal | What a successful call achieves | | Prompt | The system prompt, and which parts are about conversation and which are procedures | | Tools | Each tool, its type, and when it should be used | | Voice | The current provider and voice, and what matters about it | | Call connection | Browser, Twilio, SIP, WebSocket, or another provider | | Hooks | Idle messages and any other hooks | | Transfers | Destinations, and whether any are warm...",
+        "score": 0.015625
+      },
+      {
+        "rank": 17,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Scenario GlobalTech International serves customers across North America, Europe, and Latin America. This example uses one assistant for all three languages, without a language-selection menu. Test transcription, spoken responses, and knowledge-base answers in each language before connecting callers. --- ## 1. Upload the sample files The CSV files contain fictional example data for this tutorial. Do not call or email the sample customers. <Steps> <Step title=\"Download the spreadsheets\"> <div > <Download src=\"file:static/spreadsheets/multilingual-support/customers.csv\"> <Button>Download...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 18,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/squads/examples/multilingual-support",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Multilingual support squad subtitle: Use language‑specific assistants with selection and seamless context handoff slug: squads/examples/multilingual-support description: >- Build a Squad with dedicated English, Spanish, and French assistants and a language selection entrance flow. --- ## Overview Provide structured multilingual support using a Squad: present a short language selection, then route to dedicated EN/ES/FR assistants with tuned prompts and voices. **Squad Capabilities:** * Explicit language choice for clarity * Language‑specific prompts and voices * Seamless handoffs...",
+        "score": 0.014084507042253521
+      },
+      {
+        "rank": 19,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- ## 6. Create and attach a Query tool Create one [Query tool](/knowledge-base/using-query-tool) with three knowledge bases. The assistant selects the relevant knowledge bases for each question. Vapi retrieves from the uploaded files, so you don't need a custom `tool-calls` webhook handler. The API examples use the default function name, `defaultQueryTool`. Use that name in the Dashboard and in the [system prompt from step 5](#5-configure-system-prompt). Replace the file ID placeholders with the IDs from [step 1](#1-upload-the-sample-files). For complete request schemas, see the [Create...",
+        "score": 0.014084507042253521
+      },
+      {
+        "rank": 20,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Overview Configure your voice assistant to communicate in multiple languages with automatic language detection, native voice quality, and cultural context awareness. **In this guide, you'll learn to:** - Set up automatic language detection for speech recognition - Configure multilingual voice synthesis - Design language-aware system prompts - Test and optimize multilingual performance **Multilingual Support:** Multiple providers support automatic language detection. **Deepgram** (Nova 3 with \"Multi\" setting), **Google STT** (with \"Multilingual\" setting), and **Gladia** (automatic language...",
+        "score": 0.013888888888888888
+      }
+    ]
+  }
+}

@@ -1,0 +1,190 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Model fallback configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/model-fallback-plan\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Model fallback lets a backup language model take over automatically if your primary model fails, so the call can keep going. You can configure fallback models for the OpenAI and Anthropic Bedrock providers. Vapi models fall back automatically, so you don't configure fallback models for them.\",\n      \"score\": 1,\n      \"excerpt\": \"Model fallback lets a backup language model take over automatically if your primary model fails, so the call can keep going. You can configure fallback models for the OpenAI and Anthropic Bedrock providers. Vapi models fall back automatically, so you don't configure fallback models for them.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Get Squad - modelDeprecations\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/get#response.200.modelDeprecations\",\n      \"anchor\": \"response.200.modelDeprecations\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …\",\n      \"score\": 0.5,\n      \"excerpt\": \"Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Delete Squad - modelDeprecations\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/delete#response.200.modelDeprecations\",\n      \"anchor\": \"response.200.modelDeprecations\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Create Squad - modelDeprecations\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/create#response.201.modelDeprecations\",\n      \"anchor\": \"response.201.modelDeprecations\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Update Squad - modelDeprecations\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/update#response.200.modelDeprecations\",\n      \"anchor\": \"response.200.modelDeprecations\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"List Squads - modelDeprecations\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/list#response.200.modelDeprecations\",\n      \"anchor\": \"response.200.modelDeprecations\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Get Assistant - modelDeprecations\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/get#response.200.modelDeprecations\",\n      \"anchor\": \"response.200.modelDeprecations\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …\",\n      \"score\": 0.14285714285714285\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Delete Assistant - modelDeprecations\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/delete#response.200.modelDeprecations\",\n      \"anchor\": \"response.200.modelDeprecations\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …\",\n      \"score\": 0.125\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"List Assistants - modelDeprecations\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/list#response.200.modelDeprecations\",\n      \"anchor\": \"response.200.modelDeprecations\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …\",\n      \"score\": 0.1111111111111111\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Create Assistant - modelDeprecations\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/create#response.201.modelDeprecations\",\n      \"anchor\": \"response.201.modelDeprecations\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …\",\n      \"score\": 0.1\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Update Assistant - modelDeprecations\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/update#response.200.modelDeprecations\",\n      \"anchor\": \"response.200.modelDeprecations\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …\",\n      \"score\": 0.09090909090909091\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"April 15, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/4/15\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"New GPT-4.1 Models Available: You can now use 'gpt-4.1', 'gpt-4.1-mini', and 'gpt-4.1-nano' as options for the model and fallbackModels with your OpenAI models. These models may offer improved performance or features over previous versions.\",\n      \"score\": 0.08333333333333333\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"February 17, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/2/17\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"What's New Compliance & Security Enhancements New CompliancePlan Consolidates HIPAA and PCI Compliance Settings: You should now enable HIPAA and PCI compliance settings with Assistant.compliancePlan.hipaaEnabled and Assistant.compliancePlan.pciEnabled which both default to false (replacing the old HIPAA and PCI flags on Assistant and AssistantOverrides). Phone Number Status Tracking: You can now …\",\n      \"score\": 0.07692307692307693\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"December 21, 2024\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2024/12/21\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"Expanded Voice Compatibility with Realtime Models: You can use the voices ash, ballad, coral, sage, and verse with any realtime models, giving you more flexibility in voice synthesis options. Access to New OpenAI Models: You can now specify the new models gpt-4o-realtime-preview-2024-12-17 and gpt-4o-mini-realtime-preview-2024-12-17 when configuring OpenAIModel.model and OpenAIModel.fallbackModel…\",\n      \"score\": 0.07142857142857142\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"November 24, 2024\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2024/11/24\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"Voice Fallback Plan Introduced: You can now enhance your assistant's reliability by defining fallback voice providers using assistant.voice.fallbackPlan.voices. This allows your assistant to switch to alternative voices or providers like FallbackLMNTVoice, FallbackAzureVoice, FallbackNeetsVoice, FallbackTavusVoice, FallbackOpenAIVoice, and others if the primary voice provider fails. Language Sele…\",\n      \"score\": 0.06666666666666667\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Recommended settings\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien#recommended-settings\",\n      \"anchor\": \"recommended-settings\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Sapien is currently in Beta. Its behavior and recommended settings may change as we improve it. Set these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are. Remove OpenAI-only fields such as reasoningEffort, and check that fallbackModels has no leftover GPT-4.1 entry.\",\n      \"score\": 0.0625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Verify the configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/model-fallback-plan#verify-the-configuration\",\n      \"anchor\": \"verify-the-configuration\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Retrieve the assistant with Get Assistant and confirm that model.fallbackModels lists your fallback models.\",\n      \"score\": 0.058823529411764705\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"OpenAI\",\n      \"url\": \"https://docs.vapi.ai/customization/model-fallback-plan#openai\",\n      \"anchor\": \"openai\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Set model.fallbackModels to an array of OpenAI model IDs. If the primary model fails, these models are tried, starting with the one expected to respond fastest. Configured fallback models might not be enabled for every account. See fallbackModels for OpenAI in the API reference. Most assistants don't need fallbackModels. The fastest fallback models that suit your primary model are found automatic…\",\n      \"score\": 0.05555555555555555\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"How it works\",\n      \"url\": \"https://docs.vapi.ai/customization/model-fallback-plan#how-it-works\",\n      \"anchor\": \"how-it-works\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"When a model failure occurs, Vapi will: Detect the failure of the primary model. If fallbackModels is configured, choose a fallback model. Fallback models stay on the same provider as your primary model. To protect against a provider-wide outage, pair model fallback with voice fallback and transcriber fallback on the other two pipeline components, which do support cross-provider fallback.\",\n      \"score\": 0.05263157894736842\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"FAQ\",\n      \"url\": \"https://docs.vapi.ai/customization/model-fallback-plan#faq\",\n      \"anchor\": \"faq\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Not yet. fallbackModels only lets you specify backup models from the same provider as your primary model. Use voice fallback and transcriber fallback to protect those two pipeline components against a provider-wide outage. Each model is billed at its normal rate. If the primary model uses tokens before it fails, that usage can be included in the call's cost along with the fallback model's usage. …\",\n      \"score\": 0.05\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Model fallback configuration",
+        "url": "https://docs.vapi.ai/customization/model-fallback-plan",
+        "kind": "markdown",
+        "snippet": "Model fallback lets a backup language model take over automatically if your primary model fails, so the call can keep going. You can configure fallback models for the OpenAI and Anthropic Bedrock providers. Vapi models fall back automatically, so you don't configure fallback models for them.",
+        "score": 1,
+        "excerpt": "Model fallback lets a backup language model take over automatically if your primary model fails, so the call can keep going. You can configure fallback models for the OpenAI and Anthropic Bedrock providers. Vapi models fall back automatically, so you don't configure fallback models for them."
+      },
+      {
+        "rank": 2,
+        "title": "Get Squad - modelDeprecations",
+        "url": "https://docs.vapi.ai/api-reference/squads/get#response.200.modelDeprecations",
+        "anchor": "response.200.modelDeprecations",
+        "kind": "parameter",
+        "snippet": "Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …",
+        "score": 0.5,
+        "excerpt": "Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …"
+      },
+      {
+        "rank": 3,
+        "title": "Delete Squad - modelDeprecations",
+        "url": "https://docs.vapi.ai/api-reference/squads/delete#response.200.modelDeprecations",
+        "anchor": "response.200.modelDeprecations",
+        "kind": "parameter",
+        "snippet": "Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …",
+        "score": 0.3333333333333333,
+        "excerpt": "Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …"
+      },
+      {
+        "rank": 4,
+        "title": "Create Squad - modelDeprecations",
+        "url": "https://docs.vapi.ai/api-reference/squads/create#response.201.modelDeprecations",
+        "anchor": "response.201.modelDeprecations",
+        "kind": "parameter",
+        "snippet": "Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "Update Squad - modelDeprecations",
+        "url": "https://docs.vapi.ai/api-reference/squads/update#response.200.modelDeprecations",
+        "anchor": "response.200.modelDeprecations",
+        "kind": "parameter",
+        "snippet": "Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "List Squads - modelDeprecations",
+        "url": "https://docs.vapi.ai/api-reference/squads/list#response.200.modelDeprecations",
+        "anchor": "response.200.modelDeprecations",
+        "kind": "parameter",
+        "snippet": "Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "Get Assistant - modelDeprecations",
+        "url": "https://docs.vapi.ai/api-reference/assistants/get#response.200.modelDeprecations",
+        "anchor": "response.200.modelDeprecations",
+        "kind": "parameter",
+        "snippet": "Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …",
+        "score": 0.14285714285714285
+      },
+      {
+        "rank": 8,
+        "title": "Delete Assistant - modelDeprecations",
+        "url": "https://docs.vapi.ai/api-reference/assistants/delete#response.200.modelDeprecations",
+        "anchor": "response.200.modelDeprecations",
+        "kind": "parameter",
+        "snippet": "Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …",
+        "score": 0.125
+      },
+      {
+        "rank": 9,
+        "title": "List Assistants - modelDeprecations",
+        "url": "https://docs.vapi.ai/api-reference/assistants/list#response.200.modelDeprecations",
+        "anchor": "response.200.modelDeprecations",
+        "kind": "parameter",
+        "snippet": "Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …",
+        "score": 0.1111111111111111
+      },
+      {
+        "rank": 10,
+        "title": "Create Assistant - modelDeprecations",
+        "url": "https://docs.vapi.ai/api-reference/assistants/create#response.201.modelDeprecations",
+        "anchor": "response.201.modelDeprecations",
+        "kind": "parameter",
+        "snippet": "Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …",
+        "score": 0.1
+      },
+      {
+        "rank": 11,
+        "title": "Update Assistant - modelDeprecations",
+        "url": "https://docs.vapi.ai/api-reference/assistants/update#response.200.modelDeprecations",
+        "anchor": "response.200.modelDeprecations",
+        "kind": "parameter",
+        "snippet": "Read-only. Present only when a model this configuration uses is deprecated or retired in Vapi's model deprecation registry, judged on the day of the response. Each entry names the slot (for example model or model.fallbackModels[1]), provider …",
+        "score": 0.09090909090909091
+      },
+      {
+        "rank": 12,
+        "title": "April 15, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/4/15",
+        "kind": "changelog",
+        "snippet": "New GPT-4.1 Models Available: You can now use 'gpt-4.1', 'gpt-4.1-mini', and 'gpt-4.1-nano' as options for the model and fallbackModels with your OpenAI models. These models may offer improved performance or features over previous versions.",
+        "score": 0.08333333333333333
+      },
+      {
+        "rank": 13,
+        "title": "February 17, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/2/17",
+        "kind": "changelog",
+        "snippet": "What's New Compliance & Security Enhancements New CompliancePlan Consolidates HIPAA and PCI Compliance Settings: You should now enable HIPAA and PCI compliance settings with Assistant.compliancePlan.hipaaEnabled and Assistant.compliancePlan.pciEnabled which both default to false (replacing the old HIPAA and PCI flags on Assistant and AssistantOverrides). Phone Number Status Tracking: You can now …",
+        "score": 0.07692307692307693
+      },
+      {
+        "rank": 14,
+        "title": "December 21, 2024",
+        "url": "https://docs.vapi.ai/whats-new/2024/12/21",
+        "kind": "changelog",
+        "snippet": "Expanded Voice Compatibility with Realtime Models: You can use the voices ash, ballad, coral, sage, and verse with any realtime models, giving you more flexibility in voice synthesis options. Access to New OpenAI Models: You can now specify the new models gpt-4o-realtime-preview-2024-12-17 and gpt-4o-mini-realtime-preview-2024-12-17 when configuring OpenAIModel.model and OpenAIModel.fallbackModel…",
+        "score": 0.07142857142857142
+      },
+      {
+        "rank": 15,
+        "title": "November 24, 2024",
+        "url": "https://docs.vapi.ai/whats-new/2024/11/24",
+        "kind": "changelog",
+        "snippet": "Voice Fallback Plan Introduced: You can now enhance your assistant's reliability by defining fallback voice providers using assistant.voice.fallbackPlan.voices. This allows your assistant to switch to alternative voices or providers like FallbackLMNTVoice, FallbackAzureVoice, FallbackNeetsVoice, FallbackTavusVoice, FallbackOpenAIVoice, and others if the primary voice provider fails. Language Sele…",
+        "score": 0.06666666666666667
+      },
+      {
+        "rank": 16,
+        "title": "Recommended settings",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien#recommended-settings",
+        "anchor": "recommended-settings",
+        "kind": "markdown",
+        "snippet": "Sapien is currently in Beta. Its behavior and recommended settings may change as we improve it. Set these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are. Remove OpenAI-only fields such as reasoningEffort, and check that fallbackModels has no leftover GPT-4.1 entry.",
+        "score": 0.0625
+      },
+      {
+        "rank": 17,
+        "title": "Verify the configuration",
+        "url": "https://docs.vapi.ai/customization/model-fallback-plan#verify-the-configuration",
+        "anchor": "verify-the-configuration",
+        "kind": "markdown",
+        "snippet": "Retrieve the assistant with Get Assistant and confirm that model.fallbackModels lists your fallback models.",
+        "score": 0.058823529411764705
+      },
+      {
+        "rank": 18,
+        "title": "OpenAI",
+        "url": "https://docs.vapi.ai/customization/model-fallback-plan#openai",
+        "anchor": "openai",
+        "kind": "markdown",
+        "snippet": "Set model.fallbackModels to an array of OpenAI model IDs. If the primary model fails, these models are tried, starting with the one expected to respond fastest. Configured fallback models might not be enabled for every account. See fallbackModels for OpenAI in the API reference. Most assistants don't need fallbackModels. The fastest fallback models that suit your primary model are found automatic…",
+        "score": 0.05555555555555555
+      },
+      {
+        "rank": 19,
+        "title": "How it works",
+        "url": "https://docs.vapi.ai/customization/model-fallback-plan#how-it-works",
+        "anchor": "how-it-works",
+        "kind": "markdown",
+        "snippet": "When a model failure occurs, Vapi will: Detect the failure of the primary model. If fallbackModels is configured, choose a fallback model. Fallback models stay on the same provider as your primary model. To protect against a provider-wide outage, pair model fallback with voice fallback and transcriber fallback on the other two pipeline components, which do support cross-provider fallback.",
+        "score": 0.05263157894736842
+      },
+      {
+        "rank": 20,
+        "title": "FAQ",
+        "url": "https://docs.vapi.ai/customization/model-fallback-plan#faq",
+        "anchor": "faq",
+        "kind": "markdown",
+        "snippet": "Not yet. fallbackModels only lets you specify backup models from the same provider as your primary model. Use voice fallback and transcriber fallback to protect those two pipeline components against a provider-wide outage. Each model is billed at its normal rate. If the primary model uses tokens before it fails, that usage can be included in the call's cost along with the fallback model's usage. …",
+        "score": 0.05
+      }
+    ]
+  }
+}

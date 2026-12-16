@@ -1,0 +1,33 @@
+overlay: 1.0.0
+info:
+  title: Minimal fixes the Fern MCP generator needs to process the Vapi spec
+  version: 1.0.0
+# Appended to the docs repo overlay by scripts/prepare-spec.sh (Fern accepts one overlay per spec).
+actions:
+  # 1. fern-api 5.242.0 fails with
+  #    [C611] Missing "items" property in schema of type "array" Schema: {"type":"array"}
+  #    on these five schemas. `items: {}` (any value) keeps them as permissive as before.
+  - target: $.paths['/traffic-allocations/metrics'].get.parameters[4].schema
+    update: { items: {} }
+  - target: $.components.schemas.ToolParameter.properties.value.oneOf[4]
+    update: { items: {} }
+  - target: $.components.schemas.TransferAssistantModel.properties.messages
+    update: { items: {} }
+  - target: $.components.schemas.TransferAssistantModel.properties.tools
+    update: { items: {} }
+  - target: $.components.schemas.StructuredOutputRunResult.properties.result.oneOf[4]
+    update: { items: {} }
+  # 2. The generator's cloud build dies with GENERATOR_OUT_OF_MEMORY on the full spec, and even with
+  #    tools.include limited to one tag. The schema graph has one 34-schema reference cycle
+  #    (models -> CreateHandoffToolDTO -> HandoffDestination{Assistant,Squad} -> squad members /
+  #    transient assistants / AssistantOverrides -> models). Every cycle passes through
+  #    CreateHandoffToolDTO.destinations, so that one property is made an untyped object list.
+  #    The API still validates destinations; only the tool input schema loses their shape.
+  - target: $.components.schemas.CreateHandoffToolDTO.properties.destinations.items
+    remove: true
+  - target: $.components.schemas.CreateHandoffToolDTO.properties.destinations
+    update:
+      items:
+        type: object
+        additionalProperties: true
+        description: A HandoffDestinationAssistant ({type:"assistant", assistantId | assistantName, description}) or HandoffDestinationSquad ({type:"squad", squadId | squad, description}).

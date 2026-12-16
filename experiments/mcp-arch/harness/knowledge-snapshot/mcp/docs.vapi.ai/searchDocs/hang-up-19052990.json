@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...\",\n      \"score\": 0.03200204813108039\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...\",\n      \"score\": 0.031544957774465976\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...\",\n      \"score\": 0.03149801587301587\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Built-in tools\",\n      \"url\": \"https://docs.vapi.ai/tools/default-tools\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Built-in tools subtitle: >- Adding Transfer Call, Hang Up, Dial Keypad, and API Request capabilities to your assistants slug: tools/default-tools description: >- Add Vapi's built-in default tools to assistants, including transfer call, hang up, SMS, DTMF keypad, and API request, through the API or dashboard. --- Vapi voice assistants are given additional functions: `transferCall`, `endCall`, `sms`, `dtmf` (to dial a keypad with [DTMF](https://en.wikipedia.org/wiki/DTMF)), and `apiRequest`. These functions can be used to transfer calls, hang up calls, send SMS messages, press keys...\",\n      \"score\": 0.030886196246139225\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Hang Up tool quickstart\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool quickstart subtitle: >- Create an assistant that answers a question and ends the call when the caller is done description: >- Build an assistant for the Vapi hardware store that answers a caller's question, confirms they have nothing else to ask, says goodbye, and ends the call with the Hang Up tool. slug: tools/hang-up/quickstart --- Use this quickstart to create and test an assistant that ends a call with the Hang Up tool. ## What you'll build An assistant for the Vapi hardware store that answers a caller's question about opening hours. When the caller has nothing...\",\n      \"score\": 0.0288981288981289\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"End call phrases\",\n      \"url\": \"https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: End call phrases subtitle: End calls when an assistant says a configured phrase description: >- End call phrases let assistants end calls after saying configured text. Choose reliable phrases and prevent unintended transcript matches during calls. --- End call phrases are configured phrases that end a call after the assistant says them. A customer can initiate the closing exchange by saying goodbye, but the customer's words do not trigger the match directly. The assistant must respond with a configured phrase, such as \\\"have a good day.\\\" To let the model decide when to end the call...\",\n      \"score\": 0.028594771241830064\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Server events\",\n      \"url\": \"https://docs.vapi.ai/server-url/events\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"```json { \\\"message\\\": { \\\"type\\\": \\\"assistant-request\\\", \\\"call\\\": { /* Call Object */ } } } ``` <Note> You must respond to the `assistant-request` webhook within <strong>7.5 seconds end-to-end</strong>. This limit is fixed and not configurable: the telephony provider enforces a 15-second cap, and Vapi reserves ~7.5 seconds for call setup. The timeout value shown elsewhere in the dashboard does not apply to this webhook. To avoid timeouts: - Return quickly with an existing <code>assistantId</code> or a minimal assistant, then enrich context asynchronously after the call starts using <a...\",\n      \"score\": 0.02817460317460317\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Hang Up tool quickstart\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool quickstart subtitle: >- Create an assistant that answers a question and ends the call when the caller is done description: >- Build an assistant for the Vapi hardware store that answers a caller's question, confirms they have nothing else to ask, says goodbye, and ends the call with the Hang Up tool. slug: tools/hang-up/quickstart --- Use this quickstart to create and test an assistant that ends a call with the Hang Up tool. ## What you'll build An assistant for the Vapi hardware store that answers a caller's question about opening hours. When the caller has nothing...\",\n      \"score\": 0.02813852813852814\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...\",\n      \"score\": 0.027579737335834898\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Configure the Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...\",\n      \"score\": 0.02738970588235294\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Hang Up tool quickstart\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool quickstart subtitle: >- Create an assistant that answers a question and ends the call when the caller is done description: >- Build an assistant for the Vapi hardware store that answers a caller's question, confirms they have nothing else to ask, says goodbye, and ends the call with the Hang Up tool. slug: tools/hang-up/quickstart --- Use this quickstart to create and test an assistant that ends a call with the Hang Up tool. ## What you'll build An assistant for the Vapi hardware store that answers a caller's question about opening hours. When the caller has nothing...\",\n      \"score\": 0.026992753623188405\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...\",\n      \"score\": 0.026144907723855092\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Configure the Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...\",\n      \"score\": 0.025794938351719664\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Configure the Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Attach the tool to an assistant An assistant can have one Hang Up tool. <Tabs> <Tab title=\\\"Dashboard\\\"> <Steps> <Step title=\\\"Add the tool\\\"> Select **Assistants**, then select your assistant. Open the **Tools** tab, select **Add tool**, then choose the Hang Up tool. <Frame caption=\\\"Choose the Hang Up tool from Add tool\\\"> <img src=\\\"file:static/images/tools/hang-up/04-add-tool-picker.png\\\" alt=\\\"Vapi Dashboard assistant Tools tab with the Add tool picker showing endCall\\\" /> </Frame> <Frame caption=\\\"The Hang Up tool attached to the assistant\\\"> <img...\",\n      \"score\": 0.02571241401899771\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...\",\n      \"score\": 0.02531645569620253\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Configure the Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...\",\n      \"score\": 0.02519288301054952\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Configure the Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...\",\n      \"score\": 0.0251661918328585\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...\",\n      \"score\": 0.02482636323333826\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Configure the Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...\",\n      \"score\": 0.022181372549019605\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Hang Up tool quickstart\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool quickstart subtitle: >- Create an assistant that answers a question and ends the call when the caller is done description: >- Build an assistant for the Vapi hardware store that answers a caller's question, confirms they have nothing else to ask, says goodbye, and ends the call with the Hang Up tool. slug: tools/hang-up/quickstart --- Use this quickstart to create and test an assistant that ends a call with the Hang Up tool. ## What you'll build An assistant for the Vapi hardware store that answers a caller's question about opening hours. When the caller has nothing...\",\n      \"score\": 0.021212121212121213\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...",
+        "score": 0.03200204813108039
+      },
+      {
+        "rank": 2,
+        "title": "Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...",
+        "score": 0.031544957774465976
+      },
+      {
+        "rank": 3,
+        "title": "Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...",
+        "score": 0.03149801587301587
+      },
+      {
+        "rank": 4,
+        "title": "Built-in tools",
+        "url": "https://docs.vapi.ai/tools/default-tools",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Built-in tools subtitle: >- Adding Transfer Call, Hang Up, Dial Keypad, and API Request capabilities to your assistants slug: tools/default-tools description: >- Add Vapi's built-in default tools to assistants, including transfer call, hang up, SMS, DTMF keypad, and API request, through the API or dashboard. --- Vapi voice assistants are given additional functions: `transferCall`, `endCall`, `sms`, `dtmf` (to dial a keypad with [DTMF](https://en.wikipedia.org/wiki/DTMF)), and `apiRequest`. These functions can be used to transfer calls, hang up calls, send SMS messages, press keys...",
+        "score": 0.030886196246139225
+      },
+      {
+        "rank": 5,
+        "title": "Hang Up tool quickstart",
+        "url": "https://docs.vapi.ai/tools/hang-up/quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool quickstart subtitle: >- Create an assistant that answers a question and ends the call when the caller is done description: >- Build an assistant for the Vapi hardware store that answers a caller's question, confirms they have nothing else to ask, says goodbye, and ends the call with the Hang Up tool. slug: tools/hang-up/quickstart --- Use this quickstart to create and test an assistant that ends a call with the Hang Up tool. ## What you'll build An assistant for the Vapi hardware store that answers a caller's question about opening hours. When the caller has nothing...",
+        "score": 0.0288981288981289
+      },
+      {
+        "rank": 6,
+        "title": "End call phrases",
+        "url": "https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: End call phrases subtitle: End calls when an assistant says a configured phrase description: >- End call phrases let assistants end calls after saying configured text. Choose reliable phrases and prevent unintended transcript matches during calls. --- End call phrases are configured phrases that end a call after the assistant says them. A customer can initiate the closing exchange by saying goodbye, but the customer's words do not trigger the match directly. The assistant must respond with a configured phrase, such as \"have a good day.\" To let the model decide when to end the call...",
+        "score": 0.028594771241830064
+      },
+      {
+        "rank": 7,
+        "title": "Server events",
+        "url": "https://docs.vapi.ai/server-url/events",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "```json { \"message\": { \"type\": \"assistant-request\", \"call\": { /* Call Object */ } } } ``` <Note> You must respond to the `assistant-request` webhook within <strong>7.5 seconds end-to-end</strong>. This limit is fixed and not configurable: the telephony provider enforces a 15-second cap, and Vapi reserves ~7.5 seconds for call setup. The timeout value shown elsewhere in the dashboard does not apply to this webhook. To avoid timeouts: - Return quickly with an existing <code>assistantId</code> or a minimal assistant, then enrich context asynchronously after the call starts using <a...",
+        "score": 0.02817460317460317
+      },
+      {
+        "rank": 8,
+        "title": "Hang Up tool quickstart",
+        "url": "https://docs.vapi.ai/tools/hang-up/quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool quickstart subtitle: >- Create an assistant that answers a question and ends the call when the caller is done description: >- Build an assistant for the Vapi hardware store that answers a caller's question, confirms they have nothing else to ask, says goodbye, and ends the call with the Hang Up tool. slug: tools/hang-up/quickstart --- Use this quickstart to create and test an assistant that ends a call with the Hang Up tool. ## What you'll build An assistant for the Vapi hardware store that answers a caller's question about opening hours. When the caller has nothing...",
+        "score": 0.02813852813852814
+      },
+      {
+        "rank": 9,
+        "title": "Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...",
+        "score": 0.027579737335834898
+      },
+      {
+        "rank": 10,
+        "title": "Configure the Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...",
+        "score": 0.02738970588235294
+      },
+      {
+        "rank": 11,
+        "title": "Hang Up tool quickstart",
+        "url": "https://docs.vapi.ai/tools/hang-up/quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool quickstart subtitle: >- Create an assistant that answers a question and ends the call when the caller is done description: >- Build an assistant for the Vapi hardware store that answers a caller's question, confirms they have nothing else to ask, says goodbye, and ends the call with the Hang Up tool. slug: tools/hang-up/quickstart --- Use this quickstart to create and test an assistant that ends a call with the Hang Up tool. ## What you'll build An assistant for the Vapi hardware store that answers a caller's question about opening hours. When the caller has nothing...",
+        "score": 0.026992753623188405
+      },
+      {
+        "rank": 12,
+        "title": "Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...",
+        "score": 0.026144907723855092
+      },
+      {
+        "rank": 13,
+        "title": "Configure the Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...",
+        "score": 0.025794938351719664
+      },
+      {
+        "rank": 14,
+        "title": "Configure the Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Attach the tool to an assistant An assistant can have one Hang Up tool. <Tabs> <Tab title=\"Dashboard\"> <Steps> <Step title=\"Add the tool\"> Select **Assistants**, then select your assistant. Open the **Tools** tab, select **Add tool**, then choose the Hang Up tool. <Frame caption=\"Choose the Hang Up tool from Add tool\"> <img src=\"file:static/images/tools/hang-up/04-add-tool-picker.png\" alt=\"Vapi Dashboard assistant Tools tab with the Add tool picker showing endCall\" /> </Frame> <Frame caption=\"The Hang Up tool attached to the assistant\"> <img...",
+        "score": 0.02571241401899771
+      },
+      {
+        "rank": 15,
+        "title": "Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...",
+        "score": 0.02531645569620253
+      },
+      {
+        "rank": 16,
+        "title": "Configure the Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...",
+        "score": 0.02519288301054952
+      },
+      {
+        "rank": 17,
+        "title": "Configure the Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...",
+        "score": 0.0251661918328585
+      },
+      {
+        "rank": 18,
+        "title": "Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...",
+        "score": 0.02482636323333826
+      },
+      {
+        "rank": 19,
+        "title": "Configure the Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...",
+        "score": 0.022181372549019605
+      },
+      {
+        "rank": 20,
+        "title": "Hang Up tool quickstart",
+        "url": "https://docs.vapi.ai/tools/hang-up/quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool quickstart subtitle: >- Create an assistant that answers a question and ends the call when the caller is done description: >- Build an assistant for the Vapi hardware store that answers a caller's question, confirms they have nothing else to ask, says goodbye, and ends the call with the Hang Up tool. slug: tools/hang-up/quickstart --- Use this quickstart to create and test an assistant that ends a call with the Hang Up tool. ## What you'll build An assistant for the Vapi hardware store that answers a caller's question about opening hours. When the caller has nothing...",
+        "score": 0.021212121212121213
+      }
+    ]
+  }
+}

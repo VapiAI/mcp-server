@@ -1,0 +1,21 @@
+# Fern MCP Generator config, "plain" variant: generator defaults over the full spec.
+# Source settings mirror ~/GitHub/docs/fern/apis/api/generators.yml (api.specs).
+schemaVersion: sdk-config/v1
+sdkName: vapi-sdk
+source:
+  specs:
+    - id: api
+      type: openapi
+      path: ./openapi.json
+      overrides:
+        - ./openapi-overrides.yml
+      overlays:
+        - ./overlay.yml   # docs overlay + MCP array-items fix (scripts/prepare-spec.sh)
+  apiImportSettings:
+    titleAsSchemaName: false
+    coerceEnumsToLiterals: false
+    respectNullableSchemas: true
+targets:
+  - language: mcp
+    output:
+      delivery: zip

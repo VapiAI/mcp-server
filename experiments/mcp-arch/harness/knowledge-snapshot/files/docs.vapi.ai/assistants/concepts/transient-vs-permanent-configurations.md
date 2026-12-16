@@ -1,0 +1,547 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Transient vs permanent configurations
+
+> Choose between transient inline and permanent stored assistant configurations in Vapi, and learn when each fits for flexibility, reusability, and management.
+
+## Overview
+
+Choose between **transient** (inline) and **permanent** (stored) configurations to optimize your Vapi implementation for flexibility, reusability, and management needs.
+
+**In this guide, you'll learn to:**
+
+* Understand when to use transient vs permanent configurations
+* Implement both approaches with practical examples
+* Apply best practices for each configuration type
+
+## Key differences
+
+| Aspect               | Transient                       | Permanent                            |
+| -------------------- | ------------------------------- | ------------------------------------ |
+| **Definition**       | Complete JSON in API request    | ID reference to stored configuration |
+| **Storage**          | Exists only during API call     | Stored on Vapi servers               |
+| **Reusability**      | Defined per request             | Reusable across multiple calls       |
+| **Dashboard access** | Not visible                     | Visible and manageable               |
+| **Best for**         | Dynamic, personalized scenarios | Shared, reusable setups              |
+
+## Transient configurations
+
+Use **transient configurations** when you need dynamic, call-specific behavior without pre-creating stored configurations.
+
+### When to use transient
+
+#### Dynamic personalization
+
+**Best for:** Customer-specific data Embed user information directly in
+system messages
+
+#### A/B testing
+
+**Best for:** Configuration experiments Test different setups without
+permanent storage
+
+#### Temporary campaigns
+
+**Best for:** Short-term promotions Event-specific assistants that don't
+need persistence
+
+#### Development testing
+
+**Best for:** Rapid prototyping Iterate quickly without managing stored
+configs
+
+### Customer service with pre-filled data
+
+**`Transient assistant`**
+
+```json title="Transient assistant"
+{
+  "assistant": {
+    "name": "Customer Service Agent",
+    "model": {
+      "provider": "openai",
+      "model": "gpt-4o",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a customer service representative for Acme Corp. The customer's name is John Smith and their account status is premium. Provide personalized assistance based on their business account history."
+        }
+      ],
+      "temperature": 0.7
+    },
+    "voice": {
+      "provider": "11labs",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO"
+    },
+    "firstMessage": "Hello John, I see you're calling about your business account. How can I help you today?"
+  }
+}
+```
+
+**`Create call with transient assistant`**
+
+```bash title="Create call with transient assistant"
+curl -X POST "https://api.vapi.ai/call" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "phoneNumberId": "your-phone-number-id",
+    "customer": {
+      "number": "+1234567890"
+    },
+    "assistant": {
+      "name": "Personalized Sales Agent",
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are calling John about their interest in Enterprise Solution. Their budget is $5000."
+          }
+        ]
+      },
+      "voice": {
+        "provider": "11labs",
+        "voiceId": "N2lVS1w4EtoT3dr4eOWO"
+      },
+      "firstMessage": "Hi John, this is Sarah from Acme Corp calling about Enterprise Solution. Do you have a moment to chat?"
+    }
+  }'
+```
+
+### A/B testing scenario
+
+**`Variant A - Enthusiastic approach`**
+
+```json title="Variant A - Enthusiastic approach"
+{
+  "assistant": {
+    "name": "A/B Test Assistant - Variant A",
+    "model": {
+      "provider": "openai",
+      "model": "gpt-4",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are an enthusiastic sales representative. Use upbeat language and emphasize benefits."
+        }
+      ],
+      "temperature": 0.9
+    },
+    "voice": {
+      "provider": "11labs",
+      "voiceId": "energetic-voice-id"
+    },
+    "firstMessage": "Hey there! Exciting news - I'd love to tell you about our amazing new features!",
+    "analysisPlan": {
+      "summaryPrompt": "Rate the customer's engagement level and interest in the product on a scale of 1-10.",
+      "structuredDataPlan": {
+        "enabled": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "engagement_score": { "type": "number" },
+            "interest_level": {
+              "type": "string",
+              "enum": ["high", "medium", "low"]
+            },
+            "conversion_likelihood": { "type": "number" }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+**`Variant B - Professional approach`**
+
+```json title="Variant B - Professional approach"
+{
+  "assistant": {
+    "name": "A/B Test Assistant - Variant B",
+    "model": {
+      "provider": "openai",
+      "model": "gpt-4",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a professional sales consultant. Use formal language and focus on business value."
+        }
+      ],
+      "temperature": 0.3
+    },
+    "voice": {
+      "provider": "11labs",
+      "voiceId": "professional-voice-id"
+    },
+    "firstMessage": "Good afternoon. I'm calling to discuss how our enterprise solutions can benefit your organization.",
+    "analysisPlan": {
+      "summaryPrompt": "Rate the customer's engagement level and interest in the product on a scale of 1-10.",
+      "structuredDataPlan": {
+        "enabled": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "engagement_score": { "type": "number" },
+            "interest_level": {
+              "type": "string",
+              "enum": ["high", "medium", "low"]
+            },
+            "conversion_likelihood": { "type": "number" }
+          }
+        }
+      }
+    }
+  }
+}
+```
+
+### Transient tools
+
+Add call-specific tools directly to a transient assistant's model configuration.
+
+The API Request tool sends the model-generated `body` directly to the configured URL. Replace `YOUR_CREDENTIAL_ID` with a Vapi [Custom Credential](/tools/api-request/configuration#authenticate-requests) that authenticates the request without placing a secret in the tool definition.
+
+The following examples are `assistant.model` fragments:
+
+**`Customer-specific API Request tool`**
+
+```json title="Customer-specific API Request tool"
+{
+  "tools": [
+    {
+      "type": "apiRequest",
+      "name": "check_inventory",
+      "description": "Check product inventory for the customer's specific region",
+      "method": "POST",
+      "url": "https://api.example.com/inventory/check",
+      "credentialId": "YOUR_CREDENTIAL_ID",
+      "timeoutSeconds": 30,
+      "body": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string",
+            "description": "The product ID to check"
+          },
+          "region": {
+            "type": "string",
+            "description": "The customer's region code"
+          }
+        },
+        "required": ["productId", "region"]
+      }
+    }
+  ]
+}
+```
+
+**`Context-specific transfer tool`**
+
+```json title="Context-specific transfer tool"
+{
+  "tools": [
+    {
+      "type": "transferCall",
+      "destinations": [
+        {
+          "type": "assistant",
+          "assistantName": "technical-support",
+          "description": "Transfer to technical support specialist",
+          "message": "Let me connect you with our technical team who can better assist with your technical question."
+        },
+        {
+          "type": "number",
+          "number": "+1234567890",
+          "description": "Emergency escalation line",
+          "message": "Transferring you to our priority support team."
+        }
+      ]
+    }
+  ]
+}
+```
+
+> **Warning**
+>
+> **Transient limitations:** Configurations exist only during the API call and
+> cannot be managed through the dashboard or reused across calls.
+
+### Model URLs on public-key requests
+
+A request authenticated with a public API key or a public JWT can't supply a model URL (`model.url`, the **Custom LLM URL** field in the Dashboard). This applies to `POST /call/web`, `POST /chat/web`, and `POST /chat/web/responses`, which are the endpoints the Vapi Web SDK and the chat widget use. A JWT with no `token` claim counts as a public JWT. For more information, see [JWT authentication](/customization/jwt-authentication).
+
+The request is rejected when `model.url` appears anywhere in the request body, including:
+
+* a transient `assistant`
+* `assistantOverrides`, including a `tools:append` entry
+* a transient `squad` member, its `assistantOverrides`, `squad.membersOverrides`, or `squadOverrides`
+* the destinations of a handoff tool, at any depth
+* a transient `workflow` or one of its nodes
+
+A model URL on a stored assistant isn't affected. Neither are Dashboard sessions, or requests to `POST /call` or `POST /chat` authenticated with a private API key or a private JWT.
+
+> **Note**
+>
+> Vapi is turning on this check for organizations in phases, and emails affected organizations before the check applies to them.
+
+A rejected request returns a `403` response with this body:
+
+```json
+{
+  "message": "Supplying `model.url` in the request body is not permitted on public-key authenticated calls. Configure the model URL on a stored assistant instead.",
+  "error": "Forbidden",
+  "statusCode": 403
+}
+```
+
+To avoid the rejection, use one of these approaches:
+
+* **Store the assistant.** Set `model.url` on a stored assistant, then pass its `assistantId` from the browser. Keep per-call changes in `assistantOverrides` fields that don't set a model URL, such as `variableValues`. On `POST /chat/web` and `POST /chat/web/responses`, `variableValues` is the only `assistantOverrides` field accepted.
+* **Start the call or chat from your server.** Send the request to `POST /call` or `POST /chat` with your private API key or a private JWT, which can still supply a model URL. Never send your private API key to a browser or mobile app.
+
+## Permanent configurations
+
+Use **permanent configurations** for reusable setups that multiple teams can access and manage through the dashboard.
+
+### When to use permanent
+
+#### Shared resources
+
+**Best for:** Team collaboration Assistants used across multiple departments
+
+#### Dashboard management
+
+**Best for:** Non-technical users Visual configuration management
+
+#### Reusable setups
+
+**Best for:** Standard workflows Consistent configurations across calls
+
+#### Version control
+
+**Best for:** Change tracking Maintain configuration history
+
+### Creating permanent configurations
+
+#### Create the tool
+
+Store the reusable tool on Vapi servers and copy its ID.
+
+#### Create the assistant
+
+Add the tool ID to the assistant's model configuration and copy the assistant ID.
+
+#### Create calls with the assistant
+
+Reference the stored assistant by its ID.
+
+**`Create permanent tool`**
+
+```bash title="Create permanent tool"
+curl -X POST "https://api.vapi.ai/tool" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "type": "apiRequest",
+    "name": "update_crm_contact",
+    "description": "Update contact information in the CRM system",
+    "method": "POST",
+    "url": "https://api.example.com/contacts/update",
+    "credentialId": "YOUR_CREDENTIAL_ID",
+    "body": {
+      "type": "object",
+      "properties": {
+        "contactId": {
+          "type": "string",
+          "description": "The CRM contact ID"
+        },
+        "updates": {
+          "type": "object",
+          "description": "The contact fields and values to update"
+        }
+      },
+      "required": ["contactId", "updates"]
+    }
+  }'
+```
+
+**`Create permanent assistant`**
+
+```bash title="Create permanent assistant"
+curl -X POST "https://api.vapi.ai/assistant" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "General Support Assistant",
+    "model": {
+      "provider": "openai",
+      "model": "gpt-4",
+      "messages": [
+        {
+          "role": "system",
+          "content": "You are a helpful customer service representative for Acme Corp. Provide accurate information about our products and services."
+        }
+      ],
+      "toolIds": ["YOUR_TOOL_ID"]
+    },
+    "voice": {
+      "provider": "11labs",
+      "voiceId": "N2lVS1w4EtoT3dr4eOWO"
+    },
+    "firstMessage": "Hello! Thank you for calling Acme Corp. How can I assist you today?"
+  }'
+```
+
+**`Use permanent configurations`**
+
+```bash title="Use permanent configurations"
+curl -X POST "https://api.vapi.ai/call" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "phoneNumberId": "your-phone-number-id",
+    "customer": {
+      "number": "+1234567890"
+    },
+    "assistantId": "your-assistant-id",
+    "assistantOverrides": {
+      "variableValues": {
+        "customerName": "John Smith",
+        "accountId": "ACC123456"
+      }
+    }
+  }'
+```
+
+Replace the tool, credential, and assistant ID placeholders with values from the resources you created. The credential authenticates the API Request tool's call to the CRM endpoint.
+
+## Override a saved assistant for one call
+
+Use `assistantOverrides` to change a saved assistant's settings for one call without editing the assistant. The assistant stays saved and reusable, while the call uses the supplied overrides. For more information about how overrides merge and work in squads, see [Assistant overrides](/assistants/assistant-overrides).
+
+## Mixed configurations
+
+Combine transient and permanent configurations for maximum flexibility:
+
+**`Squad with mixed configurations`**
+
+```json title="Squad with mixed configurations"
+{
+  "squad": [
+    {
+      "assistantId": "permanent-receptionist-assistant-id",
+      "assistantDestinations": [
+        {
+          "type": "assistant",
+          "assistantName": "technical-support"
+        }
+      ]
+    },
+    {
+      "assistant": {
+        "name": "technical-support",
+        "model": {
+          "provider": "openai",
+          "model": "gpt-4",
+          "messages": [
+            {
+              "role": "system",
+              "content": "You are a technical support specialist for Enterprise Software. The customer has high priority issue."
+            }
+          ]
+        },
+        "voice": {
+          "provider": "11labs",
+          "voiceId": "technical-voice-id"
+        }
+      },
+      "assistantDestinations": []
+    }
+  ]
+}
+```
+
+**`Server message with transient assistant`**
+
+```json title="Server message with transient assistant"
+{
+  "assistant": {
+    "name": "Dynamic Inbound Handler",
+    "model": {
+      "provider": "openai",
+      "model": "gpt-4",
+      "messages": [
+        {
+          "role": "system",
+          "content": "The caller is from West Coast calling during business hours. Adjust your approach accordingly."
+        }
+      ]
+    },
+    "voice": {
+      "provider": "11labs",
+      "voiceId": "appropriate-voice-for-region"
+    },
+    "firstMessage": "Hello! I see you're calling from West Coast. How can I help you today?"
+  }
+}
+```
+
+## Best practices
+
+#### Choosing the right approach
+
+**Use transient when:**
+
+* Customer data needs to be embedded in system messages
+* Testing different configurations temporarily
+* Creating user-specific personalizations
+* Rapid prototyping and development
+
+**Use permanent when:**
+
+* Multiple teams need access to the same configuration
+* Non-technical users manage configurations via dashboard
+* Consistency across multiple API calls is required
+* Version control and change tracking are important
+
+#### Performance considerations
+
+* **Transient:** Slightly larger request payloads but no additional API calls
+* **Permanent:** Smaller request payloads but requires initial creation calls
+* **Mixed:** Optimize by using permanent for stable configs, transient for dynamic parts
+
+#### Security and access control
+
+* **Transient:** Full configuration visible in API requests - avoid sensitive data
+* **Permanent:** Stored securely on Vapi servers with proper access controls
+* **Recommendation:** Use permanent configurations for sensitive integrations
+
+## Limitations
+
+#### Transient limitations
+
+* **No persistence:** Cannot retrieve or reuse after API call - **No
+  dashboard access:** Not visible in Vapi dashboard - **No version control:**
+  Cannot track configuration changes - **Request size:** Larger payloads may
+  impact performance
+
+#### Permanent limitations
+
+* **Setup overhead:** Requires separate creation API calls - **ID
+  management:** Need to track and manage configuration UUIDs - **Update
+  complexity:** Changes require additional API calls
+
+## Next steps
+
+Now that you understand transient vs permanent configurations:
+
+* **[Assistant creation guide](/assistants/quickstart):** Learn to build and customize assistants
+* **[Tool integration](/tools):** Connect external services and functions
+* **[Squad configuration](/squads):** Set up multi-assistant workflows
+* **[API reference](/api-reference/assistants/create):** Explore all configuration options

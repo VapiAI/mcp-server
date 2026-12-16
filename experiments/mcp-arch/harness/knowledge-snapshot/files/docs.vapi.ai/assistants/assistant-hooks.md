@@ -1,0 +1,705 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Assistant hooks
+
+> Automate actions on Vapi call events like ending and speech interruptions, using assistant hooks to transfer calls, run functions, or send messages.
+
+## Overview
+
+Assistant hooks let you automate actions when specific events occur during a call. Use hooks to transfer calls, run functions, or send messages in response to events like call ending or speech interruptions.
+
+Supported events include:
+
+* `call.ending`: When a call is ending
+* `call.timeElapsed`: When a specified number of seconds has elapsed from call start
+* `assistant.speech.interrupted`: When the assistant's speech is interrupted
+* `customer.speech.interrupted`: When the customer's speech is interrupted
+* `customer.speech.timeout`: When the customer doesn't speak within a specified time
+* `assistant.transcriber.endpointedSpeechLowConfidence`: When a final transcript has low confidence (below threshold but within configurable range)
+
+You can combine actions and add filters to control when hooks trigger. Multiple `customer.speech.timeout` hooks can be attached to an assistant with staggered trigger delay to support different actions at different timing in the conversation.
+
+## How hooks work
+
+Hooks are defined in the `hooks` array of your assistant configuration. Each hook includes:
+
+* `on`: The event that triggers the hook
+* `do`: The actions to perform (supports `tool` and `say`)
+* `filters`: (Optional) Conditions that must be met for the hook to trigger
+* `options`: (Optional) Configuration options for certain hook types like `call.timeElapsed`, `customer.speech.timeout`, and `assistant.transcriber.endpointedSpeechLowConfidence`
+* `name`: (Optional) Custom name to identify the hook
+
+**Action Types:**
+
+* `say`: Speak a message. Use `exact` for predetermined text or `prompt` for AI-generated responses
+* `tool`: Execute a tool like `transferCall`, `function`, `endCall`, etc.
+
+> **Note**
+>
+> The `call.endedReason` filter can be set to any of the [call ended reasons](/api-reference/calls/get#response.body.endedReason).\
+> The transfer destination type follows the destinations described in the [transfer call tool guide](/tools/transfer-call/setup#choose-a-destination). See the [Create Tool API reference](/api-reference/tools/create) for the complete tool schema.
+
+## Example: Transfer on pipeline error
+
+Transfer a call to a fallback number if a pipeline error occurs:
+
+```json
+{
+  "hooks": [
+    {
+      "on": "call.ending",
+      "filters": [
+        {
+          "type": "oneOf",
+          "key": "call.endedReason",
+          "oneOf": ["pipeline-error"]
+        }
+      ],
+      "do": [
+        {
+          "type": "tool",
+          "tool": {
+            "type": "transferCall",
+            "destinations": [
+              {
+                "type": "number",
+                "number": "+1234567890",
+                "callerId": "+1987654321"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+You can also transfer to a SIP destination:
+
+```json
+{
+  "hooks": [
+    {
+      "on": "call.ending",
+      "filters": [
+        {
+          "type": "oneOf",
+          "key": "call.endedReason",
+          "oneOf": ["pipeline-error"]
+        }
+      ],
+      "do": [
+        {
+          "type": "tool",
+          "tool": {
+            "type": "transferCall",
+            "destinations": [
+              {
+                "type": "sip",
+                "sipUri": "sip:user@domain.com"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Example: Combine actions on pipeline error
+
+Perform multiple actions—say a message, call a function, and transfer the call—when a pipeline error occurs:
+
+```json
+{
+  "hooks": [
+    {
+      "on": "call.ending",
+      "filters": [
+        {
+          "type": "oneOf",
+          "key": "call.endedReason",
+          "oneOf": ["pipeline-error"]
+        }
+      ],
+      "do": [
+        {
+          "type": "say",
+          "exact": "I apologize for the technical difficulty. Let me transfer you to our support team."
+        },
+        {
+          "type": "tool",
+          "tool": {
+            "type": "function",
+            "function": {
+              "name": "log_error",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "error_type": {
+                    "type": "string",
+                    "value": "pipeline_error"
+                  }
+                }
+              },
+              "description": "Logs the error details for monitoring"
+            },
+            "async": true,
+            "server": {
+              "url": "https://your-server.com/api"
+            }
+          }
+        },
+        {
+          "type": "tool",
+          "tool": {
+            "type": "transferCall",
+            "destinations": [
+              {
+                "type": "number",
+                "number": "+1234567890",
+                "callerId": "+1987654321"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+> **Note**
+>
+> Use `"oneOf": ["pipeline-error"]` as a catch-all filter for any pipeline-related error reason.
+
+If the call is ending because the voice failed and no [fallback voice](/voice-fallback-plan) is left, the hook's actions still run to the end. Tools such as `transferCall`, `endCall`, and functions run, and a `say` that plays an audio file still plays. A `say` with text is silent, because it uses the failed voice. If the hooks don't run, for example while voicemail detection is still active, the call ends with the reason that triggered the hooks.
+
+## Example: Handle speech interruptions
+
+Respond when the assistant's speech is interrupted by the customer:
+
+```json
+{
+  "hooks": [
+    {
+      "on": "assistant.speech.interrupted",
+      "do": [
+        {
+          "type": "say",
+          "exact": ["Sorry about that", "Go ahead", "Please continue"]
+        }
+      ]
+    }
+  ]
+}
+```
+
+Handle customer speech interruptions in a similar way:
+
+```json
+{
+  "hooks": [
+    {
+      "on": "customer.speech.interrupted",
+      "do": [
+        {
+          "type": "say",
+          "exact": "I apologize for interrupting. Please continue."
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Example: Handle customer speech timeout
+
+Respond when the customer doesn't speak within a specified time:
+
+```json
+{
+  "hooks": [
+    {
+      "on": "customer.speech.timeout",
+      "options": {
+        "timeoutSeconds": 10,
+        "triggerMaxCount": 2,
+        "triggerResetMode": "onUserSpeech"
+      },
+      "do": [
+        {
+          "type": "say",
+          "prompt": "Are you still there? Please let me know how I can help you."
+        }
+      ],
+      "name": "customer_timeout_check"
+    }
+  ]
+}
+```
+
+> **Note**
+>
+> The `customer.speech.timeout` hook supports special options:
+>
+> * `timeoutSeconds`: How long to wait for customer speech (1-1000 seconds, default: 7.5)
+> * `triggerMaxCount`: Maximum times the hook triggers per call (1-10, default: 3)
+> * `triggerResetMode`: Whether to reset the trigger count when user speaks (default: "never")
+
+## Example: Trigger actions at a specific time
+
+The `call.timeElapsed` hook fires once when a specified number of seconds has elapsed from call start. Use it to enforce call duration limits, prompt wrap-up behavior, or trigger time-based actions.
+
+Each `call.timeElapsed` hook fires **once** at the specified time. To trigger actions at multiple time points, add separate hooks with different `seconds` values.
+
+### Basic usage
+
+Speak a message 5 minutes into the call:
+
+```json
+{
+  "hooks": [
+    {
+      "on": "call.timeElapsed",
+      "options": {
+        "seconds": 300
+      },
+      "do": [
+        {
+          "type": "say",
+          "exact": "Just a heads up, we've been on the call for 5 minutes."
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Call discipline (wrap-up and graceful close)
+
+Combine multiple `call.timeElapsed` hooks with `maxDurationSeconds` to enforce structured call discipline. This example begins wrapping up at 8 minutes, warns at 9 minutes, and hard-cuts at 10 minutes:
+
+```json
+{
+  "maxDurationSeconds": 600,
+  "hooks": [
+    {
+      "on": "call.timeElapsed",
+      "options": {
+        "seconds": 480
+      },
+      "do": [
+        {
+          "type": "say",
+          "exact": "We're approaching our time limit. Let's start wrapping up."
+        }
+      ]
+    },
+    {
+      "on": "call.timeElapsed",
+      "options": {
+        "seconds": 540
+      },
+      "do": [
+        {
+          "type": "say",
+          "exact": "We have about one minute left. Let me know if there's anything else urgent."
+        }
+      ]
+    },
+    {
+      "on": "call.timeElapsed",
+      "options": {
+        "seconds": 590
+      },
+      "do": [
+        {
+          "type": "say",
+          "exact": "Thank you for your time. I need to end the call now. Goodbye."
+        },
+        {
+          "type": "tool",
+          "tool": {
+            "type": "endCall"
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+> **Note**
+>
+> The `call.timeElapsed` hook supports one option:
+>
+> * `seconds`: Number of seconds from call start when the hook should trigger (1-3600)
+>
+> The hook fires once at the specified time. `maxDurationSeconds` (default: 600 seconds) acts as a hard cutoff that ends the call immediately. Use `call.timeElapsed` hooks before that limit to allow for a graceful close.
+
+### Inject a system message to guide the LLM
+
+Instead of speaking a fixed message, you can inject a system message into the conversation to change the LLM's behavior for the remainder of the call:
+
+```json
+{
+  "hooks": [
+    {
+      "on": "call.timeElapsed",
+      "options": {
+        "seconds": 480
+      },
+      "do": [
+        {
+          "type": "message.add",
+          "message": {
+            "role": "system",
+            "content": "The call has been going on for 8 minutes. Begin wrapping up the conversation. Summarize any action items and ask if there is anything else before ending the call."
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Example: Handle low confidence transcripts
+
+When a transcriber produces a final transcript with low confidence (below the set confidence threshold or default of 0.4), it's normally discarded. The `assistant.transcriber.endpointedSpeechLowConfidence` hook allows you to handle these borderline cases by triggering actions like asking the user to repeat or logging the event.
+
+This hook only triggers for **final/endpointed transcripts** that fall within a configurable confidence range. Transcripts with confidence at or above the threshold are processed normally, while those below the minimum range are still discarded.
+
+### Basic usage
+
+Ask the user to repeat when a transcript has low confidence:
+
+```json
+{
+  "hooks": [
+    {
+      "on": "assistant.transcriber.endpointedSpeechLowConfidence",
+      "do": [
+        {
+          "type": "say",
+          "exact": "I'm sorry, I didn't quite catch that. Could you please repeat?"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Using confidence options
+
+Configure a specific confidence range for when the hook should trigger:
+
+```json
+{
+  "hooks": [
+    {
+      "on": "assistant.transcriber.endpointedSpeechLowConfidence",
+      "options": {
+        "confidenceMin": 0.2,
+        "confidenceMax": 0.4
+      },
+      "do": [
+        {
+          "type": "say",
+          "prompt": "You are having trouble understanding or properly hearing what the user is saying. Based on the conversation in {{transcript}}, ask the user to repeat what they just said."
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Shorthand syntax
+
+You can use shorthand syntax similar to `customer.speech.timeout` hooks. The shorthand format is `[confidence=min:max]` where both min and max are optional:
+
+**Set both min and max:**
+
+```json
+{
+  "hooks": [
+    {
+      "on": "assistant.transcriber.endpointedSpeechLowConfidence[confidence=0.2:0.4]",
+      "do": [
+        {
+          "type": "say",
+          "exact": "Could you please repeat that?"
+        }
+      ]
+    }
+  ]
+}
+```
+
+**Set only minimum (max defaults to transcriber's confidence threshold):**
+
+```json
+{
+  "hooks": [
+    {
+      "on": "assistant.transcriber.endpointedSpeechLowConfidence[confidence=0.2:]",
+      "do": [
+        {
+          "type": "say",
+          "exact": "I didn't catch that clearly. Could you repeat?"
+        }
+      ]
+    }
+  ]
+}
+```
+
+**Set only maximum (min defaults to max - 0.2):**
+
+```json
+{
+  "hooks": [
+    {
+      "on": "assistant.transcriber.endpointedSpeechLowConfidence[confidence=:0.4]",
+      "do": [
+        {
+          "type": "say",
+          "exact": "Could you please speak a bit more clearly?"
+        }
+      ]
+    }
+  ]
+}
+```
+
+### Default behavior
+
+When no options are specified, the hook uses these defaults:
+
+* `confidenceMax`: Uses the transcriber's `confidenceThreshold` (typically 0.4)
+* `confidenceMin`: `confidenceMax - 0.2` (minimum 0)
+
+For example, if your transcriber has a `confidenceThreshold` of 0.4:
+
+* Transcripts with confidence ≥ 0.4: Processed normally
+* Transcripts with confidence 0.2-0.4: Hook triggers
+* Transcripts with confidence \< 0.2: Discarded
+
+### Multiple hooks for different ranges
+
+You can configure multiple hooks to handle different confidence ranges with different actions:
+
+```json
+{
+  "hooks": [
+    {
+      "on": "assistant.transcriber.endpointedSpeechLowConfidence[confidence=0.3:0.4]",
+      "do": [
+        {
+          "type": "say",
+          "exact": "I'm having a bit of trouble hearing you. Could you speak a bit louder?"
+        }
+      ]
+    },
+    {
+      "on": "assistant.transcriber.endpointedSpeechLowConfidence[confidence=0.2:0.3]",
+      "do": [
+        {
+          "type": "say",
+          "exact": "I'm sorry, I really couldn't understand that. Could you please repeat what you said?"
+        }
+      ]
+    }
+  ]
+}
+```
+
+> **Note**
+>
+> The `assistant.transcriber.endpointedSpeechLowConfidence` hook supports these options:
+>
+> * `confidenceMin`: Minimum confidence threshold (0-1, default: confidenceMax - 0.2)
+> * `confidenceMax`: Maximum confidence threshold (0-1, default: transcriber's confidenceThreshold)
+>
+> This hook is supported for transcribers that have `confidenceThreshold` configuration: Deepgram, Gladia, and AssemblyAI.
+
+## Example: End call if user hasn't spoken for 30s
+
+Assistant checks with the user at the 10 and 20s mark from when the user is silent, and ends the call after 30s of silence.
+
+```json
+{
+  "hooks": [
+    {
+      "hooks": [
+        {
+          "on": "customer.speech.timeout",
+          "options": {
+            "timeoutSeconds": 10,
+            "triggerMaxCount": 3,
+            "triggerResetMode": "onUserSpeech"
+          },
+          "do": [
+            {
+              "type": "say",
+              "exact": "Are you still there? Please let me know how I can help you."
+            }
+          ]
+        },
+        {
+          "on": "customer.speech.timeout",
+          "options": {
+            "timeoutSeconds": 20,
+            "triggerMaxCount": 3,
+            "triggerResetMode": "onUserSpeech"
+          },
+          "do": [
+            {
+              "type": "say",
+              "prompt": "The user has not responded in 20s. Based on the above conversation in {{transcript}} ask the user if they need help or if not you will be ending the call"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "hooks": [
+        {
+          "on": "customer.speech.timeout",
+          "options": {
+            "timeoutSeconds": 30,
+            "triggerMaxCount": 3,
+            "triggerResetMode": "onUserSpeech"
+          },
+          "do": [
+            {
+              "type": "say",
+              "exact": "I'll be ending the call now, please feel free to call back at any time."
+            },
+            {
+              "type": "tool",
+              "tool": {
+                "type": "endCall"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Common use cases
+
+* Transfer to a human agent on errors
+* Route to a fallback system if the assistant fails
+* Handle customer or assistant interruptions gracefully
+* Prompt customers who become unresponsive during a call
+* Enforce call duration limits with graceful wrap-up behavior
+* Handle low confidence transcripts by asking users to repeat or speak more clearly
+* Log errors or events for monitoring
+
+## Slack Webhook on Call Failure
+
+You can set up automatic Slack notifications when calls fail by combining assistant hooks with Slack webhooks. This is useful for monitoring call quality and getting immediate alerts when issues occur.
+
+### Step 1: Generate a Slack webhook
+
+Follow the [Slack webhook documentation](https://api.slack.com/messaging/webhooks) to create an incoming webhook:
+
+1. Create a Slack app (if you don't have one already)
+2. Enable incoming webhooks in your app settings
+3. Create an incoming webhook for your desired channel
+4. Copy the webhook URL (it will look like `https://hooks.slack.com/services/<workspace-id>/<channel-id>/<token>`)
+
+### Step 2: Create a serverless function
+
+Set up a serverless function (using a service like [val.town](https://val.town)) to convert Vapi tool call requests into Slack messages:
+
+```javascript
+export default async function(req: Request): Promise<Response> {
+  try {
+    const json = await req.json();
+    console.log(json);
+
+    const callId = json.message.call.id;
+    const reason = json.message.toolCalls[0].function.arguments.properties.callEndedReason.value;
+
+    fetch("<your-slack-webhook-url>", {
+      "method": "POST",
+      "headers": {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        text: `🚨 Call Failed\nCall ID: ${callId}\nReason: ${reason}`
+      }),
+    });
+
+    return Response.json({
+      results: [{
+        "result": "success",
+        "toolCallId": "hook-function-call"
+      }],
+    });
+  } catch (err) {
+    console.error("JSON parsing error:", err);
+    return new Response("Invalid JSON", { status: 400 });
+  }
+}
+```
+
+### Step 3: Configure the assistant hook
+
+Add this hook configuration to your assistant to trigger Slack notifications on call failures:
+
+```json
+{
+  "hooks": [
+    {
+      "on": "call.ending",
+      "filters": [
+        {
+          "type": "oneOf",
+          "key": "call.endedReason",
+          "oneOf": ["pipeline-error"]
+        }
+      ],
+      "do": [
+        {
+          "type": "tool",
+          "tool": {
+            "type": "function",
+            "function": {
+              "name": "report_error",
+              "parameters": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "value": "A call error occurred."
+                  }
+                }
+              },
+              "description": "Reports a call error to Slack."
+            },
+            "async": false,
+            "server": {
+              "url": "<your-serverless-function-url>"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+```
+
+> **Note**
+>
+> Replace `<your-slack-webhook-url>` with your actual Slack webhook URL and `<your-serverless-function-url>` with your serverless function endpoint.

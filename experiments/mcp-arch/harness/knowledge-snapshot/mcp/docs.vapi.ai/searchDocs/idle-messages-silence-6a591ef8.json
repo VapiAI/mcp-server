@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.03278688524590164\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.03200204813108039\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Configuration Configure idle messages using [Assistant Hooks](/assistants/assistant-hooks). Use the `customer.speech.timeout` hook to send a message when the user is silent for a specified period: <CodeBlocks> ```typescript title=\\\"TypeScript (Server SDK)\\\" import { VapiClient } from \\\"@vapi-ai/server-sdk\\\"; const client = new VapiClient({ token: process.env.VAPI_API_KEY }); await client.assistants.create({ name: \\\"Support Assistant\\\", hooks: [ { on: \\\"customer.speech.timeout\\\", options: { timeoutSeconds: 10, triggerMaxCount: 3, triggerResetMode: \\\"onUserSpeech\\\" }, do: [ { type: \\\"say\\\", exact: [...\",\n      \"score\": 0.030117753623188408\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.029827662395050816\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.028790389395194696\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.02804284323271665\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Settings and compatibility\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...\",\n      \"score\": 0.027884615384615386\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Call end reasons\",\n      \"url\": \"https://docs.vapi.ai/calls/call-ended-reason\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Call start errors These occur before the call connects, during resource setup. ### Account and billing - `call.start.error-subscription-frozen` — Your subscription is frozen due to a failed payment. Update your payment method in the [dashboard](https://dashboard.vapi.ai/). - `call.start.error-subscription-insufficient-credits` — Not enough credits to start the call. Add credits or enable auto-reload. - `call.start.error-subscription-wallet-does-not-exist` — No billing wallet found for the subscription. Contact [support](/support). - `call.start.error-subscription-upgrade-failed` — An...\",\n      \"score\": 0.026838432635534086\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.02548701298701299\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.025232198142414862\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.02456928838951311\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Background messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/background-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Background messages subtitle: Silently update chat history with background messages slug: assistants/background-messages description: >- Silently add information to a Vapi call's chat history without notifying the user, logging button presses, actions, or context updates during the conversation. --- ## Overview Background messages let you add information to the chat history without interrupting or notifying the user. This is useful for logging actions, tracking background events, or updating conversation context silently. For example, you might want to log when a user presses a...\",\n      \"score\": 0.023809523809523808\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Call timeout settings\",\n      \"url\": \"https://docs.vapi.ai/documentation/assistants/conversation-behavior/call-timeout-settings\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Call timeout settings subtitle: End inactive calls and limit the total duration of each call description: >- Configure silence and maximum-duration timeouts for assistants, distinguish inactivity from total call duration, and troubleshoot timeout call endings. --- Call timeout settings control when an assistant ends a silent or long-running call. Use them to close inactive calls and set a hard limit on total call duration. ## How call timeouts work **Silence Timeout** ends a call after the configured period of inactivity. **Maximum Duration** ends a call when its total duration...\",\n      \"score\": 0.02280088094312735\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Settings and compatibility\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...\",\n      \"score\": 0.02172891707775429\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Background messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/background-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Background messages subtitle: Silently update chat history with background messages slug: assistants/background-messages description: >- Silently add information to a Vapi call's chat history without notifying the user, logging button presses, actions, or context updates during the conversation. --- ## Overview Background messages let you add information to the chat history without interrupting or notifying the user. This is useful for logging actions, tracking background events, or updating conversation context silently. For example, you might want to log when a user presses a...\",\n      \"score\": 0.020970575318401408\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Design conversations\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/design\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"| Moment | Delivery to aim for | | --- | --- | | The caller knows what they want | Short questions and concise answers | | The caller is choosing between options | Two or three options at a time, with room to respond | | Reading a date, time, or unfamiliar name | Slower, clear delivery | | \\\"Can you walk me through it?\\\" | One step at a time | | \\\"Just the short version\\\" | A brief summary, with an offer to explain more | These are prompted behaviors. GPT-Live doesn't have fixed speed or pause settings, so listen to calls to check the result. Test \\\"slow down\\\", \\\"a bit faster\\\", and \\\"say that...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Test and improve\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/testing\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"To test failures and slow tools on demand, point your tools at a test version of your service that can return errors or delay its responses. [Actions that change state](/gpt-live/tools#actions-that-change-state) covers what your service should check in each case. ## Repeat scenarios with Voice Simulations [Voice Simulations](/observability/simulations-quickstart) run scripted scenarios against your assistant with an AI tester, so you can repeat the set above without calling in yourself. GPT-Live can be the assistant under test, the tester, or both. | Setup | Support | | --- | --- | | GPT-Live...\",\n      \"score\": 0.014925373134328358\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.03278688524590164
+      },
+      {
+        "rank": 2,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.03200204813108039
+      },
+      {
+        "rank": 3,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Configuration Configure idle messages using [Assistant Hooks](/assistants/assistant-hooks). Use the `customer.speech.timeout` hook to send a message when the user is silent for a specified period: <CodeBlocks> ```typescript title=\"TypeScript (Server SDK)\" import { VapiClient } from \"@vapi-ai/server-sdk\"; const client = new VapiClient({ token: process.env.VAPI_API_KEY }); await client.assistants.create({ name: \"Support Assistant\", hooks: [ { on: \"customer.speech.timeout\", options: { timeoutSeconds: 10, triggerMaxCount: 3, triggerResetMode: \"onUserSpeech\" }, do: [ { type: \"say\", exact: [...",
+        "score": 0.030117753623188408
+      },
+      {
+        "rank": 4,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.029827662395050816
+      },
+      {
+        "rank": 5,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.028790389395194696
+      },
+      {
+        "rank": 6,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.02804284323271665
+      },
+      {
+        "rank": 7,
+        "title": "Settings and compatibility",
+        "url": "https://docs.vapi.ai/gpt-live/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...",
+        "score": 0.027884615384615386
+      },
+      {
+        "rank": 8,
+        "title": "Call end reasons",
+        "url": "https://docs.vapi.ai/calls/call-ended-reason",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Call start errors These occur before the call connects, during resource setup. ### Account and billing - `call.start.error-subscription-frozen` — Your subscription is frozen due to a failed payment. Update your payment method in the [dashboard](https://dashboard.vapi.ai/). - `call.start.error-subscription-insufficient-credits` — Not enough credits to start the call. Add credits or enable auto-reload. - `call.start.error-subscription-wallet-does-not-exist` — No billing wallet found for the subscription. Contact [support](/support). - `call.start.error-subscription-upgrade-failed` — An...",
+        "score": 0.026838432635534086
+      },
+      {
+        "rank": 9,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.02548701298701299
+      },
+      {
+        "rank": 10,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.025232198142414862
+      },
+      {
+        "rank": 11,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.02456928838951311
+      },
+      {
+        "rank": 12,
+        "title": "Background messages",
+        "url": "https://docs.vapi.ai/assistants/background-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Background messages subtitle: Silently update chat history with background messages slug: assistants/background-messages description: >- Silently add information to a Vapi call's chat history without notifying the user, logging button presses, actions, or context updates during the conversation. --- ## Overview Background messages let you add information to the chat history without interrupting or notifying the user. This is useful for logging actions, tracking background events, or updating conversation context silently. For example, you might want to log when a user presses a...",
+        "score": 0.023809523809523808
+      },
+      {
+        "rank": 13,
+        "title": "Call timeout settings",
+        "url": "https://docs.vapi.ai/documentation/assistants/conversation-behavior/call-timeout-settings",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Call timeout settings subtitle: End inactive calls and limit the total duration of each call description: >- Configure silence and maximum-duration timeouts for assistants, distinguish inactivity from total call duration, and troubleshoot timeout call endings. --- Call timeout settings control when an assistant ends a silent or long-running call. Use them to close inactive calls and set a hard limit on total call duration. ## How call timeouts work **Silence Timeout** ends a call after the configured period of inactivity. **Maximum Duration** ends a call when its total duration...",
+        "score": 0.02280088094312735
+      },
+      {
+        "rank": 14,
+        "title": "Settings and compatibility",
+        "url": "https://docs.vapi.ai/gpt-live/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...",
+        "score": 0.02172891707775429
+      },
+      {
+        "rank": 15,
+        "title": "Background messages",
+        "url": "https://docs.vapi.ai/assistants/background-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Background messages subtitle: Silently update chat history with background messages slug: assistants/background-messages description: >- Silently add information to a Vapi call's chat history without notifying the user, logging button presses, actions, or context updates during the conversation. --- ## Overview Background messages let you add information to the chat history without interrupting or notifying the user. This is useful for logging actions, tracking background events, or updating conversation context silently. For example, you might want to log when a user presses a...",
+        "score": 0.020970575318401408
+      },
+      {
+        "rank": 16,
+        "title": "Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 17,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.015625
+      },
+      {
+        "rank": 18,
+        "title": "Design conversations",
+        "url": "https://docs.vapi.ai/gpt-live/design",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "| Moment | Delivery to aim for | | --- | --- | | The caller knows what they want | Short questions and concise answers | | The caller is choosing between options | Two or three options at a time, with room to respond | | Reading a date, time, or unfamiliar name | Slower, clear delivery | | \"Can you walk me through it?\" | One step at a time | | \"Just the short version\" | A brief summary, with an offer to explain more | These are prompted behaviors. GPT-Live doesn't have fixed speed or pause settings, so listen to calls to check the result. Test \"slow down\", \"a bit faster\", and \"say that...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 19,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 20,
+        "title": "Test and improve",
+        "url": "https://docs.vapi.ai/gpt-live/testing",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "To test failures and slow tools on demand, point your tools at a test version of your service that can return errors or delay its responses. [Actions that change state](/gpt-live/tools#actions-that-change-state) covers what your service should check in each case. ## Repeat scenarios with Voice Simulations [Voice Simulations](/observability/simulations-quickstart) run scripted scenarios against your assistant with an AI tester, so you can repeat the set above without calling in yourself. GPT-Live can be the assistant under test, the tester, or both. | Setup | Support | | --- | --- | | GPT-Live...",
+        "score": 0.014925373134328358
+      }
+    ]
+  }
+}

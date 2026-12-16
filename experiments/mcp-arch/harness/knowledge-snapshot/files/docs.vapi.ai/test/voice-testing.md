@@ -1,0 +1,135 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Testing voice agents
+
+## Overview
+
+Voice agents combine speech recognition, language models, voice generation, and tools. A small change to any part can improve one conversation and break another. Because the agent can respond differently to the same caller, one successful test call is not enough.
+
+Calling the agent yourself is a useful starting point. As you add customer flows,
+checking them all by hand before every change becomes difficult to sustain.
+
+Systematic testing turns your expectations into checks you can rerun after you change a prompt, model, voice, transcriber, tool, or configuration. It helps your team agree on what the agent must do and find regressions before callers do.
+
+> **Info**
+>
+> Models and providers will change. The job your agent must do is more durable. Write tests around customer and business expectations, not the current implementation.
+
+## Why testing pays off
+
+Testing requires time up front, but its value grows as your agent changes. A useful test set helps you:
+
+* **Define success clearly.** Product, operations, and support teams agree on the expected behavior before launch.
+* **Make changes with confidence.** Rerun the same checks after changing a prompt, tool, model, voice, or transcriber.
+* **Separate regressions from normal variation.** Compare repeated results instead of relying on how one call felt.
+* **Learn from real failures.** Turn support issues and production mistakes into tests that prevent the same problem from returning.
+* **Evaluate upgrades faster.** Compare a new model or provider against the expectations you already defined.
+
+## Use Evals for decisions and Simulations for outcomes
+
+The difference starts with what you provide:
+
+* **For an Eval, provide the conversation up to a decision.** The agent generates
+  its next response, which is checked using exact matching, a pattern, or an AI
+  judge. You can rerun the same context, but the response and AI judgment may vary.
+* **For a Simulation, provide the caller's goal and relevant facts.** An AI tester
+  acts as the caller and adapts during a complete conversation. Define the outcome
+  and guardrails that should hold across different valid paths.
+
+Use an Eval when you need to check a decision at a known point. Use a Simulation
+when you need to check the result of a complete conversation. Most production
+voice agents need both.
+
+| Comparison            | Evals                                                                                       | Simulations                                                                                                                                                                                               |
+| --------------------- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Core question**     | At this point in the conversation, did the agent make the right next decision?              | By the end of the conversation, did the agent reach the right outcome?                                                                                                                                    |
+| **Scope**             | Best kept focused on one or a few decision checkpoints, with a known conversation history   | A complete conversation with an AI tester                                                                                                                                                                 |
+| **Conversation path** | Fixed context; checks what happens next                                                     | Flexible; the tester adapts as the conversation unfolds                                                                                                                                                   |
+| **Best for**          | Tool selection and arguments, routing, refusals, required questions, and specific responses | Task completion, recovery from problems, handoffs (see [handoffs in simulations](/observability/simulations-advanced#handoffs-and-transfers-in-simulations)), caller behavior, and the overall experience |
+| **Mode**              | Text-based mock conversation                                                                | Chat or voice                                                                                                                                                                                             |
+
+For example, use an **Eval** to check that an agent calls the rescheduling tool only after it verifies the caller. Use a **Simulation** to check that a caller can reschedule, hear the correct new time, and finish the conversation successfully. The Simulation should pass even if the agent asks the questions in a different valid order.
+
+Read the [Evals quickstart](/observability/evals-quickstart) for specific decision checks. Read the [Simulations overview](/observability/simulations-overview) for complete conversation testing.
+
+## Test in layers
+
+Plan coverage from the customer outcomes you need. When you run the tests, start
+with narrow decision checks for fast feedback, then expand to complete chat and
+voice conversations. Each layer catches a different kind of problem.
+
+#### Check critical decisions with Evals
+
+Start with short tests for the choices that must be correct every time, such as verifying identity, choosing a tool, using the right arguments, refusing a restricted request, or selecting a handoff destination.
+
+#### Check outcomes with chat Simulations
+
+Run complete conversations without audio while you refine prompts, tools, recovery behavior, and success criteria. Chat Simulations run faster and cost less than voice Simulations.
+
+#### Check the audio experience with voice Simulations
+
+Rerun important scenarios in voice mode to exercise transcription, pronunciation, pacing, and turn-taking. Use multiple iterations for critical scenarios because one pass does not prove consistent behavior.
+
+#### Check transcription with recording replay
+
+Before you switch or retune a transcriber, replay a set of real recordings to an assistant for each candidate and compare word error rate and the key values your workflow depends on, such as names, dates, and doses.
+
+#### Review the evidence
+
+Read failed transcripts and listen to a sample of recordings. Confirm that failures are fair and that passing conversations are genuinely good. Place controlled test calls when you need to verify phone-number routing, carrier behavior, voicemail, or other telephony setup.
+When you find a real failure, add it to your test set so the same issue gets caught next time.
+
+> **Tip**
+>
+> Use chat for fast iteration, then use voice for the scenarios where speech and turn-taking can change the result.
+
+## Know what automated tests cover
+
+Evals test text-based decisions. Voice Simulations exercise speech recognition,
+voice output, and conversation timing, but synthetic callers do not fully
+represent real callers and their environments. To measure how well a
+transcriber hears your real callers, play your own recordings to the assistant
+with [recording replay](/observability/simulations-recording-replay), which
+scores the transcript against an answer key. Use manual calls and production
+review for silences, interruptions, and telephony behavior that neither can
+reproduce.
+
+Simulation scores also depend on the evidence available to the judge. A tool
+reporting success does not independently prove that an external system changed.
+See [how to write success criteria](/test/simulations-best-practices#write-focused-success-criteria)
+for guidance on tool results and mocked responses.
+
+## What good testing looks like
+
+A healthy test set is tied to real requirements and real caller behavior. It covers:
+
+* The main outcomes callers expect
+* The critical decisions the agent makes along the way
+* Both when an action should happen and when it should not
+* Common failure and recovery paths
+* High-risk privacy, compliance, financial, and handoff behavior
+* Representative caller styles and important voice-specific cases
+* Every important issue you have already fixed
+
+Do not aim to script every possible conversation. Prioritize the behavior with the greatest customer or business impact, then expand coverage as you learn from test runs and production calls. See [Plan test coverage](/test/plan-test-coverage) for a practical framework.
+
+## Next steps
+
+#### [Plan test coverage](/test/plan-test-coverage)
+
+Decide which outcomes, decisions, risks, and caller behaviors to cover first.
+
+#### [Test outcomes with Simulations](/test/simulations-best-practices)
+
+Design complete conversations around durable customer and business results.
+
+#### [Test decisions with Evals](/test/evals-best-practices)
+
+Protect the choices your agent makes at specific points in a conversation.
+
+#### [Run and maintain tests](/test/run-and-maintain-tests)
+
+Set a testing cadence, investigate failures, and keep coverage current.

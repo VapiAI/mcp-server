@@ -1,0 +1,273 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Manage simulations
+
+> Manage Vapi simulation suites and runs: edit configurations, review and rerun results, develop testing strategies, maintain coverage, and delete suites.
+
+Manage an existing simulation suite from the Dashboard or API. You can duplicate or edit its configuration, review and rerun results, cancel an active run, maintain test coverage, or delete the suite. If you have not created a suite, complete the [**Simulations quickstart**](/observability/simulations-quickstart) first.
+
+## Edit a suite
+
+#### Dashboard
+
+Open **Simulations**, select **Suites**, and open the suite. Select **Edit** in the top-right corner, change its simulations, scenarios, personalities, or success criteria, then save.
+
+#### cURL
+
+Update a suite with `PATCH`. Send only the fields you want to change. For example, rename it or change which simulations it includes.
+
+```bash
+curl -X PATCH "https://api.vapi.ai/eval/simulation/suite/<suite-id>" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "Renamed suite", "simulationIds": ["<simulation-id>"] }'
+```
+
+To edit a scenario, personality, or simulation directly, use their own `PATCH` endpoints: `/eval/simulation/scenario/{id}`, `/eval/simulation/personality/{id}`, and `/eval/simulation/{id}`.
+
+## Duplicate a suite
+
+Duplicating a suite creates an independent copy of its simulations, targets, and notification settings. The duplicate uses the original suite name with `(copy)` appended, and later changes do not affect the original suite.
+
+#### Dashboard
+
+Open **Simulations**, select **Suites**, and open the suite. Open the suite actions menu, select **Duplicate**, then confirm. Vapi opens the duplicate after creating it.
+
+#### cURL
+
+Duplicate a suite with `POST`. The request does not require a body.
+
+```bash
+curl -X POST "https://api.vapi.ai/eval/simulation/suite/<suite-id>/duplicate" \
+  -H "Authorization: Bearer $VAPI_API_KEY"
+```
+
+The response contains the new simulation suite.
+
+## Rename an AI tester
+
+You cannot rename an AI tester from the Dashboard. An AI tester's name comes from its personality, so rename the tester with the API by updating the personality with `PATCH`. Send only the `name` field.
+
+```bash
+curl -X PATCH "https://api.vapi.ai/eval/simulation/personality/<personality-id>" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{ "name": "New tester name" }'
+```
+
+## Review run results
+
+#### Dashboard
+
+Open **Simulations**, then select **Runs** to see every run with its suite, iterations, [**assistant**](/assistants/quickstart) or [**squad**](/squads), run date, and overall result (`Passed` or a failed count such as `1/1 failed`). Filter by **time range**, **status**, or **assistant or squad** to find a run.
+
+Open a run to see whether each simulation passed or failed, its evaluations, its latency results for voice runs, and its transcript. Open an active run to watch the transcript and evaluations update. If a run or iteration can't complete, it shows a **Failure reason** describing what went wrong, such as no payment method on file. A [recording replay](/observability/simulations-recording-replay) shows its word error rate, WER thresholds, and key-value verdicts in place of evaluations. See the [**Simulations quickstart**](/observability/simulations-quickstart) for the full walkthrough.
+
+#### cURL
+
+List runs, then fetch one for its status and results.
+
+```bash
+curl -X GET "https://api.vapi.ai/eval/simulation/run" \
+  -H "Authorization: Bearer $VAPI_API_KEY"
+```
+
+```bash
+curl -X GET "https://api.vapi.ai/eval/simulation/run/<run-id>" \
+  -H "Authorization: Bearer $VAPI_API_KEY"
+```
+
+The run includes `status` and `itemCounts` (`total`, `passed`, `failed`, and so on). Fetch the result for each simulation iteration with `GET /eval/simulation/run/<run-id>/item`. Each item's `results` holds its `evaluations` and, when the scenario sets latency limits, its `latencyEvaluations`. See [**Review latency results**](/observability/simulations-advanced#review-latency-results).
+
+A recording replay item holds its score in `results.transcriptEvaluation` instead, and its `results.evaluations` is empty. See [**Read the results**](/observability/simulations-recording-replay#read-the-results).
+
+Filter the lists with query parameters:
+
+| Endpoint                                 | Filters                                                                                                                                                                                                |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `GET /eval/simulation/run`               | `suiteId` (repeat for up to 100 suites), `targetType` (`assistant` or `squad`), `targetId`, and `status` (`queued`, `running`, or `ended`). You can send `targetType` or `targetId` without the other. |
+| `GET /eval/simulation/run/<run-id>/item` | `status` (`queued`, `running`, `evaluating`, `passed`, `failed`, or `canceled`) and `simulationId`.                                                                                                    |
+| `GET /eval/simulation/suite`             | `assistantId` and `squadId` (repeat each for up to 100 IDs; if you send both, a suite must match both) and `name`, which matches part of the suite name.                                               |
+
+```bash
+curl -X GET "https://api.vapi.ai/eval/simulation/run?suiteId=<suite-id>&status=ended" \
+  -H "Authorization: Bearer $VAPI_API_KEY"
+```
+
+Each list also accepts `limit` (default 100, maximum 1,000) and `page`.
+
+> **Note**
+>
+> Adding query parameters changes the response shape:
+>
+> * With no query parameters, these endpoints return a plain array.
+> * The run and run item lists return `{ "metadata": { ... }, "results": [ ... ] }` when you send any query parameter.
+> * The suite list returns the same object when you send `limit`, `page`, `name`, `assistantId`, or `squadId`.
+>
+> If your code expects an array, read `results` whenever you send a query parameter.
+
+## Test from the assistant page
+
+An assistant's **Test** tab lists the simulation suites for that assistant, with each suite's latest run. From the tab, you can:
+
+* Select **Run** to run a suite against the assistant, or **Rerun** to run it again.
+* Select **View run history** to see earlier runs.
+* Select **Generate with Composer** to have [Composer](/composer#generate-tests-for-an-assistant) create a suite for the assistant.
+
+Runs use the assistant's published version. If you're editing a draft, publish your changes before you run a suite. If traffic splitting is enabled, publish the new version with 0% traffic so it doesn't handle live calls.
+
+## Rerun a suite
+
+A suite that contains [recording replay](/observability/simulations-recording-replay) scenarios runs only in voice mode and only against assistants, not squads.
+
+#### Dashboard
+
+Open **Simulations**, select **Runs**, and find the completed run. Select **Rerun**, choose the **Mode** (chat or voice) and **Iterations**, then confirm. Each rerun creates a new run that you can compare with previous results.
+
+#### cURL
+
+Rerunning is just a new run. Call the run endpoint again with the same suite.
+
+```bash
+curl -X POST "https://api.vapi.ai/eval/simulation/run" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "simulations": [{ "type": "simulationSuite", "simulationSuiteId": "<suite-id>" }],
+    "target": { "type": "assistant", "assistantId": "<assistant-id>" },
+    "transport": { "provider": "vapi.webchat" },
+    "iterations": 1
+  }'
+```
+
+Use `"provider": "vapi.websocket"` for voice.
+
+To retry a run request without starting a second run, send an `Idempotency-Key` header with a value you generate, such as a UUID:
+
+```bash
+curl -X POST "https://api.vapi.ai/eval/simulation/run" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: <unique-key>" \
+  -d '{
+    "simulations": [{ "type": "simulationSuite", "simulationSuiteId": "<suite-id>" }],
+    "target": { "type": "assistant", "assistantId": "<assistant-id>" },
+    "transport": { "provider": "vapi.webchat" },
+    "iterations": 1
+  }'
+```
+
+* A retry with the same key and the same body returns the run the first request created, with `reused: true`. It doesn't start or bill the run again.
+* Reusing a key with a different body returns `409`. Use a new key for a different run.
+* If a request returns `503` with the code `SIMULATION_WORK_DISABLED`, simulations are paused across Vapi. Retry later. For any other `503`, retry with the same key.
+* A key is up to 255 printable ASCII characters and is scoped to your organization. An empty or invalid key returns `400`.
+* Keys don't expire. A key stays tied to its run for as long as the run exists.
+
+## Testing strategies
+
+Build coverage gradually as the assistant or squad changes.
+
+### Smoke tests
+
+Start with a core path, a direct intent, and one or two required Boolean evaluations. One iteration is useful while setting up or debugging the test, not as evidence of reliability. Repeat critical release checks based on risk and past variation. Chat mode gives quick feedback on conversation and tool logic.
+
+### Regression tests
+
+Create a regression test when you fix a defect or find an unexpected response. Reproduce the original conditions in the scenario, give the simulation a descriptive name, and keep it in the suite that covers the affected behavior.
+
+### Edge-case tests
+
+Test realistic variations such as an ambiguous request, an impatient customer, an unavailable appointment, a tool error, an interruption, or a handoff. Base AI tester personalities on the customer types the [**assistant**](/assistants/quickstart) or [**squad**](/squads) handles. Synthetic callers don't reliably reproduce every interruption, silence, or background-noise condition. Keep controlled real-call checks for problems the simulation can't reproduce. Some handoffs and transfers [behave differently in simulations](/observability/simulations-advanced#handoffs-and-transfers-in-simulations).
+
+### Design evaluations
+
+Keep each evaluation focused on one observable outcome. Use a descriptive name, choose a Boolean or numeric value that can be measured consistently, and avoid combining several independent requirements into one evaluation.
+
+To catch slow responses, add a [**latency limit**](/observability/simulations-advanced#set-latency-limits) rather than an evaluation, and run the suite in voice mode. Median turn latency is the most stable limit to gate a release on.
+
+### Choose voice or chat mode
+
+| Testing goal                                                   | Mode                     | Why                                                                                                   |
+| -------------------------------------------------------------- | ------------------------ | ----------------------------------------------------------------------------------------------------- |
+| Iterate on prompts, tools, and conversation logic              | Chat (`vapi.webchat`)    | Runs without audio processing, so it is faster and costs less.                                        |
+| Investigate speech recognition, voice output, or interruptions | Voice (`vapi.websocket`) | Exercises synthetic audio. Review the recording, not just the pass/fail label.                        |
+| Gate on response latency                                       | Voice (`vapi.websocket`) | Latency limits are skipped in chat mode.                                                              |
+| Receive call-specific webhook data                             | Voice (`vapi.websocket`) | Start and end webhooks fire in both modes, but chat payloads omit call-specific fields.               |
+| Check representative voice journeys before launch              | Voice (`vapi.websocket`) | Adds voice coverage. Also make controlled calls through the real phone path and sandbox integrations. |
+
+A voice simulation is billed as two calls, the AI tester's and your assistant's, while a chat simulation is billed per turn. See [**Simulation pricing**](/observability/simulations-pricing).
+
+Review failures and sample passing runs. Compare automated judgments with human-reviewed examples, and listen to voice recordings when available. Follow [run and maintain tests](/test/run-and-maintain-tests) for release checks and failure triage.
+
+## Maintain simulation coverage
+
+Update simulations when the behavior under test changes:
+
+| Change                                | Action                                                                                   |
+| ------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Prompt, tool, or configuration update | Rerun the affected suite. Change its evaluations only when the expected outcome changes. |
+| New feature or conversation path      | Add simulations for the core path and important failure paths.                           |
+| Fixed defect                          | Add a regression simulation that reproduces the original failure.                        |
+| New customer behavior or edge case    | Add a representative scenario and AI tester personality.                                 |
+| Changed business requirement          | Update the scenario intent and evaluations to describe the new expected outcome.         |
+
+## Cancel a run
+
+Cancel a run while it is still `queued` or `running`.
+
+#### Dashboard
+
+While a run is `queued` or `running`, open **Simulations**, select **Runs**, and open the run. Select **Cancel** in the top-right corner.
+
+#### cURL
+
+Cancel a run with `PATCH` (no body):
+
+```bash
+curl -X PATCH "https://api.vapi.ai/eval/simulation/run/<run-id>" \
+  -H "Authorization: Bearer $VAPI_API_KEY"
+```
+
+To cancel one simulation iteration instead, use `PATCH /eval/simulation/run/<run-id>/item/<item-id>`.
+
+## Delete a suite
+
+> **Warning**
+>
+> Deleting a suite is permanent and cannot be undone.
+
+#### Dashboard
+
+Open **Simulations**, select **Suites**, and open the suite. Select the **trash** icon in the top-right corner, then confirm the deletion.
+
+#### cURL
+
+Delete a suite with `DELETE`:
+
+```bash
+curl -X DELETE "https://api.vapi.ai/eval/simulation/suite/<suite-id>" \
+  -H "Authorization: Bearer $VAPI_API_KEY"
+```
+
+Personalities, scenarios, and simulations have their own `DELETE` endpoints: `/eval/simulation/personality/{id}`, `/eval/simulation/scenario/{id}`, and `/eval/simulation/{id}`. Runs are canceled, not deleted.
+
+## Next steps
+
+#### [Simulations overview](/observability/simulations-overview)
+
+Learn what Simulations are and when to use them instead of Evals.
+
+#### [Simulations quickstart](/observability/simulations-quickstart)
+
+Create and run your first simulation suite.
+
+#### [Simulations advanced](/observability/simulations-advanced)
+
+Configure variables, tool mocks, webhooks, and structured outputs.
+
+#### [Configure an AI tester](/observability/simulations-configure-ai-tester)
+
+Define the AI tester's scenario, behavior, model, transcriber, and voice.

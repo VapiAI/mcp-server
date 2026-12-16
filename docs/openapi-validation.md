@@ -25,7 +25,8 @@ the default branch. When the snapshots changed, it opens a new pull request on a
 `automation/refresh-api-schemas/` branch, as a draft when a check fails, and
 closes older refresh pull requests that nobody else has pushed to. Older pull
 requests with someone else's commits stay open, and the new pull request lists
-them.
+them. If an untouched refresh pull request already has the same changes, the run
+updates its summary and draft state instead of opening another.
 
 `src/schemas/simulation-openapi.json` bundles the full simulation DTOs and their
 referenced definitions from the same public spec. The same refresh command

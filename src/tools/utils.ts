@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { CallToolResult } from '@modelcontextprotocol/sdk/types.js';
+import { VapiSignInError } from '../client.js';
 import {
   redactCredentials,
   redactErrorMessage,
@@ -215,6 +216,19 @@ export async function prepareWrite<T>(prepare: () => Promise<T>): Promise<T> {
 export function createErrorResponse(error: unknown, context: ErrorResponseContext = {}): CallToolResult {
   const preparationError = error instanceof WritePreparationError ? error : undefined;
   const upstreamError: unknown = preparationError ? preparationError.cause : error;
+  if (upstreamError instanceof VapiSignInError) {
+    return {
+      isError: true,
+      content: [{ type: 'text', text: upstreamError.message }],
+      structuredContent: { error: {
+        source: 'unknown',
+        code: 'VAPI_SIGN_IN_REQUIRED',
+        ...(context.tool ? { tool: context.tool } : {}),
+        outcome: 'failed',
+        recovery: upstreamError.message,
+      } satisfies ExecutionErrorDescriptor },
+    };
+  }
   const credentialError = preparationError && upstreamError instanceof ReplacementCredentialsRequiredError
     ? upstreamError
     : undefined;

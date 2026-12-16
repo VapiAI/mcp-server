@@ -7,9 +7,7 @@ Build AI voice assistants and phone agents with [Vapi](https://vapi.ai) from any
 **You don't need to clone, install or run anything.** Vapi hosts this server for you:
 
 - **URL:** `https://mcp.vapi.ai/mcp` (Streamable HTTP)
-- **Header:** `Authorization: Bearer YOUR_VAPI_API_KEY`
-
-Get an API key from the [Vapi dashboard](https://dashboard.vapi.ai/org/api-keys).
+- **Sign-in:** use your Vapi account in the browser when your MCP client prompts you.
 
 👉 **[Step-by-step setup for Codex, Claude Code, Cursor, VS Code, Hermes and Claude Desktop](https://docs.vapi.ai/sdk/mcp-server#connect-your-agent)**
 
@@ -18,21 +16,16 @@ The two most common setups:
 **Claude Code**
 
 ```bash
-export VAPI_API_KEY="YOUR_VAPI_API_KEY"
-claude mcp add --transport http --scope user vapi \
-  https://mcp.vapi.ai/mcp \
-  --header 'Authorization: Bearer ${VAPI_API_KEY}'
+claude mcp add --transport http --scope user vapi https://mcp.vapi.ai/mcp
 ```
 
 **Codex**
 
 ```bash
-export VAPI_API_KEY="YOUR_VAPI_API_KEY"
-codex mcp add vapi --url https://mcp.vapi.ai/mcp \
-  --bearer-token-env-var VAPI_API_KEY
+codex mcp add vapi --url https://mcp.vapi.ai/mcp
 ```
 
-Keep `VAPI_API_KEY` set whenever you launch your agent. Start a new session, then try:
+Sign in and choose an organization when prompted, then try:
 
 ```
 List my Vapi assistants.
@@ -80,39 +73,59 @@ You must want to [leave feedback](#leave-feedback), [run a local server yourself
 
 ### Run a local server
 
-Run the server on your own machine if your client only supports local stdio servers or you want to try unreleased changes. It uses the same tools as the hosted server.
+Run the npm package on your own machine over stdio and sign in with your
+Vapi account. Once this version is released, configure your MCP client to run:
 
-Configure your MCP client to run:
-
-```text
-npx -y @vapi-ai/mcp-server
+```bash
+npx -y @vapi-ai/mcp-server --oauth
 ```
 
-Set `VAPI_TOKEN` to your Vapi API key in the server environment. MCP client configuration formats vary, but the server definition generally looks like this:
+```json
+{
+  "mcpServers": {
+    "vapi-local": {
+      "command": "npx",
+      "args": ["-y", "@vapi-ai/mcp-server", "--oauth"]
+    }
+  }
+}
+```
+
+The first tool call that needs Vapi opens browser sign-in and returns a link
+you can open manually. Finish signing in and retry the tool. The server
+refreshes its access token while running. Restarting it starts a new sign-in.
+
+#### Use a different OAuth connector
+
+Set all four variables in the server environment when using `--oauth` with
+a custom connector.
+
+| Variable | Value |
+| --- | --- |
+| `VAPI_OAUTH_ISSUER` | The WorkOS issuer URL for the connector |
+| `VAPI_OAUTH_CLIENT_ID` | The public Local MCP OAuth client ID |
+| `VAPI_OAUTH_AUDIENCE` | The Vapi API audience the connector can request |
+| `VAPI_BASE_URL` | The Vapi API origin for that connector |
+
+Existing API-key setups can continue using `VAPI_TOKEN` with
+`npx -y @vapi-ai/mcp-server`.
+
+### Connect to an OAuth endpoint from a stdio-only client
+
+Run `mcp-remote` as the client’s stdio command. It connects over Streamable HTTP and handles browser sign-in with PKCE and token refresh. Use the hosted URL below or replace it with the OAuth-enabled HTTPS `/mcp` URL supplied by your self-hosted deployment's operator.
 
 ```json
 {
   "mcpServers": {
     "vapi": {
       "command": "npx",
-      "args": ["-y", "@vapi-ai/mcp-server"],
-      "env": {
-        "VAPI_TOKEN": "<your_vapi_token>"
-      }
+      "args": ["-y", "mcp-remote", "https://mcp.vapi.ai/mcp"]
     }
   }
 }
 ```
 
-For Claude Code:
-
-```bash
-claude mcp add -e VAPI_TOKEN=your_vapi_token vapi -- npx -y @vapi-ai/mcp-server
-```
-
-For Claude Desktop, add the configuration above to the Claude Desktop configuration file.
-
-To run a build from this repository instead, see [Local Development Config](#local-development-config).
+Clients with native Streamable HTTP OAuth support can connect to the same URL directly.
 
 ---
 
@@ -149,8 +162,8 @@ To run a build from this repository instead, see [Local Development Config](#loc
 | --- | --- | --- |
 | `list_phone_numbers` | List phone numbers and their configured assistant, squad, or workflow IDs in pages of up to 10 | |
 | `get_phone_number` | Get phone number details | [Select fields](docs/resource-details.md) |
-| `create_phone_number` | Provision a free Vapi-managed US number for inbound calls to a saved assistant | [Provisioning and staging test](docs/tools/create_phone_number/usage.md) |
-| `update_phone_number` | Route an existing number's inbound calls to a saved assistant | [Routing and staging test](docs/tools/update_phone_number/usage.md) |
+| `create_phone_number` | Provision a free Vapi-managed US number for inbound calls to a saved assistant | [Provisioning](docs/tools/create_phone_number/usage.md) |
+| `update_phone_number` | Route an existing number's inbound calls to a saved assistant | [Routing](docs/tools/update_phone_number/usage.md) |
 
 #### Tools (Function Calling)
 
@@ -236,10 +249,7 @@ npm run inspector
   "mcpServers": {
     "vapi-local": {
       "command": "node",
-      "args": ["<path>/dist/index.js"],
-      "env": {
-        "VAPI_TOKEN": "<your_vapi_token>"
-      }
+      "args": ["/absolute/path/to/mcp-server/dist/index.js", "--oauth"]
     }
   }
 }

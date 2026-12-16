@@ -80,15 +80,15 @@ export const registerGoalTools = (server: McpServer, vapiClient: VapiClient) => 
     {
       description:
         'Creates or replaces a goal for an assistant. Confirm the goal text with the user first. ' +
-        'Create: omit goalId; returns the idempotency key used (as idempotency): a retry passing it as idempotencyKey with the same fields returns the same goal. ' +
-        'Replace: pass goalId, expectedGoalVersion and leaveOut from list_goals (leaveOut null removes it); both fields are replaced. ' +
+        'Create: omit id; returns the idempotency key used (as idempotency): a retry passing it as idempotencyKey with the same fields returns the same goal. ' +
+        'Replace: pass id, expectedGoalVersion and leaveOut from list_goals (leaveOut null removes it); both fields are replaced. ' +
         'Saving enables Call Health for the assistant and re-scores its calls from the last 30 days; a replace also starts a fresh issue list for the goal. ' +
         'An assistant can have at most 30 goals, and an organization at most 1,000 Call Health assistants.',
       inputSchema: SaveGoalInputSchema,
       annotations: saveGoalAnnotations,
       // Both modes start paid re-scoring.
       _meta: { 'anthropic/requiresUserInteraction': true },
-      recovery: (data) => data.goalId
+      recovery: (data) => data.id
         ? {
             ...CALL_HEALTH_RECOVERY,
             403: "The credential's role cannot edit assistants, or goal editing is not enabled for this organization yet.",
@@ -109,10 +109,10 @@ export const registerGoalTools = (server: McpServer, vapiClient: VapiClient) => 
       const path = `/assistant/${segment(data.assistantId)}/goal`;
       const leaveOut = data.leaveOut ?? null;
       // A lost response after a committed write must not be retried by the SDK.
-      if (data.goalId) {
+      if (data.id) {
         const goal = await extendedApiRequest(vapiClient, {
           method: 'PUT',
-          path: `${path}/${segment(data.goalId)}`,
+          path: `${path}/${segment(data.id)}`,
           body: { expectedGoalVersion: data.expectedGoalVersion, succeedsWhen: data.succeedsWhen, leaveOut },
           maxRetries: 0,
         });
@@ -142,7 +142,7 @@ export const registerGoalTools = (server: McpServer, vapiClient: VapiClient) => 
       recovery: CALL_HEALTH_RECOVERY,
     },
     async (data) => {
-      const resolved = await resolveGoalId(vapiClient, data.assistantId, data.goalId);
+      const resolved = await resolveGoalId(vapiClient, data.assistantId, data.id);
       if ('error' in resolved) return resolved.error;
       const summary = await extendedApiRequest<Summary>(vapiClient, {
         method: 'GET',

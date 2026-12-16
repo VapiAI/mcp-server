@@ -11,6 +11,15 @@ type FieldIssue = {
   expected?: string; minimum?: number; maximum?: number; format?: string;
 };
 const MAX_ISSUES = 12;
+// Guidance for model fields that cannot be written through llm.
+const movedFields: Record<string, string> = {
+  'llm.messages': 'Put the system prompt in instructions instead.',
+  'llm.knowledgeBase': 'Use the dashboard or Assistant API to change the knowledge base.',
+  'llm.workflow': 'Pass a saved workflow ID in llm.workflowId instead.',
+  'llm.toolIds': 'Pass saved tool IDs in toolIds instead.',
+  'llm.tools': 'Create the tool with create_tool and pass its ID in toolIds instead.',
+  'llm.toolRefs': 'Pass saved tool IDs in toolIds instead.',
+};
 const MAX_OPTIONS = 8;
 const at = (input: unknown, path: PropertyKey[]) => path.reduce<unknown>((value, key) =>
   value !== null && typeof value === 'object' ? (value as Record<PropertyKey, unknown>)[key] : undefined, input);
@@ -48,7 +57,7 @@ export function validationIssues(issues: Issue[], input: unknown, prefix: Proper
         if (matches.length === 1) return validationIssues(matches[0], input, path);
         if (matches.length === 0) {
           const options = compatible.flatMap(branch => branch.flatMap(child => child.code === 'invalid_value' && child.path[0] === discriminator ? child.values : []));
-          return [optionIssue([...path, discriminator], options)];
+          if (options.length) return [optionIssue([...path, discriminator], options)];
         }
       }
       if (compatible.length && compatible.every(branch => branch.every(child => child.path.length === 0 && child.code === 'invalid_value'))) {
@@ -59,7 +68,7 @@ export function validationIssues(issues: Issue[], input: unknown, prefix: Proper
     }
     if (issue.code === 'unrecognized_keys') return issue.keys.map(key => ({
       path: fieldPath([...path, key]), code: 'unrecognized_key',
-      message: 'This field is not supported for the selected provider or configuration; remove it.',
+      message: movedFields[fieldPath([...path, key])] ?? 'This field is not supported for the selected provider or configuration; remove it.',
     }));
     if (issue.code === 'invalid_value') return [optionIssue(path, issue.values)];
     const detail: FieldIssue = { path: fieldPath(path), code: issue.code, message: issue.message.slice(0, 300) };
@@ -80,6 +89,16 @@ function optionIssue(path: PropertyKey[], values: unknown[]): FieldIssue {
   };
 }
 
+export function validationErrorResponse(name: string, error: z.ZodError, input: unknown): CallToolResult {
+  const all = validationIssues(error.issues, input);
+  const issues = all.slice(0, MAX_ISSUES);
+  return {
+    isError: true,
+    content: [{ type: 'text' as const, text: `Input validation error for ${name}:\n${issues.map(issue => `- ${issue.path}: ${issue.message}`).join('\n')}${all.length > MAX_ISSUES ? `\n${all.length - MAX_ISSUES} additional issues omitted.` : ''}\nCorrect the listed fields and retry.` }],
+    structuredContent: { validationError: { code: 'INVALID_ARGUMENTS', tool: name, issues, truncated: all.length > MAX_ISSUES } },
+  };
+}
+
 export function registerValidatedTool<Schema extends z.ZodType>(
   server: McpServer,
   name: string,
@@ -87,35 +106,28 @@ export function registerValidatedTool<Schema extends z.ZodType>(
     description: string;
     inputSchema: Schema;
     annotations: ToolAnnotations;
+    advertisedInputSchema?: z.core.JSONSchema.JSONSchema;
     _meta?: Record<string, unknown>;
     // Per-status recovery text; a function when it depends on the arguments.
     recovery?: ToolRecovery | ((params: z.output<Schema>) => ToolRecovery);
   },
   handler: (params: z.output<Schema>) => Promise<CallToolResult>
 ) {
-  const { inputSchema: schema, recovery, ...toolConfig } = config;
+  const { inputSchema: schema, advertisedInputSchema, recovery, ...toolConfig } = config;
   const context = { tool: name, write: toolConfig.annotations.readOnlyHint === false };
   const execute = (params: z.output<Schema>) => withToolErrorHandling(handler, {
     ...context,
     ...(recovery ? { recovery: typeof recovery === 'function' ? recovery(params) : recovery } : {}),
   })(params);
-  // Advertise a compact input summary, but run the full parser exactly once. This
+  // Advertise the supplied contract or a compact summary and parse inputs once. This
   // boundary lets us format validation failures before the SDK stringifies a
   // raw ZodError. No request reaches the API handler before parsing succeeds.
-  const transportSchema = z.object({}).passthrough().meta(summarizeInputSchema(
-    z.toJSONSchema(schema, { io: 'input', target: 'draft-07' })
+  const transportSchema = z.object({}).passthrough().meta(advertisedInputSchema ?? summarizeInputSchema(
+    z.toJSONSchema(schema, { io: 'input', target: 'draft-07' }), name
   ));
   return server.registerTool(name, { ...toolConfig, inputSchema: transportSchema }, async raw => {
     const parsed = await schema.safeParseAsync(raw);
-    if (!parsed.success) {
-      const all = validationIssues(parsed.error.issues, raw);
-      const issues = all.slice(0, MAX_ISSUES);
-      return {
-        isError: true,
-        content: [{ type: 'text' as const, text: `Input validation error for ${name}:\n${issues.map(issue => `- ${issue.path}: ${issue.message}`).join('\n')}${all.length > MAX_ISSUES ? `\n${all.length - MAX_ISSUES} additional issues omitted.` : ''}\nCorrect the listed fields and retry.` }],
-        structuredContent: { validationError: { code: 'INVALID_ARGUMENTS', tool: name, issues, truncated: all.length > MAX_ISSUES } },
-      };
-    }
+    if (!parsed.success) return validationErrorResponse(name, parsed.error, raw);
     return execute(parsed.data);
   });
 }

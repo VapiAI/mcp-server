@@ -5,9 +5,22 @@
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "callId"
+          ]
+        }
+      ],
       "properties": {
         "callId": {
-          "description": "Call ID.",
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
           "format": "uuid",
           "type": "string"
         },
@@ -15,11 +28,13 @@
           "description": "Goal ID. Omit to read every goal of the call's assistant (at most 3).",
           "format": "uuid",
           "type": "string"
+        },
+        "id": {
+          "description": "Call ID.",
+          "format": "uuid",
+          "type": "string"
         }
       },
-      "required": [
-        "callId"
-      ],
       "type": "object"
     }
   },
@@ -29,6 +44,18 @@
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "issueId"
+          ]
+        }
+      ],
       "properties": {
         "affectedCallsCursor": {
           "description": "affectedCalls.nextCursor from a previous result. Returns only the next page of affected calls.",
@@ -47,8 +74,14 @@
           "format": "date-time",
           "type": "string"
         },
-        "issueId": {
+        "id": {
           "description": "Issue ID from list_call_health_issues.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "issueId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
           "format": "uuid",
           "type": "string"
         },
@@ -67,9 +100,6 @@
           "type": "string"
         }
       },
-      "required": [
-        "issueId"
-      ],
       "type": "object"
     }
   },
@@ -96,6 +126,12 @@
           "type": "string"
         },
         "goalId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "id": {
           "description": "Goal ID from list_goals. Omit when the assistant has exactly one goal.",
           "format": "uuid",
           "type": "string"
@@ -280,7 +316,7 @@
   },
   {
     "name": "save_goal",
-    "description": "Creates or replaces a goal for an assistant. Confirm the goal text with the user first. Create: omit goalId; returns the idempotency key used (as idempotency): a retry passing it as idempotencyKey with the same fields returns the same goal. Replace: pass goalId, expectedGoalVersion and leaveOut from list_goals (leaveOut null removes it); both fields are replaced. Saving enables Call Health for the assistant and re-scores its calls from the last 30 days; a replace also starts a fresh issue list for the goal. An assistant can have at most 30 goals, and an organization at most 1,000 Call Health assistants.",
+    "description": "Creates or replaces a goal for an assistant. Confirm the goal text with the user first. Create: omit id; returns the idempotency key used (as idempotency): a retry passing it as idempotencyKey with the same fields returns the same goal. Replace: pass id, expectedGoalVersion and leaveOut from list_goals (leaveOut null removes it); both fields are replaced. Saving enables Call Health for the assistant and re-scores its calls from the last 30 days; a replace also starts a fresh issue list for the goal. An assistant can have at most 30 goals, and an organization at most 1,000 Call Health assistants.",
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": false,
@@ -296,6 +332,12 @@
           "type": "string"
         },
         "goalId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "id": {
           "description": "Goal to replace. Omit to create a new goal.",
           "format": "uuid",
           "type": "string"
@@ -340,6 +382,18 @@
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "id"
+          ]
+        },
+        {
+          "required": [
+            "issueId"
+          ]
+        }
+      ],
       "properties": {
         "action": {
           "description": "resolve: fixed; dismiss: not a real problem; restore: make it active again.",
@@ -356,8 +410,14 @@
           "minimum": 0,
           "type": "integer"
         },
-        "issueId": {
+        "id": {
           "description": "Issue ID.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "issueId": {
+          "deprecated": true,
+          "description": "DEPRECATED: use id instead.",
           "format": "uuid",
           "type": "string"
         },
@@ -369,7 +429,6 @@
         }
       },
       "required": [
-        "issueId",
         "action",
         "expectedRowVersion"
       ],

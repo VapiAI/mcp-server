@@ -1,4 +1,5 @@
 import type { z } from 'zod';
+import { isDeprecatedParameter } from './versioning.js';
 
 type JsonSchema = z.core.JSONSchema.JSONSchema;
 type SchemaType = Exclude<NonNullable<JsonSchema['type']>, unknown[]>;
@@ -6,18 +7,10 @@ type SchemaType = Exclude<NonNullable<JsonSchema['type']>, unknown[]>;
 // tools/list describes how to call a tool. Provider catalogs and recursive API
 // definitions belong in on-demand schema lookup, not every agent's tool context.
 // This projection is intentionally broader than the unchanged runtime validator.
-export function summarizeInputSchema(schema: JsonSchema): JsonSchema {
+export function summarizeInputSchema(schema: JsonSchema, tool?: string): JsonSchema {
   const alternatives = schema.oneOf ?? schema.anyOf;
   if (alternatives?.length && alternatives.every(branch => branch.type === 'object' && branch.properties?.provider)) {
-    const keys = [...new Set(alternatives.flatMap(branch => Object.keys(branch.properties!)))];
-    return {
-      type: 'object',
-      properties: Object.fromEntries(keys.map(key => [key, typeSummary(alternatives.flatMap(branch =>
-        branch.properties?.[key] ? [branch.properties[key]] : []))])),
-      required: (alternatives[0].required ?? []).filter(key => alternatives.every(branch => branch.required?.includes(key))),
-      additionalProperties: false,
-      ...(schema.description ? { description: schema.description } : {}),
-    };
+    return providerSummary(schema, alternatives, tool);
   }
 
   // Do not expand recursive JSON Schema definitions in the advertised contract.
@@ -32,15 +25,15 @@ export function summarizeInputSchema(schema: JsonSchema): JsonSchema {
     if (key === 'description' && typeof value === 'string' && value.length > 180) continue;
     if (key === 'enum' && Array.isArray(value) && value.length > 8) continue;
     if (key === 'properties') {
-      // Deprecated fields are still accepted at runtime but not advertised.
+      // Hide internal retired fields; keep public migration aliases discoverable.
       summary.properties = Object.fromEntries(Object.entries(value as Record<string, JsonSchema>)
-        .filter(([, field]) => typeof field === 'boolean' || field.deprecated !== true)
-        .map(([name, field]) => [name, typeof field === 'boolean' ? field : summarizeInputSchema(field)]));
+        .filter(([, field]) => typeof field === 'boolean' || field.deprecated !== true || isDeprecatedParameter(field))
+        .map(([name, field]) => [name, typeof field === 'boolean' ? field : summarizeInputSchema(field, tool)]));
     } else if (['oneOf', 'anyOf', 'allOf'].includes(key)) {
       // Relaxed branches can overlap, so discovery must not require exclusivity.
-      summary[key === 'oneOf' ? 'anyOf' : key] = (value as JsonSchema[]).map(summarizeInputSchema);
+      summary[key === 'oneOf' ? 'anyOf' : key] = (value as JsonSchema[]).map(branch => summarizeInputSchema(branch, tool));
     } else if (['items', 'additionalProperties', 'then', 'else'].includes(key) && typeof value === 'object' && value !== null) {
-      summary[key] = summarizeInputSchema(value as JsonSchema);
+      summary[key] = summarizeInputSchema(value as JsonSchema, tool);
     } else {
       summary[key] = value;
     }
@@ -48,7 +41,32 @@ export function summarizeInputSchema(schema: JsonSchema): JsonSchema {
   return summary;
 }
 
-function typeSummary(schemas: (JsonSchema | boolean)[]): JsonSchema {
+// A provider union lists its providers and the simple settings most of them
+// share. Keep the provider-to-schema mapping in read_vapi.
+function providerSummary(schema: JsonSchema, alternatives: JsonSchema[], tool?: string): JsonSchema {
+  const fields = (key: string) => alternatives.flatMap(branch => branch.properties?.[key] ? [branch.properties[key]] : []);
+  const keys = [...new Set(alternatives.flatMap(branch => Object.keys(branch.properties!)))];
+  const shared = keys.filter(key => key !== 'provider' && fields(key).length * 2 >= alternatives.length)
+    .map(key => [key, typeSummary(fields(key))] as const)
+    .filter(([, summary]) => ['string', 'number', 'integer', 'boolean'].includes(String(summary.type)));
+  const providers = fields('provider').flatMap(field => {
+    if (typeof field === 'boolean') return [];
+    return typeof field.const === 'string' ? [field.const] : field.enum ?? [];
+  });
+  const lookup = tool ? `Provider schemas: read_vapi({"mode":"search_api_schema","tool":"${tool}"}).` : '';
+  return {
+    type: 'object',
+    properties: {
+      provider: { type: 'string', enum: providers },
+      ...Object.fromEntries(shared),
+    },
+    required: (alternatives[0].required ?? []).filter(key => alternatives.every(branch => branch.required?.includes(key))),
+    additionalProperties: keys.length > shared.length + 1,
+    ...(schema.description || lookup ? { description: `${schema.description ? `${schema.description.replace(/\.?$/, '.')}` : ''} ${lookup}`.trim() } : {}),
+  };
+}
+
+export function typeSummary(schemas: (JsonSchema | boolean)[]): JsonSchema {
   if (schemas.some(schema => typeof schema === 'boolean' || !schemaTypes(schema).length)) return {};
   const types = [...new Set(schemas.flatMap(schemaTypes))];
   return types.length === 1 ? { type: types[0] } : types.length ? { type: types } : {};

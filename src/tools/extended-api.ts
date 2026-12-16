@@ -1,6 +1,6 @@
 import { VapiClient, VapiError } from '@vapi-ai/server-sdk';
 
-import { resolveBaseUrl } from './api-schema.js';
+import { resolveBaseUrl } from '../client.js';
 
 export type QueryValue = string | number | boolean | readonly string[] | undefined;
 

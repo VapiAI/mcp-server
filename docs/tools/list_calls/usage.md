@@ -1,6 +1,4 @@
-# Tool usage
-
-## list_calls
+# `list_calls`
 
 `list_calls` accepts `id`, `assistantId`, `phoneNumberId`, and ISO timestamp
 bounds `createdAtGt`, `createdAtLt`, `createdAtGe`, `createdAtLe`, `updatedAtGt`,
@@ -24,22 +22,3 @@ that could safely continue within a timestamp group.
 The API accepts metadata filtering, but server SDK v3's `ListCallsRequest`
 does not expose it, so this MCP tool does not accept `metadata`. Status filtering
 is outside the v1 list contract used here.
-
-## create_phone_number
-
-Pass `assistantId` to `create_phone_number`. Add a three-digit
-`numberDesiredAreaCode` if the user has a preference. Omit it or pass `"any"`
-to use available US local inventory. Provisioning depends on availability and
-the org's plan limits.
-
-If the requested area code is unavailable, the tool returns
-`PHONE_NUMBER_AREA_CODE_UNAVAILABLE` and includes any alternate area codes
-suggested by Vapi. Confirm the user's preference before trying a different
-area code. If flexible provisioning finds no eligible inventory, the tool
-returns `PHONE_NUMBER_INVENTORY_UNAVAILABLE`.
-
-## update_phone_number
-
-Pass `phoneNumberId` and `assistantId` to `update_phone_number`. This replaces
-any existing assistant, squad, or workflow route. Use `list_phone_numbers` to
-verify the new `assistantId`. Claude clients can prompt for approval before the update.

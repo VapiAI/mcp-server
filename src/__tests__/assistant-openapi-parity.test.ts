@@ -5,8 +5,15 @@ import addFormats from 'ajv-formats';
 import { DEFAULT_VOICE, DEFAULT_TRANSCRIBER } from '../schemas/index.js';
 import {
   VoiceInputSchema, TranscriberInputSchema, CreateAssistantNameSchema,
-  UpdateAssistantNameSchema, LLMInputSchema, apiField, fieldContract, providerContract, providersRequiringExpandedInputs,
+  UpdateAssistantNameSchema, LLMInputSchema, apiField, fieldContract, providerContract,
 } from '../schemas/assistant-openapi.js';
+
+const requiredSamples: Record<string, unknown> = {
+  server: { url: 'https://provider.example.test' },
+  url: 'https://llm.example.test/v1',
+  customVocabulary: [],
+  language: 'en',
+};
 
 describe.each([
   { field: 'voice' as const, validator: VoiceInputSchema },
@@ -18,10 +25,11 @@ describe.each([
     const reference = new Ajv({ strict: false, allErrors: true }).compile(contract);
     const cases: unknown[] = [null, {}, { provider: 'unknown' }];
     for (const branch of contract.oneOf ?? []) {
-      const properties = branch.properties as Record<string, { enum?: string[] }>;
+      const properties = branch.properties as Record<string, { enum?: string[]; anyOf?: { enum?: string[] }[] }>;
       const base: Record<string, unknown> = { provider: properties.provider.enum![0] };
-      if (properties.voiceId) base.voiceId = properties.voiceId.enum?.[0] ?? 'external-voice-id';
+      if (properties.voiceId) base.voiceId = properties.voiceId.enum?.[0] ?? properties.voiceId.anyOf?.find(option => option.enum)?.enum?.[0] ?? 'external-voice-id';
       if (branch.required?.includes('model')) base.model = properties.model.enum?.[0] ?? 'test-model';
+      for (const key of branch.required ?? []) if (!(key in base)) base[key] = properties[key].enum?.[0] ?? requiredSamples[key];
       expect(reference(base)).toBe(true);
       expect(validator.safeParse(base).success).toBe(true);
       cases.push(base, { ...base, model: null }, { ...base, model: 123 }, { ...base, unexpectedField: true });
@@ -48,12 +56,10 @@ test('name validation agrees with the published constraints for create and updat
   }
 });
 
-test('projection does not relax providers that require fields outside the current MCP interface', () => {
-  expect(providersRequiringExpandedInputs).toEqual({
-    voice: ['CustomVoice', 'NeuphonicVoice'],
-    transcriber: ['CustomTranscriber', 'SpeechmaticsTranscriber'],
-    llm: ['CustomLLMModel'],
-  });
+test('Neuphonic takes an ISO language string, not the published object type', () => {
+  const voice = { provider: 'neuphonic', voiceId: 'test', language: 'en' };
+  expect(VoiceInputSchema.safeParse(voice).success).toBe(true);
+  expect(VoiceInputSchema.safeParse({ ...voice, language: {} }).success).toBe(false);
 });
 
 const fieldCases: Record<string, unknown[]> = {

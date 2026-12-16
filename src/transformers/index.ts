@@ -11,6 +11,7 @@ import {
   CreateToolInputSchema,
   UpdateToolInputSchema,
 } from '../schemas/index.js';
+import { legacyToolReplacements } from '../schemas/tool-openapi.js';
 import {
   isRedactedHeader,
   REDACTED,
@@ -27,10 +28,7 @@ export function transformAssistantInput(
     name: input.name,
   };
 
-  assistantDto.model = {
-    provider: input.llm.provider as any,
-    model: input.llm.model,
-  };
+  assistantDto.model = { ...input.llm };
 
   if (input.toolIds && input.toolIds.length > 0) {
     assistantDto.model.toolIds = input.toolIds;
@@ -45,16 +43,9 @@ export function transformAssistantInput(
     ];
   }
 
-  assistantDto.transcriber = {
-    provider: input.transcriber.provider,
-    ...(input.transcriber.model ? { model: input.transcriber.model } : {}),
-  };
+  assistantDto.transcriber = { ...input.transcriber };
 
-  assistantDto.voice = {
-    provider: input.voice.provider as any,
-    voiceId: input.voice.voiceId,
-    ...(input.voice.model ? { model: input.voice.model } : {}),
-  };
+  assistantDto.voice = { ...input.voice };
 
   if (input.firstMessage) {
     assistantDto.firstMessage = input.firstMessage;
@@ -79,24 +70,29 @@ export function transformUpdateAssistantInput(
 
   const hasToolIds = !!input.toolIds && input.toolIds.length > 0;
   if (input.llm || hasToolIds || input.instructions) {
-    // PATCH replaces `model` as a whole, so start from the assistant's current
-    // model. Sending only the changed fields drops `provider`/`model` and the
-    // API rejects the update.
+    // The API replaces the model object. Prompts, knowledge and tools belong to
+    // the assistant even though the API stores them under model.
     const existingModel: any = existing?.model ?? {};
-    const providerChanged =
-      !!input.llm && input.llm.provider !== existingModel.provider;
-    // Provider-specific settings may not be valid for a new provider, so only
-    // the prompt and tools carry over when the provider changes.
-    const model: any = providerChanged
+    const model: any = input.llm && changesProviderOrModel(existingModel, input.llm)
       ? {
           ...(existingModel.messages && { messages: existingModel.messages }),
           ...(existingModel.toolIds && { toolIds: existingModel.toolIds }),
+          ...(existingModel.tools && { tools: existingModel.tools }),
+          ...(existingModel.knowledgeBase && { knowledgeBase: existingModel.knowledgeBase }),
+          ...(existingModel.toolRefs && { toolRefs: existingModel.toolRefs }),
         }
       : { ...existingModel };
 
     if (input.llm) {
-      model.provider = input.llm.provider as any;
-      model.model = input.llm.model;
+      Object.assign(model, input.llm);
+      if (
+        model.provider === 'custom-llm' && model.headers && Object.keys(model.headers).length &&
+        input.llm.headers === undefined && !sameServerDestination(model.url, existingModel.url)
+      ) {
+        throw new ReplacementCredentialsRequiredError(
+          'When changing the custom LLM origin, supply new llm.headers or set llm.headers to {} to clear them.'
+        );
+      }
     }
 
     if (hasToolIds) {
@@ -120,18 +116,20 @@ export function transformUpdateAssistantInput(
   }
 
   if (input.transcriber) {
-    updateDto.transcriber = {
-      provider: input.transcriber.provider,
-      ...(input.transcriber.model ? { model: input.transcriber.model } : {}),
-    };
+    // PATCH replaces the whole transcriber. Preserve omitted settings for edits
+    // that keep the current provider and model.
+    const stored = existing?.transcriber;
+    updateDto.transcriber = stored && !changesProviderOrModel(stored, input.transcriber)
+      ? { ...stored, ...input.transcriber }
+      : input.transcriber;
   }
 
   if (input.voice) {
-    updateDto.voice = {
-      provider: input.voice.provider as any,
-      voiceId: input.voice.voiceId,
-      ...(input.voice.model ? { model: input.voice.model } : {}),
-    };
+    const stored = existing?.voice;
+    updateDto.voice = stored && !changesProviderOrModel(stored, input.voice) &&
+      (input.voice.voiceId === undefined || getAssistantVoiceId(stored) === input.voice.voiceId)
+      ? { ...stored, ...input.voice }
+      : input.voice;
   }
 
   if (input.firstMessage) {
@@ -145,9 +143,18 @@ export function transformUpdateAssistantInput(
   return updateDto as Vapi.UpdateAssistantDto;
 }
 
+function changesProviderOrModel(
+  stored: { provider?: string; model?: string },
+  input: { provider: string; model?: string }
+): boolean {
+  return input.provider !== stored.provider ||
+    (input.model !== undefined && input.model !== stored.model);
+}
+
 export function transformAssistantOutput(
   assistant: Vapi.Assistant
 ): z.infer<typeof AssistantOutputSchema> {
+  const voiceId = getAssistantVoiceId(assistant.voice);
   const voiceModel = getAssistantVoiceModel(assistant.voice);
   const transcriberModel = getAssistantTranscriberModel(assistant.transcriber);
   return {
@@ -161,7 +168,7 @@ export function transformAssistantOutput(
     },
     voice: {
       provider: assistant.voice?.provider || '11labs',
-      voiceId: getAssistantVoiceId(assistant.voice),
+      voiceId: voiceId ?? '',
       ...(voiceModel ? { model: voiceModel } : {}),
     },
     transcriber: {
@@ -172,11 +179,11 @@ export function transformAssistantOutput(
   };
 }
 
-function getAssistantVoiceId(voice?: Vapi.AssistantVoice): string {
-  if (!voice) return '';
+function getAssistantVoiceId(voice?: Vapi.AssistantVoice): string | undefined {
+  if (!voice) return undefined;
 
   const voiceAny = voice as any;
-  return voiceAny.voiceId || voiceAny.voice || '';
+  return voiceAny.voiceId || voiceAny.voice || undefined;
 }
 
 function getAssistantVoiceModel(voice?: Vapi.AssistantVoice): string {
@@ -265,74 +272,8 @@ export function transformPhoneNumberOutput(
 
 // ===== Tool Transformers =====
 
-export function transformToolInput(
-  input: z.infer<typeof CreateToolInputSchema>
-): any {
-  let toolDto: any = {
-    type: input.type,
-  };
-
-  // Add function definition if name and description are provided
-  if (input.name || input.description) {
-    toolDto.function = {
-      ...(input.name && { name: input.name }),
-      ...(input.description && { description: input.description }),
-    };
-  }
-
-  // Handle different tool types using the new nested structure
-  switch (input.type) {
-    case 'sms':
-      if (input.sms?.metadata) {
-        toolDto.metadata = input.sms.metadata;
-      }
-      break;
-
-    case 'transferCall':
-      if (input.transferCall?.destinations) {
-        toolDto.destinations = input.transferCall.destinations;
-      }
-      break;
-
-    case 'function':
-      if (input.function?.parameters && input.function?.server) {
-        // For function tools, add parameters to the existing function object
-        if (toolDto.function) {
-          toolDto.function.parameters = input.function.parameters;
-        } else {
-          toolDto.function = {
-            parameters: input.function.parameters,
-          };
-        }
-        
-        toolDto.server = {
-          url: input.function.server.url,
-          ...(input.function.server.headers && { headers: input.function.server.headers }),
-        };
-      }
-      break;
-
-    case 'apiRequest':
-      if (input.apiRequest?.url) {
-        toolDto.url = input.apiRequest.url;
-        toolDto.method = input.apiRequest.method || 'POST';
-        
-        if (input.apiRequest.headers) toolDto.headers = input.apiRequest.headers;
-        if (input.apiRequest.body) toolDto.body = input.apiRequest.body;
-        if (input.apiRequest.backoffPlan) toolDto.backoffPlan = input.apiRequest.backoffPlan;
-        if (input.apiRequest.timeoutSeconds) toolDto.timeoutSeconds = input.apiRequest.timeoutSeconds;
-      }
-      break;
-
-    default:
-      throw new Error(`Unsupported tool type: ${(input as any).type}`);
-  }
-
-  if (input.additionalFields) {
-    Object.assign(toolDto, input.additionalFields);
-  }
-
-  return toolDto;
+export function transformToolInput(input: z.infer<typeof CreateToolInputSchema>): any {
+  return input;
 }
 
 function urlOrigin(url: string): string | undefined {
@@ -343,6 +284,12 @@ function urlOrigin(url: string): string | undefined {
   }
 }
 
+function sameServerDestination(submittedUrl?: string, storedUrl?: string): boolean {
+  if (submittedUrl === storedUrl) return true;
+  const storedOrigin = storedUrl && urlOrigin(storedUrl);
+  return !!storedOrigin && storedOrigin !== 'null' && !!submittedUrl && urlOrigin(submittedUrl) === storedOrigin;
+}
+
 /**
  * A PATCH that includes server.headers replaces the entire header map.
  * get_tool displays credential values as [REDACTED], so restore the stored
@@ -350,18 +297,13 @@ function urlOrigin(url: string): string | undefined {
  * replacements win, and reusing a stored value requires the same URL origin.
  */
 function preserveRedactedHeaders(
-  submitted: Record<string, unknown> | null | undefined,
+  submitted: Record<string, unknown> | undefined,
   stored: Record<string, unknown> | undefined,
-  submittedUrl?: string,
-  storedUrl?: string
+  sameDestination: boolean
 ): Record<string, unknown> | undefined {
   const headers = new Map(Object.entries(submitted ?? {}).map(([name, value]) => [
     name.toLowerCase(), { name, value },
   ]));
-  const storedOrigin = storedUrl && urlOrigin(storedUrl);
-  const sameDestination = submittedUrl === storedUrl ||
-    (!!storedOrigin && storedOrigin !== 'null' && !!submittedUrl && urlOrigin(submittedUrl) === storedOrigin);
-
   for (const [name, value] of Object.entries(stored ?? {})) {
     if (!isRedactedHeader(name)) continue;
     const normalized = name.toLowerCase();
@@ -385,82 +327,53 @@ function preserveRedactedHeaders(
 export function transformUpdateToolInput(
   input: z.infer<typeof UpdateToolInputSchema>,
   existing?: Vapi.GetToolsResponse
-): any {
-  let updateDto: any = {};
-  // PATCH replaces `function` and `server` as a whole, so start from the
-  // tool's current values. Sending only the changed fields drops
-  // `function.name` and the API rejects the update.
-  const existingFunction: any =
-    existing && 'function' in existing ? existing.function : undefined;
-  const existingServer: any =
-    existing && 'server' in existing ? existing.server : undefined;
-
-  // Add function definition if name and description are provided
-  if (input.name || input.description) {
-    updateDto.function = {
-      ...existingFunction,
-      ...(input.name && { name: input.name }),
-      ...(input.description && { description: input.description }),
+): Record<string, unknown> {
+  const { id, [legacyToolReplacements]: replacements, ...body } = input;
+  // For untyped legacy function edits, the saved type disambiguates name and
+  // description from their top-level API meanings on other tool types.
+  if (existing?.type === 'function' && (typeof body.name === 'string' || typeof body.description === 'string')) {
+    const { name, description } = body;
+    body.function = {
+      ...(typeof name === 'string' && { name }),
+      ...(typeof description === 'string' && { description }),
+      ...body.function as object,
     };
+    delete body.name;
+    delete body.description;
+  }
+  // PATCH replaces these objects. Preserve existing configuration for sparse edits.
+  for (const key of ['function', 'server'] as const) {
+    const submitted = body[key];
+    if (!submitted || typeof submitted !== 'object' || Array.isArray(submitted)) continue;
+    const stored = replacements?.has(key) ? undefined : existing?.[key as keyof Vapi.GetToolsResponse];
+    body[key] = { ...stored as object, ...submitted };
   }
 
-  // Handle SMS tool configuration
-  if (input.sms?.metadata) {
-    updateDto.metadata = input.sms.metadata;
-  }
-
-  // Handle Transfer call tool configuration
-  if (input.transferCall?.destinations) {
-    updateDto.destinations = input.transferCall.destinations;
-  }
-
-  // Handle Function tool configuration
-  if (input.function?.parameters && input.function?.server) {
-    // For function tools, add parameters to the existing function object
-    if (updateDto.function) {
-      updateDto.function.parameters = input.function.parameters;
-    } else {
-      updateDto.function = {
-        ...existingFunction,
-        parameters: input.function.parameters,
-      };
+  const submittedServer = input.server;
+  if (submittedServer && typeof submittedServer === 'object' && !Array.isArray(submittedServer)) {
+    const { headers, credentialId } = submittedServer as { headers?: unknown; credentialId?: unknown };
+    const server = body.server as { url?: string; headers?: Record<string, unknown>; credentialId?: unknown };
+    const stored = existing && 'server' in existing ? existing.server : undefined;
+    const sameDestination = sameServerDestination(server.url, stored?.url);
+    const replacementId = typeof credentialId === 'string' ? credentialId.trim().toLowerCase() : '';
+    if (credentialId === REDACTED || (stored?.credentialId && !sameDestination && credentialId !== null &&
+      (!replacementId || replacementId === stored.credentialId.trim().toLowerCase()))) {
+      throw new ReplacementCredentialsRequiredError(
+        'Supply a different server.credentialId when changing the URL origin, or set server.credentialId to null to remove it.'
+      );
     }
+    // The API replaces the server object, and its credentialId field must be a string if present.
+    if (credentialId === null) delete server.credentialId;
+    if (credentialId === undefined && stored?.credentialId !== undefined) server.credentialId = stored.credentialId;
 
-    updateDto.server = {
-      ...existingServer,
-      url: input.function.server.url,
-      ...(input.function.server.headers && { headers: input.function.server.headers }),
-    };
-  }
-
-  // Handle API Request tool configuration
-  if (input.apiRequest) {
-    if (input.apiRequest.url) updateDto.url = input.apiRequest.url;
-    if (input.apiRequest.method) updateDto.method = input.apiRequest.method;
-    if (input.apiRequest.headers) updateDto.headers = input.apiRequest.headers;
-    if (input.apiRequest.body) updateDto.body = input.apiRequest.body;
-    if (input.apiRequest.backoffPlan) updateDto.backoffPlan = input.apiRequest.backoffPlan;
-    if (input.apiRequest.timeoutSeconds) updateDto.timeoutSeconds = input.apiRequest.timeoutSeconds;
-  }
-
-  if (input.additionalFields) {
-    Object.assign(updateDto, input.additionalFields);
-  }
-
-  if (updateDto.server && typeof updateDto.server === 'object') {
-    const submittedServer = Object.hasOwn(input.additionalFields ?? {}, 'server')
-      ? input.additionalFields?.server
-      : input.function?.server;
-    const headers = preserveRedactedHeaders(
-      submittedServer?.headers, existingServer?.headers, updateDto.server.url, existingServer?.url
-    );
-    const updatedHeaders = headers ?? existingServer?.headers;
-    if (updatedHeaders !== undefined) {
-      updateDto.server = { ...updateDto.server, headers: updatedHeaders };
+    if (headers === undefined || (headers && typeof headers === 'object' && !Array.isArray(headers))) {
+      const preserved = preserveRedactedHeaders(
+        headers as Record<string, unknown> | undefined, stored?.headers, sameDestination
+      );
+      if (preserved !== undefined) server.headers = preserved;
     }
   }
-
-  return updateDto;
+  return body;
 }
 
 export function transformToolOutput(

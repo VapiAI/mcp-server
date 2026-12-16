@@ -5,6 +5,8 @@ import addFormats from 'ajv-formats';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { ToolListChangedNotificationSchema } from '@modelcontextprotocol/sdk/types.js';
+import { z } from 'zod';
 import type { VapiClient } from '@vapi-ai/server-sdk';
 import { registerAllTools } from '../tools/index.js';
 
@@ -108,7 +110,11 @@ describe('MCP tools/list compatibility baseline', () => {
     await client.connect(clientTransport);
 
     try {
+      expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
       const response = await client.listTools();
+      const currentTools = response.tools.filter(tool => !tool._meta?.['ai.vapi/deprecated']);
+      expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(64 * 1024);
+      expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(68 * 1024);
       const normalizedCatalog = response.tools
         .map(({ name, description, inputSchema }) => ({
           name,
@@ -119,24 +125,32 @@ describe('MCP tools/list compatibility baseline', () => {
           compareStrings(left, right)
         );
 
-      expect(normalizedCatalog).toHaveLength(31);
+      expect(normalizedCatalog).toHaveLength(32);
       expect(normalizedCatalog).toEqual(expectedCatalog);
 
       // Check the advertised schema contract. Serialized size alone does not
       // establish description quality or agent task performance.
       for (const name of ['create_assistant', 'update_assistant']) {
         const tool = response.tools.find(tool => tool.name === name)!;
-        expect(tool.inputSchema.properties?.voice).toEqual(expect.objectContaining({
-          type: 'object', required: ['provider', 'voiceId'],
-          properties: { provider: { type: 'string' }, voiceId: { type: 'string' }, model: { type: 'string' } },
-        }));
+        // Provider unions list their providers and shared settings, and point
+        // to the provider catalog in read_vapi.
+        const { voice, transcriber } = tool.inputSchema.properties as Record<string, { properties: Record<string, { type?: string; enum?: string[] }>; description: string; additionalProperties: boolean }>;
+        expect(voice.properties.provider.enum).toEqual(expect.arrayContaining(['11labs', 'vapi']));
+        expect(voice.properties).toMatchObject({ voiceId: { type: 'string' }, model: { type: 'string' } });
+        expect(transcriber.properties.provider.enum).toEqual(expect.arrayContaining(['deepgram', 'soniox']));
+        expect(transcriber.properties).toMatchObject({ model: { type: 'string' }, language: { type: 'string' } });
+        for (const field of [voice, transcriber]) {
+          expect(field.additionalProperties).toBe(true);
+          expect(field.description).toContain(`"tool":"${name}"`);
+        }
+        expect(transcriber.description).toContain('search_api_schema');
       }
-      expect(JSON.stringify(normalizedCatalog)).not.toMatch(/"(?:definitions|\$defs|\$ref)":/);
+      expect(JSON.stringify(response.tools)).not.toMatch(/"(?:definitions|\$defs|\$ref)":/);
 
       // Directory review requires a title and readOnlyHint on every tool, and
       // destructiveHint on tools that change data.
       for (const { name, annotations } of response.tools) {
-        const readOnly = /^(list|get|search|load|ask)_/.test(name);
+        const readOnly = /^(list|get|read|ask|search|load)_/.test(name);
         expect({ name, annotations }).toEqual({
           name,
           annotations: expect.objectContaining({
@@ -162,19 +176,21 @@ describe('MCP tools/list compatibility baseline', () => {
       addFormats.default(ajv);
       const id = '00000000-0000-4000-8000-000000000001';
       const validArguments: Record<string, object> = {
-        create_assistant: { name: 'Catalog contract' }, update_assistant: { assistantId: id },
-        get_assistant: { assistantId: id }, get_call: { callId: id },
-        get_phone_number: { phoneNumberId: id }, get_tool: { toolId: id },
+        create_assistant: { name: 'Catalog contract' }, update_assistant: { id },
+        get_assistant: { id }, get_call: { id },
+        get_phone_number: { id }, get_tool: { id },
         create_phone_number: { numberDesiredAreaCode: '415', assistantId: id },
-        update_phone_number: { phoneNumberId: id, assistantId: id },
-        create_call: {}, create_tool: { type: 'apiRequest', apiRequest: { url: 'https://example.test' } },
-        update_tool: { toolId: id }, load_skill: { name: 'create-assistant' },
+        update_phone_number: { id, assistantId: id },
+        create_call: {}, create_tool: { type: 'apiRequest', method: 'GET', url: 'https://example.test' },
+        update_tool: { id },
+        read_vapi: { mode: 'search_docs', query: 'How do assistant hooks work?' },
         ask_vapi_docs: { question: 'How do assistant hooks work?' },
+        load_skill: { name: 'create-assistant' },
         create_simulation: { scenarioId: id, personalityId: id },
         create_simulation_personality: { name: 'Tester', assistant: {} },
         create_simulation_scenario: { name: 'Test', instructions: 'Ask for help', evaluations: [] },
         create_simulation_suite: { name: 'Suite', simulationIds: [id] },
-        get_simulation_run: { runId: id }, get_simulation_run_item: { runId: id, itemId: id },
+        get_simulation_run: { id }, get_simulation_run_item: { runId: id, id },
         run_simulations: { assistantId: id, simulationIds: [id] },
       };
       for (const tool of response.tools) {
@@ -182,7 +198,7 @@ describe('MCP tools/list compatibility baseline', () => {
       }
       const createTool = ajv.compile(response.tools.find(tool => tool.name === 'create_tool')!.inputSchema);
       expect(createTool({ type: 'apiRequest' })).toBe(false);
-      expect(createTool({ type: 'function', description: 'A definition without a name' })).toBe(false);
+      expect(createTool({ type: 'function', function: { name: 'weather' } })).toBe(true);
       expect(createTool({ type: 'function', description: '' })).toBe(true);
 
       const invocationCount = Object.values(vapiOperations).reduce(
@@ -201,4 +217,30 @@ describe('MCP tools/list compatibility baseline', () => {
       await server.close();
     }
   });
+});
+
+test('connected clients are notified when a registered tool schema changes', async () => {
+  const server = new McpServer({ name: 'tool-change-test', version: '1' });
+  const tool = server.registerTool('schema_probe', {
+    inputSchema: { value: z.string().describe('Initial description') },
+  }, async () => ({ content: [{ type: 'text', text: 'ok' }] }));
+  const client = new Client({ name: 'tool-change-client', version: '1' });
+  const [clientTransport, serverTransport] = InMemoryTransport.createLinkedPair();
+  await server.connect(serverTransport);
+  await client.connect(clientTransport);
+  try {
+    expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
+    const initial = await client.listTools();
+    expect(initial.tools[0].inputSchema.properties?.value).toEqual(expect.objectContaining({ description: 'Initial description' }));
+    const notification = new Promise<void>(resolve => {
+      client.setNotificationHandler(ToolListChangedNotificationSchema, () => resolve());
+    });
+    tool.update({ paramsSchema: { value: z.string().describe('Updated description') } });
+    await notification;
+    const updated = await client.listTools();
+    expect(updated.tools[0].inputSchema.properties?.value).toEqual(expect.objectContaining({ description: 'Updated description' }));
+  } finally {
+    await client.close();
+    await server.close();
+  }
 });

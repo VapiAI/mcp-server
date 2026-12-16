@@ -66,30 +66,6 @@ mkdir -p ~/.claude/skills/vapi
 curl -o ~/.claude/skills/vapi/SKILL.md https://raw.githubusercontent.com/VapiAI/mcp-server/main/skill/SKILL.md
 ```
 
-### Using Variable Values in Assistant Prompts
-
-The `create_call` action supports passing dynamic variables through `assistantOverrides.variableValues`. Use double curly braces in your assistant's prompts: `{{variableName}}`.
-
-#### Example Prompt with Variables
-
-```
-Hello {{customerName}}, this is a reminder about your appointment on {{appointmentDate}} at {{appointmentTime}} with {{doctorName}}.
-```
-
-#### Default Variables
-
-These are automatically available (no need to pass):
-
-- `{{now}}` - Current date and time (UTC)
-- `{{date}}` - Current date (UTC)
-- `{{time}}` - Current time (UTC)
-- `{{month}}` - Current month (UTC)
-- `{{day}}` - Current day of month (UTC)
-- `{{year}}` - Current year (UTC)
-- `{{customer.number}}` - Customer's phone number
-
-See [Vapi documentation](https://docs.vapi.ai/assistants/dynamic-variables#default-variables) for advanced date/time formatting.
-
 ---
 
 ## Oh, you're still here?
@@ -144,85 +120,51 @@ To run a build from this repository instead, see [Local Development Config](#loc
 
 ### Available Tools
 
-#### Documentation
-| Tool | Description |
-|------|-------------|
-| `ask_vapi_docs` | Query the Fern docs MCP for current documentation passages and source URLs |
+#### Documentation and reference
 
-`ask_vapi_docs({"question":"How do assistant hooks work?","topK":8})` forwards to
-`searchDocs` at `https://docs.vapi.ai/_mcp/server`. The result preserves Fern's
-content, source links and error flag. This endpoint currently returns passages
-for the calling agent to synthesize, rather than a generated answer. `topK`
-defaults to 8 (maximum 20). Each request owns its MCP connection, supports caller
-cancellation, times out after 30 seconds and closes the connection afterwards.
-
-This tool needs outbound HTTPS to the Fern endpoint. It makes no Vapi API calls
-and sends no Vapi credentials upstream. The server still requires `VAPI_TOKEN`
-at startup. Discovery through `tools/list` makes no network requests; upstream
-failures are returned as tool errors. No extra MCP connection is needed. Do not
-include secrets or private customer data in docs questions.
+| Tool | Description | Details |
+| --- | --- | --- |
+| `read_vapi` | Look up Vapi workflows, source docs, and API shapes | [Modes and examples](docs/tools/read_vapi/usage.md) |
 
 #### Assistants
+
 | Tool | Description |
 |------|-------------|
 | `list_assistants` | List assistants in pages of up to 10 |
-| `get_assistant` | Get assistant by ID |
+| `get_assistant` | Get a summary by `id`, or request saved API fields such as `model.messages`, `model.maxTokens`, and `artifactPlan.structuredOutputIds` |
 | `create_assistant` | Create new assistant |
 | `update_assistant` | Update assistant |
 
 #### Calls
-| Tool | Description |
-|------|-------------|
-| [`list_calls`](src/tools/README.md#list_calls) | Filter call history; default 10, up to 100 per page |
-| `get_call` | Get call details |
-| `create_call` | Start outbound call (immediate or scheduled) |
+
+| Tool | Description | Details |
+| --- | --- | --- |
+| `list_calls` | Filter call history | [Filters and pagination](docs/tools/list_calls/usage.md) |
+| `get_call` | Get call details | [Select fields](docs/resource-details.md) |
+| `create_call` | Start an outbound call immediately or on a schedule | [Assistant prompt variables](docs/tools/create_call/usage.md#variables-in-assistant-prompts) |
 
 #### Phone Numbers
-| Tool | Description |
-|------|-------------|
-| `list_phone_numbers` | List phone numbers and their configured assistant, squad, or workflow IDs in pages of up to 10 |
-| `get_phone_number` | Get phone number details |
-| [`create_phone_number`](src/tools/README.md#create_phone_number) | Provision a free Vapi-managed US number for inbound calls to a saved assistant |
-| [`update_phone_number`](src/tools/README.md#update_phone_number) | Route an existing number's inbound calls to a saved assistant |
+
+| Tool | Description | Details |
+| --- | --- | --- |
+| `list_phone_numbers` | List phone numbers and their configured assistant, squad, or workflow IDs in pages of up to 10 | |
+| `get_phone_number` | Get phone number details | [Select fields](docs/resource-details.md) |
+| `create_phone_number` | Provision a free Vapi-managed US number for inbound calls to a saved assistant | [Provisioning and staging test](docs/tools/create_phone_number/usage.md) |
+| `update_phone_number` | Route an existing number's inbound calls to a saved assistant | [Routing and staging test](docs/tools/update_phone_number/usage.md) |
 
 #### Tools (Function Calling)
-| Tool | Description |
-|------|-------------|
-| `list_tools` | List custom tools in pages of up to 10 |
-| `get_tool` | Get tool details |
-| `create_tool` | Create tool for API integration |
-| `update_tool` | Update tool |
 
-#### Public Skills
-| Tool | Description |
-|------|-------------|
-| `search_skills` | Search public Vapi skills by keywords; omit `query` to browse |
-| `load_skill` | Read a skill's `SKILL.md` or a supporting file |
-
-For example, call `search_skills({"query":"simulations"})`, then
-`load_skill({"name":"simulations"})`. The load result includes a `files` list;
-read a supporting file with `load_skill({"name":"simulations","path":"references/example.md"})`,
-using an exact path from that list. Loading returns instructions for the current
-task; it does not install skills or run scripts.
-
-Skills come directly from the public [VapiAI/skills](https://github.com/VapiAI/skills)
-repository, including experimental skills. Discovery uses its GitHub tree rather
-than the proposed skills manifest. Each server caches a commit-pinned snapshot
-for five minutes, so file reads within that snapshot use the same revision. Search
-matches names, descriptions and instruction text; it returns at most `limit`
-results (default 10, maximum 30) and the total match count. `load_skill` returns
-one text file at a time, up to 512 KB, with its source URL and revision.
-
-The skills tools need outbound HTTPS to public GitHub. They make no Vapi API
-calls and send no Vapi credentials upstream. The server still requires
-`VAPI_TOKEN` at startup. Discovery through `tools/list` makes no network requests;
-upstream failures are returned as tool errors. No GitHub token is needed for this
-public content. GitHub's unauthenticated API rate limits apply.
+| Tool | Description | Details |
+| --- | --- | --- |
+| `list_tools` | List custom tools in pages of up to 10 | |
+| `get_tool` | Get tool details | [Select fields](docs/resource-details.md) |
+| `create_tool` | Create a tool for a voice assistant | [Configuration and schema lookup](docs/tools/create_tool/usage.md) |
+| `update_tool` | Update a saved tool | [Sparse updates](docs/tools/create_tool/usage.md#update-a-saved-tool) |
 
 #### Simulations
 
 | Tool | Description |
-|------|-------------|
+| --- | --- |
 | `list_simulation_personalities` | List simulated callers |
 | `create_simulation_personality` | Create a simulated caller with a tester assistant |
 | `list_simulation_scenarios` | List tester scripts and evaluations |
@@ -233,14 +175,10 @@ public content. GitHub's unauthenticated API rate limits apply.
 | `create_simulation_suite` | Group simulations into a suite |
 | `run_simulations` | Run simulations or suites against an assistant or squad |
 | `list_simulation_runs` | List runs and filter by status or target |
-| `get_simulation_run` | Get run status and item summaries |
+| [`get_simulation_run`](docs/tools/get_simulation_run/usage.md) | Get run status and item summaries |
 | `get_simulation_run_item` | Get a full item including transcript and results |
 
-The catalog contains 31 tools. Simulation lists default to 50 results.
-`get_simulation_run` returns the first 100 item summaries, with API pagination
-metadata in `itemsMetadata` and `itemsTruncated: true` when more items exist.
-Legacy array responses are also supported. Use `get_simulation_run_item` for
-the full details of a known item.
+Simulation lists default to 50 results.
 
 #### Goals and Call Health issues
 
@@ -264,6 +202,19 @@ Time ranges default to the last 14 days; a cursor carries its own range.
 `goalId` is optional when the assistant has exactly one goal. Call Health must be
 enabled for the assistant; saving its first goal enables it. Goals are available
 in the US region only.
+
+#### Deprecated knowledge tools
+
+Existing connections can keep calling these tools during the migration. Use `read_vapi` for new workflows. Each legacy entry in `tools/list` has `ai.vapi/deprecated` metadata and each call includes a migration notice. The earliest removal date is April 9, 2027, subject to the release window and usage review.
+
+| Tool | Replacement mode |
+| --- | --- |
+| `ask_vapi_docs` | `search_docs` |
+| `get_api_schema` | `search_api_schema` or `get_api_schema` |
+| `load_skill` | `load_skill` |
+| `search_skills` | `search_skills` |
+
+For a local connection with only `read_vapi` for knowledge, set `VAPI_MCP_LEGACY_KNOWLEDGE_TOOLS=false` in the server environment and reconnect. Embedders can pass `{ legacyKnowledgeTools: false }` to `registerAllTools`, for example on a separate endpoint. To change a running server's catalog, call the returned `setLegacyKnowledgeToolsEnabled` function. The SDK emits `notifications/tools/list_changed` to connected clients so those that handle it can refresh.
 
 ### Development
 
@@ -324,120 +275,37 @@ export VAPI_TOKEN=your_test_org_token_here
 npm run test:live:mutating
 ```
 
-To exercise phone routing, set `VAPI_STAGING_TOKEN` to a staging API token,
-`VAPI_STAGING_PHONE_NUMBER_ID` to a dedicated staging number routed only to a
-saved squad, and `VAPI_STAGING_ASSISTANT_ID` to a saved assistant in the same org.
-The test uses `staging-api.vapi.ai`, verifies the assistant route and that the
-squad and workflow routes are clear, then restores and verifies the original squad.
+See the [OpenAPI validation guide](docs/openapi-validation.md) for schema snapshots and maintenance, and [repository documentation conventions](AGENTS.md#documentation) when adding tool docs.
 
-```bash
-RUN_VAPI_PHONE_ROUTING_TEST=1 npm run test:live:mutating -- -t 'routes a staging phone number'
-```
+### Tool changes and versioning
 
-To test provisioning, set `VAPI_STAGING_TOKEN` to a private staging API token,
-`VAPI_STAGING_ASSISTANT_ID` to a saved assistant in that org, and
-`VAPI_STAGING_PHONE_NUMBER_AREA_CODE` to a three-digit US area code. The test
-uses `staging-api.vapi.ai`, verifies the number and its route through MCP, and
-releases the number after the test.
+Tool names, parameters and response contracts are public API. Clients rely on
+them in permission allowlists (such as `mcp__vapi__create_call`), saved prompts,
+skills and scripts, and MCP has no per-tool version. So every release records
+its tool changes in [CHANGELOG.md](CHANGELOG.md), under a "Tool changes"
+section, and the package version says whether any of them can break a client.
 
-```bash
-RUN_VAPI_PHONE_NUMBER_TESTS=1 npm run test:live:mutating -- -t 'provisions and reads back a staging Vapi phone number'
-```
+**Breaking changes** include removing or renaming a tool or parameter, making
+an optional parameter required, narrowing accepted values, and changing what a
+parameter means. Removing or renaming a returned field, changing its type or
+meaning, or changing the default response shape is also breaking.
 
-#### Input validation from OpenAPI
+Adding a tool, adding an optional parameter or loosening a constraint is not
+breaking.
 
-The 23 tools with imported OpenAPI constraints use them through
-Zod's experimental `z.fromJSONSchema()`, pinned to Zod 4.6.7. This covers
-assistant names/LLMs/voices/transcribers, call schedules and customer numbers,
-lookup/update IDs, function parameters, transfer destinations, HTTP methods,
-timeouts and retry plans, plus all 12 simulation tools. The four original list
-tools have local empty input schemas.
+**Version bumps** depend on the public contract. Below 1.0, a breaking release
+bumps the minor version (for example, 0.4.x to 0.5.0). Other releases bump the
+patch version. From 1.0 on, a breaking release bumps the major version.
 
-`src/schemas/assistant-openapi.json` is the compact projection for the original
-tool surfaces (the filename is retained from the initial assistant cutover). It
-records the [public API spec](https://api.vapi.ai/api-json) source SHA-256 and
-includes the recursive JSON-schema definitions needed for function parameters
-and request bodies. Builds and installs use it without network access. Refresh
-explicitly with `npm run schemas:snapshot`, or pass a saved spec with
-`npm run schemas:snapshot -- /path/spec.json`.
+Deprecate a tool or parameter before removing it. For a rename, add the new name
+and keep the old name working with a deprecation notice. Keep it working for at
+least 90 days from the npm release that first marks it. Record the deprecation
+and removal in the changelog.
 
-`src/schemas/simulation-openapi.json` bundles the full simulation DTOs and their
-referenced definitions from the same public spec. The same refresh command
-updates both snapshots. Simulation validation includes names, folder paths,
-UUIDs, instructions, evaluations, nested tester assistants and structured
-outputs. Scenario/suite `additionalFields` are validated after merging, so they
-cannot override an API constraint. Large nested assistant and structured-output
-objects have compact advertised envelopes; their full API contracts are checked
-at runtime. The shared summary projection omits long documentation and recursive
-definitions from simulation discovery. The 25-tool catalog is about 28 KB.
-No runtime schema fetch or
-`get_api_schema` tool is required.
-
-Simulation aliases remain local adapters: `run_simulations` takes exactly one
-assistant/squad target and at least one simulation/suite ID, then builds the API
-request. Integer iterations and integer page sizes of 1–100 are MCP policies;
-API iteration bounds and parameter formats come from the snapshot. The item
-lookup endpoint publishes plain strings for its IDs, so those are not assigned
-UUID constraints from a different endpoint.
-
-The shared normalizer also represents empty preset enums as always-failing
-branches and preserves property names such as `oneOf` and `default` when walking
-JSON Schema definitions.
-
-When upgrading `@vapi-ai/server-sdk`, refresh and review the bundled schema in
-the same PR, then run `npm run typecheck`, `npm test`, and `npm run test:package`.
-Check changes against the SDK's request types and the MCP adapters below. The
-public endpoint serves the current API spec, not a spec version tied to the SDK
-release, so refreshing does not by itself guarantee compatibility. Keep the
-reviewed schema bundled with the release; do not refresh it during installation
-or startup.
-
-The adapter documents published contract corrections: overlapping enum/string
-`oneOf` alternatives become `anyOf`; duplicate enum values and JavaScript regex
-delimiters are removed; the contradictory object/string-enum annotation on
-`BackoffPlan.type` is corrected. Provider variants reject undeclared fields.
-Spec defaults do not inject request fields; MCP defaults remain separate.
-For the original compact assistant tools, variants requiring fields outside
-the current interface remain excluded: custom
-voice, Neuphonic voice, custom transcriber, Speechmatics transcriber, and custom
-LLM. Adding their required fields needs an explicit interface extension.
-
-MCP wrappers preserve field aliases and sparse updates. URL checks and
-string-valued header maps remain explicit transport rules because the spec only
-describes a string/object. API-request header maps and SMS metadata retain legacy MCP representations;
-they are explicit compatibility adapters, not claimed to be full API DTO
-validation. SMS metadata is not described in the published DTO. Response summaries also remain
-local: they are transformed MCP representations, not raw API DTOs.
-
-Validation failures return `isError: true`, concise text and structured
-`validationError` details: tool name, issue code, field path, message and allowed
-choices where relevant. Errors select the supplied provider's union branch,
-include at most 12 issues and 8 allowed choices per issue, and indicate
-truncation. Submitted values and credential contents are not echoed. Agents
-should correct the listed fields and retry; a validation failure never invokes
-the API handler. Tests exercise this correction loop through a real MCP client.
-
-Upstream failures retain the HTTP status and supported recovery information.
-For 400 and 422 responses, MCP returns up to three distinct Vapi validation
-messages in `structuredContent.error.validationIssues`. A message may repeat
-an input the agent supplied if Vapi includes it. Each message is capped at
-300 characters with a trailing `…` when cut. Labeled credentials, well-known key
-formats, and stored header values restored during an update are redacted.
-The `validation` field is `sanitized` when issues are present and `opaque` when
-there are no usable messages. Generic messages such as `Bad Request` are skipped. Other response body fields are never returned, and
-stderr diagnostics keep the status but drop the response body.
-
-`tools/list` advertises a compact input summary derived from the same validators:
-field names, basic types, required fields, defaults, and short constraints. It
-omits provider/model catalogs, lengthy API documentation, and recursive schema
-definitions. The full OpenAPI-derived validator still runs before any API call;
-the advertised summary is intentionally broader. Catalog tests cap the
-original 13-tool list at 20 KB, the 12 simulation tools at 10 KB, and the complete
-25-tool list at 30 KB to prevent unexpected agent-context growth.
-
-`npm test` includes schema contract tests, independent Ajv parity cases, and
-validation-feedback tests. The existing live compatibility
-suites cover read-only resources and disposable assistants/custom tools.
+For response changes, preserve the existing default where practical. An
+opt-in response or a replacement tool can give callers time to migrate. When
+the default has to change, explain the change and migration path in the
+changelog and use the breaking version bump.
 
 ---
 

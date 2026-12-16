@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, jest, test } from '@jest/globals';
 import { Ajv } from 'ajv';
 import addFormats from 'ajv-formats';
@@ -126,7 +126,12 @@ describe('MCP tools/list compatibility baseline', () => {
         );
 
       expect(normalizedCatalog).toHaveLength(32);
-      expect(normalizedCatalog).toEqual(expectedCatalog);
+      // scripts/refresh-schemas.mjs regenerates the fixture after a schema refresh.
+      if (process.env.UPDATE_TOOLS_LIST_FIXTURE === '1') {
+        writeFileSync(new URL('./fixtures/tools-list.json', import.meta.url), `${JSON.stringify(normalizedCatalog, null, 2)}\n`);
+      } else {
+        expect(normalizedCatalog).toEqual(expectedCatalog);
+      }
 
       // Check the advertised schema contract. Serialized size alone does not
       // establish description quality or agent task performance.

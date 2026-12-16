@@ -130,7 +130,29 @@ const clientErrorDiagnostics: ReadonlyArray<readonly [RegExp, string]> = [
   [/^(?:This area code is currently not available\.|(?:Canadian|Toll-free) area codes are not supported for Vapi free phone numbers\.)/i, 'Vapi could not provision a free number in that area code. Try another US area code.'],
 ];
 
-const availableAreaCodeHint = /^This area code is currently not available\. Hint: Try one of ([0-9]{3}(?:, [0-9]{3})*)\.$/i;
+const areaCodeUnavailable = 'PHONE_NUMBER_AREA_CODE_UNAVAILABLE';
+const availableAreaCodeHint = /^This area code is currently not available\. Hint: Try one of ([0-9]{3}(?:, [0-9]{3}){0,2})\.$/i;
+
+function areaCodeHintDetail(message: string): string | undefined {
+  const codes = availableAreaCodeHint.exec(message)?.[1];
+  return codes && `Vapi could not provision a free number in that area code. Suggested area codes: ${codes}.`;
+}
+
+function phoneNumberAvailabilityError(body: unknown) {
+  if (!body || typeof body !== 'object' || !('code' in body)) return undefined;
+  switch (body.code) {
+    case areaCodeUnavailable:
+      return {
+        code: body.code,
+        recovery: 'Confirm another US area code with the user, or omit the area code if any available US number works for them.',
+      };
+    case 'PHONE_NUMBER_INVENTORY_UNAVAILABLE':
+      return {
+        code: body.code,
+        recovery: 'No eligible free US numbers were found in the carrier inventory search. Try again later or route an existing number.',
+      };
+  }
+}
 
 function clientErrorDetails(body: unknown): string[] {
   if (!body || typeof body !== 'object') return [];
@@ -140,15 +162,28 @@ function clientErrorDetails(body: unknown): string[] {
   for (const item of messages) {
     if (typeof item !== 'string') continue;
     const text = item.slice(0, 512).trim();
-    const suggestedAreaCodes = availableAreaCodeHint.exec(text)?.[1];
-    if (suggestedAreaCodes) {
-      details.add(`Vapi could not provision a free number in that area code. Suggested area codes: ${suggestedAreaCodes}.`);
+    const hint = areaCodeHintDetail(text);
+    if (hint) {
+      details.add(hint);
       continue;
     }
     const diagnostic = clientErrorDiagnostics.find(([pattern]) => pattern.test(text));
     if (diagnostic) details.add(diagnostic[1]);
   }
   return [...details].slice(0, 3);
+}
+
+function phoneNumberProvisioningDetails(body: unknown, code: string | undefined): string[] {
+  // Older APIs return message-only failures. For typed failures, the known
+  // area-code error is the only one that can carry an inventory hint.
+  if (!body || typeof body !== 'object' || !('code' in body)) {
+    return clientErrorDetails(body);
+  }
+  if (code !== areaCodeUnavailable || !('message' in body) || typeof body.message !== 'string') {
+    return [];
+  }
+  const hint = areaCodeHintDetail(body.message);
+  return hint ? [hint] : [];
 }
 
 type ValidationIssue = { path: string; message: string };
@@ -223,6 +258,12 @@ export function createErrorResponse(error: unknown, context: ErrorResponseContex
     ? upstreamError as { name?: unknown; body?: unknown; rawResponse?: { status?: unknown; headers?: unknown } }
     : undefined;
   const status = statusCodeFrom(upstreamError);
+  // Only a provisioning write can return these codes. Keep the allowlist
+  // narrow because the API body can contain raw carrier diagnostics.
+  const provisioningRequest = write && context.tool === 'create_phone_number';
+  const availabilityError = provisioningRequest && status === 400
+    ? phoneNumberAvailabilityError(details?.body)
+    : undefined;
   const responseStatus = typeof details?.rawResponse?.status === 'number'
     ? details.rawResponse.status
     : undefined;
@@ -248,7 +289,7 @@ export function createErrorResponse(error: unknown, context: ErrorResponseContex
   const toolRecovery = outcome === 'uncertain'
     ? context.recovery?.uncertain
     : status === undefined ? undefined : context.recovery?.[status];
-  const recovery = toolRecovery ?? (uncertainCall
+  const recovery = availabilityError?.recovery ?? toolRecovery ?? (uncertainCall
     ? 'Call creation outcome is unknown after one request. Check Vapi call history before retrying.' +
       (status === 429 && retryAfterMs !== undefined ? ' Observe the indicated retry delay.' : '')
     : credentialError?.message ?? recoveryFor(status, write, retryAfterMs));
@@ -257,24 +298,26 @@ export function createErrorResponse(error: unknown, context: ErrorResponseContex
     : outcome === 'uncertain' && !uncertainCall
       ? `The request may have reached Vapi. ${recovery}`
       : recovery;
-  const upstreamDetails = status !== undefined && status >= 400 && status < 500
-    ? clientErrorDetails(details?.body)
-    : [];
+  let upstreamDetails: string[] = [];
+  if (status !== undefined && status >= 400 && status < 500) {
+    upstreamDetails = provisioningRequest
+      ? phoneNumberProvisioningDetails(details?.body, availabilityError?.code)
+      : clientErrorDetails(details?.body);
+  }
   // Provisioning failures can include carrier diagnostics. Return only the
   // recognized provisioning details instead of forwarding provider messages.
-  const provisioningRequest = write && context.tool === 'create_phone_number';
   const validationStatus = !provisioningRequest && (status === 400 || status === 422);
   const validationIssues = validationStatus ? upstreamValidationIssues(details?.body) : [];
   const message = context.tool
     ? status === undefined
       ? `${context.tool} failed: ${source === 'transport' ? 'Vapi could not be reached.' : 'execution failed.'} ${action}`
-      : `${context.tool} failed: Vapi returned an error (HTTP ${status}). ${action}`
+      : `${context.tool} failed: Vapi returned an error (HTTP ${status}${availabilityError ? `, ${availabilityError.code}` : ''}). ${action}`
     : status === undefined
       ? `Vapi tool execution failed. ${action}`
       : `Vapi returned an error (HTTP ${status}). ${action}`;
   const errorDescriptor: ExecutionErrorDescriptor = {
     source,
-    code,
+    code: availabilityError?.code ?? code,
     ...(status === undefined ? {} : { status }),
     ...(context.tool ? { tool: context.tool } : {}),
     outcome,

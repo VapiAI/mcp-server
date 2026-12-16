@@ -18,6 +18,11 @@ const configurations = [
     transcriber: { provider: 'deepgram', model: 'nova-3', numerals: false, keyterm: [] },
   },
   {
+    voice: { provider: '11labs', voiceId: 'talia', model: 'eleven_turbo_v2_5' },
+    transcriber: { provider: 'deepgram', model: 'nova-3' },
+  },
+  // Saved assistants still use sarah, so it must stay valid input.
+  {
     voice: { provider: '11labs', voiceId: 'sarah', model: 'eleven_turbo_v2_5' },
     transcriber: { provider: 'deepgram', model: 'nova-3' },
   },
@@ -59,7 +64,7 @@ describe.each([
     { voice: { provider: 'vapi', voiceId: 'Elliot', model: null } },
     { voice: { provider: 'azure', voiceId: 'andrew', model: 'tts-1' } },
     { voice: { provider: 'sesame', voiceId: 'test-voice' } },
-    { voice: { provider: '11labs', voiceId: 'sarah', model: 'tts-1' } },
+    { voice: { provider: '11labs', voiceId: 'talia', model: 'tts-1' } },
     { transcriber: { provider: 'assembly-ai', model: 'nova-3' } },
     { transcriber: { provider: 'openai' } },
     { transcriber: { provider: 'unknown', model: 'nova-3' } },

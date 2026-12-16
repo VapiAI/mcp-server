@@ -98,6 +98,8 @@ export const DEFAULT_TRANSCRIBER = {
 };
 
 export const ElevenLabsVoiceIds = {
+  Talia: 'talia',
+  // ElevenLabs retires this voice on 2026-12-31. Saved assistants still use the name.
   Sarah: 'sarah',
   Phillip: 'phillip',
   Steve: 'steve',

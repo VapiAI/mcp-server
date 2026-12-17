@@ -45,6 +45,13 @@ const callHealthToolNames = [
   'update_call_health_issue',
 ];
 
+const skillToolNames = [
+  'create_assistant_skill',
+  'get_assistant_skill',
+  'list_assistant_skills',
+  'update_assistant_skill',
+];
+
 // Mode names can appear in prose. Only tool catalog entries count here.
 const toolNamePattern =
   /^(?:\|\s*\[?|\s*-\s+)`([a-z]+(?:_[a-z]+)+)`/gm;
@@ -58,7 +65,7 @@ function documentedToolNames(content: string): string[] {
 
 describe('public tool documentation', () => {
   test.each<[string, string[]]>([
-    ['README.md', [...expectedToolNames, ...legacyToolNames, ...callHealthToolNames].sort()],
+    ['README.md', [...expectedToolNames, ...legacyToolNames, ...callHealthToolNames, ...skillToolNames].sort()],
     ['skill/SKILL.md', expectedToolNames],
   ])('%s lists exactly the supported MCP tools', (relativePath, expected) => {
     const content = readFileSync(new URL(`../../${relativePath}`, import.meta.url), 'utf8');

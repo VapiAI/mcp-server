@@ -203,6 +203,26 @@ Time ranges default to the last 14 days; a cursor carries its own range.
 enabled for the assistant; saving its first goal enables it. Goals are available
 in the US region only.
 
+#### Assistant skills (beta)
+
+Skills are instructions a saved assistant loads during a call when the
+conversation needs them. They are in private beta: the organization needs the
+[Skills beta](https://docs.vapi.ai/assistants/skills#private-beta-access).
+These 4 tools are off by default. On a local server, set `VAPI_MCP_SKILLS=true`
+to list them; it also adds `skillIds` and `skillRefs` to `create_assistant` and
+`update_assistant`. Embedders pass `{ skills: true }` as the third argument of
+`registerAllTools`. The hosted server lists them for organizations in the beta.
+
+| Tool | Description | Details |
+| --- | --- | --- |
+| `list_assistant_skills` | List the organization's skills, or the skills attached to one assistant | |
+| `get_assistant_skill` | Get a skill with its instructions | |
+| [`create_assistant_skill`](docs/tools/create_assistant_skill/usage.md) | Create a skill from a SKILL.md or from fields | [Import and attach](docs/tools/create_assistant_skill/usage.md) |
+| `update_assistant_skill` | Change a skill's fields, or replace it from a SKILL.md | |
+
+These are Vapi assistant skills. `read_vapi` serves the separate coding-agent
+skills for building with Vapi.
+
 #### Deprecated knowledge tools
 
 Existing connections can keep calling these tools during the migration. Use `read_vapi` for new workflows. Each legacy entry in `tools/list` has `ai.vapi/deprecated` metadata and each call includes a migration notice. The earliest removal date is April 9, 2027, subject to the release window and usage review.

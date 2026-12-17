@@ -7,6 +7,29 @@ specific tool names, parameters or response shapes. See
 [Tool changes and versioning](README.md#tool-changes-and-versioning) for what
 counts as a breaking change and how it affects the version number.
 
+## Unreleased
+
+### Tool changes
+
+**Added**
+
+- `list_assistant_skills`, `get_assistant_skill`, `create_assistant_skill` and
+  `update_assistant_skill` manage assistant skills (private beta), listed with
+  the new `skills` option of `registerAllTools` or `VAPI_MCP_SKILLS=true`.
+  `create_assistant_skill` and `update_assistant_skill` accept a whole SKILL.md
+  in `skillMd`. The existing `search_skills` and `load_skill` tools, which serve
+  coding-agent skills, are unchanged.
+- With the `skills` option, `create_assistant` and `update_assistant` accept
+  `skillIds` and `skillRefs`.
+- `create_assistant`, `get_assistant`, `list_assistants` and `update_assistant`
+  results include `skillIds` and `skillRefs` when the assistant has skills.
+
+**Changed**
+
+- `update_assistant` keeps an assistant's `skillIds` and `skillRefs` when
+  `llm` changes the provider or model, as it keeps instructions and tools.
+  Before, such an update removed the assistant's skills.
+
 ## 0.5.1
 
 ### Tool changes

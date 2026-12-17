@@ -2,6 +2,7 @@ import { z } from 'zod';
 import { withTargetId } from './target-id.js';
 import { ToolCreateSchema, ToolUpdateSchema } from './tool-openapi.js';
 import { CreateAssistantNameSchema, UpdateAssistantNameSchema, VoiceInputSchema, TranscriberInputSchema, LLMInputSchema, apiField } from './assistant-openapi.js';
+import { AssistantSkillFields } from './skill.js';
 
 export const EmptyInputSchema = z.object({});
 
@@ -115,7 +116,7 @@ export const BaseResponseSchema = z.object({
 
 // ===== Assistant Schemas =====
 
-export const CreateAssistantInputSchema = z.object({
+const createAssistantFields = {
   name: CreateAssistantNameSchema.describe('Name of the assistant'),
   instructions: apiField<string>('instructions', { nullable: false })
     .optional()
@@ -142,7 +143,11 @@ export const CreateAssistantInputSchema = z.object({
     // Keep the advertised default without applying it to omitted input (Zod 3 behavior).
     .meta({ default: 'assistant-speaks-first' })
     .describe('This determines who speaks first, either assistant or user'),
-});
+};
+
+export const CreateAssistantInputSchema = z.object(createAssistantFields);
+// Listed for organizations with skills (registerAllTools' skills option).
+export const CreateAssistantWithSkillsInputSchema = z.object({ ...createAssistantFields, ...AssistantSkillFields });
 
 export const AssistantOutputSchema = BaseResponseSchema.extend({
   name: z.string(),
@@ -160,6 +165,8 @@ export const AssistantOutputSchema = BaseResponseSchema.extend({
     model: z.string().optional(),
   }),
   toolIds: z.array(z.string()).optional(),
+  skillIds: z.array(z.string()).optional(),
+  skillRefs: z.array(z.object({ skillId: z.string(), version: z.string() })).optional(),
 });
 
 const detailFields = z.array(z.string().min(1).max(256)).max(20).optional();
@@ -168,7 +175,7 @@ export const GetAssistantInputSchema = withTargetId(z.object({
   fields: detailFields.describe('API field paths or * for all.'),
 }), 'assistantId', apiField<string>('assistantId').describe('ID of the assistant to get'));
 
-export const UpdateAssistantInputSchema = withTargetId(z.object({
+const updateAssistantFields = {
   name: UpdateAssistantNameSchema.optional().describe('New name for the assistant'),
   instructions: apiField<string>('instructions', { nullable: false })
     .optional()
@@ -191,7 +198,14 @@ export const UpdateAssistantInputSchema = withTargetId(z.object({
   firstMessageMode: apiField<'assistant-speaks-first' | 'assistant-waits-for-user' | 'assistant-speaks-first-with-model-generated-message'>('firstMessageMode')
     .optional()
     .describe('This determines who speaks first, either assistant or user'),
-}), 'assistantId', apiField<string>('assistantId').describe('ID of the assistant to update'));
+};
+const updateAssistantId = () => apiField<string>('assistantId').describe('ID of the assistant to update');
+
+export const UpdateAssistantInputSchema = withTargetId(z.object(updateAssistantFields), 'assistantId', updateAssistantId());
+// Listed for organizations with skills (registerAllTools' skills option).
+export const UpdateAssistantWithSkillsInputSchema = withTargetId(
+  z.object({ ...updateAssistantFields, ...AssistantSkillFields }), 'assistantId', updateAssistantId()
+);
 
 // ===== Call Schemas =====
 

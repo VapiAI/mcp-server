@@ -11,6 +11,8 @@ import { registerAllTools } from '../tools/index.js';
 const readFixture = (name: string) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
 const defaultCatalog: Array<{ name: string }> = readFixture('tools-list.json');
 const callHealthCatalog = readFixture('tools-list-call-health.json');
+// The improvement tools ride on the same option; mcp-call-health-improvement-tools-list.test.ts covers them.
+const improvementNames = new Set((readFixture('tools-list-call-health-improvements.json') as Array<{ name: string }>).map(tool => tool.name));
 
 const sortObjectKeys = (value: unknown): unknown => Array.isArray(value)
   ? value.map(sortObjectKeys)
@@ -23,7 +25,7 @@ const sortObjectKeys = (value: unknown): unknown => Array.isArray(value)
 // The default catalogue's rules live in mcp-tools-list.test.ts, which stays
 // unchanged. This covers the callHealth tools on top of it.
 describe('callHealth tools/list', () => {
-  test('adds 8 tools to the default catalogue without calling Vapi', async () => {
+  test('adds 8 goal and issue tools to the default catalogue without calling Vapi', async () => {
     const fetch = jest.fn();
     const server = new McpServer({ name: 'call-health-catalog', version: '0.0.0' });
     registerAllTools(server, { fetch } as unknown as VapiClient, { callHealth: true });
@@ -33,12 +35,12 @@ describe('callHealth tools/list', () => {
     await client.connect(clientTransport);
     try {
       const { tools } = await client.listTools();
-      expect(tools).toHaveLength(defaultCatalog.length + 8);
+      expect(tools).toHaveLength(defaultCatalog.length + 8 + improvementNames.size);
       const defaultNames = new Set(defaultCatalog.map(tool => tool.name));
       expect(tools.filter(tool => defaultNames.has(tool.name)).map(tool => tool.name).sort())
         .toEqual([...defaultNames].sort());
 
-      const added = tools.filter(tool => !defaultNames.has(tool.name));
+      const added = tools.filter(tool => !defaultNames.has(tool.name) && !improvementNames.has(tool.name));
       expect(added.map(({ name, description, inputSchema }) => ({ name, description, inputSchema: sortObjectKeys(inputSchema) }))
         .sort((left, right) => (left.name < right.name ? -1 : 1))).toEqual(callHealthCatalog);
 
@@ -52,7 +54,7 @@ describe('callHealth tools/list', () => {
         }) });
       }
       // A save starts paid re-scoring, so Claude asks before each one.
-      expect(tools.filter(tool => tool._meta?.['anthropic/requiresUserInteraction'] === true).map(tool => tool.name).sort())
+      expect(tools.filter(tool => !improvementNames.has(tool.name) && tool._meta?.['anthropic/requiresUserInteraction'] === true).map(tool => tool.name).sort())
         .toEqual(['create_call', 'save_goal', 'update_phone_number']);
 
       const ajv = new Ajv({ strict: false });

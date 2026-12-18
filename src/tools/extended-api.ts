@@ -5,7 +5,7 @@ import { resolveBaseUrl } from '../client.js';
 export type QueryValue = string | number | boolean | readonly string[] | undefined;
 
 export type ExtendedApiRequest = {
-  method: 'GET' | 'POST' | 'PUT' | 'PATCH';
+  method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
   // Path below the API host, such as `/call-health/issue/<id>`. Callers
   // encode path segments; query values are encoded here.
   path: string;

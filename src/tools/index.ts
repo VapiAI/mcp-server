@@ -4,6 +4,8 @@ import { VapiClient } from '@vapi-ai/server-sdk';
 import { registerAssistantTools } from './assistant.js';
 import { registerCallTools } from './call.js';
 import { registerCallHealthTools } from './call-health.js';
+import { registerCallHealthConstraintTools } from './call-health-constraint.js';
+import { registerCallHealthImprovementTools } from './call-health-improvement.js';
 import { registerLegacyKnowledgeTools } from './legacy-knowledge.js';
 import { registerPhoneNumberTools } from './phone-number.js';
 import { registerKnowledgeTool } from './read-vapi/index.js';
@@ -11,10 +13,12 @@ import { PublicSkills } from './read-vapi/modes/skills.js';
 import { registerSimulationTools } from './simulation.js';
 import { registerToolTools } from './tool.js';
 
-// options.callHealth lists the goal and Call Health issue tools. The caller
-// decides per connection (the hosted server from the org's `call-health`
-// flag); there is no environment default here, so one host setting cannot
-// list them on every connection it serves.
+// options.callHealth lists the goal, Call Health issue, improvement and
+// constraint tools. The caller decides per connection (the hosted server from
+// the org's `call-health` flag); there is no environment default here, so one
+// host setting cannot list them on every connection it serves. Improvements
+// are a private beta inside Call Health: the API answers 403 to an
+// organization without them, and the tools turn that into how to ask for access.
 export const registerAllTools = (
   server: McpServer,
   vapiClient: VapiClient,
@@ -35,6 +39,10 @@ export const registerAllTools = (
   registerPhoneNumberTools(server, vapiClient);
   registerToolTools(server, vapiClient);
   registerSimulationTools(server, vapiClient);
-  if (options.callHealth) registerCallHealthTools(server, vapiClient);
+  if (options.callHealth) {
+    registerCallHealthTools(server, vapiClient);
+    registerCallHealthImprovementTools(server, vapiClient);
+    registerCallHealthConstraintTools(server, vapiClient);
+  }
   return { setLegacyKnowledgeToolsEnabled };
 };

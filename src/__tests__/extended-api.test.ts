@@ -67,6 +67,16 @@ describe('extendedApiRequest', () => {
     expect(requests).toHaveLength(1);
   });
 
+  test('sends a DELETE without a body, once with maxRetries 0', async () => {
+    const { vapi, requests } = stubClient(() => json({ id: 'lock-1', deleted: true }));
+    const result = await extendedApiRequest(vapi, { method: 'DELETE', path: '/call-health/configuration-lock/lock-1', maxRetries: 0 });
+    expect(result).toEqual({ id: 'lock-1', deleted: true });
+    expect(requests).toEqual([expect.objectContaining({
+      method: 'DELETE', url: 'https://api.vapi.test/call-health/configuration-lock/lock-1', body: undefined,
+    })]);
+    expect(requests[0].headers['content-type']).toBeUndefined();
+  });
+
   test('returns undefined for an empty success body', async () => {
     const { vapi } = stubClient(() => new Response(null, { status: 204 }));
     await expect(extendedApiRequest(vapi, { method: 'GET', path: '/x' })).resolves.toBeUndefined();
@@ -154,9 +164,10 @@ describe('callHealth option', () => {
     try {
       const response = await client.listTools();
       if (options?.callHealth) {
+        // The 18 improvement and constraint tools add about 18 KB (OBS-331).
         const currentTools = response.tools.filter(tool => !tool._meta?.['ai.vapi/deprecated']);
-        expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(76 * 1024);
-        expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(80 * 1024);
+        expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(92 * 1024);
+        expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(96 * 1024);
       }
       return response.tools.map(tool => tool.name).sort();
     } finally {
@@ -169,6 +180,6 @@ describe('callHealth option', () => {
     const defaults = await listToolNames();
     expect(defaults).toHaveLength(32);
     expect(await listToolNames({ callHealth: false })).toEqual(defaults);
-    expect(await listToolNames({ callHealth: true })).toHaveLength(defaults.length + 8);
+    expect(await listToolNames({ callHealth: true })).toHaveLength(defaults.length + 8 + 18);
   });
 });

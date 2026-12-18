@@ -7,6 +7,32 @@ specific tool names, parameters or response shapes. See
 [Tool changes and versioning](README.md#tool-changes-and-versioning) for what
 counts as a breaking change and how it affects the version number.
 
+## Unreleased
+
+### Tool changes
+
+**Added**
+
+- 18 Call Health improvement tools (early access), listed with the existing
+  `callHealth` option of `registerAllTools` or `VAPI_MCP_CALL_HEALTH=true`:
+  - `create_call_health_improvement`, `list_call_health_improvements`,
+    `get_call_health_improvement`, `create_call_health_improvement_version`,
+    `report_call_health_improvement_steps` and
+    `get_call_health_improvement_limits` request a drafted fix for an
+    assistant's issues, read it, and report the steps applied.
+  - `create_call_health_configuration_lock`,
+    `list_call_health_configuration_locks`,
+    `get_call_health_configuration_lock`,
+    `delete_call_health_configuration_lock`,
+    `create_call_health_writing_advice`, `list_call_health_writing_advice`,
+    `get_call_health_writing_advice` and `delete_call_health_writing_advice`
+    manage the rules every draft follows.
+  - `attach_call_health_constraint`, `list_call_health_constraint_attachments`,
+    `get_call_health_constraint_attachment` and `detach_call_health_constraint`
+    put a lock or advice in force for an assistant.
+
+  An organization without early access gets a 403 that links the access form.
+
 ## 0.5.1
 
 ### Tool changes

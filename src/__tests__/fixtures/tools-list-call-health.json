@@ -315,6 +315,57 @@
     }
   },
   {
+    "name": "read_call_health_improvements",
+    "description": "Reads Call Health improvements (drafted fixes for an assistant's issues) and the constraints every draft follows: configuration locks, writing advice and their attachments. Start with resource guide: it explains them and lists the fields of every write. Pass id for one item, or omit it to list.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "assistantId": {
+          "description": "Lists this assistant's improvements, or the constraints in force for it.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "configurationLockId": {
+          "description": "Only attachments of this lock.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "id": {
+          "description": "One improvement, lock, advice or attachment. Omit to list.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "resource": {
+          "description": "What to read. guide explains the rest.",
+          "enum": [
+            "guide",
+            "improvements",
+            "limits",
+            "configuration_locks",
+            "writing_advice",
+            "constraint_attachments"
+          ],
+          "type": "string"
+        },
+        "version": {
+          "description": "With an improvement id: a version to read in full, such as v2.",
+          "pattern": "^v[1-9][0-9]*$",
+          "type": "string"
+        },
+        "writingAdviceId": {
+          "description": "Only attachments of this advice.",
+          "format": "uuid",
+          "type": "string"
+        }
+      },
+      "required": [
+        "resource"
+      ],
+      "type": "object"
+    }
+  },
+  {
     "name": "save_goal",
     "description": "Creates or replaces a goal for an assistant. Confirm the goal text with the user first. Create: omit id; returns the idempotency key used (as idempotency): a retry passing it as idempotencyKey with the same fields returns the same goal. Replace: pass id, expectedGoalVersion and leaveOut from list_goals (leaveOut null removes it); both fields are replaced. Saving enables Call Health for the assistant and re-scores its calls from the last 30 days; a replace also starts a fresh issue list for the goal. An assistant can have at most 30 goals, and an organization at most 1,000 Call Health assistants.",
     "inputSchema": {
@@ -431,6 +482,50 @@
       "required": [
         "action",
         "expectedRowVersion"
+      ],
+      "type": "object"
+    }
+  },
+  {
+    "name": "write_call_health_improvements",
+    "description": "Runs one Call Health improvement write: request a drafted fix or another version of one, report steps applied or undone, create or delete a configuration lock or writing advice, attach one to an assistant, or detach it. First read read_call_health_improvements({\"resource\":\"guide\"}) for each operation's body fields. A request starts a drafting run that counts against the organization's limits, and deletes are permanent: confirm with the user first.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "additionalProperties": false,
+      "properties": {
+        "body": {
+          "additionalProperties": {},
+          "description": "The operation's fields, as the guide lists them.",
+          "properties": {},
+          "type": "object"
+        },
+        "id": {
+          "description": "What it acts on: the improvement, lock, advice or attachment.",
+          "format": "uuid",
+          "type": "string"
+        },
+        "operation": {
+          "description": "The write to run.",
+          "enum": [
+            "request_improvement",
+            "report_steps",
+            "create_configuration_lock",
+            "delete_configuration_lock",
+            "create_writing_advice",
+            "delete_writing_advice",
+            "attach_constraint",
+            "detach_constraint"
+          ],
+          "type": "string"
+        },
+        "version": {
+          "description": "report_steps: the version the steps belong to, such as v1.",
+          "pattern": "^v[1-9][0-9]*$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation"
       ],
       "type": "object"
     }

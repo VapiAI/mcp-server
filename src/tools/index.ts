@@ -4,7 +4,6 @@ import { VapiClient } from '@vapi-ai/server-sdk';
 import { registerAssistantTools } from './assistant.js';
 import { registerCallTools } from './call.js';
 import { registerCallHealthTools } from './call-health.js';
-import { registerCallHealthConstraintTools } from './call-health-constraint.js';
 import { registerCallHealthImprovementTools } from './call-health-improvement.js';
 import { registerLegacyKnowledgeTools } from './legacy-knowledge.js';
 import { registerPhoneNumberTools } from './phone-number.js';
@@ -42,7 +41,6 @@ export const registerAllTools = (
   if (options.callHealth) {
     registerCallHealthTools(server, vapiClient);
     registerCallHealthImprovementTools(server, vapiClient);
-    registerCallHealthConstraintTools(server, vapiClient);
   }
   return { setLegacyKnowledgeToolsEnabled };
 };

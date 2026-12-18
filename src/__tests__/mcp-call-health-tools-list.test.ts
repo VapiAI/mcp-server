@@ -11,8 +11,6 @@ import { registerAllTools } from '../tools/index.js';
 const readFixture = (name: string) => JSON.parse(readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8'));
 const defaultCatalog: Array<{ name: string }> = readFixture('tools-list.json');
 const callHealthCatalog = readFixture('tools-list-call-health.json');
-// The improvement tools ride on the same option; mcp-call-health-improvement-tools-list.test.ts covers them.
-const improvementNames = new Set((readFixture('tools-list-call-health-improvements.json') as Array<{ name: string }>).map(tool => tool.name));
 
 const sortObjectKeys = (value: unknown): unknown => Array.isArray(value)
   ? value.map(sortObjectKeys)
@@ -25,7 +23,7 @@ const sortObjectKeys = (value: unknown): unknown => Array.isArray(value)
 // The default catalogue's rules live in mcp-tools-list.test.ts, which stays
 // unchanged. This covers the callHealth tools on top of it.
 describe('callHealth tools/list', () => {
-  test('adds 8 goal and issue tools to the default catalogue without calling Vapi', async () => {
+  test('adds 10 tools to the default catalogue without calling Vapi', async () => {
     const fetch = jest.fn();
     const server = new McpServer({ name: 'call-health-catalog', version: '0.0.0' });
     registerAllTools(server, { fetch } as unknown as VapiClient, { callHealth: true });
@@ -35,16 +33,16 @@ describe('callHealth tools/list', () => {
     await client.connect(clientTransport);
     try {
       const { tools } = await client.listTools();
-      expect(tools).toHaveLength(defaultCatalog.length + 8 + improvementNames.size);
+      expect(tools).toHaveLength(defaultCatalog.length + 10);
       const defaultNames = new Set(defaultCatalog.map(tool => tool.name));
       expect(tools.filter(tool => defaultNames.has(tool.name)).map(tool => tool.name).sort())
         .toEqual([...defaultNames].sort());
 
-      const added = tools.filter(tool => !defaultNames.has(tool.name) && !improvementNames.has(tool.name));
+      const added = tools.filter(tool => !defaultNames.has(tool.name));
       expect(added.map(({ name, description, inputSchema }) => ({ name, description, inputSchema: sortObjectKeys(inputSchema) }))
         .sort((left, right) => (left.name < right.name ? -1 : 1))).toEqual(callHealthCatalog);
 
-      const writes = ['save_goal', 'update_call_health_issue'];
+      const writes = ['save_goal', 'update_call_health_issue', 'write_call_health_improvements'];
       for (const { name, annotations } of added) {
         expect({ name, annotations }).toEqual({ name, annotations: expect.objectContaining({
           title: expect.any(String),
@@ -53,9 +51,13 @@ describe('callHealth tools/list', () => {
           openWorldHint: false,
         }) });
       }
-      // A save starts paid re-scoring, so Claude asks before each one.
-      expect(tools.filter(tool => !improvementNames.has(tool.name) && tool._meta?.['anthropic/requiresUserInteraction'] === true).map(tool => tool.name).sort())
-        .toEqual(['create_call', 'save_goal', 'update_phone_number']);
+      // A save starts paid re-scoring and an improvement request a paid drafting run, so Claude asks before each one.
+      expect(tools.filter(tool => tool._meta?.['anthropic/requiresUserInteraction'] === true).map(tool => tool.name).sort())
+        .toEqual(['create_call', 'save_goal', 'update_phone_number', 'write_call_health_improvements']);
+      // The improvement tools keep their concepts and write fields in the guide, not in tools/list.
+      for (const name of ['read_call_health_improvements', 'write_call_health_improvements']) {
+        expect(added.find(tool => tool.name === name)!.description!.length).toBeLessThanOrEqual(500);
+      }
 
       const ajv = new Ajv({ strict: false });
       addFormats.default(ajv);
@@ -69,6 +71,8 @@ describe('callHealth tools/list', () => {
         get_call_health_issue: { id },
         update_call_health_issue: { id, action: 'resolve', expectedRowVersion: 3 },
         get_call_goal_evaluation: { id },
+        read_call_health_improvements: { resource: 'improvements', id, version: 'v2' },
+        write_call_health_improvements: { operation: 'create_configuration_lock', body: { lockedLever: 'model', lockOperator: 'unchanged' } },
       };
       for (const tool of added) {
         expect({ name: tool.name, valid: ajv.compile(tool.inputSchema)(validArguments[tool.name]) })

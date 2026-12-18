@@ -13,12 +13,13 @@ export const creates = (title: string, openWorldHint = false): ToolAnnotations =
   title, readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint,
 });
 
-// Deletes remove a resource for good. Repeating one changes nothing more.
-export const deletes = (title: string): ToolAnnotations => ({
-  title, readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false,
-});
-
 // Updates overwrite fields on an existing resource, so clients should confirm them.
 export const updates = (title: string): ToolAnnotations => ({
   title, readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false,
+});
+
+// A tool that runs several kinds of write, some of them permanent, so clients
+// should confirm every call. Repeating a create makes a second resource.
+export const writes = (title: string): ToolAnnotations => ({
+  title, readOnlyHint: false, destructiveHint: true, idempotentHint: false, openWorldHint: false,
 });

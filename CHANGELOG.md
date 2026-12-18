@@ -7,6 +7,20 @@ specific tool names, parameters or response shapes. See
 [Tool changes and versioning](README.md#tool-changes-and-versioning) for what
 counts as a breaking change and how it affects the version number.
 
+## Unreleased
+
+### Tool changes
+
+**Added**
+
+- `read_call_health_improvements` and `write_call_health_improvements` reach
+  every Call Health improvement and constraint route (private beta): request a
+  drafted fix or another version, read versions and limits, report steps, and
+  manage configuration locks, writing advice and their attachments. They are
+  listed with the existing `callHealth` option of `registerAllTools` or
+  `VAPI_MCP_CALL_HEALTH=true`. An organization without the beta gets a 403
+  that links the access form.
+
 ## 0.5.1
 
 ### Tool changes

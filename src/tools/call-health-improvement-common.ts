@@ -11,8 +11,8 @@ export const CALL_HEALTH_IMPROVEMENTS_DOCS_URL = 'https://docs.vapi.ai/observabi
 // them. The hosted server replaces error bodies, so the text keys on the
 // status alone, and a 403 for a missing permission reads the same.
 export const IMPROVEMENT_RECOVERY: ToolRecovery = {
-  400: 'Check the arguments against read_call_health_improvements({"resource":"guide"}).',
-  403: 'Call Health improvements are in private beta, and an organization gets them by request. ' +
+  400: "Check the arguments against this tool's input schema.",
+  403: 'Call Health improvements are in early access, and an organization gets them by request. ' +
     `To request access, use the form on ${CALL_HEALTH_IMPROVEMENTS_DOCS_URL}. ` +
     "If the organization already has them, the credential's role lacks a permission this operation needs.",
   404: 'The organization does not use Call Health, or the ID was not found. Check the ID.',

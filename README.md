@@ -203,23 +203,39 @@ Time ranges default to the last 14 days; a cursor carries its own range.
 enabled for the assistant; saving its first goal enables it. Goals are available
 in the US region only.
 
-#### Call Health improvements (beta)
+#### Call Health improvements (early access)
 
 An improvement is a drafted fix for one or more of an assistant's Call Health
 issues, as ordered steps to apply. Configuration locks and writing advice are
-the rules every draft follows. These 2 tools are listed with the Call Health
-tools above and reach every improvement and constraint route of the API.
-Improvements are in private beta: an organization without them gets a 403 that
-links the [access form](https://docs.vapi.ai/observability/call-health-improvements).
+the rules every draft follows. These 18 tools are listed with the Call Health
+tools above, one for each thing the API can do. Improvements are in early
+access: an organization without them gets a 403 that links the
+[access form](https://docs.vapi.ai/observability/call-health-improvements).
 
 | Tool | Description | Details |
 | --- | --- | --- |
-| [`read_call_health_improvements`](docs/tools/read_call_health_improvements/usage.md) | Read improvements, versions, limits, locks, advice and attachments, or the guide | [Resources](docs/tools/read_call_health_improvements/usage.md) |
-| [`write_call_health_improvements`](docs/tools/write_call_health_improvements/usage.md) | Request a fix or another version, report steps, and create, delete, attach or detach constraints | [Operations](docs/tools/write_call_health_improvements/usage.md) |
+| [`create_call_health_improvement`](docs/tools/create_call_health_improvement/usage.md) | Ask for a drafted fix for one or more of an assistant's issues | [Request, read, apply, report](docs/tools/create_call_health_improvement/usage.md) |
+| `list_call_health_improvements` | List an assistant's improvements, newest first | |
+| `get_call_health_improvement` | Get an improvement and a version in full: cause, fix, risk, questions, steps, result | |
+| `create_call_health_improvement_version` | Ask for another draft, with a reason and what should differ | |
+| `report_call_health_improvement_steps` | Record steps applied or undone, so calls before and after are compared | |
+| `get_call_health_improvement_limits` | Read the two request limits and how much of each is used | |
+| [`create_call_health_configuration_lock`](docs/tools/create_call_health_configuration_lock/usage.md) | Add a hard rule about one assistant setting or saved tool | [Locks, advice and attachments](docs/tools/create_call_health_configuration_lock/usage.md) |
+| `list_call_health_configuration_locks` | List configuration locks | |
+| `get_call_health_configuration_lock` | Get one configuration lock | |
+| `delete_call_health_configuration_lock` | Delete a configuration lock for good (detach it first) | |
+| `create_call_health_writing_advice` | Add guidance, in words, for the model that writes drafts | |
+| `list_call_health_writing_advice` | List writing advice | |
+| `get_call_health_writing_advice` | Get one piece of writing advice | |
+| `delete_call_health_writing_advice` | Delete writing advice for good (detach it first) | |
+| `attach_call_health_constraint` | Put a lock or advice in force for an assistant | |
+| `list_call_health_constraint_attachments` | List what is in force, by assistant, lock or advice | |
+| `get_call_health_constraint_attachment` | Get one attachment, in force or detached | |
+| `detach_call_health_constraint` | Take an attachment out of force | |
 
-The tool list carries only the two small entries. The concepts and the fields of
-every write are in the guide, which an agent reads on demand with
-`{ "resource": "guide" }`.
+Drafting runs in the background: read the version until its state is no longer
+`drafting`. Locks and advice do nothing until attached, and bind drafts
+requested after that.
 
 #### Deprecated knowledge tools
 

@@ -164,9 +164,10 @@ describe('callHealth option', () => {
     try {
       const response = await client.listTools();
       if (options?.callHealth) {
+        // The 18 improvement and constraint tools are 18 KB of this.
         const currentTools = response.tools.filter(tool => !tool._meta?.['ai.vapi/deprecated']);
-        expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(76 * 1024);
-        expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(80 * 1024);
+        expect(Buffer.byteLength(JSON.stringify({ ...response, tools: currentTools }), 'utf8')).toBeLessThanOrEqual(92 * 1024);
+        expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(96 * 1024);
       }
       return response.tools.map(tool => tool.name).sort();
     } finally {
@@ -179,6 +180,6 @@ describe('callHealth option', () => {
     const defaults = await listToolNames();
     expect(defaults).toHaveLength(32);
     expect(await listToolNames({ callHealth: false })).toEqual(defaults);
-    expect(await listToolNames({ callHealth: true })).toHaveLength(defaults.length + 10);
+    expect(await listToolNames({ callHealth: true })).toHaveLength(defaults.length + 26);
   });
 });

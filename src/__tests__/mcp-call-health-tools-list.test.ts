@@ -23,7 +23,7 @@ const sortObjectKeys = (value: unknown): unknown => Array.isArray(value)
 // The default catalogue's rules live in mcp-tools-list.test.ts, which stays
 // unchanged. This covers the callHealth tools on top of it.
 describe('callHealth tools/list', () => {
-  test('adds 10 tools to the default catalogue without calling Vapi', async () => {
+  test('adds 26 tools to the default catalogue without calling Vapi', async () => {
     const fetch = jest.fn();
     const server = new McpServer({ name: 'call-health-catalog', version: '0.0.0' });
     registerAllTools(server, { fetch } as unknown as VapiClient, { callHealth: true });
@@ -33,7 +33,7 @@ describe('callHealth tools/list', () => {
     await client.connect(clientTransport);
     try {
       const { tools } = await client.listTools();
-      expect(tools).toHaveLength(defaultCatalog.length + 10);
+      expect(tools).toHaveLength(defaultCatalog.length + 26);
       const defaultNames = new Set(defaultCatalog.map(tool => tool.name));
       expect(tools.filter(tool => defaultNames.has(tool.name)).map(tool => tool.name).sort())
         .toEqual([...defaultNames].sort());
@@ -42,21 +42,29 @@ describe('callHealth tools/list', () => {
       expect(added.map(({ name, description, inputSchema }) => ({ name, description, inputSchema: sortObjectKeys(inputSchema) }))
         .sort((left, right) => (left.name < right.name ? -1 : 1))).toEqual(callHealthCatalog);
 
-      const writes = ['save_goal', 'update_call_health_issue', 'write_call_health_improvements'];
+      // Creates add something and overwrite nothing; the rest of the writes replace, undo or delete.
+      const creates = ['create_call_health_improvement', 'create_call_health_improvement_version',
+        'create_call_health_configuration_lock', 'create_call_health_writing_advice', 'attach_call_health_constraint'];
+      const destructive = ['save_goal', 'update_call_health_issue', 'report_call_health_improvement_steps',
+        'detach_call_health_constraint', 'delete_call_health_configuration_lock', 'delete_call_health_writing_advice'];
       for (const { name, annotations } of added) {
         expect({ name, annotations }).toEqual({ name, annotations: expect.objectContaining({
           title: expect.any(String),
-          readOnlyHint: !writes.includes(name),
-          destructiveHint: writes.includes(name),
+          readOnlyHint: !creates.includes(name) && !destructive.includes(name),
+          destructiveHint: destructive.includes(name),
           openWorldHint: false,
         }) });
       }
       // A save starts paid re-scoring and an improvement request a paid drafting run, so Claude asks before each one.
       expect(tools.filter(tool => tool._meta?.['anthropic/requiresUserInteraction'] === true).map(tool => tool.name).sort())
-        .toEqual(['create_call', 'save_goal', 'update_phone_number', 'write_call_health_improvements']);
-      // The improvement tools keep their concepts and write fields in the guide, not in tools/list.
-      for (const name of ['read_call_health_improvements', 'write_call_health_improvements']) {
-        expect(added.find(tool => tool.name === name)!.description!.length).toBeLessThanOrEqual(500);
+        .toEqual(['create_call', 'create_call_health_improvement', 'create_call_health_improvement_version', 'save_goal', 'update_phone_number']);
+      // Each improvement tool says what it does in its own name and a short description.
+      const improvementTools = added.filter(tool => /improvement|configuration_lock|writing_advice|constraint/.test(tool.name));
+      expect(improvementTools).toHaveLength(18);
+      for (const { name, description } of improvementTools) {
+        expect(name).toMatch(/^[a-z]+(_[a-z]+)+$/);
+        expect(name.length).toBeLessThanOrEqual(64);
+        expect({ name, length: description!.length <= 500 }).toEqual({ name, length: true });
       }
 
       const ajv = new Ajv({ strict: false });
@@ -71,8 +79,24 @@ describe('callHealth tools/list', () => {
         get_call_health_issue: { id },
         update_call_health_issue: { id, action: 'resolve', expectedRowVersion: 3 },
         get_call_goal_evaluation: { id },
-        read_call_health_improvements: { resource: 'improvements', id, version: 'v2' },
-        write_call_health_improvements: { operation: 'create_configuration_lock', body: { lockedLever: 'model', lockOperator: 'unchanged' } },
+        create_call_health_improvement: { assistantId: id, issueIds: [id], requestText: 'Keep the greeting.' },
+        list_call_health_improvements: { assistantId: id },
+        get_call_health_improvement: { id, version: 'v2' },
+        create_call_health_improvement_version: { id, changeRequestReason: 'smaller_change', parentVersion: 'v1', issueIds: [id] },
+        report_call_health_improvement_steps: { id, version: 'v1', steps: [{ id, appliedAssistantVersionId: id }] },
+        get_call_health_improvement_limits: {},
+        create_call_health_configuration_lock: { lockedLever: 'model', lockOperator: 'one_of', lockValue: ['gpt-4o', 'gpt-4.1'] },
+        list_call_health_configuration_locks: {},
+        get_call_health_configuration_lock: { id },
+        delete_call_health_configuration_lock: { id },
+        create_call_health_writing_advice: { adviceText: 'Never promise a callback time.' },
+        list_call_health_writing_advice: {},
+        get_call_health_writing_advice: { id },
+        delete_call_health_writing_advice: { id },
+        attach_call_health_constraint: { assistantId: id, writingAdviceId: id },
+        list_call_health_constraint_attachments: { assistantId: id },
+        get_call_health_constraint_attachment: { id },
+        detach_call_health_constraint: { id },
       };
       for (const tool of added) {
         expect({ name: tool.name, valid: ajv.compile(tool.inputSchema)(validArguments[tool.name]) })

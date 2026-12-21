@@ -1,7 +1,7 @@
 {
   "source": {
     "url": "https://api.vapi.ai/api-json",
-    "sha256": "c3386236c6c955dd68b1c49cc259a66f84c9b77cb2e65d79df2def37517830cc"
+    "sha256": "6f995397aaa09b5783170ed825e6c183f493d5ed985e8d76c7f005433204ff8c"
   },
   "name": {
     "create": {
@@ -43,6 +43,7 @@
         "model": {
           "type": "string",
           "enum": [
+            "assemblyai-tts-1-1",
             "assemblyai-tts-1"
           ],
           "default": "assemblyai-tts-1"
@@ -55,7 +56,26 @@
             "fr",
             "de",
             "it",
-            "pt"
+            "pt",
+            "ja",
+            "zh",
+            "yue",
+            "ko",
+            "hi",
+            "ar",
+            "vi",
+            "sv",
+            "nl",
+            "ru",
+            "da",
+            "no",
+            "ro",
+            "fi",
+            "ur",
+            "ca",
+            "he",
+            "tr",
+            "af"
           ]
         },
         "chunkPlan": {
@@ -585,6 +605,7 @@
                 "marissa",
                 "andrea",
                 "sarah",
+                "talia",
                 "phillip",
                 "steve",
                 "joseph",
@@ -595,6 +616,7 @@
                 "paul",
                 "mrb",
                 "matilda",
+                "maisie",
                 "mark"
               ],
               "title": "Preset voice"
@@ -1341,7 +1363,7 @@
           ]
         },
         "voiceId": {
-          "description": "This is the provider-specific ID that will be used.\nVoice availability depends on the selected model: voices offered only by GPT-Live are rejected for other models.",
+          "description": "This is the provider-specific ID that will be used.\nVoice availability depends on the selected model: voices offered only by GPT-Live are rejected for other models.\nFor GPT-Live, custom IDs must match `^voice_[A-Za-z0-9]+$` and be created in the same OpenAI project as the assistant's customer OpenAI credential; Vapi's key cannot be used.",
           "title": "OpenAI voice ID",
           "anyOf": [
             {
@@ -2311,6 +2333,16 @@
           "minimum": 0.1,
           "maximum": 2,
           "default": 1.1,
+          "example": null
+        },
+        "deliveryMode": {
+          "type": "string",
+          "description": "Controls how expressive `inworld-tts-2` is. Only supported on `inworld-tts-2`, which ignores `temperature`. If not provided, Inworld uses `BALANCED`.\nSee https://docs.inworld.ai/tts/capabilities/generating-audio for more details.",
+          "enum": [
+            "STABLE",
+            "BALANCED",
+            "CREATIVE"
+          ],
           "example": null
         },
         "speakingRate": {
@@ -4232,6 +4264,7 @@
           "type": "string",
           "description": "This is the model that will be used for the transcription.",
           "enum": [
+            "gemini-transcribe-live-1",
             "gemini-3.8-flash",
             "gemini-3.5-flash",
             "gemini-3.1-flash-lite",
@@ -4296,6 +4329,14 @@
             "Ukrainian",
             "Vietnamese"
           ]
+        },
+        "customVocabulary": {
+          "description": "Domain-specific terms and proper nouns to boost during transcription.\nSupported by `gemini-transcribe-live-1` (up to 1,000 terms).",
+          "maxItems": 1000,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "fallbackPlan": {
           "description": "This is the plan for transcriber provider fallbacks in the event that the primary transcriber provider fails.",
@@ -6195,6 +6236,22 @@
         "provider"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "model": {
           "type": "string",
           "description": "The specific Anthropic/Claude model that will be used.",
@@ -6275,6 +6332,22 @@
         "model"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "provider": {
           "type": "string",
           "description": "The provider identifier for Anthropic via AWS Bedrock.",
@@ -6404,6 +6477,22 @@
         "model"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "provider": {
           "type": "string",
           "enum": [
@@ -6444,6 +6533,22 @@
         "provider"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "model": {
           "type": "string",
           "description": "This is the name of the model. Ex. cognitivecomputations/dolphin-mixtral-8x7b",
@@ -6489,6 +6594,22 @@
         "model"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "provider": {
           "type": "string",
           "description": "This is the provider that will be used for the model. Any service, including your own server, that is compatible with the OpenAI API can be used.",
@@ -6573,6 +6694,22 @@
         "model"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "provider": {
           "type": "string",
           "enum": [
@@ -6613,6 +6750,22 @@
         "provider"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "model": {
           "type": "string",
           "description": "This is the name of the model. Ex. cognitivecomputations/dolphin-mixtral-8x7b",
@@ -6659,11 +6812,29 @@
         "provider"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "model": {
           "type": "string",
           "description": "This is the Google model that will be used.",
           "enum": [
+            "gemini-live-1",
             "gemini-4-live",
+            "gemini-live-duplex-1",
             "gemini-3.8-flash",
             "gemini-3.5-flash",
             "gemini-3.1-flash-lite",
@@ -6728,6 +6899,22 @@
         "provider"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "model": {
           "type": "string",
           "description": "This is the name of the model. Ex. cognitivecomputations/dolphin-mixtral-8x7b",
@@ -6784,6 +6971,22 @@
         "provider"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "model": {
           "type": "string",
           "description": "This is the name of the model. Ex. cognitivecomputations/dolphin-mixtral-8x7b",
@@ -6827,6 +7030,22 @@
         "model"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "provider": {
           "type": "string",
           "enum": [
@@ -6870,11 +7089,35 @@
         "model"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "speaker": {
           "description": "Configuration for the GPT-Live speaker.",
           "allOf": [
             {
               "$ref": "#/components/schemas/OpenAISpeaker"
+            }
+          ]
+        },
+        "postGoodbyeEndCallPlan": {
+          "description": "Opt-in, GPT-Live 1.1 only. Decide whether to end the call after a spoken farewell.",
+          "allOf": [
+            {
+              "$ref": "#/components/schemas/PostGoodbyeEndCallPlan"
             }
           ]
         },
@@ -7307,6 +7550,22 @@
         "model"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "provider": {
           "type": "string",
           "enum": [
@@ -7347,6 +7606,22 @@
         "model"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "provider": {
           "type": "string",
           "enum": [
@@ -7386,6 +7661,22 @@
         "provider"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "provider": {
           "type": "string",
           "enum": [
@@ -7436,6 +7727,22 @@
         "provider"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "model": {
           "type": "string",
           "description": "This is the Rime speech-to-speech model that will be used. Requires a Rime AI voice.",
@@ -7479,6 +7786,22 @@
         "model"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "provider": {
           "type": "string",
           "enum": [
@@ -7519,6 +7842,22 @@
         "provider"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "model": {
           "type": "string",
           "description": "This is the name of the model. Ex. cognitivecomputations/dolphin-mixtral-8x7b",
@@ -7569,6 +7908,22 @@
         "provider"
       ],
       "properties": {
+        "skillIds": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are the skills the assistant can load during the call. Each id\nfollows the skill's latest version. To pin a version, use `skillRefs`;\na skill in both lists keeps only its pin. An assistant can have at most\n20 skills.\n\nSkills are meant for saved assistants: attach them to a saved assistant\nand reference it by `assistantId`. An inline (transient) assistant on\n`POST /call` skips the checks a save runs, such as the 20-skill cap,\nduplicate pins and the versioning a pin needs, so pass a saved\nassistant there too. Configurations stored to run later (saved squads,\nscheduled and batch calls, campaigns, sessions and similar) refuse\nskills with a 400 in any assistant model they hold.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "skillRefs": {
+          "description": "[BETA] Skills are in private beta, by invite only. See the\n[Skills guide](https://docs.vapi.ai/assistants/skills).\n\nThese are version-pinned references to skills. Each entry pins a specific\nversion of a skill by `(skillId, version)`, and each skill can be pinned\nonce. A new pin needs assistant versioning on for the organization. When\na skill is in both `skillIds` and `skillRefs`, the pin wins.\n\nWhere skills can be attached is described on `skillIds`.",
+          "nullable": true,
+          "type": "array",
+          "items": {
+            "$ref": "#/components/schemas/SkillRef"
+          }
+        },
         "model": {
           "type": "string",
           "description": "This is the Vapi model: `sapien`."
@@ -8284,6 +8639,7 @@
         "model": {
           "type": "string",
           "enum": [
+            "assemblyai-tts-1-1",
             "assemblyai-tts-1"
           ],
           "default": "assemblyai-tts-1"
@@ -8296,7 +8652,26 @@
             "fr",
             "de",
             "it",
-            "pt"
+            "pt",
+            "ja",
+            "zh",
+            "yue",
+            "ko",
+            "hi",
+            "ar",
+            "vi",
+            "sv",
+            "nl",
+            "ru",
+            "da",
+            "no",
+            "ro",
+            "fi",
+            "ur",
+            "ca",
+            "he",
+            "tr",
+            "af"
           ]
         },
         "chunkPlan": {
@@ -9025,6 +9400,7 @@
                 "marissa",
                 "andrea",
                 "sarah",
+                "talia",
                 "phillip",
                 "steve",
                 "joseph",
@@ -9035,6 +9411,7 @@
                 "paul",
                 "mrb",
                 "matilda",
+                "maisie",
                 "mark"
               ],
               "title": "Preset voice"
@@ -9865,7 +10242,7 @@
           ]
         },
         "voiceId": {
-          "description": "This is the provider-specific ID that will be used.\nVoice availability depends on the selected model: voices offered only by GPT-Live are rejected for other models.",
+          "description": "This is the provider-specific ID that will be used.\nVoice availability depends on the selected model: voices offered only by GPT-Live are rejected for other models.\nFor GPT-Live, custom IDs must match `^voice_[A-Za-z0-9]+$` and be created in the same OpenAI project as the assistant's customer OpenAI credential; Vapi's key cannot be used.",
           "title": "OpenAI voice ID",
           "anyOf": [
             {
@@ -10664,6 +11041,16 @@
           "minimum": 0.1,
           "maximum": 2,
           "default": 1.1,
+          "example": null
+        },
+        "deliveryMode": {
+          "type": "string",
+          "description": "Controls how expressive `inworld-tts-2` is. Only supported on `inworld-tts-2`, which ignores `temperature`. If not provided, Inworld uses `BALANCED`.\nSee https://docs.inworld.ai/tts/capabilities/generating-audio for more details.",
+          "enum": [
+            "STABLE",
+            "BALANCED",
+            "CREATIVE"
+          ],
           "example": null
         },
         "speakingRate": {
@@ -12481,6 +12868,7 @@
           "type": "string",
           "description": "This is the model that will be used for the transcription.",
           "enum": [
+            "gemini-transcribe-live-1",
             "gemini-3.8-flash",
             "gemini-3.5-flash",
             "gemini-3.1-flash-lite",
@@ -12545,6 +12933,14 @@
             "Ukrainian",
             "Vietnamese"
           ]
+        },
+        "customVocabulary": {
+          "description": "Domain-specific terms and proper nouns to boost during transcription.\nSupported by `gemini-transcribe-live-1` (up to 1,000 terms).",
+          "maxItems": 1000,
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "required": [
@@ -13810,6 +14206,24 @@
         "provider"
       ]
     },
+    "SkillRef": {
+      "type": "object",
+      "properties": {
+        "skillId": {
+          "type": "string",
+          "description": "This is the unique identifier of the skill whose version is being pinned.",
+          "format": "uuid"
+        },
+        "version": {
+          "type": "string",
+          "description": "Public version label of the skill, e.g. \"v3\""
+        }
+      },
+      "required": [
+        "skillId",
+        "version"
+      ]
+    },
     "AnthropicThinkingConfig": {
       "type": "object",
       "properties": {
@@ -13888,10 +14302,10 @@
         "voiceName": {
           "type": "string",
           "enum": [
-            "Puck",
             "Charon",
-            "Kore",
             "Fenrir",
+            "Puck",
+            "Kore",
             "Aoede"
           ]
         }
@@ -13921,6 +14335,34 @@
           }
         }
       }
+    },
+    "PostGoodbyeEndCallPlan": {
+      "type": "object",
+      "properties": {
+        "closingPhrases": {
+          "type": "array",
+          "description": "Phrases the assistant actually says to close the conversation.",
+          "maxLength": 150,
+          "pattern": "/[\\p{L}\\p{N}]/u",
+          "items": {
+            "type": "string",
+            "maxLength": 150
+          },
+          "minItems": 1,
+          "maxItems": 10,
+          "uniqueItems": true
+        },
+        "silenceTimeoutSeconds": {
+          "type": "integer",
+          "description": "Time the caller has to reply after the assistant has finished saying goodbye.",
+          "minimum": 1,
+          "maximum": 15,
+          "default": 8
+        }
+      },
+      "required": [
+        "closingPhrases"
+      ]
     },
     "OpenAIReasoner": {
       "type": "object",

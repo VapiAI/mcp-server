@@ -5,8 +5,10 @@ import { VapiClient, Vapi } from '@vapi-ai/server-sdk';
 import {
   ListInputSchema,
   CreateAssistantInputSchema,
+  CreateAssistantWithSkillsInputSchema,
   GetAssistantInputSchema,
   UpdateAssistantInputSchema,
+  UpdateAssistantWithSkillsInputSchema,
 } from '../schemas/index.js';
 import {
   transformAssistantInput,
@@ -27,10 +29,20 @@ function checkedAssistantWrite<T>(body: T): T {
   return body;
 }
 
+// options.skills adds skillIds and skillRefs to create_assistant and
+// update_assistant. Without it their schemas are unchanged, and an update
+// still keeps the assistant's skills (see transformUpdateAssistantInput).
 export const registerAssistantTools = (
   server: McpServer,
-  vapiClient: VapiClient
+  vapiClient: VapiClient,
+  options: { skills?: boolean } = {}
 ) => {
+  // One schema type for both variants: the skill fields are optional.
+  const createInputSchema = (options.skills ? CreateAssistantWithSkillsInputSchema : CreateAssistantInputSchema) as
+    typeof CreateAssistantWithSkillsInputSchema;
+  const updateInputSchema = (options.skills ? UpdateAssistantWithSkillsInputSchema : UpdateAssistantInputSchema) as
+    typeof UpdateAssistantWithSkillsInputSchema;
+
   registerValidatedTool(
     server,
     'list_assistants',
@@ -50,7 +62,7 @@ export const registerAssistantTools = (
         'Creates a saved Vapi voice agent configuration: its instructions, language model, voice, transcription settings, opening message, and callable tools. ' +
         'Reuse the returned assistant ID with create_call to start conversations. ' +
         'For optional guidance on designing the agent and planning its configuration, load the public create-assistant skill with read_vapi({"mode":"load_skill","name":"create-assistant"}).',
-      inputSchema: CreateAssistantInputSchema,
+      inputSchema: createInputSchema,
       annotations: creates('Create Assistant'),
     },
     createToolHandler(async (data) => {
@@ -95,7 +107,7 @@ export const registerAssistantTools = (
         'Before switching, inspect the full configuration in the dashboard or Assistant API. ' +
         'Use read_vapi to check target API support or load the public create-assistant skill. ' +
         'Reapply compatible settings and flag important settings that would be lost.',
-      inputSchema: UpdateAssistantInputSchema,
+      inputSchema: updateInputSchema,
       annotations: updates('Update Assistant'),
     },
     createToolHandler(async (data) => {

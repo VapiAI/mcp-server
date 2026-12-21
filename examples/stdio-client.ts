@@ -93,7 +93,7 @@ async function main() {
           },
           voice: {
             provider: '11labs',
-            voiceId: 'sarah',
+            voiceId: 'talia',
           },
         },
       });

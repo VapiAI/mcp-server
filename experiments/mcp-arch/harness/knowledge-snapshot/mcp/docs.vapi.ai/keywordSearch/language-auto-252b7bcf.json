@@ -1,0 +1,194 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Language and multilingual support\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices#language-and-multilingual-support\",\n      \"anchor\": \"language-and-multilingual-support\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"… t limited to English. The accent listed for each voice (for example, Canadian or Indian American) describes the voice's character, not the only language it can speak. Any Vapi Voice can speak a range of languages, set through the language field on your voice configuration. How multilingual works depends on the voice version: Version 2 supports 40+ languages and defaults to automatic language de…\",\n      \"score\": 1,\n      \"excerpt\": \"… t limited to English. The accent listed for each voice (for example, Canadian or Indian American) describes the voice's character, not the only language it can speak. Any Vapi Voice can speak a range of languages, set through the language field on your voice configuration.\\nHow multilingual works depends on the voice version:\\nVersion 2 supports 40+ languages and defaults to automatic language detection. Leave language unset (or set it to auto) and the voice detects and speaks the language of the conversation. You can also pin a single language (for example, es).\\n\\nVersion 1 supports 30+ languages, including English, Spanish, French, German, Italian, Portuguese, Hindi, Japanese, Korean, Chinese, Arabic, and Russian. Set language to the code for the language you want (for example, es-ES or hi).\\n\\n\\nTo always speak one specific language instead of auto-detecting, set language to that language's code:\\nFor the full set of accepted language codes, see the voice.language field in the Create Assistant API reference.\\n\\n\\nFor a fully multilingual assistant, pair the voice with a transcriber that supports automatic language …\",\n      \"codeExample\": \"{\\n  \\\"voice\\\": {\\n    \\\"provider\\\": \\\"vapi\\\",\\n    \\\"voiceId\\\": \\\"Elliot\\\",\\n    \\\"version\\\": 2,\\n    \\\"language\\\": \\\"auto\\\"\\n  }\\n}\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Language selection\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/gladia#language-selection\",\n      \"anchor\": \"language-selection\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Language behavior Value How to configure languages Automatic, one language automatic single language Gladia detects one language for the stream. This is the Vapi default. Automatic, multiple languages automatic multiple languages Gladia can detect multiple languages in the stream. Manual manual Set language for one language or languages for multiple languages. The following language codes are cur…\",\n      \"score\": 0.5,\n      \"excerpt\": \"Language behavior Value How to configure languages \\nAutomatic, one language automatic single language Gladia detects one language for the stream. This is the Vapi default. \\nAutomatic, multiple languages automatic multiple languages Gladia can detect multiple languages in the stream. \\nManual manual Set language for one language or languages for multiple languages. \\n\\nThe following language codes are currently accepted by Vapi for Gladia.\\nLanguage Language code \\nAfrikaans af \\nAlbanian sq \\nAmharic am \\nArabic ar \\nArmenian hy \\nAssamese as \\nAzerbaijani az \\nBashkir ba \\nBasque eu \\nBelarusian be \\nBengali bn \\nBosnian bs \\nBreton br \\nBulgarian bg \\nCatalan ca \\nChinese zh \\nCroatian hr \\nCzech cs \\nDanish da \\nDutch nl \\nEnglish en \\nEstonian et \\nFaroese fo \\nFinnish fi \\nFrench fr \\nGalician gl \\nGeorgian ka \\nGerman de \\nGreek el \\nGujarati gu \\nHaitian Creole ht \\nHausa ha \\nHawaiian haw \\nHebrew he \\nHindi hi \\nHungarian hu \\nIcelandic is \\nIndonesian id \\nItalian it \\nJapanese ja \\nJavanese jv \\nKannada kn \\nKazakh kk \\nKhmer km \\nKorean ko \\nLao lo \\nLatin la \\nLatvian lv \\nLingala ln \\nLithuanian lt \\nLuxembourgish lb \\nMacedonian mk \\nMalagasy mg \\nMalay ms \\nMalayalam ml \\nMaltese mt \\nMaori mi …\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Supported languages\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/imnt#supported-languages\",\n      \"anchor\": \"supported-languages\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Set voice.language to auto to automatically detect the language, or use one of the supported language codes below. The following languages are included in LMNT's supported language catalog and accepted by Vapi. Language Language code Arabic ar Assamese as Bengali bn Chinese zh Czech cs Danish da Dutch nl English en Finnish fi French fr German de Hindi hi Indonesian id Italian it Japanese ja Korea…\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"Set voice.language to auto to automatically detect the language, or use one of the supported language codes below.\\nThe following languages are included in LMNT's supported language catalog and accepted by Vapi.\\nLanguage Language code \\nArabic ar \\nAssamese as \\nBengali bn \\nChinese zh \\nCzech cs \\nDanish da \\nDutch nl \\nEnglish en \\nFinnish fi \\nFrench fr \\nGerman de \\nHindi hi \\nIndonesian id \\nItalian it \\nJapanese ja \\nKorean ko \\nMalayalam ml \\nMarathi mr \\nPolish pl \\nPortuguese pt \\nRussian ru \\nSlovak sk \\nSpanish es \\nSwedish sv \\nTamil ta \\nTelugu te \\nThai th \\nTurkish tr \\nUkrainian uk \\nUrdu ur \\nVietnamese vi\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Configure automatic language detection\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual#configure-automatic-language-detection\",\n      \"anchor\": \"configure-automatic-language-detection\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Set up your transcriber to automatically detect and process multiple languages. Navigate to Assistants in your Vapi Dashboard Create a new assistant or edit an existing one In the Transcriber section: Provider: Select Deepgram (recommended), Google, or Gladia Model: For Deepgram, choose Nova 3; for Google, choose Gemini 3.8 Flash; for Gladia, choose Solaria Language / Mode: Set Multi (Deepgram), …\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Automatic language detection\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/soniox#automatic-language-detection\",\n      \"anchor\": \"automatic-language-detection\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Set transcriber.languages to an empty array to let Soniox automatically detect and transcribe any supported language, including code-switching within a conversation. You can provide expected language codes, such as [\\\"en\\\", \\\"es\\\"], instead. Vapi defaults transcriber.languageHintsStrict to true, which restricts transcription to the provided languages. Set it to false to use the values as hints while …\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Supported languages\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/reson8#supported-languages\",\n      \"anchor\": \"supported-languages\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Vapi accepts the 56 languages Reson8 supports on Rumble-2. Set one language when you know it ahead of time: it gives better transcription quality than automatic detection. The same languages work for a Reson8 fallback transcriber. In the Dashboard, the transcriber's language picker lets you select several languages, which Vapi saves as a comma-separated list. A blank language shows as Automatic. …\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Supported languages\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram#supported-languages\",\n      \"anchor\": \"supported-languages\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The matrix shows the language and model combinations currently supported by Vapi. The Nova 3 column applies to Nova 3 and Nova 3 General, and the Nova 2 column applies to Nova 2 and Nova 2 General. Specialized Nova 2 includes Meeting, Phone Call, Finance, Conversational AI, Voicemail, Video, Medical, Drive-Thru, and Automotive. Language Language code Nova 3 Nova 3 Medical Nova 2 Specialized Nova …\",\n      \"score\": 0.14285714285714285\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Supported languages\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/assembly-ai#supported-languages\",\n      \"anchor\": \"supported-languages\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Vapi supports AssemblyAI's English and multilingual Universal-Streaming modes, plus the Universal 3.5 Pro and Universal 3.6 Pro models. Mode Speech model Language value Supported languages English universal-streaming-english en English Multilingual universal-streaming-multilingual multi English, French, German, Italian, Portuguese, and Spanish Universal 3.6 Pro universal-3-6-pro Automatic 32 lang…\",\n      \"score\": 0.125\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Auto fallback\",\n      \"url\": \"https://docs.vapi.ai/customization/transcriber-fallback-plan#auto-fallback\",\n      \"anchor\": \"auto-fallback\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Auto fallback is the simplest way to add resilience. Toggle it on, and Vapi handles provider selection for you—automatically routing transcription audio to an alternative STT provider when your primary fails. Enabling auto fallback may route audio to other providers. If your organization has strict compliance requirements, review your compliance settings to ensure this aligns with your needs. To …\",\n      \"score\": 0.1111111111111111\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Supported languages\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/xai#supported-languages\",\n      \"anchor\": \"supported-languages\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Language Language code Arabic (Egypt) ar-EG Arabic (Saudi Arabia) ar-SA Arabic (United Arab Emirates) ar-AE Automatic detection auto Bengali bn Chinese (Simplified) zh English en French fr German de Hindi hi Indonesian id Italian it Japanese ja Korean ko Portuguese (Brazil) pt-BR Portuguese (Portugal) pt-PT Russian ru Spanish (Mexico) es-MX Spanish (Spain) es-ES Turkish tr Vietnamese vi\",\n      \"score\": 0.1\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Supported languages\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/speechmatics#supported-languages\",\n      \"anchor\": \"supported-languages\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The following language values are currently accepted by Vapi for this provider. Language Language code Arabic ar Arabic and English ar_en Automatic detection auto Bangla bn Bashkir ba Basque eu Belarusian be Bulgarian bg Cantonese yue Catalan ca Chinese cmn Chinese and English cmn_en Croatian hr Czech cs Danish da Dutch nl English en English and Malay en_ms English and Spanish en_es English and T…\",\n      \"score\": 0.09090909090909091\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Configure language-aware prompts\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual#configure-language-aware-prompts\",\n      \"anchor\": \"configure-language-aware-prompts\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Create system prompts that explicitly list supported languages and handle multiple languages gracefully. In the Model section, update your system prompt to explicitly list supported languages: Select Publish, review the changes, select Next, then select Publish to apply the draft. Critical for Multilingual Success: You must explicitly list the supported languages in your system prompt. Assistants…\",\n      \"score\": 0.08333333333333333\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Sydney model availability\",\n      \"url\": \"https://docs.vapi.ai/providers/model/anthropic-bedrock#sydney-model-availability\",\n      \"anchor\": \"sydney-model-availability\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"When the Bedrock region is ap-southeast-2 (Sydney), Vapi automatically uses au.* cross-Region inference profiles for these models: Model Model ID Claude Haiku 4.5 claude-haiku-4-5-20251001 Claude Haiku 5.5 claude-haiku-5-5 Claude Sonnet 4.5 claude-sonnet-4-5-20250929 Claude Sonnet 4.6 claude-sonnet-4-6 Claude Opus 4.6 claude-opus-4-6 Claude Opus 4.5, Claude Sonnet 4, and Claude 3.x models aren't …\",\n      \"score\": 0.07692307692307693\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Service tier\",\n      \"url\": \"https://docs.vapi.ai/providers/model/openai#service-tier\",\n      \"anchor\": \"service-tier\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"For latency-sensitive assistants, you can run supported OpenAI models in OpenAI's faster processing tier. In the assistant's model settings, turn on Priority processing. Through the API, set model.serviceTier on a supported model. Value Behavior fast Requests OpenAI's fast processing tier for lower latency, billed at OpenAI's fast-tier rates. If OpenAI downgrades the request under load, the call …\",\n      \"score\": 0.07142857142857142\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Prompt caching\",\n      \"url\": \"https://docs.vapi.ai/providers/model/openai#prompt-caching\",\n      \"anchor\": \"prompt-caching\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Prompt caching lets OpenAI reuse the unchanged beginning of a prompt, such as your assistant's instructions and tool definitions, instead of processing it again on every request. Cache hits can reduce input-token costs and latency, but are not guaranteed. For supported GPT 4.1 and GPT 5.x models, open the assistant's model Advanced settings in the Dashboard to configure Prompt cache retention and…\",\n      \"score\": 0.06666666666666667\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Capability tiers\",\n      \"url\": \"https://docs.vapi.ai/customization/custom-llm/thegrid#capability-tiers\",\n      \"anchor\": \"capability-tiers\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Instrument Description text-standard Price-optimized models with low latency, high throughput, and shorter maximum outputs text-prime Reliable models for everyday text generation, editing, and analysis across diverse workflows text-max Frontier models for deep reasoning, long context, and complex workflows agent-standard Price-optimized models for fast tool calls, simple agent loops, high-through…\",\n      \"score\": 0.0625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Configure multilingual voice AI agents with automatic language detection, cross-language conversation, and localized voices Enable voice assistants to speak multiple languages fluently\",\n      \"score\": 0.058823529411764705\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Model fallback configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/model-fallback-plan\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Model fallback lets a backup language model take over automatically if your primary model fails, so the call can keep going. You can configure fallback models for the OpenAI and Anthropic Bedrock providers. Vapi models fall back automatically, so you don't configure fallback models for them.\",\n      \"score\": 0.05555555555555555\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Set up multilingual voices\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual#set-up-multilingual-voices\",\n      \"anchor\": \"set-up-multilingual-voices\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Configure your assistant to use appropriate voices for each detected language. In the Voice section of your assistant: Provider: Select Azure (best multilingual coverage) Voice: Choose multilingual-auto for automatic voice selection To add backup voices for a primary-voice failure, open the Advanced tab, expand Fallbacks, and select Add under Fallback Voices. Fallback voices are used when the pri…\",\n      \"score\": 0.05263157894736842\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Configure Multilingual Voice Synthesis\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent#4-configure-multilingual-voice-synthesis\",\n      \"anchor\": \"4-configure-multilingual-voice-synthesis\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"In the Voice section of your assistant, select Vapi. Choose a Vapi Voice. Set Version to 2. Leave the language unset, or set it to auto. Voice fallbacks activate when synthesis fails. They do not select a different voice based on the detected language.\",\n      \"score\": 0.05\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Language and multilingual support",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices#language-and-multilingual-support",
+        "anchor": "language-and-multilingual-support",
+        "kind": "markdown",
+        "snippet": "… t limited to English. The accent listed for each voice (for example, Canadian or Indian American) describes the voice's character, not the only language it can speak. Any Vapi Voice can speak a range of languages, set through the language field on your voice configuration. How multilingual works depends on the voice version: Version 2 supports 40+ languages and defaults to automatic language de…",
+        "score": 1,
+        "excerpt": "… t limited to English. The accent listed for each voice (for example, Canadian or Indian American) describes the voice's character, not the only language it can speak. Any Vapi Voice can speak a range of languages, set through the language field on your voice configuration.\nHow multilingual works depends on the voice version:\nVersion 2 supports 40+ languages and defaults to automatic language detection. Leave language unset (or set it to auto) and the voice detects and speaks the language of the conversation. You can also pin a single language (for example, es).\n\nVersion 1 supports 30+ languages, including English, Spanish, French, German, Italian, Portuguese, Hindi, Japanese, Korean, Chinese, Arabic, and Russian. Set language to the code for the language you want (for example, es-ES or hi).\n\n\nTo always speak one specific language instead of auto-detecting, set language to that language's code:\nFor the full set of accepted language codes, see the voice.language field in the Create Assistant API reference.\n\n\nFor a fully multilingual assistant, pair the voice with a transcriber that supports automatic language …",
+        "codeExample": "{\n  \"voice\": {\n    \"provider\": \"vapi\",\n    \"voiceId\": \"Elliot\",\n    \"version\": 2,\n    \"language\": \"auto\"\n  }\n}"
+      },
+      {
+        "rank": 2,
+        "title": "Language selection",
+        "url": "https://docs.vapi.ai/providers/transcriber/gladia#language-selection",
+        "anchor": "language-selection",
+        "kind": "markdown",
+        "snippet": "Language behavior Value How to configure languages Automatic, one language automatic single language Gladia detects one language for the stream. This is the Vapi default. Automatic, multiple languages automatic multiple languages Gladia can detect multiple languages in the stream. Manual manual Set language for one language or languages for multiple languages. The following language codes are cur…",
+        "score": 0.5,
+        "excerpt": "Language behavior Value How to configure languages \nAutomatic, one language automatic single language Gladia detects one language for the stream. This is the Vapi default. \nAutomatic, multiple languages automatic multiple languages Gladia can detect multiple languages in the stream. \nManual manual Set language for one language or languages for multiple languages. \n\nThe following language codes are currently accepted by Vapi for Gladia.\nLanguage Language code \nAfrikaans af \nAlbanian sq \nAmharic am \nArabic ar \nArmenian hy \nAssamese as \nAzerbaijani az \nBashkir ba \nBasque eu \nBelarusian be \nBengali bn \nBosnian bs \nBreton br \nBulgarian bg \nCatalan ca \nChinese zh \nCroatian hr \nCzech cs \nDanish da \nDutch nl \nEnglish en \nEstonian et \nFaroese fo \nFinnish fi \nFrench fr \nGalician gl \nGeorgian ka \nGerman de \nGreek el \nGujarati gu \nHaitian Creole ht \nHausa ha \nHawaiian haw \nHebrew he \nHindi hi \nHungarian hu \nIcelandic is \nIndonesian id \nItalian it \nJapanese ja \nJavanese jv \nKannada kn \nKazakh kk \nKhmer km \nKorean ko \nLao lo \nLatin la \nLatvian lv \nLingala ln \nLithuanian lt \nLuxembourgish lb \nMacedonian mk \nMalagasy mg \nMalay ms \nMalayalam ml \nMaltese mt \nMaori mi …"
+      },
+      {
+        "rank": 3,
+        "title": "Supported languages",
+        "url": "https://docs.vapi.ai/providers/voice/imnt#supported-languages",
+        "anchor": "supported-languages",
+        "kind": "markdown",
+        "snippet": "Set voice.language to auto to automatically detect the language, or use one of the supported language codes below. The following languages are included in LMNT's supported language catalog and accepted by Vapi. Language Language code Arabic ar Assamese as Bengali bn Chinese zh Czech cs Danish da Dutch nl English en Finnish fi French fr German de Hindi hi Indonesian id Italian it Japanese ja Korea…",
+        "score": 0.3333333333333333,
+        "excerpt": "Set voice.language to auto to automatically detect the language, or use one of the supported language codes below.\nThe following languages are included in LMNT's supported language catalog and accepted by Vapi.\nLanguage Language code \nArabic ar \nAssamese as \nBengali bn \nChinese zh \nCzech cs \nDanish da \nDutch nl \nEnglish en \nFinnish fi \nFrench fr \nGerman de \nHindi hi \nIndonesian id \nItalian it \nJapanese ja \nKorean ko \nMalayalam ml \nMarathi mr \nPolish pl \nPortuguese pt \nRussian ru \nSlovak sk \nSpanish es \nSwedish sv \nTamil ta \nTelugu te \nThai th \nTurkish tr \nUkrainian uk \nUrdu ur \nVietnamese vi"
+      },
+      {
+        "rank": 4,
+        "title": "Configure automatic language detection",
+        "url": "https://docs.vapi.ai/customization/multilingual#configure-automatic-language-detection",
+        "anchor": "configure-automatic-language-detection",
+        "kind": "markdown",
+        "snippet": "Set up your transcriber to automatically detect and process multiple languages. Navigate to Assistants in your Vapi Dashboard Create a new assistant or edit an existing one In the Transcriber section: Provider: Select Deepgram (recommended), Google, or Gladia Model: For Deepgram, choose Nova 3; for Google, choose Gemini 3.8 Flash; for Gladia, choose Solaria Language / Mode: Set Multi (Deepgram), …",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "Automatic language detection",
+        "url": "https://docs.vapi.ai/providers/transcriber/soniox#automatic-language-detection",
+        "anchor": "automatic-language-detection",
+        "kind": "markdown",
+        "snippet": "Set transcriber.languages to an empty array to let Soniox automatically detect and transcribe any supported language, including code-switching within a conversation. You can provide expected language codes, such as [\"en\", \"es\"], instead. Vapi defaults transcriber.languageHintsStrict to true, which restricts transcription to the provided languages. Set it to false to use the values as hints while …",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "Supported languages",
+        "url": "https://docs.vapi.ai/providers/transcriber/reson8#supported-languages",
+        "anchor": "supported-languages",
+        "kind": "markdown",
+        "snippet": "Vapi accepts the 56 languages Reson8 supports on Rumble-2. Set one language when you know it ahead of time: it gives better transcription quality than automatic detection. The same languages work for a Reson8 fallback transcriber. In the Dashboard, the transcriber's language picker lets you select several languages, which Vapi saves as a comma-separated list. A blank language shows as Automatic. …",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "Supported languages",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram#supported-languages",
+        "anchor": "supported-languages",
+        "kind": "markdown",
+        "snippet": "The matrix shows the language and model combinations currently supported by Vapi. The Nova 3 column applies to Nova 3 and Nova 3 General, and the Nova 2 column applies to Nova 2 and Nova 2 General. Specialized Nova 2 includes Meeting, Phone Call, Finance, Conversational AI, Voicemail, Video, Medical, Drive-Thru, and Automotive. Language Language code Nova 3 Nova 3 Medical Nova 2 Specialized Nova …",
+        "score": 0.14285714285714285
+      },
+      {
+        "rank": 8,
+        "title": "Supported languages",
+        "url": "https://docs.vapi.ai/providers/transcriber/assembly-ai#supported-languages",
+        "anchor": "supported-languages",
+        "kind": "markdown",
+        "snippet": "Vapi supports AssemblyAI's English and multilingual Universal-Streaming modes, plus the Universal 3.5 Pro and Universal 3.6 Pro models. Mode Speech model Language value Supported languages English universal-streaming-english en English Multilingual universal-streaming-multilingual multi English, French, German, Italian, Portuguese, and Spanish Universal 3.6 Pro universal-3-6-pro Automatic 32 lang…",
+        "score": 0.125
+      },
+      {
+        "rank": 9,
+        "title": "Auto fallback",
+        "url": "https://docs.vapi.ai/customization/transcriber-fallback-plan#auto-fallback",
+        "anchor": "auto-fallback",
+        "kind": "markdown",
+        "snippet": "Auto fallback is the simplest way to add resilience. Toggle it on, and Vapi handles provider selection for you—automatically routing transcription audio to an alternative STT provider when your primary fails. Enabling auto fallback may route audio to other providers. If your organization has strict compliance requirements, review your compliance settings to ensure this aligns with your needs. To …",
+        "score": 0.1111111111111111
+      },
+      {
+        "rank": 10,
+        "title": "Supported languages",
+        "url": "https://docs.vapi.ai/providers/voice/xai#supported-languages",
+        "anchor": "supported-languages",
+        "kind": "markdown",
+        "snippet": "Language Language code Arabic (Egypt) ar-EG Arabic (Saudi Arabia) ar-SA Arabic (United Arab Emirates) ar-AE Automatic detection auto Bengali bn Chinese (Simplified) zh English en French fr German de Hindi hi Indonesian id Italian it Japanese ja Korean ko Portuguese (Brazil) pt-BR Portuguese (Portugal) pt-PT Russian ru Spanish (Mexico) es-MX Spanish (Spain) es-ES Turkish tr Vietnamese vi",
+        "score": 0.1
+      },
+      {
+        "rank": 11,
+        "title": "Supported languages",
+        "url": "https://docs.vapi.ai/providers/transcriber/speechmatics#supported-languages",
+        "anchor": "supported-languages",
+        "kind": "markdown",
+        "snippet": "The following language values are currently accepted by Vapi for this provider. Language Language code Arabic ar Arabic and English ar_en Automatic detection auto Bangla bn Bashkir ba Basque eu Belarusian be Bulgarian bg Cantonese yue Catalan ca Chinese cmn Chinese and English cmn_en Croatian hr Czech cs Danish da Dutch nl English en English and Malay en_ms English and Spanish en_es English and T…",
+        "score": 0.09090909090909091
+      },
+      {
+        "rank": 12,
+        "title": "Configure language-aware prompts",
+        "url": "https://docs.vapi.ai/customization/multilingual#configure-language-aware-prompts",
+        "anchor": "configure-language-aware-prompts",
+        "kind": "markdown",
+        "snippet": "Create system prompts that explicitly list supported languages and handle multiple languages gracefully. In the Model section, update your system prompt to explicitly list supported languages: Select Publish, review the changes, select Next, then select Publish to apply the draft. Critical for Multilingual Success: You must explicitly list the supported languages in your system prompt. Assistants…",
+        "score": 0.08333333333333333
+      },
+      {
+        "rank": 13,
+        "title": "Sydney model availability",
+        "url": "https://docs.vapi.ai/providers/model/anthropic-bedrock#sydney-model-availability",
+        "anchor": "sydney-model-availability",
+        "kind": "markdown",
+        "snippet": "When the Bedrock region is ap-southeast-2 (Sydney), Vapi automatically uses au.* cross-Region inference profiles for these models: Model Model ID Claude Haiku 4.5 claude-haiku-4-5-20251001 Claude Haiku 5.5 claude-haiku-5-5 Claude Sonnet 4.5 claude-sonnet-4-5-20250929 Claude Sonnet 4.6 claude-sonnet-4-6 Claude Opus 4.6 claude-opus-4-6 Claude Opus 4.5, Claude Sonnet 4, and Claude 3.x models aren't …",
+        "score": 0.07692307692307693
+      },
+      {
+        "rank": 14,
+        "title": "Service tier",
+        "url": "https://docs.vapi.ai/providers/model/openai#service-tier",
+        "anchor": "service-tier",
+        "kind": "markdown",
+        "snippet": "For latency-sensitive assistants, you can run supported OpenAI models in OpenAI's faster processing tier. In the assistant's model settings, turn on Priority processing. Through the API, set model.serviceTier on a supported model. Value Behavior fast Requests OpenAI's fast processing tier for lower latency, billed at OpenAI's fast-tier rates. If OpenAI downgrades the request under load, the call …",
+        "score": 0.07142857142857142
+      },
+      {
+        "rank": 15,
+        "title": "Prompt caching",
+        "url": "https://docs.vapi.ai/providers/model/openai#prompt-caching",
+        "anchor": "prompt-caching",
+        "kind": "markdown",
+        "snippet": "Prompt caching lets OpenAI reuse the unchanged beginning of a prompt, such as your assistant's instructions and tool definitions, instead of processing it again on every request. Cache hits can reduce input-token costs and latency, but are not guaranteed. For supported GPT 4.1 and GPT 5.x models, open the assistant's model Advanced settings in the Dashboard to configure Prompt cache retention and…",
+        "score": 0.06666666666666667
+      },
+      {
+        "rank": 16,
+        "title": "Capability tiers",
+        "url": "https://docs.vapi.ai/customization/custom-llm/thegrid#capability-tiers",
+        "anchor": "capability-tiers",
+        "kind": "markdown",
+        "snippet": "Instrument Description text-standard Price-optimized models with low latency, high throughput, and shorter maximum outputs text-prime Reliable models for everyday text generation, editing, and analysis across diverse workflows text-max Frontier models for deep reasoning, long context, and complex workflows agent-standard Price-optimized models for fast tool calls, simple agent loops, high-through…",
+        "score": 0.0625
+      },
+      {
+        "rank": 17,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "kind": "markdown",
+        "snippet": "Configure multilingual voice AI agents with automatic language detection, cross-language conversation, and localized voices Enable voice assistants to speak multiple languages fluently",
+        "score": 0.058823529411764705
+      },
+      {
+        "rank": 18,
+        "title": "Model fallback configuration",
+        "url": "https://docs.vapi.ai/customization/model-fallback-plan",
+        "kind": "markdown",
+        "snippet": "Model fallback lets a backup language model take over automatically if your primary model fails, so the call can keep going. You can configure fallback models for the OpenAI and Anthropic Bedrock providers. Vapi models fall back automatically, so you don't configure fallback models for them.",
+        "score": 0.05555555555555555
+      },
+      {
+        "rank": 19,
+        "title": "Set up multilingual voices",
+        "url": "https://docs.vapi.ai/customization/multilingual#set-up-multilingual-voices",
+        "anchor": "set-up-multilingual-voices",
+        "kind": "markdown",
+        "snippet": "Configure your assistant to use appropriate voices for each detected language. In the Voice section of your assistant: Provider: Select Azure (best multilingual coverage) Voice: Choose multilingual-auto for automatic voice selection To add backup voices for a primary-voice failure, open the Advanced tab, expand Fallbacks, and select Add under Fallback Voices. Fallback voices are used when the pri…",
+        "score": 0.05263157894736842
+      },
+      {
+        "rank": 20,
+        "title": "Configure Multilingual Voice Synthesis",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent#4-configure-multilingual-voice-synthesis",
+        "anchor": "4-configure-multilingual-voice-synthesis",
+        "kind": "markdown",
+        "snippet": "In the Voice section of your assistant, select Vapi. Choose a Vapi Voice. Set Version to 2. Leave the language unset, or set it to auto. Voice fallbacks activate when synthesis fails. They do not select a different voice based on the detected language.",
+        "score": 0.05
+      }
+    ]
+  }
+}

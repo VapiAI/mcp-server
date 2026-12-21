@@ -1,0 +1,189 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"API Request tool example\",\n      \"url\": \"https://docs.vapi.ai/tools/static-variables-and-aliases/static-parameters#api-request-tool-example\",\n      \"anchor\": \"api-request-tool-example\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Static parameters merge into the HTTP request body alongside any LLM-generated fields: In this example, every request to the leads endpoint includes org_id, source, priority, and metadata -- even though the LLM never generates these values. Notice that: value can be a string (\\\"my-org-123\\\"), number (1), or a JSON object/array. The metadata value is a nested JSON object with sub-objects (routing) a…\",\n      \"score\": 1,\n      \"excerpt\": \"Static parameters merge into the HTTP request body alongside any LLM-generated fields:\\nIn this example, every request to the leads endpoint includes org_id, source, priority, and metadata -- even though the LLM never generates these values. Notice that:\\nvalue can be a string (\\\"my-org-123\\\"), number (1), or a JSON object/array.\\n\\nThe metadata value is a nested JSON object with sub-objects (routing) and arrays (tags).\\n\\nLiquid templates like {{ transport.callSid }} and {{ customer.number }} are resolved recursively inside nested objects and arrays at runtime.\",\n      \"codeExample\": \"{\\n  \\\"type\\\": \\\"apiRequest\\\",\\n  \\\"method\\\": \\\"POST\\\",\\n  \\\"url\\\": \\\"https://api.example.com/leads\\\",\\n  \\\"parameters\\\": [\\n    { \\\"key\\\": \\\"org_id\\\", \\\"value\\\": \\\"my-org-123\\\" },\\n    { \\\"key\\\": \\\"source\\\", \\\"value\\\": \\\"vapi-call\\\" },\\n    { \\\"key\\\": \\\"priority\\\", \\\"value\\\": 1 },\\n    {\\n      \\\"key\\\": \\\"metadata\\\",\\n      \\\"value\\\": {\\n        \\\"channel\\\": \\\"voice\\\",\\n        \\\"callId\\\": \\\"{{ transport.callSid }}\\\",\\n        \\\"region\\\": \\\"us-east\\\",\\n        \\\"tags\\\": [\\\"inbound\\\", \\\"{{ customer.number }}\\\"],\\n        \\\"routing\\\": {\\n          \\\"department\\\": \\\"sales\\\",\\n          \\\"queue\\\": \\\"priority\\\"\\n        }\\n      }\\n    }\\n  ]\\n}\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Create the API Request Tool\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/quickstart#2-create-the-api-request-tool\",\n      \"anchor\": \"2-create-the-api-request-tool\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Open the Dashboard, select Tools, select Create Tool, then choose API Request. Enter the following values under Base Configuration: Field Value Tool Name createCoffeeOrder Description Creates a mock coffee shop order. Use only after the caller confirms their name, product, and quantity. If the request is rejected, explain the error and help the caller correct the order. Request URL https://vapi-d…\",\n      \"score\": 0.5,\n      \"excerpt\": \"Open the Dashboard, select Tools, select Create Tool, then choose API Request.\\n\\n\\nEnter the following values under Base Configuration:\\nField Value \\nTool Name createCoffeeOrder \\nDescription Creates a mock coffee shop order. Use only after the caller confirms their name, product, and quantity. If the request is rejected, explain the error and help the caller correct the order. \\nRequest URL https://vapi-docs-orders.val.run/ \\nRequest HTTP Method POST \\n\\nUnder Authorization, keep No authentication selected. This public endpoint is for testing only.\\n\\n\\nUnder Request Body, select Add Property and add these properties:\\nProperty Type Required Configuration \\ncustomerName String Yes Description: Customer name for the order. \\nproductId String Yes Allowed values: coffee-beans, tea-sampler, ceramic-mug \\nquantity Integer Yes Minimum: 1 \\n\\nSet the productId description to The product the customer confirmed. and the quantity description to The confirmed quantity. Then enable Lock schema (no additional properties).\\n\\n\\n\\n\\n\\n\\nSelect Publish.\\n\\n\\n\\n\\n\\n\\nExport your Vapi API key as an environment variable.\\n\\n\\nSend the request to the Create Tool endpoint.\\nCopy the id from the response. You will use it as YOUR_TOOL_ID when …\",\n      \"codeExample\": \"curl --request POST \\\\\\n  --url https://api.vapi.ai/tool \\\\\\n  --header \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\\\n  --header \\\"Content-Type: application/json\\\" \\\\\\n  --data '{\\n    \\\"type\\\": \\\"apiRequest\\\",\\n    \\\"name\\\": \\\"createCoffeeOrder\\\",\\n    \\\"description\\\": \\\"Creates a mock coffee shop order. Use only after the caller confirms their name, product, and quantity. If the request is rejected, explain the error and help the caller correct the order.\\\",\\n    \\\"method\\\": \\\"POST\\\",\\n    \\\"url\\\": \\\"https://vapi-docs-orders.val.run/\\\",\\n    \\\"timeoutSeconds\\\": 20,\\n    \\\"body\\\": {\\n      \\\"type\\\": \\\"object\\\",\\n      \\\"properties\\\": {\\n        \\\"customerName\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"description\\\": \\\"Customer name for the order.\\\"\\n        },\\n        \\\"productId\\\": {\\n          \\\"type\\\": \\\"string\\\",\\n          \\\"enum\\\": [\\\"coffee-beans\\\", \\\"tea-sampler\\\", \\\"ceramic-mug\\\"],\\n          \\\"description\\\": \\\"The product the customer confirmed.\\\"\\n        },\\n        \\\"quantity\\\": {\\n          \\\"type\\\": \\\"integer\\\",\\n          \\\"minimum\\\": 1,\\n          \\\"description\\\": \\\"The confirmed quantity.\\\"\\n        }\\n      },\\n      \\\"required\\\": [\\\"customerName\\\", \\\"productId\\\", \\\"quantity\\\"],\\n      \\\"additionalProperties\\\": false\\n    }\\n  }'\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"API Request tool example\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request-vs-function#api-request-tool-example\",\n      \"anchor\": \"api-request-tool-example\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"This tool sends a direct request to an existing order API: The destination receives a JSON body: It can return the result directly:\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"This tool sends a direct request to an existing order API:\\nThe destination receives a JSON body:\\nIt can return the result directly:\",\n      \"codeExample\": \"{\\n  \\\"type\\\": \\\"apiRequest\\\",\\n  \\\"name\\\": \\\"createOrder\\\",\\n  \\\"description\\\": \\\"Creates an order only after the caller confirms the product and quantity.\\\",\\n  \\\"method\\\": \\\"POST\\\",\\n  \\\"url\\\": \\\"https://api.example.com/orders\\\",\\n  \\\"credentialId\\\": \\\"550e8400-e29b-41d4-a716-446655440000\\\",\\n  \\\"body\\\": {\\n    \\\"type\\\": \\\"object\\\",\\n    \\\"properties\\\": {\\n      \\\"productId\\\": {\\n        \\\"type\\\": \\\"string\\\",\\n        \\\"description\\\": \\\"The product confirmed by the caller.\\\"\\n      },\\n      \\\"quantity\\\": {\\n        \\\"type\\\": \\\"integer\\\",\\n        \\\"minimum\\\": 1,\\n        \\\"description\\\": \\\"The confirmed quantity.\\\"\\n      }\\n    },\\n    \\\"required\\\": [\\\"productId\\\", \\\"quantity\\\"],\\n    \\\"additionalProperties\\\": false\\n  },\\n  \\\"parameters\\\": [\\n    {\\n      \\\"key\\\": \\\"source\\\",\\n      \\\"value\\\": \\\"voice-assistant\\\"\\n    }\\n  ],\\n  \\\"timeoutSeconds\\\": 10\\n}\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Configure an API Request tool\",\n      \"url\": \"https://docs.vapi.ai/openai-realtime#configure-an-api-request-tool\",\n      \"anchor\": \"configure-an-api-request-tool\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Use an API Request tool to fetch current weather directly from WeatherAPI. You don't need a custom server or a tool-calls webhook handler. Create a WeatherAPI account, get an API key, and replace YOUR_WEATHERAPI_KEY in the tool's url field below. For the TypeScript and Python examples, set VAPI_API_KEY to your Vapi private API key and run the code on your server. WeatherAPI authenticates through …\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"API Request tool\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"An API Request Tool lets an assistant call an HTTP endpoint during a conversation. The assistant collects values defined by a request schema, Vapi sends the request, and the assistant can use the response when it speaks to the caller.\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Handle API Request tool responses and errors\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/response-handling\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"An API Request Tool should return enough structured information for the assistant to distinguish a completed action from a rejected or failed request. Use HTTP status codes for success and failure, return JSON consistently, and give each error a stable code and actionable message.\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Use API Request tool response data\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/response-data\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"A successful API Request Tool response is available to the model as a tool result. The model can use it immediately without additional response configuration. Configure variable extraction only when later tools or assistants need to reference specific response values through Liquid.\",\n      \"score\": 0.14285714285714285\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Handle API Request Tool latency and retries\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when backoffPlan is set. Set a timeout and tool messages so the assistant can handle a slow or failed request.\",\n      \"score\": 0.125\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"API Request tool quickstart\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/quickstart\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"In this quickstart, you'll create a coffee-order assistant and place a test order in about 10 minutes. The assistant collects order details, calls a public endpoint, and reads the server-calculated result to the caller.\",\n      \"score\": 0.1111111111111111\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Customize API Request tool requests\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/configuration\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Now that your coffee-order assistant can submit a basic order, you can add the information your API needs to process the customer's order. In this guide, you'll add HTTP headers, fixed application metadata, call-time Liquid values, and authentication while keeping customer-provided values in the model-generated request body. Separating these values makes requests more predictable, prevents the mo…\",\n      \"score\": 0.1\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"When to use API Request or Function tools\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request-vs-function\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Use an API Request tool when your assistant needs to call an ordinary HTTPS API. Use a Function tool when your server implements Vapi's tool-calls webhook protocol, when the tool must run asynchronously, or when it runs in the browser through the Web SDK. If you are unsure, start with an API Request tool.\",\n      \"score\": 0.09090909090909091\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"API request logs\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/api-request-logs\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The API tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or authorization failures, might not appear. The API tab is therefore not a complete record of every request attempted agains…\",\n      \"score\": 0.08333333333333333\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Transfer calls using API Request and Transfer Call tools\",\n      \"url\": \"https://docs.vapi.ai/calls/transfer-calls-with-api-lookup\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Use an API Request tool to look up the branch that serves a caller, then use a Transfer Call tool to connect them. This guide configures one assistant with two tools: lookup_branch calls your HTTPS API, and transferCall transfers to one of two predefined phone numbers. The lookup API returns a branch identifier, not a phone number. The assistant uses that identifier and the transfer destinations'…\",\n      \"score\": 0.07692307692307693\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"When to use an API Request Tool\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request#when-to-use-an-api-request-tool\",\n      \"anchor\": \"when-to-use-an-api-request-tool\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Use an API Request Tool when your assistant needs to: Send structured data to an existing HTTP API Read data from an API and use it in the conversation Authenticate requests with a reusable Vapi credential Combine model-generated parameters with trusted static values The tool name and description are visible to people configuring the assistant and help the model decide when to call the tool. Desc…\",\n      \"score\": 0.07142857142857142\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"API Request\",\n      \"url\": \"https://docs.vapi.ai/tools/integrations/make#api-request\",\n      \"anchor\": \"api-request\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Use an API Request tool when Make exposes a webhook that accepts a JSON request and returns a JSON response. If the assistant needs the scenario's result, the Make webhook must return JSON in the request-response flow. Make does not need to parse or construct a Vapi-specific webhook envelope. This pattern has the smallest integration contract and is the best starting point for most Make scenarios.\",\n      \"score\": 0.06666666666666667\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"API Request\",\n      \"url\": \"https://docs.vapi.ai/tools/default-tools#api-request\",\n      \"anchor\": \"api-request\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Use an API Request Tool to call an HTTP endpoint during a conversation and make the response available to the assistant. Build a working coffee-order example, configure requests, handle errors and retries, and use response data in later tools. Custom Functions The Custom Functions feature is being deprecated in favor of Tools. Please refer to the Tools section instead. We're working on a solution…\",\n      \"score\": 0.0625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"The API request list\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/api-request-logs#the-api-request-list\",\n      \"anchor\": \"the-api-request-list\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The API tab lists logged requests, most recent first. Each row shows: Timestamp: when the request reached Vapi's API logging layer. Resource: the API resource the request targeted, such as assistant, phone-number, tool, or squad. Request duration: how long Vapi took to respond, in seconds. Request HTTP method: the method used, such as GET, POST, PATCH, or DELETE. Response HTTP code: how the API r…\",\n      \"score\": 0.058823529411764705\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Opening an API request log\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/api-request-logs#opening-an-api-request-log\",\n      \"anchor\": \"opening-an-api-request-log\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Select a request to open its details, organized into three tabs: Request: stored request details, including the method, URL, path, query, selected non-sensitive headers, request body when captured, and timing information. The Authorization header and other sensitive headers are excluded. Sensitive body values can be redacted. Response: the HTTP code and response body when captured. Miscellaneous:…\",\n      \"score\": 0.05555555555555555\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Debug with API request logs\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/api-request-logs#debug-with-api-request-logs\",\n      \"anchor\": \"debug-with-api-request-logs\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Reach for the API tab when a request did not do what you expected: A logged request returned an error. Start with the response code. A 400 can indicate an invalid request body, a 404 can indicate a wrong endpoint or resource ID, and a 5xx indicates a server-side failure. Check the endpoint's API reference for its expected schema and responses. A rejected request is not listed. Authentication, aut…\",\n      \"score\": 0.05263157894736842\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Access API request logs\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/api-request-logs#access-api-request-logs\",\n      \"anchor\": \"access-api-request-logs\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Dashboard: API under Logs API: No Logs endpoint. Use the Dashboard to view API request logs.\",\n      \"score\": 0.05\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "API Request tool example",
+        "url": "https://docs.vapi.ai/tools/static-variables-and-aliases/static-parameters#api-request-tool-example",
+        "anchor": "api-request-tool-example",
+        "kind": "markdown",
+        "snippet": "Static parameters merge into the HTTP request body alongside any LLM-generated fields: In this example, every request to the leads endpoint includes org_id, source, priority, and metadata -- even though the LLM never generates these values. Notice that: value can be a string (\"my-org-123\"), number (1), or a JSON object/array. The metadata value is a nested JSON object with sub-objects (routing) a…",
+        "score": 1,
+        "excerpt": "Static parameters merge into the HTTP request body alongside any LLM-generated fields:\nIn this example, every request to the leads endpoint includes org_id, source, priority, and metadata -- even though the LLM never generates these values. Notice that:\nvalue can be a string (\"my-org-123\"), number (1), or a JSON object/array.\n\nThe metadata value is a nested JSON object with sub-objects (routing) and arrays (tags).\n\nLiquid templates like {{ transport.callSid }} and {{ customer.number }} are resolved recursively inside nested objects and arrays at runtime.",
+        "codeExample": "{\n  \"type\": \"apiRequest\",\n  \"method\": \"POST\",\n  \"url\": \"https://api.example.com/leads\",\n  \"parameters\": [\n    { \"key\": \"org_id\", \"value\": \"my-org-123\" },\n    { \"key\": \"source\", \"value\": \"vapi-call\" },\n    { \"key\": \"priority\", \"value\": 1 },\n    {\n      \"key\": \"metadata\",\n      \"value\": {\n        \"channel\": \"voice\",\n        \"callId\": \"{{ transport.callSid }}\",\n        \"region\": \"us-east\",\n        \"tags\": [\"inbound\", \"{{ customer.number }}\"],\n        \"routing\": {\n          \"department\": \"sales\",\n          \"queue\": \"priority\"\n        }\n      }\n    }\n  ]\n}"
+      },
+      {
+        "rank": 2,
+        "title": "Create the API Request Tool",
+        "url": "https://docs.vapi.ai/tools/api-request/quickstart#2-create-the-api-request-tool",
+        "anchor": "2-create-the-api-request-tool",
+        "kind": "markdown",
+        "snippet": "Open the Dashboard, select Tools, select Create Tool, then choose API Request. Enter the following values under Base Configuration: Field Value Tool Name createCoffeeOrder Description Creates a mock coffee shop order. Use only after the caller confirms their name, product, and quantity. If the request is rejected, explain the error and help the caller correct the order. Request URL https://vapi-d…",
+        "score": 0.5,
+        "excerpt": "Open the Dashboard, select Tools, select Create Tool, then choose API Request.\n\n\nEnter the following values under Base Configuration:\nField Value \nTool Name createCoffeeOrder \nDescription Creates a mock coffee shop order. Use only after the caller confirms their name, product, and quantity. If the request is rejected, explain the error and help the caller correct the order. \nRequest URL https://vapi-docs-orders.val.run/ \nRequest HTTP Method POST \n\nUnder Authorization, keep No authentication selected. This public endpoint is for testing only.\n\n\nUnder Request Body, select Add Property and add these properties:\nProperty Type Required Configuration \ncustomerName String Yes Description: Customer name for the order. \nproductId String Yes Allowed values: coffee-beans, tea-sampler, ceramic-mug \nquantity Integer Yes Minimum: 1 \n\nSet the productId description to The product the customer confirmed. and the quantity description to The confirmed quantity. Then enable Lock schema (no additional properties).\n\n\n\n\n\n\nSelect Publish.\n\n\n\n\n\n\nExport your Vapi API key as an environment variable.\n\n\nSend the request to the Create Tool endpoint.\nCopy the id from the response. You will use it as YOUR_TOOL_ID when …",
+        "codeExample": "curl --request POST \\\n  --url https://api.vapi.ai/tool \\\n  --header \"Authorization: Bearer $VAPI_API_KEY\" \\\n  --header \"Content-Type: application/json\" \\\n  --data '{\n    \"type\": \"apiRequest\",\n    \"name\": \"createCoffeeOrder\",\n    \"description\": \"Creates a mock coffee shop order. Use only after the caller confirms their name, product, and quantity. If the request is rejected, explain the error and help the caller correct the order.\",\n    \"method\": \"POST\",\n    \"url\": \"https://vapi-docs-orders.val.run/\",\n    \"timeoutSeconds\": 20,\n    \"body\": {\n      \"type\": \"object\",\n      \"properties\": {\n        \"customerName\": {\n          \"type\": \"string\",\n          \"description\": \"Customer name for the order.\"\n        },\n        \"productId\": {\n          \"type\": \"string\",\n          \"enum\": [\"coffee-beans\", \"tea-sampler\", \"ceramic-mug\"],\n          \"description\": \"The product the customer confirmed.\"\n        },\n        \"quantity\": {\n          \"type\": \"integer\",\n          \"minimum\": 1,\n          \"description\": \"The confirmed quantity.\"\n        }\n      },\n      \"required\": [\"customerName\", \"productId\", \"quantity\"],\n      \"additionalProperties\": false\n    }\n  }'"
+      },
+      {
+        "rank": 3,
+        "title": "API Request tool example",
+        "url": "https://docs.vapi.ai/tools/api-request-vs-function#api-request-tool-example",
+        "anchor": "api-request-tool-example",
+        "kind": "markdown",
+        "snippet": "This tool sends a direct request to an existing order API: The destination receives a JSON body: It can return the result directly:",
+        "score": 0.3333333333333333,
+        "excerpt": "This tool sends a direct request to an existing order API:\nThe destination receives a JSON body:\nIt can return the result directly:",
+        "codeExample": "{\n  \"type\": \"apiRequest\",\n  \"name\": \"createOrder\",\n  \"description\": \"Creates an order only after the caller confirms the product and quantity.\",\n  \"method\": \"POST\",\n  \"url\": \"https://api.example.com/orders\",\n  \"credentialId\": \"550e8400-e29b-41d4-a716-446655440000\",\n  \"body\": {\n    \"type\": \"object\",\n    \"properties\": {\n      \"productId\": {\n        \"type\": \"string\",\n        \"description\": \"The product confirmed by the caller.\"\n      },\n      \"quantity\": {\n        \"type\": \"integer\",\n        \"minimum\": 1,\n        \"description\": \"The confirmed quantity.\"\n      }\n    },\n    \"required\": [\"productId\", \"quantity\"],\n    \"additionalProperties\": false\n  },\n  \"parameters\": [\n    {\n      \"key\": \"source\",\n      \"value\": \"voice-assistant\"\n    }\n  ],\n  \"timeoutSeconds\": 10\n}"
+      },
+      {
+        "rank": 4,
+        "title": "Configure an API Request tool",
+        "url": "https://docs.vapi.ai/openai-realtime#configure-an-api-request-tool",
+        "anchor": "configure-an-api-request-tool",
+        "kind": "markdown",
+        "snippet": "Use an API Request tool to fetch current weather directly from WeatherAPI. You don't need a custom server or a tool-calls webhook handler. Create a WeatherAPI account, get an API key, and replace YOUR_WEATHERAPI_KEY in the tool's url field below. For the TypeScript and Python examples, set VAPI_API_KEY to your Vapi private API key and run the code on your server. WeatherAPI authenticates through …",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "API Request tool",
+        "url": "https://docs.vapi.ai/tools/api-request",
+        "kind": "markdown",
+        "snippet": "An API Request Tool lets an assistant call an HTTP endpoint during a conversation. The assistant collects values defined by a request schema, Vapi sends the request, and the assistant can use the response when it speaks to the caller.",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "Handle API Request tool responses and errors",
+        "url": "https://docs.vapi.ai/tools/api-request/response-handling",
+        "kind": "markdown",
+        "snippet": "An API Request Tool should return enough structured information for the assistant to distinguish a completed action from a rejected or failed request. Use HTTP status codes for success and failure, return JSON consistently, and give each error a stable code and actionable message.",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "Use API Request tool response data",
+        "url": "https://docs.vapi.ai/tools/api-request/response-data",
+        "kind": "markdown",
+        "snippet": "A successful API Request Tool response is available to the model as a tool result. The model can use it immediately without additional response configuration. Configure variable extraction only when later tools or assistants need to reference specific response values through Liquid.",
+        "score": 0.14285714285714285
+      },
+      {
+        "rank": 8,
+        "title": "Handle API Request Tool latency and retries",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability",
+        "kind": "markdown",
+        "snippet": "API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when backoffPlan is set. Set a timeout and tool messages so the assistant can handle a slow or failed request.",
+        "score": 0.125
+      },
+      {
+        "rank": 9,
+        "title": "API Request tool quickstart",
+        "url": "https://docs.vapi.ai/tools/api-request/quickstart",
+        "kind": "markdown",
+        "snippet": "In this quickstart, you'll create a coffee-order assistant and place a test order in about 10 minutes. The assistant collects order details, calls a public endpoint, and reads the server-calculated result to the caller.",
+        "score": 0.1111111111111111
+      },
+      {
+        "rank": 10,
+        "title": "Customize API Request tool requests",
+        "url": "https://docs.vapi.ai/tools/api-request/configuration",
+        "kind": "markdown",
+        "snippet": "Now that your coffee-order assistant can submit a basic order, you can add the information your API needs to process the customer's order. In this guide, you'll add HTTP headers, fixed application metadata, call-time Liquid values, and authentication while keeping customer-provided values in the model-generated request body. Separating these values makes requests more predictable, prevents the mo…",
+        "score": 0.1
+      },
+      {
+        "rank": 11,
+        "title": "When to use API Request or Function tools",
+        "url": "https://docs.vapi.ai/tools/api-request-vs-function",
+        "kind": "markdown",
+        "snippet": "Use an API Request tool when your assistant needs to call an ordinary HTTPS API. Use a Function tool when your server implements Vapi's tool-calls webhook protocol, when the tool must run asynchronously, or when it runs in the browser through the Web SDK. If you are unsure, start with an API Request tool.",
+        "score": 0.09090909090909091
+      },
+      {
+        "rank": 12,
+        "title": "API request logs",
+        "url": "https://docs.vapi.ai/observability/logs/api-request-logs",
+        "kind": "markdown",
+        "snippet": "The API tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or authorization failures, might not appear. The API tab is therefore not a complete record of every request attempted agains…",
+        "score": 0.08333333333333333
+      },
+      {
+        "rank": 13,
+        "title": "Transfer calls using API Request and Transfer Call tools",
+        "url": "https://docs.vapi.ai/calls/transfer-calls-with-api-lookup",
+        "kind": "markdown",
+        "snippet": "Use an API Request tool to look up the branch that serves a caller, then use a Transfer Call tool to connect them. This guide configures one assistant with two tools: lookup_branch calls your HTTPS API, and transferCall transfers to one of two predefined phone numbers. The lookup API returns a branch identifier, not a phone number. The assistant uses that identifier and the transfer destinations'…",
+        "score": 0.07692307692307693
+      },
+      {
+        "rank": 14,
+        "title": "When to use an API Request Tool",
+        "url": "https://docs.vapi.ai/tools/api-request#when-to-use-an-api-request-tool",
+        "anchor": "when-to-use-an-api-request-tool",
+        "kind": "markdown",
+        "snippet": "Use an API Request Tool when your assistant needs to: Send structured data to an existing HTTP API Read data from an API and use it in the conversation Authenticate requests with a reusable Vapi credential Combine model-generated parameters with trusted static values The tool name and description are visible to people configuring the assistant and help the model decide when to call the tool. Desc…",
+        "score": 0.07142857142857142
+      },
+      {
+        "rank": 15,
+        "title": "API Request",
+        "url": "https://docs.vapi.ai/tools/integrations/make#api-request",
+        "anchor": "api-request",
+        "kind": "markdown",
+        "snippet": "Use an API Request tool when Make exposes a webhook that accepts a JSON request and returns a JSON response. If the assistant needs the scenario's result, the Make webhook must return JSON in the request-response flow. Make does not need to parse or construct a Vapi-specific webhook envelope. This pattern has the smallest integration contract and is the best starting point for most Make scenarios.",
+        "score": 0.06666666666666667
+      },
+      {
+        "rank": 16,
+        "title": "API Request",
+        "url": "https://docs.vapi.ai/tools/default-tools#api-request",
+        "anchor": "api-request",
+        "kind": "markdown",
+        "snippet": "Use an API Request Tool to call an HTTP endpoint during a conversation and make the response available to the assistant. Build a working coffee-order example, configure requests, handle errors and retries, and use response data in later tools. Custom Functions The Custom Functions feature is being deprecated in favor of Tools. Please refer to the Tools section instead. We're working on a solution…",
+        "score": 0.0625
+      },
+      {
+        "rank": 17,
+        "title": "The API request list",
+        "url": "https://docs.vapi.ai/observability/logs/api-request-logs#the-api-request-list",
+        "anchor": "the-api-request-list",
+        "kind": "markdown",
+        "snippet": "The API tab lists logged requests, most recent first. Each row shows: Timestamp: when the request reached Vapi's API logging layer. Resource: the API resource the request targeted, such as assistant, phone-number, tool, or squad. Request duration: how long Vapi took to respond, in seconds. Request HTTP method: the method used, such as GET, POST, PATCH, or DELETE. Response HTTP code: how the API r…",
+        "score": 0.058823529411764705
+      },
+      {
+        "rank": 18,
+        "title": "Opening an API request log",
+        "url": "https://docs.vapi.ai/observability/logs/api-request-logs#opening-an-api-request-log",
+        "anchor": "opening-an-api-request-log",
+        "kind": "markdown",
+        "snippet": "Select a request to open its details, organized into three tabs: Request: stored request details, including the method, URL, path, query, selected non-sensitive headers, request body when captured, and timing information. The Authorization header and other sensitive headers are excluded. Sensitive body values can be redacted. Response: the HTTP code and response body when captured. Miscellaneous:…",
+        "score": 0.05555555555555555
+      },
+      {
+        "rank": 19,
+        "title": "Debug with API request logs",
+        "url": "https://docs.vapi.ai/observability/logs/api-request-logs#debug-with-api-request-logs",
+        "anchor": "debug-with-api-request-logs",
+        "kind": "markdown",
+        "snippet": "Reach for the API tab when a request did not do what you expected: A logged request returned an error. Start with the response code. A 400 can indicate an invalid request body, a 404 can indicate a wrong endpoint or resource ID, and a 5xx indicates a server-side failure. Check the endpoint's API reference for its expected schema and responses. A rejected request is not listed. Authentication, aut…",
+        "score": 0.05263157894736842
+      },
+      {
+        "rank": 20,
+        "title": "Access API request logs",
+        "url": "https://docs.vapi.ai/observability/logs/api-request-logs#access-api-request-logs",
+        "anchor": "access-api-request-logs",
+        "kind": "markdown",
+        "snippet": "Dashboard: API under Logs API: No Logs endpoint. Use the Dashboard to view API request logs.",
+        "score": 0.05
+      }
+    ]
+  }
+}

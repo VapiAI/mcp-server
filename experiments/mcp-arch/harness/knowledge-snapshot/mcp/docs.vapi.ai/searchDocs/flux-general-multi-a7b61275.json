@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...\",\n      \"score\": 0.03252247488101534\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Voice pipeline configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Deepgram Flux configuration Deepgram Flux's end-of-turn detection is configured at the transcriber level, allowing you to fine-tune how aggressive or conservative the bot should be in detecting when users finish speaking. Do NOT set a `smartEndpointingPlan` to leverage Deepgram's end-of-turn events. **Configuration parameters:** - **eotThreshold** (Default: 0.7): Confidence level required to trigger end-of-turn detection - **0.5-0.6:** Aggressive detection - responds quickly but may interrupt users mid-sentence - **0.6-0.8:** Balanced detection (default: 0.7) - good balance between...\",\n      \"score\": 0.03076923076923077\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Voice pipeline configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"**Aggressive (Fast Response):** ```json \\\"waitFunction\\\": \\\"2000 / (1 + exp(-10 * (x - 0.5)))\\\" ``` - **Behavior:** Responds quickly when confident user is done speaking - **Use case:** Customer service, gaming, real-time interactions - **Timing:** ~200ms wait at 50% confidence, ~50ms at 90% confidence **Normal (Balanced):** ```json \\\"waitFunction\\\": \\\"(20 + 500 * sqrt(x) + 2500 * x^3 + 700 + 4000 * max(0, x-0.5)) / 2\\\" ``` - **Behavior:** Waits for natural pauses in conversation - **Use case:** Most conversations, general purpose - **Timing:** ~800ms wait at 50% confidence, ~300ms at 90% confidence...\",\n      \"score\": 0.02857142857142857\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Authentication\",\n      \"url\": \"https://docs.vapi.ai/cli/auth\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Authentication management description: Manage multiple Vapi accounts and environments with the CLI slug: cli/auth --- ## Overview The Vapi CLI supports sophisticated authentication management, allowing you to work with multiple accounts, organizations, and environments seamlessly. This is perfect for developers who work across different teams, manage client accounts, or need to switch between production and staging environments. **In this guide, you'll learn to:** - Authenticate with your Vapi account - Manage multiple accounts simultaneously - Switch between organizations and...\",\n      \"score\": 0.02797339593114241\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Voice pipeline configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Smart endpointing Uses AI models to analyze speech patterns, context, and audio cues to predict when users have finished speaking. Only available for English conversations. **Important:** If your transcriber has built-in end-of-turn detection (like Deepgram Flux or Assembly) and you don't configure a smart endpointing plan, the system will automatically use the transcriber's EOT detection instead of smart endpointing. <Tabs> <Tab title=\\\"Configuration\\\"> ```json { \\\"startSpeakingPlan\\\": { \\\"smartEndpointingPlan\\\": { \\\"provider\\\": \\\"livekit\\\", \\\"waitFunction\\\": \\\"2000 / (1 + exp(-10 * (x - 0.5)))\\\" },...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"April 27, 2026\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2026/4/27\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# What's New: Week of April 27, 2026 1. **Deepgram Flux — Multilingual Support**: Full support for Deepgram's multilingual Flux model. Multilingual agents can now leverage the same smart turn-taking that powers the English Flux transcriber, making cross-lingual conversations feel more fluid and natural.\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Flush syntax\",\n      \"url\": \"https://docs.vapi.ai/assistants/flush-syntax\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Flush syntax subtitle: Control voice transmission timing for responsive conversations slug: assistants/flush-syntax description: >- Force immediate voice transmission with VAPI's flush syntax for real-time interactions --- ## Overview The flush syntax is a VAPI audio control token that forces immediate transmission of LLM output to voice providers, eliminating buffering delays for real-time voice interactions. **When to use flush syntax:** - Acknowledge user requests immediately during processing - Provide feedback during long-running tool executions - Create natural conversation...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Speech configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/speech-configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Speech configuration subtitle: Control when your assistant starts and stops speaking slug: customization/speech-configuration description: >- Control when a Vapi assistant starts and stops speaking, tuning speech settings to sound natural, avoid interrupting the customer, and reduce awkward pauses. --- ## Overview Speech configuration lets you control exactly when your assistant starts and stops speaking during a conversation. By tuning these settings, you can make your assistant feel more natural, avoid interrupting the customer, and reduce awkward pauses. Some voice providers...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Flush syntax\",\n      \"url\": \"https://docs.vapi.ai/assistants/flush-syntax\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Flush syntax subtitle: Control voice transmission timing for responsive conversations slug: assistants/flush-syntax description: >- Force immediate voice transmission with VAPI's flush syntax for real-time interactions --- ## Overview The flush syntax is a VAPI audio control token that forces immediate transmission of LLM output to voice providers, eliminating buffering delays for real-time voice interactions. **When to use flush syntax:** - Acknowledge user requests immediately during processing - Provide feedback during long-running tool executions - Create natural conversation...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/observability/scorecard-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Scorecard quickstart subtitle: Automatically grade calls against KPIs using structured outputs slug: observability/scorecard-quickstart description: >- Create a Vapi scorecard that grades completed calls from their structured outputs, awarding points per metric and filtering calls by score via the API. --- ## Overview This quickstart shows how to create a scorecard that automatically grades calls based on your structured outputs. You’ll create a scorecard, attach it to an assistant, run a call, and retrieve the score — using API only for now. ### What are scorecards? Scorecards...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"OpenAI realtime speech-to-speech\",\n      \"url\": \"https://docs.vapi.ai/openai-realtime\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Available models The model picker offers three OpenAI realtime options: | Dashboard option | Model ID | Guidance | |------------------|----------|----------| | GPT Realtime Cluster | `gpt-realtime-2025-08-28` | Existing assistants | | GPT Realtime Mini | `gpt-realtime-mini-2025-12-15` | Cost-sensitive assistants | | GPT Realtime 2 | `gpt-realtime-2` | Recommended for new assistants | ## Voice options Realtime models support a specific set of OpenAI voices optimized for speech-to-speech: <Card title=\\\"Standard Voices\\\" > Available across all realtime models: - `alloy` - Neutral and balanced -...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Project Integration\",\n      \"url\": \"https://docs.vapi.ai/cli/init\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Project integration description: Initialize Vapi in your existing projects with intelligent auto-detection slug: cli/init --- ## Overview The `vapi init` command intelligently integrates Vapi into your existing codebase. It automatically detects your framework, installs the appropriate SDK, and generates production-ready code examples tailored to your project structure. **In this guide, you'll learn to:** - Initialize Vapi in any project - Understand what files are generated - Customize the initialization process - Work with different frameworks ## Quick start Navigate to your...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/assistants/structured-outputs-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Tab title=\\\"cURL\\\"> ```bash # Start a web call curl -X POST https://api.vapi.ai/call \\\\ -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\ -H \\\"Content-Type: application/json\\\" \\\\ -d '{ \\\"assistantId\\\": \\\"your-assistant-id\\\", \\\"type\\\": \\\"webCall\\\" }' # For phone calls: # curl -X POST https://api.vapi.ai/call \\\\ # -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\ # -H \\\"Content-Type: application/json\\\" \\\\ # -d '{ # \\\"assistantId\\\": \\\"your-assistant-id\\\", # \\\"type\\\": \\\"outboundPhoneCall\\\", # \\\"phoneNumberId\\\": \\\"your-phone-number-id\\\", # \\\"customer\\\": { # \\\"number\\\": \\\"+1234567890\\\" # } # }' ``` </Tab> </Tabs> <Tip> During the call, try saying...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/assistants/structured-outputs-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Tab title=\\\"cURL\\\"> ```bash # Start a web call curl -X POST https://api.vapi.ai/call \\\\ -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\ -H \\\"Content-Type: application/json\\\" \\\\ -d '{ \\\"assistantId\\\": \\\"your-assistant-id\\\", \\\"type\\\": \\\"webCall\\\" }' # For phone calls: # curl -X POST https://api.vapi.ai/call \\\\ # -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\ # -H \\\"Content-Type: application/json\\\" \\\\ # -d '{ # \\\"assistantId\\\": \\\"your-assistant-id\\\", # \\\"type\\\": \\\"outboundPhoneCall\\\", # \\\"phoneNumberId\\\": \\\"your-phone-number-id\\\", # \\\"customer\\\": { # \\\"number\\\": \\\"+1234567890\\\" # } # }' ``` </Tab> </Tabs> <Tip> During the call, try saying...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"HIPAA compliance\",\n      \"url\": \"https://docs.vapi.ai/security-and-privacy/hipaa\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Structured Outputs with HIPAA Mode When HIPAA mode is enabled, Vapi does not store structured outputs by default. This protects privacy but limits your ability to use structured outputs in Insights and [**Calls**](/observability/logs/call-logs) under **Logs**. For non-sensitive outputs, you can override this behavior. <Accordion title=\\\"How do structured outputs work with HIPAA mode enabled?\\\"> By default, when HIPAA mode is on, Vapi doesn't store structured outputs. This keeps data private but limits your ability to use structured outputs in Insights and...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/observability/evals-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Tabs> <Tab title=\\\"Dashboard\\\"> Check each selected decision: 1. **Turn 1 - Initial request:** - User: \\\"I need to schedule an appointment\\\" - Assistant evaluation: AI judge checking acknowledgment 2. **Turn 2 - Provide details:** - User: \\\"January 20, 2027 at 2pm Pacific time\\\" - Assistant evaluation: Exact match on tool call `bookAppointment` 3. **Turn 3 - Tool response:** - Tool: `{\\\"status\\\": \\\"success\\\", \\\"confirmationId\\\": \\\"APT-12345\\\"}` 4. **Turn 4 - Confirmation:** - Assistant evaluation: AI judge checking that the reply accurately reports the tool result and confirmation ID 5. **Turn 5 -...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- ## 3. Configure Multilingual Transcription <Steps> <Step title=\\\"Set up automatic language detection\\\"> Use Deepgram `nova-3` with `language: \\\"multi\\\"` for English, Spanish, and French. Choose one transcriber configuration below. <Tabs> <Tab title=\\\"Dashboard\\\"> 1. In your assistant configuration, find the **Transcriber** section 2. **Provider**: Select `Deepgram` (recommended for speed and accuracy) 3. **Model**: Choose `Nova 3` 4. **Language**: Select `Multi` (enables automatic language detection) 5. **Alternative**: Use `Google` provider with `Multilingual` language setting </Tab> <Tab...\",\n      \"score\": 0.014084507042253521\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Flush syntax\",\n      \"url\": \"https://docs.vapi.ai/assistants/flush-syntax\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Flush syntax subtitle: Control voice transmission timing for responsive conversations slug: assistants/flush-syntax description: >- Force immediate voice transmission with VAPI's flush syntax for real-time interactions --- ## Overview The flush syntax is a VAPI audio control token that forces immediate transmission of LLM output to voice providers, eliminating buffering delays for real-time voice interactions. **When to use flush syntax:** - Acknowledge user requests immediately during processing - Provide feedback during long-running tool executions - Create natural conversation...\",\n      \"score\": 0.013888888888888888\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...",
+        "score": 0.03252247488101534
+      },
+      {
+        "rank": 2,
+        "title": "Voice pipeline configuration",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Deepgram Flux configuration Deepgram Flux's end-of-turn detection is configured at the transcriber level, allowing you to fine-tune how aggressive or conservative the bot should be in detecting when users finish speaking. Do NOT set a `smartEndpointingPlan` to leverage Deepgram's end-of-turn events. **Configuration parameters:** - **eotThreshold** (Default: 0.7): Confidence level required to trigger end-of-turn detection - **0.5-0.6:** Aggressive detection - responds quickly but may interrupt users mid-sentence - **0.6-0.8:** Balanced detection (default: 0.7) - good balance between...",
+        "score": 0.03076923076923077
+      },
+      {
+        "rank": 3,
+        "title": "Voice pipeline configuration",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "**Aggressive (Fast Response):** ```json \"waitFunction\": \"2000 / (1 + exp(-10 * (x - 0.5)))\" ``` - **Behavior:** Responds quickly when confident user is done speaking - **Use case:** Customer service, gaming, real-time interactions - **Timing:** ~200ms wait at 50% confidence, ~50ms at 90% confidence **Normal (Balanced):** ```json \"waitFunction\": \"(20 + 500 * sqrt(x) + 2500 * x^3 + 700 + 4000 * max(0, x-0.5)) / 2\" ``` - **Behavior:** Waits for natural pauses in conversation - **Use case:** Most conversations, general purpose - **Timing:** ~800ms wait at 50% confidence, ~300ms at 90% confidence...",
+        "score": 0.02857142857142857
+      },
+      {
+        "rank": 4,
+        "title": "Authentication",
+        "url": "https://docs.vapi.ai/cli/auth",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Authentication management description: Manage multiple Vapi accounts and environments with the CLI slug: cli/auth --- ## Overview The Vapi CLI supports sophisticated authentication management, allowing you to work with multiple accounts, organizations, and environments seamlessly. This is perfect for developers who work across different teams, manage client accounts, or need to switch between production and staging environments. **In this guide, you'll learn to:** - Authenticate with your Vapi account - Manage multiple accounts simultaneously - Switch between organizations and...",
+        "score": 0.02797339593114241
+      },
+      {
+        "rank": 5,
+        "title": "Voice pipeline configuration",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Smart endpointing Uses AI models to analyze speech patterns, context, and audio cues to predict when users have finished speaking. Only available for English conversations. **Important:** If your transcriber has built-in end-of-turn detection (like Deepgram Flux or Assembly) and you don't configure a smart endpointing plan, the system will automatically use the transcriber's EOT detection instead of smart endpointing. <Tabs> <Tab title=\"Configuration\"> ```json { \"startSpeakingPlan\": { \"smartEndpointingPlan\": { \"provider\": \"livekit\", \"waitFunction\": \"2000 / (1 + exp(-10 * (x - 0.5)))\" },...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 6,
+        "title": "April 27, 2026",
+        "url": "https://docs.vapi.ai/whats-new/2026/4/27",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# What's New: Week of April 27, 2026 1. **Deepgram Flux — Multilingual Support**: Full support for Deepgram's multilingual Flux model. Multilingual agents can now leverage the same smart turn-taking that powers the English Flux transcriber, making cross-lingual conversations feel more fluid and natural.",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 7,
+        "title": "Flush syntax",
+        "url": "https://docs.vapi.ai/assistants/flush-syntax",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Flush syntax subtitle: Control voice transmission timing for responsive conversations slug: assistants/flush-syntax description: >- Force immediate voice transmission with VAPI's flush syntax for real-time interactions --- ## Overview The flush syntax is a VAPI audio control token that forces immediate transmission of LLM output to voice providers, eliminating buffering delays for real-time voice interactions. **When to use flush syntax:** - Acknowledge user requests immediately during processing - Provide feedback during long-running tool executions - Create natural conversation...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 8,
+        "title": "Speech configuration",
+        "url": "https://docs.vapi.ai/customization/speech-configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Speech configuration subtitle: Control when your assistant starts and stops speaking slug: customization/speech-configuration description: >- Control when a Vapi assistant starts and stops speaking, tuning speech settings to sound natural, avoid interrupting the customer, and reduce awkward pauses. --- ## Overview Speech configuration lets you control exactly when your assistant starts and stops speaking during a conversation. By tuning these settings, you can make your assistant feel more natural, avoid interrupting the customer, and reduce awkward pauses. Some voice providers...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 9,
+        "title": "Flush syntax",
+        "url": "https://docs.vapi.ai/assistants/flush-syntax",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Flush syntax subtitle: Control voice transmission timing for responsive conversations slug: assistants/flush-syntax description: >- Force immediate voice transmission with VAPI's flush syntax for real-time interactions --- ## Overview The flush syntax is a VAPI audio control token that forces immediate transmission of LLM output to voice providers, eliminating buffering delays for real-time voice interactions. **When to use flush syntax:** - Acknowledge user requests immediately during processing - Provide feedback during long-running tool executions - Create natural conversation...",
+        "score": 0.015625
+      },
+      {
+        "rank": 10,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...",
+        "score": 0.015625
+      },
+      {
+        "rank": 11,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/observability/scorecard-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Scorecard quickstart subtitle: Automatically grade calls against KPIs using structured outputs slug: observability/scorecard-quickstart description: >- Create a Vapi scorecard that grades completed calls from their structured outputs, awarding points per metric and filtering calls by score via the API. --- ## Overview This quickstart shows how to create a scorecard that automatically grades calls based on your structured outputs. You’ll create a scorecard, attach it to an assistant, run a call, and retrieve the score — using API only for now. ### What are scorecards? Scorecards...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 12,
+        "title": "OpenAI realtime speech-to-speech",
+        "url": "https://docs.vapi.ai/openai-realtime",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Available models The model picker offers three OpenAI realtime options: | Dashboard option | Model ID | Guidance | |------------------|----------|----------| | GPT Realtime Cluster | `gpt-realtime-2025-08-28` | Existing assistants | | GPT Realtime Mini | `gpt-realtime-mini-2025-12-15` | Cost-sensitive assistants | | GPT Realtime 2 | `gpt-realtime-2` | Recommended for new assistants | ## Voice options Realtime models support a specific set of OpenAI voices optimized for speech-to-speech: <Card title=\"Standard Voices\" > Available across all realtime models: - `alloy` - Neutral and balanced -...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 13,
+        "title": "Project Integration",
+        "url": "https://docs.vapi.ai/cli/init",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Project integration description: Initialize Vapi in your existing projects with intelligent auto-detection slug: cli/init --- ## Overview The `vapi init` command intelligently integrates Vapi into your existing codebase. It automatically detects your framework, installs the appropriate SDK, and generates production-ready code examples tailored to your project structure. **In this guide, you'll learn to:** - Initialize Vapi in any project - Understand what files are generated - Customize the initialization process - Work with different frameworks ## Quick start Navigate to your...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 14,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/assistants/structured-outputs-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Tab title=\"cURL\"> ```bash # Start a web call curl -X POST https://api.vapi.ai/call \\ -H \"Authorization: Bearer $VAPI_API_KEY\" \\ -H \"Content-Type: application/json\" \\ -d '{ \"assistantId\": \"your-assistant-id\", \"type\": \"webCall\" }' # For phone calls: # curl -X POST https://api.vapi.ai/call \\ # -H \"Authorization: Bearer $VAPI_API_KEY\" \\ # -H \"Content-Type: application/json\" \\ # -d '{ # \"assistantId\": \"your-assistant-id\", # \"type\": \"outboundPhoneCall\", # \"phoneNumberId\": \"your-phone-number-id\", # \"customer\": { # \"number\": \"+1234567890\" # } # }' ``` </Tab> </Tabs> <Tip> During the call, try saying...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 15,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/assistants/structured-outputs-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Tab title=\"cURL\"> ```bash # Start a web call curl -X POST https://api.vapi.ai/call \\ -H \"Authorization: Bearer $VAPI_API_KEY\" \\ -H \"Content-Type: application/json\" \\ -d '{ \"assistantId\": \"your-assistant-id\", \"type\": \"webCall\" }' # For phone calls: # curl -X POST https://api.vapi.ai/call \\ # -H \"Authorization: Bearer $VAPI_API_KEY\" \\ # -H \"Content-Type: application/json\" \\ # -d '{ # \"assistantId\": \"your-assistant-id\", # \"type\": \"outboundPhoneCall\", # \"phoneNumberId\": \"your-phone-number-id\", # \"customer\": { # \"number\": \"+1234567890\" # } # }' ``` </Tab> </Tabs> <Tip> During the call, try saying...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 16,
+        "title": "HIPAA compliance",
+        "url": "https://docs.vapi.ai/security-and-privacy/hipaa",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Structured Outputs with HIPAA Mode When HIPAA mode is enabled, Vapi does not store structured outputs by default. This protects privacy but limits your ability to use structured outputs in Insights and [**Calls**](/observability/logs/call-logs) under **Logs**. For non-sensitive outputs, you can override this behavior. <Accordion title=\"How do structured outputs work with HIPAA mode enabled?\"> By default, when HIPAA mode is on, Vapi doesn't store structured outputs. This keeps data private but limits your ability to use structured outputs in Insights and...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 17,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/observability/evals-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Tabs> <Tab title=\"Dashboard\"> Check each selected decision: 1. **Turn 1 - Initial request:** - User: \"I need to schedule an appointment\" - Assistant evaluation: AI judge checking acknowledgment 2. **Turn 2 - Provide details:** - User: \"January 20, 2027 at 2pm Pacific time\" - Assistant evaluation: Exact match on tool call `bookAppointment` 3. **Turn 3 - Tool response:** - Tool: `{\"status\": \"success\", \"confirmationId\": \"APT-12345\"}` 4. **Turn 4 - Confirmation:** - Assistant evaluation: AI judge checking that the reply accurately reports the tool result and confirmation ID 5. **Turn 5 -...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 18,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 19,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- ## 3. Configure Multilingual Transcription <Steps> <Step title=\"Set up automatic language detection\"> Use Deepgram `nova-3` with `language: \"multi\"` for English, Spanish, and French. Choose one transcriber configuration below. <Tabs> <Tab title=\"Dashboard\"> 1. In your assistant configuration, find the **Transcriber** section 2. **Provider**: Select `Deepgram` (recommended for speed and accuracy) 3. **Model**: Choose `Nova 3` 4. **Language**: Select `Multi` (enables automatic language detection) 5. **Alternative**: Use `Google` provider with `Multilingual` language setting </Tab> <Tab...",
+        "score": 0.014084507042253521
+      },
+      {
+        "rank": 20,
+        "title": "Flush syntax",
+        "url": "https://docs.vapi.ai/assistants/flush-syntax",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Flush syntax subtitle: Control voice transmission timing for responsive conversations slug: assistants/flush-syntax description: >- Force immediate voice transmission with VAPI's flush syntax for real-time interactions --- ## Overview The flush syntax is a VAPI audio control token that forces immediate transmission of LLM output to voice providers, eliminating buffering delays for real-time voice interactions. **When to use flush syntax:** - Acknowledge user requests immediately during processing - Provide feedback during long-running tool executions - Create natural conversation...",
+        "score": 0.013888888888888888
+      }
+    ]
+  }
+}

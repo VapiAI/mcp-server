@@ -1,0 +1,1 @@
+{"name":"fern-mcp-tooling","private":true,"type":"module","dependencies":{"@fern-api/mcp-tooling":"^0.0.2","@modelcontextprotocol/sdk":"1.32.2","@modelcontextprotocol/server":"^2.4.0","@types/node":"^22.20.7","fern-api":"5.242.0","typescript":"^5.8.3"}}

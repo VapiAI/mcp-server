@@ -1,0 +1,228 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Keywords and keyterm prompting
+
+> Boost Vapi transcription accuracy for domain terms and proper nouns using Deepgram keyword boosting, AssemblyAI keyterm prompting, ElevenLabs keyterms, and OpenAI keywords on your assistant.
+
+Vapi allows you to improve the accuracy of your transcriptions by leveraging keyword boosting and keyterm prompting. This is particularly useful when dealing with specialized terminology or uncommon proper nouns. The [Deepgram](#deepgram-keywords-and-keyterm-prompting), [AssemblyAI](#assemblyai-keyterms-prompting), [ElevenLabs](#elevenlabs-keyterms), and [OpenAI](#openai-keywords-and-prompt) transcribers support this through Vapi.
+
+## Deepgram keywords and keyterm prompting
+
+### Why Use Keyword Boosting?
+
+Keyword boosting is beneficial for:
+
+* Enhancing the recognition of specialized terms and proper nouns.
+* Improving transcription accuracy without the need for a custom-trained model.
+* Quickly updating the model's vocabulary with new or uncommon words.
+
+### Important Notes
+
+* Keywords should be uncommon words or proper nouns not frequently recognized by the model.
+* Use single words for `keywords` (no spaces or punctuation). For multi-word phrases, use `keyterm` instead.
+* Custom model training is the most effective way to ensure accurate keyword recognition when you need extensive vocabulary coverage.
+
+### Model support
+
+* Keywords is available on Deepgram Nova-2, Nova-1, Enhanced, and Base speech-to-text models.
+* For Nova-3 models, use Keyterm Prompting instead of Keywords.
+
+### Enabling Keyword Boosting in Vapi
+
+#### API Call Integration
+
+To enable keyword boosting, add the `keywords` parameter to your assistant's `transcriber` configuration when using the Deepgram provider. You can also supply `keyterm` to boost recall for phrases.
+
+### Example of POST Request
+
+To create an assistant with keyword boosting enabled, you can make the following POST request to Vapi:
+
+```bash
+curl \
+  --request POST \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "name": "Emma",
+    "model": {
+      "model": "gpt-4o",
+      "provider": "openai"
+    },
+    "voice": {
+      "voiceId": "emma",
+      "provider": "azure"
+    },
+    "transcriber": {
+      "provider": "deepgram",
+      "model": "nova-2",
+      "language": "en",
+      "smartFormat": true,
+      "keywords": [
+        "snuffleupagus:5",
+        "systrom",
+        "krieger"
+      ],
+      "keyterm": [
+        "order number",
+        "account ID",
+        "PCI compliance"
+      ]
+    },
+    "firstMessage": "Hi, I am Emma, what is your name?",
+    "firstMessageMode": "assistant-speaks-first"
+  }' \
+  https://api.vapi.ai/assistant
+```
+
+In this configuration:
+
+* **name**: The name of the assistant.
+* **model**: Specifies the model and provider for the assistant's conversational capabilities.
+* **voice**: Specifies the voice and provider for the assistant's speech.
+* **transcriber**: Specifies Deepgram as the transcription provider, along with the model, language, smart formatting, and both `keywords` (single words) and `keyterm` (phrases) for boosting.
+* **firstMessage**: The initial message the assistant will speak.
+* **firstMessageMode**: Specifies that the assistant speaks first.
+
+### Format and intensifiers
+
+The `keywords` array accepts single-word tokens consisting of letters and digits, with an optional integer intensifier after a colon:
+
+* Accepted forms: `apple`, `apple:3`, `apple:-2`
+* Not accepted: `order number` (use `keyterm`), `hello-world`, `foo_bar`, `rate:1.5` (decimals are not supported by this schema)
+
+Intensifiers are exponential factors that boost or suppress the likelihood of the specified keyword being recognized. The default intensifier is `1`. Higher values increase the likelihood, while `0` is equivalent to not specifying a keyword. Negative values suppress recognition.
+
+* **Boosting Example:** `keywords=snuffleupagus:5`
+* **Suppressing Example:** `keywords=kansas:-10`
+
+### Keyterm prompting (phrases)
+
+Deepgram's Keyterm Prompting improves Keyword Recall Rate (KRR) for important keyterms or phrases. Use `keyterm` for multi‑word phrases you want the model to detect more reliably. Unlike `keywords`, keyterms are specified as plain strings without intensifiers.
+
+Example: `"keyterm": ["account number", "confirmation code", "HIPAA compliance"]`
+
+### Best Practices for Keyword and Keyterm Boosting
+
+1. **Start small:** Begin without any boosting; add keywords/keyterms only where needed.
+2. **Send uncommon words:** Focus on proper nouns or domain terms the model often misses.
+3. **Use `keywords` for single words; `keyterm` for phrases:** Avoid spaces in `keywords`.
+4. **Avoid duplicates:** Send each keyword once; duplicates don't improve results.
+5. **Moderate intensifiers:** Use minimal integer boosts to reduce false positives; increase cautiously.
+6. **Correct spelling/casing:** Provide the spelling and capitalization you want in transcripts.
+7. **Consider custom models:** For extensive vocabularies, consider custom model training with Deepgram.
+
+### Additional Resources
+
+For more details, see:
+
+* Deepgram Keywords: [developers.deepgram.com/docs/keywords](https://developers.deepgram.com/docs/keywords)
+* Deepgram Keyterm Prompting: [developers.deepgram.com/docs/keyterm](https://developers.deepgram.com/docs/keyterm)
+* API reference: Deepgram transcriber `keywords` and `keyterm` in the [API reference](https://api.vapi.ai/api#:~:text=DeepgramTranscriber)
+
+By following these guidelines, you can effectively utilize Deepgram's keyword boosting feature within your Vapi assistant, ensuring enhanced transcription accuracy for specialized terminology and uncommon proper nouns.
+
+## AssemblyAI keyterms prompting
+
+AssemblyAI's Universal-Streaming keyterms prompting boosts recognition of domain-specific words and phrases. Add the `keytermsPrompt` parameter to your assistant's `transcriber` configuration when using the `assembly-ai` provider.
+
+* Up to 100 keyterms per session, each up to 50 characters.
+* Keyterms can be single words or multi-word phrases — no intensifiers needed.
+* Supported with the `universal-streaming-english` and `universal-3-5-pro` speech models. Not supported with `universal-streaming-multilingual`.
+* Keyterms prompting adds \$0.04/hour to transcription cost on `universal-streaming-english`.
+
+### Example
+
+```bash
+curl \
+  --request POST \
+  --header 'Authorization: Bearer <token>' \
+  --header 'Content-Type: application/json' \
+  --data '{
+    "name": "Emma",
+    "model": {
+      "model": "gpt-4o",
+      "provider": "openai"
+    },
+    "transcriber": {
+      "provider": "assembly-ai",
+      "speechModel": "universal-streaming-english",
+      "keytermsPrompt": [
+        "order number",
+        "account ID",
+        "PCI compliance"
+      ]
+    },
+    "firstMessage": "Hi, I am Emma, what is your name?"
+  }' \
+  https://api.vapi.ai/assistant
+```
+
+### Additional resources
+
+* AssemblyAI Keyterms Prompting: [AssemblyAI's prompting and keyterms guide](https://www.assemblyai.com/docs/streaming/prompting-and-keyterms)
+* API reference: [`AssemblyAITranscriber` fields](/api-reference/assistants/create#request.body.transcriber.AssemblyAITranscriber)
+
+## ElevenLabs keyterms
+
+ElevenLabs Scribe v2 and Scribe v2 Realtime accept a `keyterms` list of words and phrases to recognize. Add it to your assistant's `transcriber` configuration when using the `11labs` provider.
+
+* Scribe v2 takes up to 100 keyterms of 50 characters each. Scribe v2 Realtime takes up to 50 keyterms of 20 characters each.
+* Each keyterm can be at most five words and can't contain `<`, `>`, `{`, `}`, `[`, `]`, or `\`.
+* Scribe v1 doesn't support keyterms.
+* Keyterms add ElevenLabs' keyterm prompting rate to the transcription cost.
+
+### Example
+
+```bash
+curl -X PATCH "https://api.vapi.ai/assistant/ASSISTANT_ID" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "transcriber": {
+      "provider": "11labs",
+      "model": "scribe_v2",
+      "keyterms": ["Vapi", "Acme Dental", "braces"]
+    }
+  }'
+```
+
+### Additional resources
+
+* [ElevenLabs transcriber](/providers/transcriber/elevenlabs#keyterms)
+* ElevenLabs speech-to-text: [ElevenLabs' speech-to-text documentation](https://elevenlabs.io/docs/overview/capabilities/speech-to-text)
+* API reference: [`ElevenLabsTranscriber` fields](/api-reference/assistants/create#request.body.transcriber.ElevenLabsTranscriber)
+
+## OpenAI keywords and prompt
+
+The OpenAI transcriber's `gpt-transcribe` model accepts a `keywords` list of words and phrases to recognize. All OpenAI transcription models also accept a free-text `prompt` that describes the call.
+
+* `keywords` is supported only by `gpt-transcribe`. Each keyword is one line and can't contain `<` or `>`. Up to 16,384 keywords.
+* `prompt` accepts up to 8,192 characters for `gpt-transcribe`, and 1,024 for `gpt-4o-transcribe` and `gpt-4o-mini-transcribe`.
+* Use `keywords` for literal terms you expect to hear, such as product names, medications, or acronyms. Use `prompt` for unstructured context about the call, such as its topic or setting.
+* Keywords are hints, not guaranteed output. Include only terms that are relevant to the call, and test that each one improves accuracy without causing terms that weren't spoken to appear in the transcript.
+
+### Example
+
+```bash
+curl -X PATCH "https://api.vapi.ai/assistant/ASSISTANT_ID" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "transcriber": {
+      "provider": "openai",
+      "model": "gpt-transcribe",
+      "keywords": ["Vapi", "Acme Dental", "braces"],
+      "prompt": "A patient calling a dental office to book or change an appointment."
+    }
+  }'
+```
+
+### Additional resources
+
+* [OpenAI transcriber](/providers/transcriber/openai#keywords-and-prompt)
+* OpenAI transcription context: [OpenAI's guide to adding transcription context](https://developers.openai.com/api/docs/guides/speech-to-text#add-transcription-context)
+* OpenAI `gpt-transcribe`: [OpenAI's GPT-Transcribe model page](https://developers.openai.com/api/docs/models/gpt-transcribe)
+* API reference: [`OpenAITranscriber` fields](/api-reference/assistants/create#request.body.transcriber.OpenAITranscriber)

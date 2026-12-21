@@ -1,0 +1,23 @@
+{
+  "name": "v2",
+  "variant": "default",
+  "transport": "stdio",
+  "command": "node",
+  "args": [
+    "server.mjs"
+  ],
+  "env": {},
+  "build": {
+    "command": "sh",
+    "args": [
+      "-c",
+      "[ -d node_modules ] || npm ci --no-audit --no-fund; node build.mjs"
+    ]
+  },
+  "readyTimeoutMs": 30000,
+  "smoke": {
+    "tool": "list_assistants",
+    "arguments": {}
+  },
+  "notes": "This repo's src/ at HEAD (registerAllTools, unmodified), transpiled to dist/ by build.mjs and started by server.mjs with the Vapi SDK baseUrl set to VAPI_BASE_URL. Docs/skills tools are listed; their calls to docs.vapi.ai, api.github.com and raw.githubusercontent.com go to the harness knowledge mirror (KNOWLEDGE_MIRROR_URL) and any other internet call is blocked (V2_ALLOW_DOCS_NETWORK=1 to allow). Call Health tools off (VAPI_MCP_CALL_HEALTH unset), as in the stock stdio entrypoint."
+}

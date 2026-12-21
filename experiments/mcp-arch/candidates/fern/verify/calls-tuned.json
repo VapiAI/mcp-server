@@ -1,0 +1,17 @@
+[
+  { "name": "assistants", "arguments": { "action": "get", "id": "$assistantId" }, "show": 300 },
+  { "name": "calls", "arguments": { "action": "list" }, "show": 900 },
+  { "name": "update_resource", "arguments": { "resource": "assistant", "id": "$assistantId",
+      "merge": { "model": { "maxTokens": 400, "reasoningEffort": "low" } },
+      "edits": [
+        { "op": "append", "path": "model.messages[role=system].content", "value": "Line A: never give medical advice.\nLine B: offer a callback if the caller is upset." },
+        { "op": "replace_text", "path": "model.messages[role=system].content", "find": "Wellness Partners", "value": "Wellness Partners Clinic" },
+        { "op": "unset", "path": "endCallMessage" },
+        { "op": "add_items", "path": "model.toolIds", "value": ["tool-new-1"] }
+      ] }, "show": 3000 },
+  { "name": "update_resource", "arguments": { "resource": "assistant", "id": "$assistantId", "edits": [ { "op": "replace_text", "path": "model.messages[role=system].content", "find": "does-not-exist", "value": "x" } ] } },
+  { "name": "update_resource", "arguments": { "resource": "assistant", "id": "$assistantId", "merge": { "model": { "model": "gpt-6.1-terra" } }, "dryRun": true }, "show": 800 },
+  { "name": "read_fields", "arguments": { "resource": "assistant", "id": "$assistantId", "fields": ["model.temperature", "model.maxTokens", "model.toolIds", "endCallMessage"] } },
+  { "name": "search_calls", "arguments": { "terms": ["refund"] }, "show": 600 },
+  { "name": "copy_resource", "arguments": { "resource": "assistant", "id": "$assistantId", "name": "Riley copy" } }
+]

@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"March 17, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/3/17\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# New `timeoutSeconds` Property in Custom LLM Model 1. **New `timeoutSeconds` Property in [`Custom LLM Model`](https://api.vapi.ai/api#:~:text=CustomLLMModel):** Developers can now specify a custom timeout duration (between 20 and 600 seconds) for connections to their [custom language model provider](https://api.vapi.ai/api#:~:text=CustomLLMModel) using the new `timeoutSeconds` property. This enhancement allows for better control over response waiting times, accommodating longer operations or varying network conditions.\",\n      \"score\": 0.03278688524590164\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Handle latency and retries\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...\",\n      \"score\": 0.03225806451612903\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"End-of-call report\",\n      \"url\": \"https://docs.vapi.ai/server-url/end-of-call-report\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"This example subscribes to only these two server messages. To stop receiving the report, leave `end-of-call-report` out of the list. ## Verify requests Add a [custom credential](/server-url/server-authentication) and set its ID in `server.credentialId` on the assistant, phone number, or organization whose server URL receives the report. <Warning> Always set `server.credentialId`. Without it, Vapi may sign the request with a different credential from your organization, and your signature check fails. </Warning> ### Signing options With an HMAC credential, Vapi signs each request with your...\",\n      \"score\": 0.02904040404040404\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Assistant hooks\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-hooks\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Example: Handle customer speech timeout Respond when the customer doesn't speak within a specified time: ```json { \\\"hooks\\\": [ { \\\"on\\\": \\\"customer.speech.timeout\\\", \\\"options\\\": { \\\"timeoutSeconds\\\": 10, \\\"triggerMaxCount\\\": 2, \\\"triggerResetMode\\\": \\\"onUserSpeech\\\" }, \\\"do\\\": [ { \\\"type\\\": \\\"say\\\", \\\"prompt\\\": \\\"Are you still there? Please let me know how I can help you.\\\" } ], \\\"name\\\": \\\"customer_timeout_check\\\" } ] } ``` The `customer.speech.timeout` hook supports special options: - `timeoutSeconds`: How long to wait for customer speech (1-1000 seconds, default: 7.5) - `triggerMaxCount`: Maximum times the hook...\",\n      \"score\": 0.028404512489927477\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Settings and compatibility\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...\",\n      \"score\": 0.027777777777777776\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.027149321266968326\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Handle latency and retries\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...\",\n      \"score\": 0.027071520029266508\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Server Message\",\n      \"url\": \"https://docs.vapi.ai/api-reference/webhooks/server-message\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"Server: type: object properties: timeoutSeconds: type: number format: double minimum: 1 maximum: 300 description: >- This is the timeout in seconds for the request. Defaults to 20 seconds. @default 20 credentialId: type: string description: The credential ID for server authentication staticIpAddressesEnabled: type: boolean description: >- If enabled, requests will originate from a static set of IPs owned and managed by Vapi. @default false encryptedPaths: type: array items: type: string description: >- This is the paths to encrypt in the request body if credentialId and encryptionPlan are...\",\n      \"score\": 0.023044424529509666\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Call end reasons\",\n      \"url\": \"https://docs.vapi.ai/calls/call-ended-reason\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Call start errors These occur before the call connects, during resource setup. ### Account and billing - `call.start.error-subscription-frozen` — Your subscription is frozen due to a failed payment. Update your payment method in the [dashboard](https://dashboard.vapi.ai/). - `call.start.error-subscription-insufficient-credits` — Not enough credits to start the call. Add credits or enable auto-reload. - `call.start.error-subscription-wallet-does-not-exist` — No billing wallet found for the subscription. Contact [support](/support). - `call.start.error-subscription-upgrade-failed` — An...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Customer join timeout\",\n      \"url\": \"https://docs.vapi.ai/calls/customer-join-timeout\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Custom TTS\",\n      \"url\": \"https://docs.vapi.ai/customization/custom-voices/custom-tts\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"**In this guide, you'll learn to:** - Set up webhook authentication between VAPI and your TTS endpoint - Build a TTS server that handles VAPI's audio requirements - Process text requests and return properly formatted audio - Handle edge cases and troubleshoot common issues <Tip> Custom TTS maintains VAPI's real-time performance while giving you complete flexibility over voice synthesis, language support, and audio quality. </Tip> ## How custom TTS works VAPI's custom TTS system operates through a webhook pattern: <Steps> <Step title=\\\"Text conversion trigger\\\"> During a conversation, VAPI needs...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Customer join timeout\",\n      \"url\": \"https://docs.vapi.ai/calls/customer-join-timeout\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Customer join timeout\",\n      \"url\": \"https://docs.vapi.ai/calls/customer-join-timeout\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Voice pipeline configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Smart endpointing Uses AI models to analyze speech patterns, context, and audio cues to predict when users have finished speaking. Only available for English conversations. **Important:** If your transcriber has built-in end-of-turn detection (like Deepgram Flux or Assembly) and you don't configure a smart endpointing plan, the system will automatically use the transcriber's EOT detection instead of smart endpointing. <Tabs> <Tab title=\\\"Configuration\\\"> ```json { \\\"startSpeakingPlan\\\": { \\\"smartEndpointingPlan\\\": { \\\"provider\\\": \\\"livekit\\\", \\\"waitFunction\\\": \\\"2000 / (1 + exp(-10 * (x - 0.5)))\\\" },...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Customer join timeout\",\n      \"url\": \"https://docs.vapi.ai/calls/customer-join-timeout\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Balancing considerations <Card title=\\\"Higher Timeouts\\\" iconType=\\\"solid\\\"> **Benefits:** - Improved join success rates - Better user experience - Fewer support requests **Trade-offs:** - Resources tied up longer - Delayed error detection </Card> <Card title=\\\"Lower Timeouts\\\" iconType=\\\"solid\\\"> **Benefits:** - Faster resource cleanup - Quick failure detection - Reduced server load **Trade-offs:** - More failed joins - Frustrated users </Card>\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Call timeout settings\",\n      \"url\": \"https://docs.vapi.ai/documentation/assistants/conversation-behavior/call-timeout-settings\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Call timeout settings subtitle: End inactive calls and limit the total duration of each call description: >- Configure silence and maximum-duration timeouts for assistants, distinguish inactivity from total call duration, and troubleshoot timeout call endings. --- Call timeout settings control when an assistant ends a silent or long-running call. Use them to close inactive calls and set a hard limit on total call duration. ## How call timeouts work **Silence Timeout** ends a call after the configured period of inactivity. **Maximum Duration** ends a call when its total duration...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Voice pipeline configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"**Aggressive (Fast Response):** ```json \\\"waitFunction\\\": \\\"2000 / (1 + exp(-10 * (x - 0.5)))\\\" ``` - **Behavior:** Responds quickly when confident user is done speaking - **Use case:** Customer service, gaming, real-time interactions - **Timing:** ~200ms wait at 50% confidence, ~50ms at 90% confidence **Normal (Balanced):** ```json \\\"waitFunction\\\": \\\"(20 + 500 * sqrt(x) + 2500 * x^3 + 700 + 4000 * max(0, x-0.5)) / 2\\\" ``` - **Behavior:** Waits for natural pauses in conversation - **Use case:** Most conversations, general purpose - **Timing:** ~800ms wait at 50% confidence, ~300ms at 90% confidence...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Timing recommendations Choose timeout duration based on your use case: <Card title=\\\"Urgent calls\\\" > **5-10 seconds** For transactional or time-sensitive interactions </Card> <Card title=\\\"Support calls\\\" > **10-20 seconds** For general customer service and assistance </Card> <Card title=\\\"Complex topics\\\" > **20-30 seconds** For problem-solving or decision-making conversations </Card>\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.014285714285714285\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "March 17, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/3/17",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# New `timeoutSeconds` Property in Custom LLM Model 1. **New `timeoutSeconds` Property in [`Custom LLM Model`](https://api.vapi.ai/api#:~:text=CustomLLMModel):** Developers can now specify a custom timeout duration (between 20 and 600 seconds) for connections to their [custom language model provider](https://api.vapi.ai/api#:~:text=CustomLLMModel) using the new `timeoutSeconds` property. This enhancement allows for better control over response waiting times, accommodating longer operations or varying network conditions.",
+        "score": 0.03278688524590164
+      },
+      {
+        "rank": 2,
+        "title": "Handle latency and retries",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...",
+        "score": 0.03225806451612903
+      },
+      {
+        "rank": 3,
+        "title": "End-of-call report",
+        "url": "https://docs.vapi.ai/server-url/end-of-call-report",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "This example subscribes to only these two server messages. To stop receiving the report, leave `end-of-call-report` out of the list. ## Verify requests Add a [custom credential](/server-url/server-authentication) and set its ID in `server.credentialId` on the assistant, phone number, or organization whose server URL receives the report. <Warning> Always set `server.credentialId`. Without it, Vapi may sign the request with a different credential from your organization, and your signature check fails. </Warning> ### Signing options With an HMAC credential, Vapi signs each request with your...",
+        "score": 0.02904040404040404
+      },
+      {
+        "rank": 4,
+        "title": "Assistant hooks",
+        "url": "https://docs.vapi.ai/assistants/assistant-hooks",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Example: Handle customer speech timeout Respond when the customer doesn't speak within a specified time: ```json { \"hooks\": [ { \"on\": \"customer.speech.timeout\", \"options\": { \"timeoutSeconds\": 10, \"triggerMaxCount\": 2, \"triggerResetMode\": \"onUserSpeech\" }, \"do\": [ { \"type\": \"say\", \"prompt\": \"Are you still there? Please let me know how I can help you.\" } ], \"name\": \"customer_timeout_check\" } ] } ``` The `customer.speech.timeout` hook supports special options: - `timeoutSeconds`: How long to wait for customer speech (1-1000 seconds, default: 7.5) - `triggerMaxCount`: Maximum times the hook...",
+        "score": 0.028404512489927477
+      },
+      {
+        "rank": 5,
+        "title": "Settings and compatibility",
+        "url": "https://docs.vapi.ai/gpt-live/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...",
+        "score": 0.027777777777777776
+      },
+      {
+        "rank": 6,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.027149321266968326
+      },
+      {
+        "rank": 7,
+        "title": "Handle latency and retries",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...",
+        "score": 0.027071520029266508
+      },
+      {
+        "rank": 8,
+        "title": "Server Message",
+        "url": "https://docs.vapi.ai/api-reference/webhooks/server-message",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "Server: type: object properties: timeoutSeconds: type: number format: double minimum: 1 maximum: 300 description: >- This is the timeout in seconds for the request. Defaults to 20 seconds. @default 20 credentialId: type: string description: The credential ID for server authentication staticIpAddressesEnabled: type: boolean description: >- If enabled, requests will originate from a static set of IPs owned and managed by Vapi. @default false encryptedPaths: type: array items: type: string description: >- This is the paths to encrypt in the request body if credentialId and encryptionPlan are...",
+        "score": 0.023044424529509666
+      },
+      {
+        "rank": 9,
+        "title": "Call end reasons",
+        "url": "https://docs.vapi.ai/calls/call-ended-reason",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Call start errors These occur before the call connects, during resource setup. ### Account and billing - `call.start.error-subscription-frozen` — Your subscription is frozen due to a failed payment. Update your payment method in the [dashboard](https://dashboard.vapi.ai/). - `call.start.error-subscription-insufficient-credits` — Not enough credits to start the call. Add credits or enable auto-reload. - `call.start.error-subscription-wallet-does-not-exist` — No billing wallet found for the subscription. Contact [support](/support). - `call.start.error-subscription-upgrade-failed` — An...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 10,
+        "title": "Customer join timeout",
+        "url": "https://docs.vapi.ai/calls/customer-join-timeout",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...",
+        "score": 0.015625
+      },
+      {
+        "rank": 11,
+        "title": "Custom TTS",
+        "url": "https://docs.vapi.ai/customization/custom-voices/custom-tts",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "**In this guide, you'll learn to:** - Set up webhook authentication between VAPI and your TTS endpoint - Build a TTS server that handles VAPI's audio requirements - Process text requests and return properly formatted audio - Handle edge cases and troubleshoot common issues <Tip> Custom TTS maintains VAPI's real-time performance while giving you complete flexibility over voice synthesis, language support, and audio quality. </Tip> ## How custom TTS works VAPI's custom TTS system operates through a webhook pattern: <Steps> <Step title=\"Text conversion trigger\"> During a conversation, VAPI needs...",
+        "score": 0.015625
+      },
+      {
+        "rank": 12,
+        "title": "Customer join timeout",
+        "url": "https://docs.vapi.ai/calls/customer-join-timeout",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 13,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 14,
+        "title": "Customer join timeout",
+        "url": "https://docs.vapi.ai/calls/customer-join-timeout",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 15,
+        "title": "Voice pipeline configuration",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Smart endpointing Uses AI models to analyze speech patterns, context, and audio cues to predict when users have finished speaking. Only available for English conversations. **Important:** If your transcriber has built-in end-of-turn detection (like Deepgram Flux or Assembly) and you don't configure a smart endpointing plan, the system will automatically use the transcriber's EOT detection instead of smart endpointing. <Tabs> <Tab title=\"Configuration\"> ```json { \"startSpeakingPlan\": { \"smartEndpointingPlan\": { \"provider\": \"livekit\", \"waitFunction\": \"2000 / (1 + exp(-10 * (x - 0.5)))\" },...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 16,
+        "title": "Customer join timeout",
+        "url": "https://docs.vapi.ai/calls/customer-join-timeout",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Balancing considerations <Card title=\"Higher Timeouts\" iconType=\"solid\"> **Benefits:** - Improved join success rates - Better user experience - Fewer support requests **Trade-offs:** - Resources tied up longer - Delayed error detection </Card> <Card title=\"Lower Timeouts\" iconType=\"solid\"> **Benefits:** - Faster resource cleanup - Quick failure detection - Reduced server load **Trade-offs:** - More failed joins - Frustrated users </Card>",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 17,
+        "title": "Call timeout settings",
+        "url": "https://docs.vapi.ai/documentation/assistants/conversation-behavior/call-timeout-settings",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Call timeout settings subtitle: End inactive calls and limit the total duration of each call description: >- Configure silence and maximum-duration timeouts for assistants, distinguish inactivity from total call duration, and troubleshoot timeout call endings. --- Call timeout settings control when an assistant ends a silent or long-running call. Use them to close inactive calls and set a hard limit on total call duration. ## How call timeouts work **Silence Timeout** ends a call after the configured period of inactivity. **Maximum Duration** ends a call when its total duration...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 18,
+        "title": "Voice pipeline configuration",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "**Aggressive (Fast Response):** ```json \"waitFunction\": \"2000 / (1 + exp(-10 * (x - 0.5)))\" ``` - **Behavior:** Responds quickly when confident user is done speaking - **Use case:** Customer service, gaming, real-time interactions - **Timing:** ~200ms wait at 50% confidence, ~50ms at 90% confidence **Normal (Balanced):** ```json \"waitFunction\": \"(20 + 500 * sqrt(x) + 2500 * x^3 + 700 + 4000 * max(0, x-0.5)) / 2\" ``` - **Behavior:** Waits for natural pauses in conversation - **Use case:** Most conversations, general purpose - **Timing:** ~800ms wait at 50% confidence, ~300ms at 90% confidence...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 19,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Timing recommendations Choose timeout duration based on your use case: <Card title=\"Urgent calls\" > **5-10 seconds** For transactional or time-sensitive interactions </Card> <Card title=\"Support calls\" > **10-20 seconds** For general customer service and assistance </Card> <Card title=\"Complex topics\" > **20-30 seconds** For problem-solving or decision-making conversations </Card>",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 20,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.014285714285714285
+      }
+    ]
+  }
+}

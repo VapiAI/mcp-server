@@ -1,0 +1,19 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Get started
+
+## Docs
+
+- [Build with your AI agent](https://docs.vapi.ai/build-with-your-ai-agent.md): Connect Claude, ChatGPT, Cursor, Claude Code, Codex, and other AI agents to the Vapi MCP server with one setup prompt, OAuth sign-in, and per-client steps.
+- [Introduction](https://docs.vapi.ai/quickstart/introduction.md): Get started with Vapi, the developer platform for building voice AI agents that make and receive phone calls, handling the infrastructure so you can build.
+- [Phone calls](https://docs.vapi.ai/quickstart/phone.md): Make your first Vapi phone call in minutes, creating a voice agent in the Dashboard or programmatically and talking to it over the phone.
+- [Web calls](https://docs.vapi.ai/quickstart/web.md): Build voice interfaces and backend integrations with Vapi's Web and Server SDKs, covering client-side voice apps and server-side call management.
+- [Guides](https://docs.vapi.ai/guides.md): Browse real-world, cloneable Vapi examples that build voice agents with assistants and squads, from appointment booking to multilingual support routing.
+- [Composer](https://docs.vapi.ai/composer.md): Build and configure Vapi voice agents through natural conversation with Composer, which creates assistants, sets up numbers and integrations, and troubleshoots.
+- [Vapi CLI](https://docs.vapi.ai/cli.md): Install the Vapi CLI to manage assistants, phone numbers, and calls from the terminal, add Vapi to a project, test webhooks locally, and connect coding agents through the Vapi MCP server.
+- [Agent skills](https://docs.vapi.ai/agent-skills.md): Learn how to install agent skills for Vapi and use them with AI coding assistants to create assistants, configure tools, place calls, and run Simulations.
+- [Config as code (GitOps)](https://docs.vapi.ai/config-as-code.md): Use Vapi GitOps to manage assistants, squads, tools, structured outputs, simulations, and evals as code, then review and promote changes across environments.
+- [Path to production](https://docs.vapi.ai/quickstart/path-to-production.md): Take a Vapi assistant from a first test call to production. Choose a model preset, publish a version, test it with Simulations, and monitor live calls.

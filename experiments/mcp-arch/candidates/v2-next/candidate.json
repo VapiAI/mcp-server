@@ -1,0 +1,22 @@
+{
+  "name": "v2-next",
+  "variant": "default",
+  "transport": "stdio",
+  "command": "node",
+  "args": [
+    "server.mjs"
+  ],
+  "env": {},
+  "build": {
+    "command": "node",
+    "args": [
+      "build.mjs"
+    ]
+  },
+  "readyTimeoutMs": 30000,
+  "smoke": {
+    "tool": "list_assistants",
+    "arguments": {}
+  },
+  "notes": "v2 with origin/main (f4754cf, incl. #72 AX-24) plus open PRs #71 (AX-25 selected resource details), #95 (get_assistant settings readback) and #84 (AX-85 read_vapi) merged on a detached worktree at 986316d (source.json). build.mjs transpiles that tree's src/ unmodified with its own npm ci'd dependencies; server.mjs mirrors its src/index.ts with the Vapi SDK baseUrl set to VAPI_BASE_URL. Legacy knowledge tools on (VAPI_MCP_LEGACY_KNOWLEDGE_TOOLS unset), Call Health off. Docs/skills/read_vapi network: rewritten to KNOWLEDGE_MIRROR_URL when set, otherwise blocked (V2_ALLOW_DOCS_NETWORK=1 to allow, manual runs only)."
+}

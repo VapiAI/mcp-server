@@ -1,0 +1,11 @@
+{
+  "description": "Source tree for pr113: claude/create-assistant-provider-fields, unmodified, on a detached worktree. build.mjs checks the tree is at `sha` with a clean src/.",
+  "sha": "abd93a0b5937e340249eb3fffdd88e7b580d57a1",
+  "defaultTreeDir": "../mcpjam-tree-pr113",
+  "base": {
+    "ref": "claude/create-assistant-provider-fields",
+    "sha": "abd93a0b5937e340249eb3fffdd88e7b580d57a1",
+    "title": "PR 113: accept every provider field in create_assistant/update_assistant"
+  },
+  "merged": []
+}

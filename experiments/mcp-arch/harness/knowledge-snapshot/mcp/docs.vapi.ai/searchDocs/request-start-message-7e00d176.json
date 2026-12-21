@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Configure messages and rejection rules\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/messages-and-rejection\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure messages and rejection rules subtitle: >- Set what the caller hears during a handoff and when a handoff attempt is blocked description: >- Set the messages an assistant speaks at each phase of a handoff, and block handoff attempts using regex, Liquid, or grouped conditions on conversation state. slug: squads/handoff/messages-and-rejection --- Two settings shape how a handoff feels to the caller: the tool messages the assistant speaks while the transfer happens, and the rejection conditions that decide whether the handoff proceeds at all. ## Tool messages Configure what...\",\n      \"score\": 0.031544957774465976\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Configure the SIP Request tool\",\n      \"url\": \"https://docs.vapi.ai/tools/sip-request/configure\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the SIP Request tool subtitle: Create the tool, guide the assistant, and control what the caller hears slug: tools/sip-request/configure description: >- Configure the Vapi SIP Request tool in the dashboard or API, prompt the assistant, send requests from hooks, set tool messages and variables, and verify delivery. --- Before you start, read [SIP Request tool](/tools/sip-request) for what the tool does, the call requirements, and how to choose a SIP method. ## Create the tool Put everything your receiving system needs in the headers and body. For example, to tell your...\",\n      \"score\": 0.031054405392392875\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Server events\",\n      \"url\": \"https://docs.vapi.ai/server-url/events\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"```json { \\\"message\\\": { \\\"type\\\": \\\"assistant-request\\\", \\\"call\\\": { /* Call Object */ } } } ``` <Note> You must respond to the `assistant-request` webhook within <strong>7.5 seconds end-to-end</strong>. This limit is fixed and not configurable: the telephony provider enforces a 15-second cap, and Vapi reserves ~7.5 seconds for call setup. The timeout value shown elsewhere in the dashboard does not apply to this webhook. To avoid timeouts: - Return quickly with an existing <code>assistantId</code> or a minimal assistant, then enrich context asynchronously after the call starts using <a...\",\n      \"score\": 0.029411764705882353\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Configure the DTMF tool\",\n      \"url\": \"https://docs.vapi.ai/tools/dtmf/configure\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the DTMF tool subtitle: >- Create the tool, write the keys it sends, and keep the assistant quiet while it presses them slug: tools/dtmf/configure description: >- Configure the Vapi DTMF tool in the dashboard or API, with key strings by provider, prompt rules, tool messages, SIP INFO, and tone checks. --- Before you start, read [DTMF tool](/tools/dtmf) for what the tool does, where it works, and how it behaves during a call. ## Create the tool <Tabs> <Tab title=\\\"Dashboard\\\"> 1. In the [Dashboard](https://dashboard.vapi.ai), select **Tools**, then select **Create Tool**. 2....\",\n      \"score\": 0.028693528693528692\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Function tools\",\n      \"url\": \"https://docs.vapi.ai/tools/custom-tools\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Step 3: Configure Messages Set up the messages your assistant will speak during tool execution. For example, if you want custom messages you can add something like this: - **Request Start**: \\\"Checking the weather forecast. Please wait...\\\" - **Request Complete**: \\\"The weather information has been retrieved.\\\" - **Request Failed**: \\\"I couldn't get the weather information right now.\\\" - **Request Delayed**: \\\"There's a slight delay with the weather service.\\\" Every message is optional. If a Function tool has no `request-start` message, the assistant can say a default filler message, such as \\\"One...\",\n      \"score\": 0.028577260665441927\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Handle latency and retries\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...\",\n      \"score\": 0.02350255170561375\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"SIP Request tool\",\n      \"url\": \"https://docs.vapi.ai/tools/sip-request\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: SIP Request tool subtitle: Send SIP INFO, MESSAGE, or NOTIFY requests on a live call slug: tools/sip-request description: >- Use the SIP Request tool to let a Vapi assistant send SIP INFO, MESSAGE, or NOTIFY requests mid-call to your PBX, SBC, or contact center platform on SIP calls. --- The SIP Request tool lets your assistant send a Session Initiation Protocol (SIP) INFO, MESSAGE, or NOTIFY request to the system on the other end of the call. It doesn't transfer the call, end it, or change who's on it. Use it to tell your telephony system something during the call, at the moment...\",\n      \"score\": 0.02254305977710233\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Set up the Transfer Call tool\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/setup\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Set up the Transfer Call tool subtitle: >- Create a transfer call tool, add destinations and messages, and assign it to an assistant description: >- Create a Vapi transfer call tool in the Dashboard or API, add phone-number and SIP destinations, configure transfer and refusal messages, and assign it to an assistant. slug: tools/transfer-call/setup --- Create a transfer call tool, give it destinations and messages, and add it to an assistant. For how transfers behave, which mode to choose, and what happens when a transfer fails, see the [Transfer Call tool...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Call end reasons\",\n      \"url\": \"https://docs.vapi.ai/calls/call-ended-reason\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Call start errors These occur before the call connects, during resource setup. ### Account and billing - `call.start.error-subscription-frozen` — Your subscription is frozen due to a failed payment. Update your payment method in the [dashboard](https://dashboard.vapi.ai/). - `call.start.error-subscription-insufficient-credits` — Not enough credits to start the call. Add credits or enable auto-reload. - `call.start.error-subscription-wallet-does-not-exist` — No billing wallet found for the subscription. Contact [support](/support). - `call.start.error-subscription-upgrade-failed` — An...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Configure the Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Configure the Voicemail tool\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool/configure\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the Voicemail tool subtitle: >- Create the tool, attach it to an assistant, and author what it speaks in each behavior mode description: >- Create a Vapi voicemail tool in the Dashboard or API, attach it to an assistant, prompt for voicemail detection, and set the message for each behavior mode. slug: tools/voicemail-tool/configure --- Configuring the Voicemail tool takes two parts: create the tool and attach it to an assistant, then decide what the assistant does once it knows it has reached voicemail. You can do both in the Dashboard or through the API. ## Configuration...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Handle latency and retries\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Listen to live calls\",\n      \"url\": \"https://docs.vapi.ai/calls/call-listen\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Listen to live calls subtitle: Stream a call's audio and events over a WebSocket slug: calls/call-listen description: >- Use a call's listenUrl to stream live Vapi call audio and real-time events, such as transcripts, over a WebSocket to record, monitor, or analyze calls from your server. --- Call Listen streams a call's audio and events to your server in real time over a WebSocket. Use it to record, monitor, or analyze a call while it's in progress. Call Listen is listen-only: you can't send audio into the call through it. To change the call, such as making the assistant speak or...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Voicemail tool\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Voicemail tool subtitle: >- Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling slug: tools/voicemail-tool description: >- Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. --- ## Overview The Voicemail tool gives your assistant direct control over what happens when it reaches a voicemail system. Unlike [automatic voicemail detection](/calls/voicemail-detection), which operates independently of your assistant, this tool lets your assistant decide...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Troubleshoot call connection errors\",\n      \"url\": \"https://docs.vapi.ai/calls/troubleshoot-call-connection-errors\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### The provider refused to place the call The `call.start.error-get-transport` ended reason means Vapi asked your telephony provider to place the call and the provider refused. The phone never rang and you weren't charged. The provider never created a call, so the attempt doesn't appear in your provider's call logs. The `endedMessage` field contains the reason. For Twilio, Telnyx, and Vonage, it includes the provider's own error message. For example: ```text wordWrap Couldn't Create Twilio Call. Twilio Error: Account not authorized to call +61491570156. Perhaps you need to enable some...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Configure the Send Text tool\",\n      \"url\": \"https://docs.vapi.ai/tools/send-text/configure\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the Send Text tool subtitle: Create the tool, guide the assistant, and control what the caller hears slug: tools/send-text/configure description: >- Configure the Vapi Send Text tool in the dashboard, limit texts to the caller, prompt the assistant, set tool messages, and troubleshoot texts that weren't sent. --- Configure the Send Text tool in the dashboard, then add it to an assistant. You choose the sending Twilio number, who the assistant can text, when it sends a text, and what the caller hears afterward. This page also covers how to verify a text was sent and how to...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Request a model\",\n      \"url\": \"https://docs.vapi.ai/providers/request-a-model\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Request a model subtitle: Ask Vapi to add a model or provider from the dashboard slug: providers/request-a-model description: >- Request a new LLM, transcriber, voice, or speech-to-speech model or provider from the model pickers in the Vapi Dashboard. --- ## Overview If the model or provider you want isn't in a model picker, you can request it from the [Vapi Dashboard](https://dashboard.vapi.ai). Vapi reviews these requests to decide which models and providers to add next, so each request helps set priorities. You can request any of these model types: - Large language models (LLMs)...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Session management\",\n      \"url\": \"https://docs.vapi.ai/chat/session-management\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Session management subtitle: Maintain conversation context using previousChatId vs sessionId description: >- Manage Vapi chat context with previousChatId or sessionId, understand when to use each method, and build persistent multi-turn conversations safely at scale. slug: chat/session-management --- ## Overview Vapi provides two approaches for maintaining conversation context across multiple chat interactions. **Two Context Management Methods:** * **`previousChatId`** - Links individual chats in sequence * **`sessionId`** - Groups multiple chats under a persistent session <Warning>...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Request a model\",\n      \"url\": \"https://docs.vapi.ai/providers/request-a-model\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Request a model subtitle: Ask Vapi to add a model or provider from the dashboard slug: providers/request-a-model description: >- Request a new LLM, transcriber, voice, or speech-to-speech model or provider from the model pickers in the Vapi Dashboard. --- ## Overview If the model or provider you want isn't in a model picker, you can request it from the [Vapi Dashboard](https://dashboard.vapi.ai). Vapi reviews these requests to decide which models and providers to add next, so each request helps set priorities. You can request any of these model types: - Large language models (LLMs)...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Streaming\",\n      \"url\": \"https://docs.vapi.ai/chat/streaming\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Streaming chat subtitle: Build real-time chat experiences with token-by-token responses like ChatGPT description: >- Build a streaming Vapi chat integration with server-sent events, display tokens as they arrive, and maintain context across real-time app conversations. slug: chat/streaming --- ## Overview Build a real-time chat interface that displays responses as they're generated, creating an engaging user experience similar to ChatGPT. Perfect for interactive applications where users expect immediate visual feedback. **What You'll Build:** * Real-time streaming chat interface...\",\n      \"score\": 0.014084507042253521\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Configure messages and rejection rules",
+        "url": "https://docs.vapi.ai/squads/handoff/messages-and-rejection",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure messages and rejection rules subtitle: >- Set what the caller hears during a handoff and when a handoff attempt is blocked description: >- Set the messages an assistant speaks at each phase of a handoff, and block handoff attempts using regex, Liquid, or grouped conditions on conversation state. slug: squads/handoff/messages-and-rejection --- Two settings shape how a handoff feels to the caller: the tool messages the assistant speaks while the transfer happens, and the rejection conditions that decide whether the handoff proceeds at all. ## Tool messages Configure what...",
+        "score": 0.031544957774465976
+      },
+      {
+        "rank": 2,
+        "title": "Configure the SIP Request tool",
+        "url": "https://docs.vapi.ai/tools/sip-request/configure",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the SIP Request tool subtitle: Create the tool, guide the assistant, and control what the caller hears slug: tools/sip-request/configure description: >- Configure the Vapi SIP Request tool in the dashboard or API, prompt the assistant, send requests from hooks, set tool messages and variables, and verify delivery. --- Before you start, read [SIP Request tool](/tools/sip-request) for what the tool does, the call requirements, and how to choose a SIP method. ## Create the tool Put everything your receiving system needs in the headers and body. For example, to tell your...",
+        "score": 0.031054405392392875
+      },
+      {
+        "rank": 3,
+        "title": "Server events",
+        "url": "https://docs.vapi.ai/server-url/events",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "```json { \"message\": { \"type\": \"assistant-request\", \"call\": { /* Call Object */ } } } ``` <Note> You must respond to the `assistant-request` webhook within <strong>7.5 seconds end-to-end</strong>. This limit is fixed and not configurable: the telephony provider enforces a 15-second cap, and Vapi reserves ~7.5 seconds for call setup. The timeout value shown elsewhere in the dashboard does not apply to this webhook. To avoid timeouts: - Return quickly with an existing <code>assistantId</code> or a minimal assistant, then enrich context asynchronously after the call starts using <a...",
+        "score": 0.029411764705882353
+      },
+      {
+        "rank": 4,
+        "title": "Configure the DTMF tool",
+        "url": "https://docs.vapi.ai/tools/dtmf/configure",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the DTMF tool subtitle: >- Create the tool, write the keys it sends, and keep the assistant quiet while it presses them slug: tools/dtmf/configure description: >- Configure the Vapi DTMF tool in the dashboard or API, with key strings by provider, prompt rules, tool messages, SIP INFO, and tone checks. --- Before you start, read [DTMF tool](/tools/dtmf) for what the tool does, where it works, and how it behaves during a call. ## Create the tool <Tabs> <Tab title=\"Dashboard\"> 1. In the [Dashboard](https://dashboard.vapi.ai), select **Tools**, then select **Create Tool**. 2....",
+        "score": 0.028693528693528692
+      },
+      {
+        "rank": 5,
+        "title": "Function tools",
+        "url": "https://docs.vapi.ai/tools/custom-tools",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Step 3: Configure Messages Set up the messages your assistant will speak during tool execution. For example, if you want custom messages you can add something like this: - **Request Start**: \"Checking the weather forecast. Please wait...\" - **Request Complete**: \"The weather information has been retrieved.\" - **Request Failed**: \"I couldn't get the weather information right now.\" - **Request Delayed**: \"There's a slight delay with the weather service.\" Every message is optional. If a Function tool has no `request-start` message, the assistant can say a default filler message, such as \"One...",
+        "score": 0.028577260665441927
+      },
+      {
+        "rank": 6,
+        "title": "Handle latency and retries",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...",
+        "score": 0.02350255170561375
+      },
+      {
+        "rank": 7,
+        "title": "SIP Request tool",
+        "url": "https://docs.vapi.ai/tools/sip-request",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: SIP Request tool subtitle: Send SIP INFO, MESSAGE, or NOTIFY requests on a live call slug: tools/sip-request description: >- Use the SIP Request tool to let a Vapi assistant send SIP INFO, MESSAGE, or NOTIFY requests mid-call to your PBX, SBC, or contact center platform on SIP calls. --- The SIP Request tool lets your assistant send a Session Initiation Protocol (SIP) INFO, MESSAGE, or NOTIFY request to the system on the other end of the call. It doesn't transfer the call, end it, or change who's on it. Use it to tell your telephony system something during the call, at the moment...",
+        "score": 0.02254305977710233
+      },
+      {
+        "rank": 8,
+        "title": "Set up the Transfer Call tool",
+        "url": "https://docs.vapi.ai/tools/transfer-call/setup",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Set up the Transfer Call tool subtitle: >- Create a transfer call tool, add destinations and messages, and assign it to an assistant description: >- Create a Vapi transfer call tool in the Dashboard or API, add phone-number and SIP destinations, configure transfer and refusal messages, and assign it to an assistant. slug: tools/transfer-call/setup --- Create a transfer call tool, give it destinations and messages, and add it to an assistant. For how transfers behave, which mode to choose, and what happens when a transfer fails, see the [Transfer Call tool...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 9,
+        "title": "Call end reasons",
+        "url": "https://docs.vapi.ai/calls/call-ended-reason",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Call start errors These occur before the call connects, during resource setup. ### Account and billing - `call.start.error-subscription-frozen` — Your subscription is frozen due to a failed payment. Update your payment method in the [dashboard](https://dashboard.vapi.ai/). - `call.start.error-subscription-insufficient-credits` — Not enough credits to start the call. Add credits or enable auto-reload. - `call.start.error-subscription-wallet-does-not-exist` — No billing wallet found for the subscription. Contact [support](/support). - `call.start.error-subscription-upgrade-failed` — An...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 10,
+        "title": "Configure the Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 11,
+        "title": "Configure the Voicemail tool",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool/configure",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the Voicemail tool subtitle: >- Create the tool, attach it to an assistant, and author what it speaks in each behavior mode description: >- Create a Vapi voicemail tool in the Dashboard or API, attach it to an assistant, prompt for voicemail detection, and set the message for each behavior mode. slug: tools/voicemail-tool/configure --- Configuring the Voicemail tool takes two parts: create the tool and attach it to an assistant, then decide what the assistant does once it knows it has reached voicemail. You can do both in the Dashboard or through the API. ## Configuration...",
+        "score": 0.015625
+      },
+      {
+        "rank": 12,
+        "title": "Handle latency and retries",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...",
+        "score": 0.015625
+      },
+      {
+        "rank": 13,
+        "title": "Listen to live calls",
+        "url": "https://docs.vapi.ai/calls/call-listen",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Listen to live calls subtitle: Stream a call's audio and events over a WebSocket slug: calls/call-listen description: >- Use a call's listenUrl to stream live Vapi call audio and real-time events, such as transcripts, over a WebSocket to record, monitor, or analyze calls from your server. --- Call Listen streams a call's audio and events to your server in real time over a WebSocket. Use it to record, monitor, or analyze a call while it's in progress. Call Listen is listen-only: you can't send audio into the call through it. To change the call, such as making the assistant speak or...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 14,
+        "title": "Voicemail tool",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Voicemail tool subtitle: >- Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling slug: tools/voicemail-tool description: >- Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. --- ## Overview The Voicemail tool gives your assistant direct control over what happens when it reaches a voicemail system. Unlike [automatic voicemail detection](/calls/voicemail-detection), which operates independently of your assistant, this tool lets your assistant decide...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 15,
+        "title": "Troubleshoot call connection errors",
+        "url": "https://docs.vapi.ai/calls/troubleshoot-call-connection-errors",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### The provider refused to place the call The `call.start.error-get-transport` ended reason means Vapi asked your telephony provider to place the call and the provider refused. The phone never rang and you weren't charged. The provider never created a call, so the attempt doesn't appear in your provider's call logs. The `endedMessage` field contains the reason. For Twilio, Telnyx, and Vonage, it includes the provider's own error message. For example: ```text wordWrap Couldn't Create Twilio Call. Twilio Error: Account not authorized to call +61491570156. Perhaps you need to enable some...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 16,
+        "title": "Configure the Send Text tool",
+        "url": "https://docs.vapi.ai/tools/send-text/configure",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the Send Text tool subtitle: Create the tool, guide the assistant, and control what the caller hears slug: tools/send-text/configure description: >- Configure the Vapi Send Text tool in the dashboard, limit texts to the caller, prompt the assistant, set tool messages, and troubleshoot texts that weren't sent. --- Configure the Send Text tool in the dashboard, then add it to an assistant. You choose the sending Twilio number, who the assistant can text, when it sends a text, and what the caller hears afterward. This page also covers how to verify a text was sent and how to...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 17,
+        "title": "Request a model",
+        "url": "https://docs.vapi.ai/providers/request-a-model",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Request a model subtitle: Ask Vapi to add a model or provider from the dashboard slug: providers/request-a-model description: >- Request a new LLM, transcriber, voice, or speech-to-speech model or provider from the model pickers in the Vapi Dashboard. --- ## Overview If the model or provider you want isn't in a model picker, you can request it from the [Vapi Dashboard](https://dashboard.vapi.ai). Vapi reviews these requests to decide which models and providers to add next, so each request helps set priorities. You can request any of these model types: - Large language models (LLMs)...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 18,
+        "title": "Session management",
+        "url": "https://docs.vapi.ai/chat/session-management",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Session management subtitle: Maintain conversation context using previousChatId vs sessionId description: >- Manage Vapi chat context with previousChatId or sessionId, understand when to use each method, and build persistent multi-turn conversations safely at scale. slug: chat/session-management --- ## Overview Vapi provides two approaches for maintaining conversation context across multiple chat interactions. **Two Context Management Methods:** * **`previousChatId`** - Links individual chats in sequence * **`sessionId`** - Groups multiple chats under a persistent session <Warning>...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 19,
+        "title": "Request a model",
+        "url": "https://docs.vapi.ai/providers/request-a-model",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Request a model subtitle: Ask Vapi to add a model or provider from the dashboard slug: providers/request-a-model description: >- Request a new LLM, transcriber, voice, or speech-to-speech model or provider from the model pickers in the Vapi Dashboard. --- ## Overview If the model or provider you want isn't in a model picker, you can request it from the [Vapi Dashboard](https://dashboard.vapi.ai). Vapi reviews these requests to decide which models and providers to add next, so each request helps set priorities. You can request any of these model types: - Large language models (LLMs)...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 20,
+        "title": "Streaming",
+        "url": "https://docs.vapi.ai/chat/streaming",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Streaming chat subtitle: Build real-time chat experiences with token-by-token responses like ChatGPT description: >- Build a streaming Vapi chat integration with server-sent events, display tokens as they arrive, and maintain context across real-time app conversations. slug: chat/streaming --- ## Overview Build a real-time chat interface that displays responses as they're generated, creating an engaging user experience similar to ChatGPT. Perfect for interactive applications where users expect immediate visual feedback. **What You'll Build:** * Real-time streaming chat interface...",
+        "score": 0.014084507042253521
+      }
+    ]
+  }
+}

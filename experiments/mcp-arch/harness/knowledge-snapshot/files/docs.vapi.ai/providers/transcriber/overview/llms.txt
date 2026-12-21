@@ -1,0 +1,64 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Transcribers (Speech-to-text)
+
+> Reference of every speech-to-text provider Vapi supports, including provider IDs and where to configure each one.
+
+This page lists the speech-to-text (STT) providers Vapi supports, with each provider's ID.
+
+The transcriber converts the caller's speech to text for your voice agent. You select one by setting `transcriber.provider` and `transcriber.model` on an assistant. See [Create Assistant](/api-reference/assistants/create) in the API reference.
+
+Language coverage and automatic detection behavior can vary by model within the same provider. Review the provider page before choosing a model and language combination.
+
+## Quick reference
+
+The provider string is the exact value you pass in `transcriber.provider`.
+
+| Provider                                                           | Provider string |
+| ------------------------------------------------------------------ | --------------- |
+| [AssemblyAI](/providers/transcriber/assembly-ai#speech-to-text)    | `assembly-ai`   |
+| [Azure](/providers/transcriber/azure#speech-to-text)               | `azure`         |
+| [Cartesia](/providers/transcriber/cartesia#speech-to-text)         | `cartesia`      |
+| [Deepgram](/providers/transcriber/deepgram#speech-to-text)         | `deepgram`      |
+| [ElevenLabs](/providers/transcriber/elevenlabs#speech-to-text)     | `11labs`        |
+| [Gladia](/providers/transcriber/gladia#speech-to-text)             | `gladia`        |
+| [Google](/providers/transcriber/google#speech-to-text)             | `google`        |
+| [OpenAI](/providers/transcriber/openai#speech-to-text)             | `openai`        |
+| [Reson8](/providers/transcriber/reson8#speech-to-text)             | `reson8`        |
+| [Soniox](/providers/transcriber/soniox#speech-to-text)             | `soniox`        |
+| [Speechmatics](/providers/transcriber/speechmatics#speech-to-text) | `speechmatics`  |
+| [xAI](/providers/transcriber/xai#speech-to-text)                   | `xai`           |
+
+## Request a transcriber
+
+If a transcriber you need isn't listed, you can [request it from the dashboard](/providers/request-a-model).
+
+## Related
+
+#### [Create an assistant](/api-reference/assistants/create)
+
+Set `transcriber.provider` and `transcriber.model` in the API.
+
+#### [Compare transcribers on your recordings](/observability/simulations-recording-replay)
+
+Replay your own calls to an assistant for each transcriber and compare word error rate.
+
+> Look up the speech-to-text providers Vapi supports and their IDs
+
+## Docs
+
+- [AssemblyAI](https://docs.vapi.ai/providers/transcriber/assembly-ai.md): Configure AssemblyAI speech models, multilingual transcription, language steering, and prompting for a Vapi assistant.
+- [Azure](https://docs.vapi.ai/providers/transcriber/azure.md): Configure Azure Speech as your Vapi assistant's transcriber and select from the languages Vapi supports.
+- [Cartesia](https://docs.vapi.ai/providers/transcriber/cartesia.md): Configure Cartesia as your Vapi assistant's transcriber, including supported languages and transcription options.
+- [Deepgram](https://docs.vapi.ai/providers/transcriber/deepgram.md): Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages.
+- [ElevenLabs](https://docs.vapi.ai/providers/transcriber/elevenlabs.md): Configure ElevenLabs as your Vapi assistant's transcriber, including Scribe models and supported languages.
+- [Gladia](https://docs.vapi.ai/providers/transcriber/gladia.md): Configure a Gladia transcription model, language, and provider settings for a Vapi assistant.
+- [Google](https://docs.vapi.ai/providers/transcriber/google.md): Configure Google as your Vapi assistant's transcriber, including Gemini transcription models and supported languages.
+- [OpenAI](https://docs.vapi.ai/providers/transcriber/openai.md): Configure OpenAI as your Vapi assistant's transcriber, including transcription models and supported languages.
+- [Reson8](https://docs.vapi.ai/providers/transcriber/reson8.md): Configure Reson8 as your Vapi assistant's transcriber, including supported languages, keyterms, custom models, and turn detection settings.
+- [Soniox](https://docs.vapi.ai/providers/transcriber/soniox.md): Connect Soniox to a Vapi assistant and configure Soniox real-time speech-to-text models for low-latency, multilingual transcription and endpointing.
+- [Speechmatics](https://docs.vapi.ai/providers/transcriber/speechmatics.md): Configure Speechmatics as your Vapi assistant's transcriber and review setup guidance and supported options.
+- [xAI](https://docs.vapi.ai/providers/transcriber/xai.md): Configure xAI as your Vapi assistant's transcriber, including supported models, languages, and transcription options.

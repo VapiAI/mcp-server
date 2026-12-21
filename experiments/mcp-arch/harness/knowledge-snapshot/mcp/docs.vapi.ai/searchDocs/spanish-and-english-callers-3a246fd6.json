@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Voice pipeline configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"**Aggressive (Fast Response):** ```json \\\"waitFunction\\\": \\\"2000 / (1 + exp(-10 * (x - 0.5)))\\\" ``` - **Behavior:** Responds quickly when confident user is done speaking - **Use case:** Customer service, gaming, real-time interactions - **Timing:** ~200ms wait at 50% confidence, ~50ms at 90% confidence **Normal (Balanced):** ```json \\\"waitFunction\\\": \\\"(20 + 500 * sqrt(x) + 2500 * x^3 + 700 + 4000 * max(0, x-0.5)) / 2\\\" ``` - **Behavior:** Waits for natural pauses in conversation - **Use case:** Most conversations, general purpose - **Timing:** ~800ms wait at 50% confidence, ~300ms at 90% confidence...\",\n      \"score\": 0.032266458495966696\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Telnyx\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/telnyx\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Telnyx subtitle: Connect Telnyx numbers with a Telnyx API key slug: phone-systems/telnyx description: >- Connect a Telnyx number to an agent in Vapi for CX with an API key, add the Outbound Voice Profile handoffs and calls out need, and see the SIP trunk route. --- Connect a Telnyx number to your agent by pasting a Telnyx API key into [Vapi for CX](https://cx.vapi.ai) and picking your numbers. ## Capabilities A Telnyx number connected in Vapi for CX can do the following: - **Receive calls:** Yes. - **Transfer to a phone number:** Offered. Telnyx needs the Vapi application on an...\",\n      \"score\": 0.025528455284552845\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Twilio\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/twilio\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Twilio subtitle: Connect Twilio numbers with your Account SID and auth token slug: phone-systems/twilio description: >- Connect a Twilio number to an agent in Vapi for CX with your Account SID and auth token, add handoffs, and see what connecting does to Studio and Flex flows. --- Connect a Twilio number to your agent by pasting your Account SID and auth token into [Vapi for CX](https://cx.vapi.ai). The number stays in your Twilio account. <Warning> On a Studio or Flex flow? Connecting a number with this form takes it off its flow. To keep the flow, read [Studio and...\",\n      \"score\": 0.024934585193166076\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"8x8\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/8x8\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: 8x8 subtitle: Forward 8x8 calls to your agent and hand callers back to your team slug: phone-systems/8x8 description: >- Send calls from an 8x8 Contact Center script or 8x8 Work to your agent in Vapi for CX, and hand callers back to your 8x8 script, a queue, or an 8x8 number. --- Point an 8x8 Contact Center script step, or an 8x8 Work Auto Attendant, at your agent's number in [Vapi for CX](https://cx.vapi.ai). On 8x8 Contact Center, 8x8 documents a script exit that takes the caller back to your queue. ## Capabilities With 8x8, an agent in Vapi for CX can do the following: -...\",\n      \"score\": 0.024891774891774892\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Inworld\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/inworld\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Inworld subtitle: Use Inworld text-to-speech voices with your Vapi voice agent description: >- Configure Inworld text-to-speech models, voices, languages, and synthesis options for a Vapi assistant. slug: providers/voice/inworld --- Inworld provides streaming text-to-speech voices that you can use as a Vapi assistant's voice. You can use Inworld through Vapi's default integration, or use your own Inworld account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `inworld`, `voice.model` to a supported model, and `voice.voiceId` to...\",\n      \"score\": 0.02415181138585394\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Five9\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/five9\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Five9 subtitle: Send Five9 calls to your agent and take callers back into your IVR script slug: phone-systems/five9 description: >- Send calls from a Five9 IVR script to your Vapi for CX agent's number, then return callers to the script when the agent is done or hand them to a Five9 number. --- Send calls from a Five9 interactive voice response (IVR) script to your agent's number in [Vapi for CX](https://cx.vapi.ai). Five9's documentation describes the call returning to your domain when the agent ends its part, so the script can send the caller to a skill. ## Capabilities With...\",\n      \"score\": 0.023215244229736982\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Cisco Webex\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/cisco-webex\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Cisco Webex subtitle: >- Send Webex Contact Center calls to your agent and hand callers back to your queues slug: phone-systems/cisco-webex description: >- Send calls from a Webex Contact Center flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Webex number. --- Send calls from a Webex Contact Center flow to your agent's number in [Vapi for CX](https://cx.vapi.ai). On tenants with Bridged Transfer, Cisco's documentation describes your flow taking the caller back when the agent ends its part. ## Capabilities With Webex Contact Center, an...\",\n      \"score\": 0.022857889237199582\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Amazon Connect\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/amazon-connect\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Amazon Connect subtitle: Send Amazon Connect calls to your agent and let your flow take callers back slug: phone-systems/amazon-connect description: >- Send calls from an Amazon Connect flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Connect number. --- Send calls from an Amazon Connect flow to your agent's number in [Vapi for CX](https://cx.vapi.ai). AWS's documentation describes the caller dropping back into your flow when the agent ends its part. ## Capabilities With Amazon Connect, an agent in Vapi for CX can do the following: -...\",\n      \"score\": 0.02254305977710233\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Voice pipeline configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Non-English languages ```json { \\\"startSpeakingPlan\\\": { \\\"transcriptionEndpointingPlan\\\": { \\\"onPunctuationSeconds\\\": 0.1, \\\"onNoPunctuationSeconds\\\": 1.5, \\\"onNumberSeconds\\\": 0.5 }, \\\"waitSeconds\\\": 0.4 }, \\\"stopSpeakingPlan\\\": { \\\"numWords\\\": 0, \\\"voiceSeconds\\\": 0.2, \\\"backoffSeconds\\\": 1.0 } } ``` **What this provides:** - Text-based endpointing works with any language - Punctuation detection for natural conversation flow - Same fast interruption and timing as English setup ## Voice pipeline flow ### Complete processing pipeline ```text User Audio → VAD → Transcription → Start Speaking Decision → LLM →...\",\n      \"score\": 0.020416666666666666\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"LMNT\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/imnt\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: LMNT subtitle: Use LMNT text-to-speech voices with your Vapi voice agent description: >- Configure an LMNT voice for a Vapi assistant and find its voice ID in the Vapi Voice Library. slug: providers/voice/imnt --- LMNT provides streaming text-to-speech voices for Vapi assistants, including voices from its catalog and supported cloned voices. You can use LMNT through Vapi's default integration, or use your own LMNT account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `lmnt` and `voice.voiceId` to a voice. LMNT offers many...\",\n      \"score\": 0.019419306184012067\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Scenario GlobalTech International serves customers across North America, Europe, and Latin America. This example uses one assistant for all three languages, without a language-selection menu. Test transcription, spoken responses, and knowledge-base answers in each language before connecting callers. --- ## 1. Upload the sample files The CSV files contain fictional example data for this tutorial. Do not call or email the sample customers. <Steps> <Step title=\\\"Download the spreadsheets\\\"> <div > <Download src=\\\"file:static/spreadsheets/multilingual-support/customers.csv\\\"> <Button>Download...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Design conversations\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/design\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"| Moment | Delivery to aim for | | --- | --- | | The caller knows what they want | Short questions and concise answers | | The caller is choosing between options | Two or three options at a time, with room to respond | | Reading a date, time, or unfamiliar name | Slower, clear delivery | | \\\"Can you walk me through it?\\\" | One step at a time | | \\\"Just the short version\\\" | A brief summary, with an offer to explain more | These are prompted behaviors. GPT-Live doesn't have fixed speed or pause settings, so listen to calls to check the result. Test \\\"slow down\\\", \\\"a bit faster\\\", and \\\"say that...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram for text-to-speech in Vapi description: >- Configure Deepgram as your Vapi assistant's text-to-speech provider and select a Deepgram Aura voice. slug: providers/voice/deepgram --- Deepgram provides text-to-speech for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `deepgram` | ## Text-to-speech Set `voice.provider` to `deepgram` and `voice.voiceId` to a Deepgram...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Neuphonic\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/neuphonic\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Neuphonic subtitle: Use Neuphonic's text-to-speech voices for your Vapi voice agent description: >- Connect Neuphonic to Vapi to use its text-to-speech voices for your voice agent. Covers how to select a Neuphonic voice in the API. slug: providers/voice/neuphonic --- Neuphonic is a text-to-speech provider you can use for your voice agent's voice. Connect Neuphonic to use its voices on a Vapi assistant. This page covers what Neuphonic is and how to select a voice. ## What is Neuphonic Neuphonic is a text-to-speech provider that generates the spoken audio for a voice agent. On Vapi,...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/multilingual-support\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Multilingual support squad subtitle: Use language‑specific assistants with selection and seamless context handoff slug: squads/examples/multilingual-support description: >- Build a Squad with dedicated English, Spanish, and French assistants and a language selection entrance flow. --- ## Overview Provide structured multilingual support using a Squad: present a short language selection, then route to dedicated EN/ES/FR assistants with tuned prompts and voices. **Squad Capabilities:** * Explicit language choice for clarity * Language‑specific prompts and voices * Seamless handoffs...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## 5. Configure System Prompt <Tabs> <Tab title=\\\"Dashboard\\\"> Copy the system prompt above and paste it into the `System Prompt` field in your assistant configuration. </Tab> <Tab title=\\\"TypeScript (Server SDK)\\\" language=\\\"typescript\\\"> ```typescript import { VapiClient } from \\\"@vapi-ai/server-sdk\\\"; const apiKey = process.env.VAPI_API_KEY; if (!apiKey) throw new Error(\\\"Set VAPI_API_KEY to your Vapi private API key\\\"); const vapi = new VapiClient({ token: apiKey }); const systemPrompt = `# GlobalTech International - Multilingual Support Agent ## Identity & Role You are **Maria**, a multilingual...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Multilingual support agent subtitle: >- Configure transcription, a multilingual voice, and file-based support answers in English, Spanish, and French slug: assistants/examples/multilingual-agent description: >- Build a multilingual Vapi support demo with transcription, voice settings, prompts, and a Query tool for sample customer, product, and support article data. --- <Warning> Use sample customer records only. A knowledge-base lookup does not authenticate callers or enforce access to real customer accounts. </Warning> ## Overview Build a support assistant for GlobalTech...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"September 11, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/9/11\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# Voice Enhancements & Minimax Improvements 1. **Minimax Voice Language Support**: Enhance multilingual conversations with [`MinimaxVoice.languageBoost`](https://api.vapi.ai/api#:~:text=MinimaxVoice.languageBoost). Support for 40+ languages including: - `Chinese` and `Chinese,Yue` for Mandarin and Cantonese - `English`, `Spanish`, `French`, `German`, `Japanese`, `Korean` - Regional variants and specialized languages like `Arabic`, `Hindi`, `Thai` - `auto` mode for automatic language detection 2. **Text Normalization**: Improve number reading and formatting with...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Troubleshoot call connection errors\",\n      \"url\": \"https://docs.vapi.ai/calls/troubleshoot-call-connection-errors\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Outbound calls ### The call request is rejected Vapi validates the request before it creates a call. When validation fails, `POST /call` returns a `400` error and no call is created, so the call doesn't appear in your call logs. The most common cause is a customer number that isn't in E.164 format: ```text wordWrap customer.number must be a valid phone number in the E.164 format. Hot tip, you may be missing the country code (Eg. US: +1). ``` E.164 format is a `+`, the country code, and the subscriber number with no spaces or separators. For example, `+14155550100`. Numbers that come from a...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- ## 5. Configure System Prompt <Steps> <Step title=\\\"Update the multilingual system prompt\\\"> Use this system prompt to choose the relevant knowledge base and answer from the returned data: ```txt title=\\\"System Prompt\\\" maxLines=15 # GlobalTech International - Multilingual Support Agent ## Identity & Role You are **Maria**, a multilingual customer support representative for GlobalTech International. You are fluent in English, Spanish, and French, and you help customers with product information, account support, and technical troubleshooting. ## Language Capabilities & Cultural Guidelines ###...\",\n      \"score\": 0.015151515151515152\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Voice pipeline configuration",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "**Aggressive (Fast Response):** ```json \"waitFunction\": \"2000 / (1 + exp(-10 * (x - 0.5)))\" ``` - **Behavior:** Responds quickly when confident user is done speaking - **Use case:** Customer service, gaming, real-time interactions - **Timing:** ~200ms wait at 50% confidence, ~50ms at 90% confidence **Normal (Balanced):** ```json \"waitFunction\": \"(20 + 500 * sqrt(x) + 2500 * x^3 + 700 + 4000 * max(0, x-0.5)) / 2\" ``` - **Behavior:** Waits for natural pauses in conversation - **Use case:** Most conversations, general purpose - **Timing:** ~800ms wait at 50% confidence, ~300ms at 90% confidence...",
+        "score": 0.032266458495966696
+      },
+      {
+        "rank": 2,
+        "title": "Telnyx",
+        "url": "https://docs.vapi.ai/phone-systems/telnyx",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Telnyx subtitle: Connect Telnyx numbers with a Telnyx API key slug: phone-systems/telnyx description: >- Connect a Telnyx number to an agent in Vapi for CX with an API key, add the Outbound Voice Profile handoffs and calls out need, and see the SIP trunk route. --- Connect a Telnyx number to your agent by pasting a Telnyx API key into [Vapi for CX](https://cx.vapi.ai) and picking your numbers. ## Capabilities A Telnyx number connected in Vapi for CX can do the following: - **Receive calls:** Yes. - **Transfer to a phone number:** Offered. Telnyx needs the Vapi application on an...",
+        "score": 0.025528455284552845
+      },
+      {
+        "rank": 3,
+        "title": "Twilio",
+        "url": "https://docs.vapi.ai/phone-systems/twilio",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Twilio subtitle: Connect Twilio numbers with your Account SID and auth token slug: phone-systems/twilio description: >- Connect a Twilio number to an agent in Vapi for CX with your Account SID and auth token, add handoffs, and see what connecting does to Studio and Flex flows. --- Connect a Twilio number to your agent by pasting your Account SID and auth token into [Vapi for CX](https://cx.vapi.ai). The number stays in your Twilio account. <Warning> On a Studio or Flex flow? Connecting a number with this form takes it off its flow. To keep the flow, read [Studio and...",
+        "score": 0.024934585193166076
+      },
+      {
+        "rank": 4,
+        "title": "8x8",
+        "url": "https://docs.vapi.ai/phone-systems/8x8",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: 8x8 subtitle: Forward 8x8 calls to your agent and hand callers back to your team slug: phone-systems/8x8 description: >- Send calls from an 8x8 Contact Center script or 8x8 Work to your agent in Vapi for CX, and hand callers back to your 8x8 script, a queue, or an 8x8 number. --- Point an 8x8 Contact Center script step, or an 8x8 Work Auto Attendant, at your agent's number in [Vapi for CX](https://cx.vapi.ai). On 8x8 Contact Center, 8x8 documents a script exit that takes the caller back to your queue. ## Capabilities With 8x8, an agent in Vapi for CX can do the following: -...",
+        "score": 0.024891774891774892
+      },
+      {
+        "rank": 5,
+        "title": "Inworld",
+        "url": "https://docs.vapi.ai/providers/voice/inworld",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Inworld subtitle: Use Inworld text-to-speech voices with your Vapi voice agent description: >- Configure Inworld text-to-speech models, voices, languages, and synthesis options for a Vapi assistant. slug: providers/voice/inworld --- Inworld provides streaming text-to-speech voices that you can use as a Vapi assistant's voice. You can use Inworld through Vapi's default integration, or use your own Inworld account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `inworld`, `voice.model` to a supported model, and `voice.voiceId` to...",
+        "score": 0.02415181138585394
+      },
+      {
+        "rank": 6,
+        "title": "Five9",
+        "url": "https://docs.vapi.ai/phone-systems/five9",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Five9 subtitle: Send Five9 calls to your agent and take callers back into your IVR script slug: phone-systems/five9 description: >- Send calls from a Five9 IVR script to your Vapi for CX agent's number, then return callers to the script when the agent is done or hand them to a Five9 number. --- Send calls from a Five9 interactive voice response (IVR) script to your agent's number in [Vapi for CX](https://cx.vapi.ai). Five9's documentation describes the call returning to your domain when the agent ends its part, so the script can send the caller to a skill. ## Capabilities With...",
+        "score": 0.023215244229736982
+      },
+      {
+        "rank": 7,
+        "title": "Cisco Webex",
+        "url": "https://docs.vapi.ai/phone-systems/cisco-webex",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Cisco Webex subtitle: >- Send Webex Contact Center calls to your agent and hand callers back to your queues slug: phone-systems/cisco-webex description: >- Send calls from a Webex Contact Center flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Webex number. --- Send calls from a Webex Contact Center flow to your agent's number in [Vapi for CX](https://cx.vapi.ai). On tenants with Bridged Transfer, Cisco's documentation describes your flow taking the caller back when the agent ends its part. ## Capabilities With Webex Contact Center, an...",
+        "score": 0.022857889237199582
+      },
+      {
+        "rank": 8,
+        "title": "Amazon Connect",
+        "url": "https://docs.vapi.ai/phone-systems/amazon-connect",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Amazon Connect subtitle: Send Amazon Connect calls to your agent and let your flow take callers back slug: phone-systems/amazon-connect description: >- Send calls from an Amazon Connect flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Connect number. --- Send calls from an Amazon Connect flow to your agent's number in [Vapi for CX](https://cx.vapi.ai). AWS's documentation describes the caller dropping back into your flow when the agent ends its part. ## Capabilities With Amazon Connect, an agent in Vapi for CX can do the following: -...",
+        "score": 0.02254305977710233
+      },
+      {
+        "rank": 9,
+        "title": "Voice pipeline configuration",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Non-English languages ```json { \"startSpeakingPlan\": { \"transcriptionEndpointingPlan\": { \"onPunctuationSeconds\": 0.1, \"onNoPunctuationSeconds\": 1.5, \"onNumberSeconds\": 0.5 }, \"waitSeconds\": 0.4 }, \"stopSpeakingPlan\": { \"numWords\": 0, \"voiceSeconds\": 0.2, \"backoffSeconds\": 1.0 } } ``` **What this provides:** - Text-based endpointing works with any language - Punctuation detection for natural conversation flow - Same fast interruption and timing as English setup ## Voice pipeline flow ### Complete processing pipeline ```text User Audio → VAD → Transcription → Start Speaking Decision → LLM →...",
+        "score": 0.020416666666666666
+      },
+      {
+        "rank": 10,
+        "title": "LMNT",
+        "url": "https://docs.vapi.ai/providers/voice/imnt",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: LMNT subtitle: Use LMNT text-to-speech voices with your Vapi voice agent description: >- Configure an LMNT voice for a Vapi assistant and find its voice ID in the Vapi Voice Library. slug: providers/voice/imnt --- LMNT provides streaming text-to-speech voices for Vapi assistants, including voices from its catalog and supported cloned voices. You can use LMNT through Vapi's default integration, or use your own LMNT account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `lmnt` and `voice.voiceId` to a voice. LMNT offers many...",
+        "score": 0.019419306184012067
+      },
+      {
+        "rank": 11,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Scenario GlobalTech International serves customers across North America, Europe, and Latin America. This example uses one assistant for all three languages, without a language-selection menu. Test transcription, spoken responses, and knowledge-base answers in each language before connecting callers. --- ## 1. Upload the sample files The CSV files contain fictional example data for this tutorial. Do not call or email the sample customers. <Steps> <Step title=\"Download the spreadsheets\"> <div > <Download src=\"file:static/spreadsheets/multilingual-support/customers.csv\"> <Button>Download...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 12,
+        "title": "Design conversations",
+        "url": "https://docs.vapi.ai/gpt-live/design",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "| Moment | Delivery to aim for | | --- | --- | | The caller knows what they want | Short questions and concise answers | | The caller is choosing between options | Two or three options at a time, with room to respond | | Reading a date, time, or unfamiliar name | Slower, clear delivery | | \"Can you walk me through it?\" | One step at a time | | \"Just the short version\" | A brief summary, with an offer to explain more | These are prompted behaviors. GPT-Live doesn't have fixed speed or pause settings, so listen to calls to check the result. Test \"slow down\", \"a bit faster\", and \"say that...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 13,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/voice/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram for text-to-speech in Vapi description: >- Configure Deepgram as your Vapi assistant's text-to-speech provider and select a Deepgram Aura voice. slug: providers/voice/deepgram --- Deepgram provides text-to-speech for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `deepgram` | ## Text-to-speech Set `voice.provider` to `deepgram` and `voice.voiceId` to a Deepgram...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 14,
+        "title": "Neuphonic",
+        "url": "https://docs.vapi.ai/providers/voice/neuphonic",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Neuphonic subtitle: Use Neuphonic's text-to-speech voices for your Vapi voice agent description: >- Connect Neuphonic to Vapi to use its text-to-speech voices for your voice agent. Covers how to select a Neuphonic voice in the API. slug: providers/voice/neuphonic --- Neuphonic is a text-to-speech provider you can use for your voice agent's voice. Connect Neuphonic to use its voices on a Vapi assistant. This page covers what Neuphonic is and how to select a voice. ## What is Neuphonic Neuphonic is a text-to-speech provider that generates the spoken audio for a voice agent. On Vapi,...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 15,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/squads/examples/multilingual-support",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Multilingual support squad subtitle: Use language‑specific assistants with selection and seamless context handoff slug: squads/examples/multilingual-support description: >- Build a Squad with dedicated English, Spanish, and French assistants and a language selection entrance flow. --- ## Overview Provide structured multilingual support using a Squad: present a short language selection, then route to dedicated EN/ES/FR assistants with tuned prompts and voices. **Squad Capabilities:** * Explicit language choice for clarity * Language‑specific prompts and voices * Seamless handoffs...",
+        "score": 0.015625
+      },
+      {
+        "rank": 16,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## 5. Configure System Prompt <Tabs> <Tab title=\"Dashboard\"> Copy the system prompt above and paste it into the `System Prompt` field in your assistant configuration. </Tab> <Tab title=\"TypeScript (Server SDK)\" language=\"typescript\"> ```typescript import { VapiClient } from \"@vapi-ai/server-sdk\"; const apiKey = process.env.VAPI_API_KEY; if (!apiKey) throw new Error(\"Set VAPI_API_KEY to your Vapi private API key\"); const vapi = new VapiClient({ token: apiKey }); const systemPrompt = `# GlobalTech International - Multilingual Support Agent ## Identity & Role You are **Maria**, a multilingual...",
+        "score": 0.015625
+      },
+      {
+        "rank": 17,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Multilingual support agent subtitle: >- Configure transcription, a multilingual voice, and file-based support answers in English, Spanish, and French slug: assistants/examples/multilingual-agent description: >- Build a multilingual Vapi support demo with transcription, voice settings, prompts, and a Query tool for sample customer, product, and support article data. --- <Warning> Use sample customer records only. A knowledge-base lookup does not authenticate callers or enforce access to real customer accounts. </Warning> ## Overview Build a support assistant for GlobalTech...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 18,
+        "title": "September 11, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/9/11",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# Voice Enhancements & Minimax Improvements 1. **Minimax Voice Language Support**: Enhance multilingual conversations with [`MinimaxVoice.languageBoost`](https://api.vapi.ai/api#:~:text=MinimaxVoice.languageBoost). Support for 40+ languages including: - `Chinese` and `Chinese,Yue` for Mandarin and Cantonese - `English`, `Spanish`, `French`, `German`, `Japanese`, `Korean` - Regional variants and specialized languages like `Arabic`, `Hindi`, `Thai` - `auto` mode for automatic language detection 2. **Text Normalization**: Improve number reading and formatting with...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 19,
+        "title": "Troubleshoot call connection errors",
+        "url": "https://docs.vapi.ai/calls/troubleshoot-call-connection-errors",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Outbound calls ### The call request is rejected Vapi validates the request before it creates a call. When validation fails, `POST /call` returns a `400` error and no call is created, so the call doesn't appear in your call logs. The most common cause is a customer number that isn't in E.164 format: ```text wordWrap customer.number must be a valid phone number in the E.164 format. Hot tip, you may be missing the country code (Eg. US: +1). ``` E.164 format is a `+`, the country code, and the subscriber number with no spaces or separators. For example, `+14155550100`. Numbers that come from a...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 20,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- ## 5. Configure System Prompt <Steps> <Step title=\"Update the multilingual system prompt\"> Use this system prompt to choose the relevant knowledge base and answer from the returned data: ```txt title=\"System Prompt\" maxLines=15 # GlobalTech International - Multilingual Support Agent ## Identity & Role You are **Maria**, a multilingual customer support representative for GlobalTech International. You are fluent in English, Spanish, and French, and you help customers with product information, account support, and technical troubleshooting. ## Language Capabilities & Cultural Guidelines ###...",
+        "score": 0.015151515151515152
+      }
+    ]
+  }
+}

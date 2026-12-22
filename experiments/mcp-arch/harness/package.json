@@ -8,6 +8,8 @@
     "node": ">=22"
   },
   "scripts": {
+    "catalog": "node ../../../v3/regenerate.mjs",
+    "pretest": "npm run catalog",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --import tsx --test test/*.test.ts",
     "test:controls": "node --import tsx --test test/controls.test.ts",

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Regenerate Vapi MCP catalog"
+  short_description: "Review Vapi CLI drift and classify MCP operations"
+  default_prompt: "Use $regenerate to review a new CLI release for the Rust MCP catalog."

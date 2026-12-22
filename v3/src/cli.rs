@@ -10,67 +10,25 @@ pub struct Catalog {
     pub routes: BTreeMap<String, (&'static str, Value)>,
 }
 
-fn policy(name: &str, method: &str, standard: bool) -> Option<&'static str> {
-    let (group, verb) = name.split_once('.')?;
-    // Only a trusted launcher can opt a dedicated non-Anthropic process in.
-    if group == "campaigns" && !standard {
+const OPERATIONS: &str = include_str!("../operations.tsv");
+
+// Unknown operations and changed routes stay unavailable until regeneration.
+fn policy(name: &str, method: &str, path: &str, standard: bool) -> Option<&'static str> {
+    if !standard && name.starts_with("campaigns.") {
         return None;
     }
-    if method == "GET"
-        && matches!(
-            verb,
-            "get"
-                | "list"
-                | "get-v2"
-                | "list-v2"
-                | "get-item"
-                | "list-items"
-                | "get-run"
-                | "list-runs"
-                | "get-concurrency"
-                | "get-latest"
-                | "get-metrics"
-                | "get-metrics-overview"
-                | "list-contacts-v2"
-                | "download-logs"
-        )
-    {
-        return Some("read");
+    let row = OPERATIONS
+        .lines()
+        .skip(1)
+        .find(|row| row.split_once('\t').is_some_and(|(op, _)| op == name))?;
+    let mut fields = row.split('\t').skip(1);
+    if fields.next()? != method || fields.next()? != path {
+        return None;
     }
-    // Never expose campaign dialing, live call modification or local file upload.
-    match (group, verb) {
-        ("campaigns" | "calls", "delete" | "delete-v2") => Some("write"),
-        ("calls", "create")
-        | ("chats", "create" | "createResponse")
-        | ("phone-numbers", "create" | "update")
-        | ("simulation-runs", "create" | "generate-improvement-suggestions")
-        | ("simulation-suites", "generate" | "draft-requirements" | "revise")
-        | ("structured-outputs", "run")
-        | ("evals", "create-run")
-        | ("insights", "preview" | "run")
-        | ("simulations", "create" | "update")
-        | ("provider-resources", "create" | "update") => Some("act"),
-        ("simulation-runs", "cancel" | "cancel-item")
-        | ("simulation-suites", "duplicate")
-        | ("evals", "delete-run") => Some("write"),
-        (
-            "assistants"
-            | "squads"
-            | "tools"
-            | "structured-outputs"
-            | "evals"
-            | "simulation-personalities"
-            | "simulation-scenarios"
-            | "simulation-suites"
-            | "sessions"
-            | "boards"
-            | "scorecards",
-            "create" | "update" | "delete",
-        )
-        | (
-            "files" | "phone-numbers" | "provider-resources" | "chats" | "simulations" | "insights",
-            "delete",
-        ) => Some("write"),
+    match fields.nth(1)? {
+        "read" if method == "GET" => Some("read"),
+        "write" => Some("write"),
+        "act" => Some("act"),
         _ => None,
     }
 }
@@ -92,7 +50,7 @@ impl Catalog {
             ) else {
                 continue;
             };
-            if let Some(tool) = policy(name, method, standard) {
+            if let Some(tool) = policy(name, method, path, standard) {
                 let def = &spec["paths"][path][method.to_lowercase()];
                 if def.is_object() {
                     routes.insert(name.to_owned(), (tool, def.clone()));
@@ -260,17 +218,28 @@ async fn invoke(args: &[&str], body: Option<&Value>, write: bool) -> Result<Valu
 }
 
 #[test]
-fn campaigns_require_a_dedicated_standard_process() {
-    for (name, method) in [
-        ("campaigns.get", "GET"),
-        ("campaigns.list-contacts-v2", "GET"),
-        ("campaigns.delete-v2", "DELETE"),
-        ("campaigns.create", "POST"),
-        ("campaigns.update-v2", "PATCH"),
-    ] {
-        assert_eq!(policy(name, method, false), None);
+fn only_reviewed_routes_are_exposed() {
+    assert_eq!(policy("new.list", "GET", "/new", true), None);
+    assert_eq!(policy("assistants.get", "GET", "/new", true), None);
+    assert_eq!(
+        policy("assistants.get", "POST", "/assistant/{id}", true),
+        None
+    );
+    for row in OPERATIONS.lines().filter(|l| l.starts_with("campaigns.")) {
+        let mut fields = row.split('\t');
+        assert_eq!(
+            policy(
+                fields.next().unwrap(),
+                fields.next().unwrap(),
+                fields.next().unwrap(),
+                false
+            ),
+            None
+        );
     }
-    assert_eq!(policy("campaigns.list", "GET", true), Some("read"));
-    assert_eq!(policy("campaigns.delete", "DELETE", true), Some("write"));
-    assert_eq!(policy("campaigns.create", "POST", true), None);
+    assert_eq!(
+        policy("campaigns.list", "GET", "/campaign", true),
+        Some("read")
+    );
+    assert_eq!(policy("campaigns.create", "POST", "/campaign", true), None);
 }

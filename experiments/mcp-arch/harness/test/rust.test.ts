@@ -23,6 +23,22 @@ test('Rust discovery, approval boundary, docs and skills', async () => {
       assert.equal((await call(tool,op)).isError,true);
     }
     assert.equal(fixture.fixture.log.length,0);
+    assert.doesNotMatch(JSON.stringify(await client.listTools()), /campaigns\./);
+    assert.doesNotMatch(JSON.stringify(await call('learn','catalog')), /campaigns\./);
+    for (const op of ['campaigns.list','campaigns.get-v2','campaigns.list-contacts-v2','campaigns.delete','campaigns.create']) {
+      assert.equal((await call('learn','schema',{operation:op})).isError,true);
+      for (const tool of ['read','write','act']) assert.equal((await call(tool,op)).isError,true);
+    }
+    assert.equal(fixture.fixture.log.length,0);
+    const unsafeEdit = await client.callTool({name:'write',arguments:{operation:'assistants.update',
+      params:{id:fixture.fixture.facts.ids.aNorthwind},body:{server:{headers:'[redacted]'}}}});
+    assert.equal(unsafeEdit.isError,true);
+    assert.equal(fixture.fixture.log.length,0);
+    const missing = await call('read','assistants.get',{id:'00000000-0000-4000-8000-000000000000'});
+    assert.equal(missing.isError,true);
+    assert.deepEqual(missing.structuredContent,{
+      code:'NOT_FOUND',status:404,outcome:'failed',error:'Verify the resource ID and active organization.'
+    });
     for(const [op,params,match] of [
       ['schema',{operation:'assistants.create'},'firstMessage'],
       ['search_docs',{query:'voicemail'},'voicemail'],

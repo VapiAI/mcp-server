@@ -1,3 +1,5 @@
+mod error;
+use error::Failure;
 mod approval;
 mod call;
 mod cli;
@@ -96,7 +98,15 @@ impl Server {
                         .destructive(!safe)
                         .open_world(true),
                 );
-            tool.output_schema=Some(json!({"type":"object","properties":{"data":{},"error":{"type":"string"}},"anyOf":[{"required":["data"]},{"required":["error"]}]}).as_object().unwrap().clone().into());
+            let output = json!({
+                "type":"object",
+                "properties":{
+                    "data":{}, "error":{"type":"string"}, "code":{"type":"string"},
+                    "status":{"type":"integer"}, "outcome":{"enum":["failed","uncertain"]}
+                },
+                "anyOf":[{"required":["data"]},{"required":["error","code","outcome"]}]
+            });
+            tool.output_schema = Some(output.as_object().unwrap().clone().into());
             tools.push(tool);
         }
         tools
@@ -106,7 +116,7 @@ impl Server {
         request: &CallToolRequestParams,
         input: Input,
         ctx: &RequestContext<RoleServer>,
-    ) -> Result<CallToolResponse, String> {
+    ) -> Result<CallToolResponse, Failure> {
         let tool = request.name.as_ref();
         let Input {
             operation,
@@ -129,7 +139,8 @@ impl Server {
             return self
                 .snapshots
                 .read(&params, pointer.as_deref(), offset)
-                .map(|v| CallToolResult::structured(v).into());
+                .map(|v| CallToolResult::structured(v).into())
+                .map_err(Into::into);
         }
         let docs = tool == "act" && op == "ask_docs";
         if (tool == "learn" && op == "ask_docs")
@@ -142,6 +153,14 @@ impl Server {
                     .is_some_and(|(kind, _)| *kind == tool)
         {
             return Err("Use learn catalog to select the correct tool and operation".into());
+        }
+        if body.as_ref().is_some_and(output::contains_redaction) {
+            return Err(Failure::new(
+                "REDACTED_INPUT",
+                None,
+                "Omit redacted fields or supply replacement credentials before saving.",
+                false,
+            ));
         }
         if tool == "act" || op.contains(".delete") {
             let details = json!({"params":params,"body":body}).to_string();
@@ -163,6 +182,7 @@ impl Server {
         self.snapshots
             .render(result, pointer.as_deref(), offset)
             .map(|v| CallToolResult::structured(v).into())
+            .map_err(Into::into)
     }
 }
 
@@ -190,13 +210,14 @@ impl ServerHandler for Server {
                     )?;
             self.run(&r, input, &ctx).await
         };
+        let write = matches!(r.name.as_ref(), "write" | "act");
         let result = tokio::select! {
-            _=ctx.ct.cancelled()=>Err("Cancelled. Verify state before retrying.".into()),
-            r=tokio::time::timeout(Duration::from_secs(90),fut)=>r.unwrap_or_else(|_|Err("Deadline exceeded. Verify state before retrying.".into()))
+            _=ctx.ct.cancelled()=>Err(Failure::interrupted("CANCELLED",write)),
+            r=tokio::time::timeout(Duration::from_secs(90),fut)=>r.unwrap_or_else(|_|Err(Failure::interrupted("DEADLINE",write)))
         };
         Ok(match result {
             Ok(v) => v,
-            Err(e) => CallToolResult::structured_error(json!({"error":e})).into(),
+            Err(e) => CallToolResult::structured_error(json!(e)).into(),
         })
     }
 }

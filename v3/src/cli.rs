@@ -10,8 +10,12 @@ pub struct Catalog {
     pub routes: BTreeMap<String, (&'static str, Value)>,
 }
 
-fn policy(name: &str, method: &str) -> Option<&'static str> {
+fn policy(name: &str, method: &str, standard: bool) -> Option<&'static str> {
     let (group, verb) = name.split_once('.')?;
+    // Only a trusted launcher can opt a dedicated non-Anthropic process in.
+    if group == "campaigns" && !standard {
+        return None;
+    }
     if method == "GET"
         && matches!(
             verb,
@@ -72,10 +76,11 @@ fn policy(name: &str, method: &str) -> Option<&'static str> {
 }
 
 impl Catalog {
-    pub async fn load() -> Result<Self, String> {
-        let schema = invoke(&["--schema"], None).await?;
-        let spec = invoke(&["--spec"], None).await?;
+    pub async fn load() -> Result<Self, Failure> {
+        let schema = invoke(&["--schema"], None, false).await?;
+        let spec = invoke(&["--spec"], None, false).await?;
         let mut routes = BTreeMap::new();
+        let standard = std::env::var("VAPI_MCP_CLIENT").as_deref() == Ok("standard");
         for op in schema["operations"]
             .as_array()
             .ok_or("Expected Vapi CLI 1.0.1 --schema")?
@@ -87,7 +92,7 @@ impl Catalog {
             ) else {
                 continue;
             };
-            if let Some(tool) = policy(name, method) {
+            if let Some(tool) = policy(name, method, standard) {
                 let def = &spec["paths"][path][method.to_lowercase()];
                 if def.is_object() {
                     routes.insert(name.to_owned(), (tool, def.clone()));
@@ -104,8 +109,8 @@ impl Catalog {
         name: &str,
         mut params: Value,
         body: Option<&Value>,
-    ) -> Result<Value, String> {
-        let (_, def) = self.routes.get(name).ok_or("Unknown operation")?;
+    ) -> Result<Value, Failure> {
+        let (tool, def) = self.routes.get(name).ok_or("Unknown operation")?;
         let fields = def["parameters"]
             .as_array()
             .map(Vec::as_slice)
@@ -122,7 +127,7 @@ impl Catalog {
             let key = field["name"].as_str().ok_or("Invalid CLI parameter")?;
             if field["in"] == "path" && !map.get(key).and_then(Value::as_str).is_some_and(valid_id)
             {
-                return Err(format!("Provide params.{key} as a single ID"));
+                return Err(format!("Provide params.{key} as a single ID").into());
             }
             if key == "limit" {
                 map.entry("limit").or_insert(json!(10));
@@ -156,7 +161,7 @@ impl Catalog {
         if body.is_some() {
             args.extend(["--json", "-"])
         }
-        invoke(&args, body).await
+        invoke(&args, body, *tool != "read").await
     }
 }
 
@@ -167,48 +172,105 @@ pub fn valid_id(s: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
 }
 
-async fn invoke(args: &[&str], body: Option<&Value>) -> Result<Value, String> {
+async fn invoke(args: &[&str], body: Option<&Value>, write: bool) -> Result<Value, Failure> {
     const MAX: u64 = 16 * 1024 * 1024;
     let mut child = Command::new("vapi")
         .args(args)
         .kill_on_drop(true)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::null())
+        .stderr(Stdio::piped())
         .spawn()
         .map_err(|_| "Install @vapi-ai/cli@1.0.1 and put vapi on PATH")?;
     let mut stdin = child.stdin.take().unwrap();
-    if let Some(body) = body {
-        stdin
-            .write_all(body.to_string().as_bytes())
-            .await
-            .map_err(|_| "CLI rejected request body")?;
-    }
-    drop(stdin);
+    let mut stdout = child.stdout.take().unwrap().take(MAX + 1);
+    let mut stderr = child.stderr.take().unwrap();
     let mut bytes = Vec::new();
-    child
-        .stdout
-        .take()
-        .unwrap()
-        .take(MAX + 1)
-        .read_to_end(&mut bytes)
+    let mut diagnostic = Vec::new();
+    // Drain both streams concurrently even for oversized errors and early
+    // rejections where the CLI exits before reading the entire request.
+    let send = async move {
+        if let Some(body) = body {
+            stdin.write_all(body.to_string().as_bytes()).await?;
+        }
+        Ok::<_, std::io::Error>(())
+    };
+    let read = async {
+        stdout
+            .read_to_end(&mut bytes)
+            .await
+            .map_err(|_| Failure::interrupted("CLI_IO", write))?;
+        if bytes.len() as u64 > MAX {
+            return Err(Failure::new(
+                "RESPONSE_LIMIT",
+                None,
+                "Response exceeds 16 MiB. Narrow the query.",
+                write,
+            ));
+        }
+        Ok(())
+    };
+    let diagnostics = async {
+        (&mut stderr)
+            .take(65536)
+            .read_to_end(&mut diagnostic)
+            .await?;
+        tokio::io::copy(&mut stderr, &mut tokio::io::sink()).await?;
+        Ok::<_, std::io::Error>(())
+    };
+    let (sent, (), ()) = tokio::try_join!(async { Ok::<_, Failure>(send.await) }, read, async {
+        diagnostics
+            .await
+            .map_err(|_| Failure::interrupted("CLI_IO", write))
+    })?;
+    let status = child
+        .wait()
         .await
-        .map_err(|_| "CLI output interrupted")?;
-    if bytes.len() as u64 > MAX {
-        return Err("Response exceeds 16 MiB. Narrow the query.".into());
-    }
-    let status = child.wait().await.map_err(|_| "CLI interrupted")?;
+        .map_err(|_| Failure::interrupted("CLI_IO", write))?;
     if !status.success() {
-        return Err(format!(
-            "Vapi CLI failed ({status}). Check authentication, ID, permissions and learn schema. Verify state before retrying."
+        return Err(Failure::cli(
+            status.code(),
+            if diagnostic.is_empty() {
+                &bytes
+            } else {
+                &diagnostic
+            },
+            write,
         ));
+    }
+    if sent.is_err() {
+        return Err(Failure::interrupted("CLI_IO", write));
     }
     if bytes.is_empty() {
         return Ok(Value::Null);
     }
     serde_json::from_slice(&bytes).or_else(|_| {
+        if !args.starts_with(&["calls", "download-logs"]) {
+            return Err(Failure::new(
+                "INVALID_RESPONSE",
+                None,
+                "The CLI returned malformed JSON.",
+                write,
+            ));
+        }
         String::from_utf8(bytes)
             .map(Value::String)
             .map_err(|_| "Expected text or JSON".into())
     })
+}
+
+#[test]
+fn campaigns_require_a_dedicated_standard_process() {
+    for (name, method) in [
+        ("campaigns.get", "GET"),
+        ("campaigns.list-contacts-v2", "GET"),
+        ("campaigns.delete-v2", "DELETE"),
+        ("campaigns.create", "POST"),
+        ("campaigns.update-v2", "PATCH"),
+    ] {
+        assert_eq!(policy(name, method, false), None);
+    }
+    assert_eq!(policy("campaigns.list", "GET", true), Some("read"));
+    assert_eq!(policy("campaigns.delete", "DELETE", true), Some("write"));
+    assert_eq!(policy("campaigns.create", "POST", true), None);
 }

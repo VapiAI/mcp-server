@@ -85,7 +85,7 @@ impl Dial {
     }
 }
 
-pub async fn prepare(catalog: &cli::Catalog, body: Value) -> Result<Value, String> {
+pub async fn prepare(catalog: &cli::Catalog, body: Value) -> Result<Value, Failure> {
     let dial:Dial=serde_json::from_value(body).map_err(|_|"Use assistantId, phoneNumberId, number, callerName and optional firstMessage or scheduledAt only")?;
     if !cli::valid_id(&dial.phone_number_id)
         || !dial.number.starts_with('+')
@@ -101,7 +101,7 @@ pub async fn prepare(catalog: &cli::Catalog, body: Value) -> Result<Value, Strin
         return Err("Assistant lookup mismatch".into());
     }
     if saved["latestVersion"].is_null() {
-        return dial.build(&saved, None);
+        return dial.build(&saved, None).map_err(Into::into);
     }
     let version = saved["latestVersion"]
         .as_str()
@@ -126,7 +126,7 @@ pub async fn prepare(catalog: &cli::Catalog, body: Value) -> Result<Value, Strin
         .json::<Value>()
         .await
         .map_err(|_| "Invalid published version")?;
-    dial.build(&assistant, Some(version))
+    dial.build(&assistant, Some(version)).map_err(Into::into)
 }
 
 #[cfg(test)]

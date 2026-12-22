@@ -1,5 +1,14 @@
 use crate::*;
 
+pub fn contains_redaction(value: &Value) -> bool {
+    match value {
+        Value::String(s) => s.eq_ignore_ascii_case("[redacted]"),
+        Value::Array(a) => a.iter().any(contains_redaction),
+        Value::Object(o) => o.values().any(contains_redaction),
+        _ => false,
+    }
+}
+
 fn redact(value: &mut Value) {
     match value {
         Value::Object(map) => {

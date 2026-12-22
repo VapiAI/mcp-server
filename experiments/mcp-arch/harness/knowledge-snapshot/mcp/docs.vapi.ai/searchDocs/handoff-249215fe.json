@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.03128054740957967\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"RingCentral\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/ringcentral\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: RingCentral subtitle: Route RingCX or RingEX calls to your agent and transfer callers back slug: phone-systems/ringcentral description: >- Route calls from RingCentral's RingCX contact center or RingEX phone system to your agent in Vapi for CX, and hand callers back to a queue's own number. --- Route calls from RingCentral's contact center (RingCX) or business phone system (RingEX, formerly MVP) to your agent's number in [Vapi for CX](https://cx.vapi.ai), and hand callers back to a queue's own number. The simplest route is a RingCX Route node to the agent's number. ## Capabilities...\",\n      \"score\": 0.02844551282051282\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"8x8\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/8x8\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: 8x8 subtitle: Forward 8x8 calls to your agent and hand callers back to your team slug: phone-systems/8x8 description: >- Send calls from an 8x8 Contact Center script or 8x8 Work to your agent in Vapi for CX, and hand callers back to your 8x8 script, a queue, or an 8x8 number. --- Point an 8x8 Contact Center script step, or an 8x8 Work Auto Attendant, at your agent's number in [Vapi for CX](https://cx.vapi.ai). On 8x8 Contact Center, 8x8 documents a script exit that takes the caller back to your queue. ## Capabilities With 8x8, an agent in Vapi for CX can do the following: -...\",\n      \"score\": 0.02817460317460317\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Handoff tool\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Handoff tool subtitle: >- Transfer the call to another assistant, squad, or dynamically determined destination slug: squads/handoff description: >- Transfer a Vapi call between assistants with the handoff tool, covering destination types, context management, and configuration for multi-agent squads. --- The Handoff tool transfers a live call from one assistant to another. This section covers where a handoff can go, what conversation context and variables travel with it, what the caller hears while it happens, and what to check when a handoff never fires. ## Overview The Handoff...\",\n      \"score\": 0.028125\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Zoom\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/zoom\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Zoom subtitle: Route Zoom Phone or Zoom Contact Center calls to your agent slug: phone-systems/zoom description: >- Route calls from Zoom Phone or Zoom Contact Center to your agent's number in Vapi for CX, and hand callers back to a Zoom queue by its phone number. --- Route calls from Zoom Phone or Zoom Contact Center to your agent's number in [Vapi for CX](https://cx.vapi.ai), and hand callers back to the number of a Zoom queue. ## Capabilities With Zoom Phone or Zoom Contact Center, an agent in Vapi for CX can do the following: - **Receive calls:** Yes. On Zoom Phone, the agent...\",\n      \"score\": 0.02792120864410021\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Microsoft Teams\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/microsoft-teams\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Microsoft Teams subtitle: Redirect Teams calls to your agent and transfer callers back to a Teams number slug: phone-systems/microsoft-teams description: >- Send calls from a Microsoft Teams Phone auto attendant, call queue, or user to your agent in Vapi for CX, and hand callers back to a Teams number. --- Redirect calls from a Microsoft Teams Phone auto attendant, call queue, or user to your agent's number in [Vapi for CX](https://cx.vapi.ai), and hand callers back to a Teams number. Direct Routing uses your own session border controller (SBC), the device at the edge of a phone...\",\n      \"score\": 0.027730294396961064\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Genesys Cloud\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/genesys\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Genesys Cloud subtitle: Send Genesys calls to your agent and hand callers back to your queues slug: phone-systems/genesys description: >- Send calls from a Genesys Cloud Architect flow to your Vapi for CX agent's number, and hand callers back to a Genesys number that queues them for your people. --- Send calls from a Genesys Cloud Architect flow to your agent's number in [Vapi for CX](https://cx.vapi.ai), and hand callers back to a Genesys number that queues them. ## Capabilities With Genesys Cloud, an agent in Vapi for CX can do the following: - **Receive calls:** Yes, from a...\",\n      \"score\": 0.027598020555767037\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Five9\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/five9\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Five9 subtitle: Send Five9 calls to your agent and take callers back into your IVR script slug: phone-systems/five9 description: >- Send calls from a Five9 IVR script to your Vapi for CX agent's number, then return callers to the script when the agent is done or hand them to a Five9 number. --- Send calls from a Five9 interactive voice response (IVR) script to your agent's number in [Vapi for CX](https://cx.vapi.ai). Five9's documentation describes the call returning to your domain when the agent ends its part, so the script can send the caller to a skill. ## Capabilities With...\",\n      \"score\": 0.027598020555767037\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Google Voice\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/google-voice\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Google Voice subtitle: Forward Google Voice calls to your agent and transfer callers back slug: phone-systems/google-voice description: >- Send Google Voice calls to your agent in Vapi for CX through a Workspace ring group or a linked number, and hand callers back to a Google Voice number. --- Forward calls from Google Voice to your agent's number in [Vapi for CX](https://cx.vapi.ai), through a Workspace ring group or a linked number, and hand callers back to a Google Voice number. <Warning> Google says forwarding calls \\\"to an automated system\\\" is unsupported. </Warning> ##...\",\n      \"score\": 0.027056277056277056\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Call forwarding\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/call-forwarding\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Call forwarding subtitle: Forward your business number to your agent with your phone company's code slug: phone-systems/call-forwarding description: >- Forward a US mobile, landline, cable, or business line to your agent in Vapi for CX with a forwarding code, and hand callers on to a second number of yours. --- Forward every call to your business number to your agent in [Vapi for CX](https://cx.vapi.ai) by dialing your phone company's forwarding code. The number stays with your phone company. ## Capabilities A business line forwarded to an agent in Vapi for CX can do the following:...\",\n      \"score\": 0.027046783625730993\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Connect a phone line\",\n      \"url\": \"https://docs.vapi.ai/phone-systems\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Connect a phone line subtitle: >- Connect a phone line to an agent in Vapi for CX, and hand callers to your people slug: phone-systems description: >- Connect a phone line to an agent in Vapi for CX, set the three handoff types that pass callers to your people, and learn what a SIP address and UUI are. --- Connect a phone line to an agent in [Vapi for CX](https://cx.vapi.ai) so that callers reach it, then add handoffs so that the agent can pass callers to your people. ## Vapi for CX and Vapi's dashboard Vapi for CX is the app at [cx.vapi.ai](https://cx.vapi.ai), where you build and...\",\n      \"score\": 0.027031963470319637\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Dialpad\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/dialpad\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Dialpad subtitle: Forward a Dialpad menu key to your agent and transfer callers back slug: phone-systems/dialpad description: >- Forward a Dialpad menu key or fallback to your agent's US number in Vapi for CX, and hand callers back to a Dialpad department or contact center number. --- Forward a Dialpad menu key or fallback to your agent's US number in [Vapi for CX](https://cx.vapi.ai), and hand callers back to a Dialpad department or contact center number. ## Capabilities With Dialpad, an agent in Vapi for CX can do the following: - **Receive calls:** Yes, from a menu key or...\",\n      \"score\": 0.0266900790166813\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Aircall\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/aircall\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Aircall subtitle: Redirect an Aircall call flow to your agent and transfer callers to your team slug: phone-systems/aircall description: >- Send calls from an Aircall call flow to your agent in Vapi for CX with the Redirect to widget, and hand callers to your team through a second Aircall number. --- Redirect calls from an Aircall call flow to your agent's number in [Vapi for CX](https://cx.vapi.ai) with the **Redirect to** widget. The agent hands callers to your people by transferring them to a second Aircall number whose flow rings a team. ## Capabilities With Aircall, an agent...\",\n      \"score\": 0.026333789329685362\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"NICE CXone\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/nice-cxone\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: NICE CXone subtitle: Send CXone calls to your agent and hand callers back to your skills slug: phone-systems/nice-cxone description: >- Send calls from a NICE CXone Studio script to your Vapi for CX agent's number, and hand callers back to a CXone number whose script requests an agent. --- Send calls from a NICE CXone Studio script to your agent's number in [Vapi for CX](https://cx.vapi.ai). The agent hands callers back to a CXone number whose script requests a CXone agent with the right skill. ## Capabilities With NICE CXone, an agent in Vapi for CX can do the following: -...\",\n      \"score\": 0.026144907723855092\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Own SIP or phone system\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/own-phone-system\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Capabilities With your own SIP or phone system, an agent in Vapi for CX can do the following: - **Receive calls:** At the agent's SIP address or its phone number. - **Transfer to a phone number:** Yes, to an outside number that reaches your people. - **Transfer to a SIP address:** Offered on the agent's SIP address, its starter number, a trunk number, and Twilio and Telnyx numbers. Your phone system must accept the transfer. - **Return the call to their system:** Offered once your phone system is linked. On Asterisk and FreePBX, Asterisk's...\",\n      \"score\": 0.025856389986824768\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Cisco Webex\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/cisco-webex\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Cisco Webex subtitle: >- Send Webex Contact Center calls to your agent and hand callers back to your queues slug: phone-systems/cisco-webex description: >- Send calls from a Webex Contact Center flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Webex number. --- Send calls from a Webex Contact Center flow to your agent's number in [Vapi for CX](https://cx.vapi.ai). On tenants with Bridged Transfer, Cisco's documentation describes your flow taking the caller back when the agent ends its part. ## Capabilities With Webex Contact Center, an...\",\n      \"score\": 0.02548701298701299\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Connect a phone line\",\n      \"url\": \"https://docs.vapi.ai/phone-systems\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Connect a phone line subtitle: >- Connect a phone line to an agent in Vapi for CX, and hand callers to your people slug: phone-systems description: >- Connect a phone line to an agent in Vapi for CX, set the three handoff types that pass callers to your people, and learn what a SIP address and UUI are. --- Connect a phone line to an agent in [Vapi for CX](https://cx.vapi.ai) so that callers reach it, then add handoffs so that the agent can pass callers to your people. ## Vapi for CX and Vapi's dashboard Vapi for CX is the app at [cx.vapi.ai](https://cx.vapi.ai), where you build and...\",\n      \"score\": 0.02531645569620253\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Clinic triage & scheduling (handoff tool)\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/clinic-triage-scheduling-handoff-tool\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Clinic triage with handoff tools subtitle: >- Route patients between triage, emergency, and scheduler assistants using handoff tools for seamless transfers slug: squads/examples/clinic-triage-scheduling-handoff-tool description: >- Build a multi-assistant clinic experience with specialized assistants for triage, emergency handling, and scheduling using handoff tools. --- ## Overview Build a multi-assistant clinic system using handoff tools for seamless patient routing: a triage assistant assesses symptoms and routes patients to either emergency care or appointment scheduling based...\",\n      \"score\": 0.02528560548362529\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Talkdesk\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/talkdesk\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Talkdesk subtitle: Send Talkdesk calls to your agent and hand callers back to your queues slug: phone-systems/talkdesk description: >- Send calls from a Talkdesk Studio flow to your Vapi for CX agent's number, and hand callers back to a Talkdesk number whose flow queues them for your people. --- Send calls from a Talkdesk Studio flow to your agent's number in [Vapi for CX](https://cx.vapi.ai), and hand callers back to a Talkdesk number that queues them. ## Capabilities With Talkdesk, an agent in Vapi for CX can do the following: - **Receive calls:** Yes, from **Forward to External...\",\n      \"score\": 0.02519288301054952\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Amazon Connect\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/amazon-connect\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Amazon Connect subtitle: Send Amazon Connect calls to your agent and let your flow take callers back slug: phone-systems/amazon-connect description: >- Send calls from an Amazon Connect flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Connect number. --- Send calls from an Amazon Connect flow to your agent's number in [Vapi for CX](https://cx.vapi.ai). AWS's documentation describes the caller dropping back into your flow when the agent ends its part. ## Capabilities With Amazon Connect, an agent in Vapi for CX can do the following: -...\",\n      \"score\": 0.025015634771732333\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.03128054740957967
+      },
+      {
+        "rank": 2,
+        "title": "RingCentral",
+        "url": "https://docs.vapi.ai/phone-systems/ringcentral",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: RingCentral subtitle: Route RingCX or RingEX calls to your agent and transfer callers back slug: phone-systems/ringcentral description: >- Route calls from RingCentral's RingCX contact center or RingEX phone system to your agent in Vapi for CX, and hand callers back to a queue's own number. --- Route calls from RingCentral's contact center (RingCX) or business phone system (RingEX, formerly MVP) to your agent's number in [Vapi for CX](https://cx.vapi.ai), and hand callers back to a queue's own number. The simplest route is a RingCX Route node to the agent's number. ## Capabilities...",
+        "score": 0.02844551282051282
+      },
+      {
+        "rank": 3,
+        "title": "8x8",
+        "url": "https://docs.vapi.ai/phone-systems/8x8",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: 8x8 subtitle: Forward 8x8 calls to your agent and hand callers back to your team slug: phone-systems/8x8 description: >- Send calls from an 8x8 Contact Center script or 8x8 Work to your agent in Vapi for CX, and hand callers back to your 8x8 script, a queue, or an 8x8 number. --- Point an 8x8 Contact Center script step, or an 8x8 Work Auto Attendant, at your agent's number in [Vapi for CX](https://cx.vapi.ai). On 8x8 Contact Center, 8x8 documents a script exit that takes the caller back to your queue. ## Capabilities With 8x8, an agent in Vapi for CX can do the following: -...",
+        "score": 0.02817460317460317
+      },
+      {
+        "rank": 4,
+        "title": "Handoff tool",
+        "url": "https://docs.vapi.ai/squads/handoff",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Handoff tool subtitle: >- Transfer the call to another assistant, squad, or dynamically determined destination slug: squads/handoff description: >- Transfer a Vapi call between assistants with the handoff tool, covering destination types, context management, and configuration for multi-agent squads. --- The Handoff tool transfers a live call from one assistant to another. This section covers where a handoff can go, what conversation context and variables travel with it, what the caller hears while it happens, and what to check when a handoff never fires. ## Overview The Handoff...",
+        "score": 0.028125
+      },
+      {
+        "rank": 5,
+        "title": "Zoom",
+        "url": "https://docs.vapi.ai/phone-systems/zoom",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Zoom subtitle: Route Zoom Phone or Zoom Contact Center calls to your agent slug: phone-systems/zoom description: >- Route calls from Zoom Phone or Zoom Contact Center to your agent's number in Vapi for CX, and hand callers back to a Zoom queue by its phone number. --- Route calls from Zoom Phone or Zoom Contact Center to your agent's number in [Vapi for CX](https://cx.vapi.ai), and hand callers back to the number of a Zoom queue. ## Capabilities With Zoom Phone or Zoom Contact Center, an agent in Vapi for CX can do the following: - **Receive calls:** Yes. On Zoom Phone, the agent...",
+        "score": 0.02792120864410021
+      },
+      {
+        "rank": 6,
+        "title": "Microsoft Teams",
+        "url": "https://docs.vapi.ai/phone-systems/microsoft-teams",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Microsoft Teams subtitle: Redirect Teams calls to your agent and transfer callers back to a Teams number slug: phone-systems/microsoft-teams description: >- Send calls from a Microsoft Teams Phone auto attendant, call queue, or user to your agent in Vapi for CX, and hand callers back to a Teams number. --- Redirect calls from a Microsoft Teams Phone auto attendant, call queue, or user to your agent's number in [Vapi for CX](https://cx.vapi.ai), and hand callers back to a Teams number. Direct Routing uses your own session border controller (SBC), the device at the edge of a phone...",
+        "score": 0.027730294396961064
+      },
+      {
+        "rank": 7,
+        "title": "Genesys Cloud",
+        "url": "https://docs.vapi.ai/phone-systems/genesys",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Genesys Cloud subtitle: Send Genesys calls to your agent and hand callers back to your queues slug: phone-systems/genesys description: >- Send calls from a Genesys Cloud Architect flow to your Vapi for CX agent's number, and hand callers back to a Genesys number that queues them for your people. --- Send calls from a Genesys Cloud Architect flow to your agent's number in [Vapi for CX](https://cx.vapi.ai), and hand callers back to a Genesys number that queues them. ## Capabilities With Genesys Cloud, an agent in Vapi for CX can do the following: - **Receive calls:** Yes, from a...",
+        "score": 0.027598020555767037
+      },
+      {
+        "rank": 8,
+        "title": "Five9",
+        "url": "https://docs.vapi.ai/phone-systems/five9",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Five9 subtitle: Send Five9 calls to your agent and take callers back into your IVR script slug: phone-systems/five9 description: >- Send calls from a Five9 IVR script to your Vapi for CX agent's number, then return callers to the script when the agent is done or hand them to a Five9 number. --- Send calls from a Five9 interactive voice response (IVR) script to your agent's number in [Vapi for CX](https://cx.vapi.ai). Five9's documentation describes the call returning to your domain when the agent ends its part, so the script can send the caller to a skill. ## Capabilities With...",
+        "score": 0.027598020555767037
+      },
+      {
+        "rank": 9,
+        "title": "Google Voice",
+        "url": "https://docs.vapi.ai/phone-systems/google-voice",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Google Voice subtitle: Forward Google Voice calls to your agent and transfer callers back slug: phone-systems/google-voice description: >- Send Google Voice calls to your agent in Vapi for CX through a Workspace ring group or a linked number, and hand callers back to a Google Voice number. --- Forward calls from Google Voice to your agent's number in [Vapi for CX](https://cx.vapi.ai), through a Workspace ring group or a linked number, and hand callers back to a Google Voice number. <Warning> Google says forwarding calls \"to an automated system\" is unsupported. </Warning> ##...",
+        "score": 0.027056277056277056
+      },
+      {
+        "rank": 10,
+        "title": "Call forwarding",
+        "url": "https://docs.vapi.ai/phone-systems/call-forwarding",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Call forwarding subtitle: Forward your business number to your agent with your phone company's code slug: phone-systems/call-forwarding description: >- Forward a US mobile, landline, cable, or business line to your agent in Vapi for CX with a forwarding code, and hand callers on to a second number of yours. --- Forward every call to your business number to your agent in [Vapi for CX](https://cx.vapi.ai) by dialing your phone company's forwarding code. The number stays with your phone company. ## Capabilities A business line forwarded to an agent in Vapi for CX can do the following:...",
+        "score": 0.027046783625730993
+      },
+      {
+        "rank": 11,
+        "title": "Connect a phone line",
+        "url": "https://docs.vapi.ai/phone-systems",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Connect a phone line subtitle: >- Connect a phone line to an agent in Vapi for CX, and hand callers to your people slug: phone-systems description: >- Connect a phone line to an agent in Vapi for CX, set the three handoff types that pass callers to your people, and learn what a SIP address and UUI are. --- Connect a phone line to an agent in [Vapi for CX](https://cx.vapi.ai) so that callers reach it, then add handoffs so that the agent can pass callers to your people. ## Vapi for CX and Vapi's dashboard Vapi for CX is the app at [cx.vapi.ai](https://cx.vapi.ai), where you build and...",
+        "score": 0.027031963470319637
+      },
+      {
+        "rank": 12,
+        "title": "Dialpad",
+        "url": "https://docs.vapi.ai/phone-systems/dialpad",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Dialpad subtitle: Forward a Dialpad menu key to your agent and transfer callers back slug: phone-systems/dialpad description: >- Forward a Dialpad menu key or fallback to your agent's US number in Vapi for CX, and hand callers back to a Dialpad department or contact center number. --- Forward a Dialpad menu key or fallback to your agent's US number in [Vapi for CX](https://cx.vapi.ai), and hand callers back to a Dialpad department or contact center number. ## Capabilities With Dialpad, an agent in Vapi for CX can do the following: - **Receive calls:** Yes, from a menu key or...",
+        "score": 0.0266900790166813
+      },
+      {
+        "rank": 13,
+        "title": "Aircall",
+        "url": "https://docs.vapi.ai/phone-systems/aircall",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Aircall subtitle: Redirect an Aircall call flow to your agent and transfer callers to your team slug: phone-systems/aircall description: >- Send calls from an Aircall call flow to your agent in Vapi for CX with the Redirect to widget, and hand callers to your team through a second Aircall number. --- Redirect calls from an Aircall call flow to your agent's number in [Vapi for CX](https://cx.vapi.ai) with the **Redirect to** widget. The agent hands callers to your people by transferring them to a second Aircall number whose flow rings a team. ## Capabilities With Aircall, an agent...",
+        "score": 0.026333789329685362
+      },
+      {
+        "rank": 14,
+        "title": "NICE CXone",
+        "url": "https://docs.vapi.ai/phone-systems/nice-cxone",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: NICE CXone subtitle: Send CXone calls to your agent and hand callers back to your skills slug: phone-systems/nice-cxone description: >- Send calls from a NICE CXone Studio script to your Vapi for CX agent's number, and hand callers back to a CXone number whose script requests an agent. --- Send calls from a NICE CXone Studio script to your agent's number in [Vapi for CX](https://cx.vapi.ai). The agent hands callers back to a CXone number whose script requests a CXone agent with the right skill. ## Capabilities With NICE CXone, an agent in Vapi for CX can do the following: -...",
+        "score": 0.026144907723855092
+      },
+      {
+        "rank": 15,
+        "title": "Own SIP or phone system",
+        "url": "https://docs.vapi.ai/phone-systems/own-phone-system",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Capabilities With your own SIP or phone system, an agent in Vapi for CX can do the following: - **Receive calls:** At the agent's SIP address or its phone number. - **Transfer to a phone number:** Yes, to an outside number that reaches your people. - **Transfer to a SIP address:** Offered on the agent's SIP address, its starter number, a trunk number, and Twilio and Telnyx numbers. Your phone system must accept the transfer. - **Return the call to their system:** Offered once your phone system is linked. On Asterisk and FreePBX, Asterisk's...",
+        "score": 0.025856389986824768
+      },
+      {
+        "rank": 16,
+        "title": "Cisco Webex",
+        "url": "https://docs.vapi.ai/phone-systems/cisco-webex",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Cisco Webex subtitle: >- Send Webex Contact Center calls to your agent and hand callers back to your queues slug: phone-systems/cisco-webex description: >- Send calls from a Webex Contact Center flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Webex number. --- Send calls from a Webex Contact Center flow to your agent's number in [Vapi for CX](https://cx.vapi.ai). On tenants with Bridged Transfer, Cisco's documentation describes your flow taking the caller back when the agent ends its part. ## Capabilities With Webex Contact Center, an...",
+        "score": 0.02548701298701299
+      },
+      {
+        "rank": 17,
+        "title": "Connect a phone line",
+        "url": "https://docs.vapi.ai/phone-systems",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Connect a phone line subtitle: >- Connect a phone line to an agent in Vapi for CX, and hand callers to your people slug: phone-systems description: >- Connect a phone line to an agent in Vapi for CX, set the three handoff types that pass callers to your people, and learn what a SIP address and UUI are. --- Connect a phone line to an agent in [Vapi for CX](https://cx.vapi.ai) so that callers reach it, then add handoffs so that the agent can pass callers to your people. ## Vapi for CX and Vapi's dashboard Vapi for CX is the app at [cx.vapi.ai](https://cx.vapi.ai), where you build and...",
+        "score": 0.02531645569620253
+      },
+      {
+        "rank": 18,
+        "title": "Clinic triage & scheduling (handoff tool)",
+        "url": "https://docs.vapi.ai/squads/examples/clinic-triage-scheduling-handoff-tool",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Clinic triage with handoff tools subtitle: >- Route patients between triage, emergency, and scheduler assistants using handoff tools for seamless transfers slug: squads/examples/clinic-triage-scheduling-handoff-tool description: >- Build a multi-assistant clinic experience with specialized assistants for triage, emergency handling, and scheduling using handoff tools. --- ## Overview Build a multi-assistant clinic system using handoff tools for seamless patient routing: a triage assistant assesses symptoms and routes patients to either emergency care or appointment scheduling based...",
+        "score": 0.02528560548362529
+      },
+      {
+        "rank": 19,
+        "title": "Talkdesk",
+        "url": "https://docs.vapi.ai/phone-systems/talkdesk",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Talkdesk subtitle: Send Talkdesk calls to your agent and hand callers back to your queues slug: phone-systems/talkdesk description: >- Send calls from a Talkdesk Studio flow to your Vapi for CX agent's number, and hand callers back to a Talkdesk number whose flow queues them for your people. --- Send calls from a Talkdesk Studio flow to your agent's number in [Vapi for CX](https://cx.vapi.ai), and hand callers back to a Talkdesk number that queues them. ## Capabilities With Talkdesk, an agent in Vapi for CX can do the following: - **Receive calls:** Yes, from **Forward to External...",
+        "score": 0.02519288301054952
+      },
+      {
+        "rank": 20,
+        "title": "Amazon Connect",
+        "url": "https://docs.vapi.ai/phone-systems/amazon-connect",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Amazon Connect subtitle: Send Amazon Connect calls to your agent and let your flow take callers back slug: phone-systems/amazon-connect description: >- Send calls from an Amazon Connect flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Connect number. --- Send calls from an Amazon Connect flow to your agent's number in [Vapi for CX](https://cx.vapi.ai). AWS's documentation describes the caller dropping back into your flow when the agent ends its part. ## Capabilities With Amazon Connect, an agent in Vapi for CX can do the following: -...",
+        "score": 0.025015634771732333
+      }
+    ]
+  }
+}

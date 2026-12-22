@@ -1,0 +1,129 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Reson8
+
+> Configure Reson8 as your Vapi assistant's transcriber, including supported languages, keyterms, custom models, and turn detection settings.
+
+Reson8 provides speech-to-text with built-in turn detection for Vapi voice agents.
+
+You can use Reson8 through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations).
+
+## Supported capability
+
+| Capability     | Provider value |
+| -------------- | -------------- |
+| Speech-to-text | `reson8`       |
+
+## Speech-to-text
+
+Set `transcriber.provider` to `reson8`. The optional `model` field accepts only `turns`, Reson8's turn detection endpoint. Vapi runs every Reson8 call on Reson8's Rumble-2 model. Set `language` to one language code, or to a comma-separated list such as `nl,en` to limit automatic language detection to those languages. Leave `language` out to detect the language on each utterance.
+
+```bash
+curl -X PATCH "https://api.vapi.ai/assistant/ASSISTANT_ID" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "transcriber": {
+      "provider": "reson8",
+      "model": "turns",
+      "language": "nl,en",
+      "keyterms": ["Vapi", "order number"]
+    }
+  }'
+```
+
+For additional API configuration options, review the [`Reson8Transcriber` fields](/api-reference/assistants/create#request.body.transcriber.Reson8Transcriber) in the Create Assistant API reference.
+
+### Transcriber options
+
+| Field                  | Required | Vapi behavior                          | Description                                                                                                           |
+| ---------------------- | -------- | -------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `model`                | No       | Uses `turns`                           | The only accepted value is `turns`.                                                                                   |
+| `language`             | No       | Detects the language on each utterance | One language code, or a comma-separated list of candidate languages.                                                  |
+| `keyterms`             | No       | No keyterms                            | Up to 250 terms, such as brand names or product codes, to improve recognition.                                        |
+| `customModelId`        | No       | No custom model                        | The ID of a phrase collection you manage in Reson8.                                                                   |
+| `eagerTurnProbability` | No       | Reson8's default for Rumble-2, `0.3`   | The probability, from `0` to `1`, at which Reson8 flags a possible end of turn. Keep it below `finalTurnProbability`. |
+| `finalTurnProbability` | No       | Reson8's default for Rumble-2, `0.5`   | The probability, from `0` to `1`, at which Reson8 confirms the end of a turn.                                         |
+| `fillerMode`           | No       | Reson8's default, `natural`            | How filler words appear in transcripts: `clean`, `natural`, or `verbatim`.                                            |
+
+> **Warning**
+>
+> Rumble-2 scores the end of a turn on its own scale, so thresholds tuned for another Reson8 model don't carry over. A `finalTurnProbability` of `0.92` makes Rumble-2 wait about 2.5 seconds of silence before it ends a turn. If your assistant responds slowly, remove both thresholds to use the defaults, then tune from there.
+
+### Supported languages
+
+Vapi accepts the 56 languages Reson8 supports on Rumble-2. Set one language when you know it ahead of time: it gives better transcription quality than automatic detection.
+
+The same languages work for a Reson8 fallback transcriber. In the Dashboard, the transcriber's language picker lets you select several languages, which Vapi saves as a comma-separated list. A blank language shows as **Automatic**.
+
+| Language         | Language code |
+| ---------------- | ------------- |
+| Afrikaans        | `af`          |
+| Albanian         | `sq`          |
+| Arabic           | `ar`          |
+| Azerbaijani      | `az`          |
+| Basque           | `eu`          |
+| Belarusian       | `be`          |
+| Bengali          | `bn`          |
+| Bosnian          | `bs`          |
+| Bulgarian        | `bg`          |
+| Cantonese        | `yue`         |
+| Catalan          | `ca`          |
+| Cebuano          | `ceb`         |
+| Chinese          | `zh`          |
+| Croatian         | `hr`          |
+| Czech            | `cs`          |
+| Danish           | `da`          |
+| Dutch            | `nl`          |
+| English          | `en`          |
+| Estonian         | `et`          |
+| Filipino         | `fil`         |
+| Finnish          | `fi`          |
+| French           | `fr`          |
+| Frisian          | `fy`          |
+| Galician         | `gl`          |
+| German           | `de`          |
+| Greek            | `el`          |
+| Hindi            | `hi`          |
+| Hungarian        | `hu`          |
+| Icelandic        | `is`          |
+| Indonesian       | `id`          |
+| Italian          | `it`          |
+| Japanese         | `ja`          |
+| Javanese         | `jv`          |
+| Korean           | `ko`          |
+| Latvian          | `lv`          |
+| Lithuanian       | `lt`          |
+| Macedonian       | `mk`          |
+| Malay            | `ms`          |
+| Maltese          | `mt`          |
+| Marathi          | `mr`          |
+| Norwegian Bokmål | `nb`          |
+| Persian          | `fa`          |
+| Polish           | `pl`          |
+| Portuguese       | `pt`          |
+| Romanian         | `ro`          |
+| Russian          | `ru`          |
+| Serbian          | `sr`          |
+| Slovak           | `sk`          |
+| Slovenian        | `sl`          |
+| Spanish          | `es`          |
+| Swedish          | `sv`          |
+| Tamil            | `ta`          |
+| Thai             | `th`          |
+| Turkish          | `tr`          |
+| Ukrainian        | `uk`          |
+| Vietnamese       | `vi`          |
+
+## Related
+
+#### [Transcriber providers](/providers/transcriber/overview)
+
+Compare every transcriber provider Vapi supports.
+
+#### [Transcriber fallback](/customization/transcriber-fallback-plan)
+
+Configure backup transcribers for your assistant.

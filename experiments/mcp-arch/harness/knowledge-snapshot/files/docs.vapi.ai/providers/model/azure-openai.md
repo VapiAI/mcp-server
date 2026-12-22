@@ -1,0 +1,274 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Azure OpenAI
+
+> Connect an Azure OpenAI resource to Vapi. Configure credentials, deployment names, supported models, regions, and endpoints.
+
+**Video Tutorial:**
+
+**What is Azure OpenAI?**
+
+Azure OpenAI Service provides REST API access to OpenAI's language models. These models can be easily adapted to your specific task with fine-tuning, offering enterprise-grade security, responsible AI practices, and regional availability.
+
+**Custom Azure OpenAI Integration with Vapi:**
+
+With Vapi's Azure OpenAI integration, you can connect your own Azure OpenAI instances to leverage your custom rate limits, regional deployments, and specific configurations. This enables you to use your Azure OpenAI resources directly while maintaining full control over billing, usage limits, and data residency.
+
+## Language model
+
+For additional API configuration options, see [Create Assistant](/api-reference/assistants/create) in the API reference.
+
+### Prerequisites
+
+Before configuring Azure OpenAI with Vapi, ensure you have:
+
+* An active Azure subscription
+* Azure OpenAI Service resource deployed
+* Model deployments configured in your Azure OpenAI instance
+* API keys and endpoint information from your Azure OpenAI resource
+
+## Credential Settings
+
+You can configure your Azure OpenAI credentials in the Vapi dashboard. Select **Integrations** in the sidebar, then select **Azure OpenAI** under **Model Providers**.
+
+| Setting                       | Description                                                                     | Required |
+| ----------------------------- | ------------------------------------------------------------------------------- | -------- |
+| **Provider**                  | Select "Azure OpenAI"                                                           | ✅        |
+| **Models**                    | List of supported Vapi model IDs                                                | ✅        |
+| **Region**                    | Azure region where your OpenAI resource is deployed                             | ✅        |
+| **OpenAI Endpoint**           | Base Azure OpenAI endpoint URL (e.g., `https://your-resource.openai.azure.com`) | ✅        |
+| **OpenAI Key**                | API key for your Azure OpenAI resource                                          | ✅        |
+| **OCP-APIM-Subscription-Key** | API Management subscription key (optional and may be left blank)                | ❌        |
+
+## Important Configuration Notes
+
+### Model and Deployment Names
+
+Your credential's `models` must use Vapi's supported model IDs. By default, Vapi uses each model ID as the Azure deployment name. For example, without a mapping, GPT 5.6 Sol uses the deployment name `gpt-5.6-sol-2026-07-09`.
+
+To keep deployment names that don't match their model, add a `deployments` list to the credential through the API. Each entry maps one supported model to one Azure deployment name:
+
+```json
+{
+  "provider": "azure-openai",
+  "models": ["gpt-5.4"],
+  "deployments": [
+    { "model": "gpt-5.4", "name": "gpt-5.4-clinic-a" }
+  ],
+  "region": "eastus2",
+  "openAIEndpoint": "https://your-resource.openai.azure.com",
+  "openAIKey": "your-azure-openai-api-key"
+}
+```
+
+Set `deployments` through `POST /credential` or `PATCH /credential/:id`. When a credential has no `deployments`, Vapi requests each model under its own ID, as before. When a credential has `deployments`:
+
+* Every model in `models` needs an entry, even when its deployment name equals the model ID, and each entry's `model` must be one of the credential's `models`.
+* A model can appear only once, so each credential maps one deployment per model. To use several deployments of the same model, add one credential per deployment.
+* A deployment name is 1 to 64 characters: letters, digits, hyphens, underscores, and periods, starting with a letter or digit.
+* Requests still bill and record the Vapi model ID, so pointing a deployment at another model's name doesn't change its price.
+
+To clear the mapping, send `"deployments": []`. Omitting the field on an update keeps saved mappings. The dashboard preserves saved mappings but cannot edit deployment names, so manage them through the API.
+
+If multiple keys cover the same region and model, set `credentialIds` on the assistant to select the intended key. Otherwise, Vapi uses the first matching key.
+
+### Supported Models
+
+Use these model IDs in the credential's `models` list. Deployment names can match the IDs or use the mappings above.
+
+| Model                      | Model ID                   |
+| -------------------------- | -------------------------- |
+| GPT 6 Luna                 | `gpt-6-luna`               |
+| GPT 6 Luna (2026-09-22)    | `gpt-6-luna-2026-09-22`    |
+| GPT 5.6 Sol (2026-07-09)   | `gpt-5.6-sol-2026-07-09`   |
+| GPT 5.6 Terra (2026-07-09) | `gpt-5.6-terra-2026-07-09` |
+| GPT 5.6 Luna (2026-07-09)  | `gpt-5.6-luna-2026-07-09`  |
+| GPT 5.5                    | `gpt-5.5`                  |
+| GPT 5.4                    | `gpt-5.4`                  |
+| GPT 5.4 Mini               | `gpt-5.4-mini`             |
+| GPT 5.4 Mini (2026-03-17)  | `gpt-5.4-mini-2026-03-17`  |
+| GPT 5.4 Nano               | `gpt-5.4-nano`             |
+| GPT 5.2                    | `gpt-5.2`                  |
+| GPT 5.1                    | `gpt-5.1`                  |
+| GPT 5                      | `gpt-5`                    |
+| GPT 5 Mini                 | `gpt-5-mini`               |
+| GPT 5 Nano                 | `gpt-5-nano`               |
+
+Check [Azure OpenAI model availability](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure) and the [model retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule) before creating a deployment. Availability depends on the Azure region and deployment type.
+
+### Regional model routing
+
+To route an assistant's model requests to a specific Azure region, set `model.provider` to `openai` and set `model.model` to one of the region-qualified model IDs below. The value after the colon is the Azure region. These are assistant model IDs, not Azure deployment names.
+
+When the request uses an Azure OpenAI credential configured for the selected region, Vapi routes through that credential. Otherwise, Vapi uses its managed Azure deployment in that region. Vapi does not send a region-pinned request through an out-of-region fallback.
+
+```bash
+curl -X PATCH "https://api.vapi.ai/assistant/ASSISTANT_ID" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": {
+      "provider": "openai",
+      "model": "gpt-5.4:eastus2"
+    }
+  }'
+```
+
+Vapi currently supports these region-qualified model IDs:
+
+| Model         | Region-qualified model IDs                                                                                                                                       |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GPT 6 Luna    | `gpt-6-luna:australiaeast`                                                                                                                                       |
+| GPT 5.6 Sol   | `gpt-5.6-sol:westus3`                                                                                                                                            |
+| GPT 5.6 Terra | `gpt-5.6-terra:westus3`                                                                                                                                          |
+| GPT 5.6 Luna  | `gpt-5.6-luna:australiaeast` `gpt-5.6-luna:westus3`                                                                                                              |
+| GPT 5.4       | `gpt-5.4:eastus2` `gpt-5.4:swedencentral`                                                                                                                        |
+| GPT 5.4 Mini  | `gpt-5.4-mini:australiaeast` `gpt-5.4-mini:eastus2` `gpt-5.4-mini:swedencentral`                                                                                 |
+| GPT 5.2       | `gpt-5.2:eastus2` `gpt-5.2:swedencentral`                                                                                                                        |
+| GPT 5         | `gpt-5:canadaeast` `gpt-5:eastus` `gpt-5:eastus2` `gpt-5:germanywestcentral` `gpt-5:polandcentral` `gpt-5:spaincentral` `gpt-5:swedencentral` `gpt-5:westeurope` |
+| GPT 5 Mini    | `gpt-5-mini:eastus2` `gpt-5-mini:germanywestcentral` `gpt-5-mini:polandcentral` `gpt-5-mini:spaincentral` `gpt-5-mini:swedencentral` `gpt-5-mini:westeurope`     |
+| GPT 5 Nano    | `gpt-5-nano:eastus2` `gpt-5-nano:swedencentral`                                                                                                                  |
+
+### UK South bring your own key (BYOK) routes
+
+UK South routes require your own Azure OpenAI credential with `region: "uk"` and the matching model in `models`. Vapi does not provide managed UK deployments or `:uk` model pins. Use an unqualified assistant model ID, such as `gpt-6-luna`, with `model.provider: "openai"`, and select the key with the assistant's `credentialIds`.
+
+These UK routes support Chat Completions only, not the Responses API:
+
+* `gpt-6-luna`
+* `gpt-5.6-sol-2026-07-09`, `gpt-5.6-terra-2026-07-09`, `gpt-5.6-luna-2026-07-09`
+* `gpt-5.5`, `gpt-5.4`, `gpt-5.4-mini`, `gpt-5.4-nano`
+
+The IDs above are credential model IDs; for GPT 5.6 assistant models, use the corresponding unqualified name, such as `gpt-5.6-luna`. Custom deployment names still use `deployments` mappings.
+
+### Supported Regions
+
+Vapi supports these Azure regions for OpenAI deployments:
+
+* `australiaeast` (Australia East)
+* `canadaeast` (Canada East)
+* `canadacentral` (Canada Central)
+* `centralus` (Central US)
+* `eastus` (East US)
+* `eastus2` (East US 2)
+* `france` (France Central)
+* `germanywestcentral` (Germany West Central)
+* `india` (Central India)
+* `japaneast` (Japan East)
+* `japanwest` (Japan West)
+* `northcentralus` (North Central US)
+* `norway` (Norway East)
+* `polandcentral` (Poland Central)
+* `southcentralus` (South Central US)
+* `spaincentral` (Spain Central)
+* `swedencentral` (Sweden Central)
+* `switzerland` (Switzerland North)
+* `switzerlandnorth` (Switzerland North)
+* `switzerlandwest` (Switzerland West)
+* `uaenorth` (UAE North)
+* `uk` (UK South)
+* `westeurope` (West Europe)
+* `westus` (West US)
+* `westus3` (West US 3)
+
+> **Note**
+>
+> Choose the region closest to your users for optimal performance, or use a specific region for data residency compliance.
+
+### Endpoint URL Format
+
+> **Tip**
+>
+> Use only the **base endpoint URL** from your Azure OpenAI resource, not the full completions URL.
+
+**Correct format:**
+
+```text
+https://your-resource-name.openai.azure.com
+```
+
+**Incorrect format:**
+
+```text
+https://your-resource-name.openai.azure.com/openai/deployments/gpt-5.6-sol-2026-07-09/chat/completions?api-version=2024-11-20
+```
+
+### API Management Subscription Key
+
+The `OCP-APIM-Subscription-Key` field is optional and can be left blank in most configurations. Only include this if your Azure OpenAI resource is behind Azure API Management and specifically requires this header.
+
+## Configuration Steps
+
+#### Gather Azure OpenAI Details
+
+From your Azure OpenAI resource in the Azure portal, collect:
+
+* Base endpoint URL
+* API key (from Keys and Endpoint section)
+* Deployment names
+* Region
+
+#### Verify Deployment Names
+
+Select the supported model IDs served by your deployments. If a deployment's name differs from its model ID, keep the existing name and add a `deployments` mapping through the credential API (see [Model and Deployment Names](#model-and-deployment-names)).
+
+#### Configure in Vapi Dashboard
+
+Select **Integrations** in the sidebar. Under **Model Providers**, select **Azure OpenAI** and add your configuration. Use the credential API to set custom deployment names.
+
+#### Test Configuration
+
+Create a test assistant using your Azure OpenAI model to verify the connection works correctly.
+
+## Example Configuration
+
+```json
+{
+  "provider": "azure-openai",
+  "models": ["gpt-5.6-sol-2026-07-09"],
+  "region": "westus3",
+  "openAIEndpoint": "https://your-resource.openai.azure.com",
+  "openAIKey": "your-azure-openai-api-key",
+  "ocpApimSubscriptionKey": ""
+}
+```
+
+## Benefits of Using Azure OpenAI
+
+**Enterprise Security:**
+
+* Data residency control with regional deployments
+* Enterprise-grade security and compliance (SOC 2, ISO 27001, etc.)
+* Private network connectivity options
+
+**Custom Rate Limits:**
+
+* Use your own Azure OpenAI quota and rate limits
+* Avoid shared resource constraints
+* Predictable costs and billing through Azure
+
+**Advanced Features:**
+
+* Support for fine-tuned models
+* Content filtering and safety controls
+* Integration with Azure monitoring and logging
+
+## Troubleshooting
+
+### Common Error: "Resource not found"
+
+* **Cause**: Incorrect endpoint URL or model deployment name
+* **Solution**: Verify the base endpoint URL and ensure each `deployments` mapping names the deployment exactly as Azure shows it. Without mappings, deployment names must equal the selected model IDs.
+
+### Common Error: "No model specified in request"
+
+* **Cause**: The selected model has no matching deployment configuration
+* **Solution**: Check the credential's `models` and `deployments`. Map each selected model to its Azure deployment name, or use matching model and deployment names without mappings.
+
+### Common Error: "Couldn't Validate Azure OpenAI Credential"
+
+* **Cause**: Invalid API key, incorrect endpoint, or network restrictions
+* **Solution**: Verify API key, check endpoint URL format, and ensure network access

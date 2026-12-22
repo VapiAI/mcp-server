@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Configure automatic language detection Set up your transcriber to automatically detect and process multiple languages. <Tabs> <Tab title=\\\"Dashboard\\\"> 1. Navigate to **Assistants** in your [Vapi Dashboard](https://dashboard.vapi.ai/) 2. Create a new assistant or edit an existing one 3. In the **Transcriber** section: - **Provider**: Select `Deepgram` (recommended), `Google`, or `Gladia` - **Model**: For Deepgram, choose `Nova 3`; for Google, choose `Gemini 3.8 Flash`; for Gladia, choose `Solaria` - **Language / Mode**: Set `Multi` (Deepgram), `Multilingual` (Google), or choose the language...\",\n      \"score\": 0.03128054740957967\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Soniox\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/soniox\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Soniox subtitle: Configure real-time, multilingual speech-to-text for Vapi assistants description: >- Connect Soniox to a Vapi assistant and configure Soniox real-time speech-to-text models for low-latency, multilingual transcription and endpointing. slug: providers/transcriber/soniox --- Soniox is a real-time speech-to-text (STT) provider that transcribes caller audio for Vapi assistants. See [Supported models](#supported-models) for the models you can use. ## What is Soniox? Soniox provides low-latency, multilingual transcription and semantic endpointing for voice assistants. ##...\",\n      \"score\": 0.030679156908665108\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"// Option 2: Specific voices with fallbacks const voiceWithFallbacks = { provider: \\\"azure\\\", voiceId: \\\"en-US-AriaNeural\\\", // Primary voice fallbackPlan: { voices: [ { provider: \\\"azure\\\", voiceId: \\\"es-ES-ElviraNeural\\\" }, { provider: \\\"azure\\\", voiceId: \\\"fr-FR-DeniseNeural\\\" }, { provider: \\\"azure\\\", voiceId: \\\"de-DE-KatjaNeural\\\" } ] } }; await vapi.assistants.update(assistantId, { voice }); ``` </Tab> <Tab title=\\\"Python (Server SDK)\\\"> ```python # Option 1: Automatic voice selection (recommended) voice = { \\\"provider\\\": \\\"azure\\\", \\\"voiceId\\\": \\\"multilingual-auto\\\" } # Option 2: Specific voices with fallbacks...\",\n      \"score\": 0.028782894736842105\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"xAI\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/xai\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: xAI subtitle: Use xAI for text-to-speech in Vapi description: >- Configure xAI as your Vapi assistant's text-to-speech provider, including supported voices, languages, and voice options. slug: providers/voice/xai --- xAI provides text-to-speech for Vapi voice agents. You can use xAI through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `xai` | ## Text-to-speech Set `voice.provider` to `xai` and choose one of the five voices Vapi currently...\",\n      \"score\": 0.028693528693528692\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Gladia\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/gladia\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Gladia subtitle: Use Gladia for real-time speech-to-text in your Vapi voice agent description: >- Configure a Gladia transcription model, language, and provider settings for a Vapi assistant. slug: providers/transcriber/gladia --- ## Speech-to-text Set `transcriber.provider` to `gladia`. Vapi supports Gladia's real-time transcription models, automatic or manual language selection, partial transcripts, audio enhancement, and custom vocabulary controls. ```bash curl -X PATCH \\\"https://api.vapi.ai/assistant/ASSISTANT_ID\\\" \\\\ -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\ -H \\\"Content-Type:...\",\n      \"score\": 0.028177225029148854\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"AssemblyAI\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/assembly-ai\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: AssemblyAI subtitle: Use AssemblyAI for real-time speech-to-text in Vapi description: >- Configure AssemblyAI speech models, multilingual transcription, language steering, and prompting for a Vapi assistant. slug: providers/transcriber/assembly-ai --- AssemblyAI provides real-time speech-to-text and turn detection for Vapi voice agents. ## Universal Pro models Universal Pro is AssemblyAI's flagship streaming model, purpose-built for voice agents and harsh audio environments. It has broad language coverage with native code-switching across up to 32 languages, plus conversational...\",\n      \"score\": 0.02632034632034632\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Speechmatics\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/speechmatics\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Speechmatics subtitle: Use Speechmatics for real-time multilingual speech-to-text in Vapi description: >- Configure Speechmatics as your Vapi assistant's transcriber and review setup guidance and supported options. slug: providers/transcriber/speechmatics --- Speechmatics provides real-time multilingual transcription for Vapi assistants. You can use Vapi's managed integration or connect your own Speechmatics account in [Integrations](/providers/integrations). ## Speech-to-text Set `transcriber.provider` to `speechmatics`. Speechmatics uses its `default` real-time model, so no...\",\n      \"score\": 0.022917757988475642\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Set up multilingual voices Configure your assistant to use appropriate voices for each detected language. <Tabs> <Tab title=\\\"Dashboard\\\"> 1. In the **Voice** section of your assistant: - **Provider**: Select `Azure` (best multilingual coverage) - **Voice**: Choose `multilingual-auto` for automatic voice selection 2. To add backup voices for a primary-voice failure, open the **Advanced** tab, expand **Fallbacks**, and select **Add** under **Fallback Voices**. Fallback voices are used when the primary voice fails; they do not select a voice based on the caller's language. 3. Select...\",\n      \"score\": 0.022399203583872575\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Overview Configure your voice assistant to communicate in multiple languages with automatic language detection, native voice quality, and cultural context awareness. **In this guide, you'll learn to:** - Set up automatic language detection for speech recognition - Configure multilingual voice synthesis - Design language-aware system prompts - Test and optimize multilingual performance **Multilingual Support:** Multiple providers support automatic language detection. **Deepgram** (Nova 3 with \\\"Multi\\\" setting), **Google STT** (with \\\"Multilingual\\\" setting), and **Gladia** (automatic language...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Voicemail tool\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Voicemail tool subtitle: >- Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling slug: tools/voicemail-tool description: >- Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. --- ## Overview The Voicemail tool gives your assistant direct control over what happens when it reaches a voicemail system. Unlike [automatic voicemail detection](/calls/voicemail-detection), which operates independently of your assistant, this tool lets your assistant decide...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"LMNT\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/imnt\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: LMNT subtitle: Use LMNT text-to-speech voices with your Vapi voice agent description: >- Configure an LMNT voice for a Vapi assistant and find its voice ID in the Vapi Voice Library. slug: providers/voice/imnt --- LMNT provides streaming text-to-speech voices for Vapi assistants, including voices from its catalog and supported cloned voices. You can use LMNT through Vapi's default integration, or use your own LMNT account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `lmnt` and `voice.voiceId` to a voice. LMNT offers many...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Smallest AI\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/smallest-ai\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Smallest AI subtitle: Use Smallest AI's text-to-speech voices for your Vapi voice agent description: >- Connect Smallest AI to Vapi to use its low-latency text-to-speech voices for your voice agent. Covers the model and how to select a voice in the API. slug: providers/voice/smallest-ai --- Smallest AI is a text-to-speech provider you can use for your voice agent's voice. Connect Smallest AI to use its voices on a Vapi assistant. This page covers what Smallest AI is and how to select a voice. ## What is Smallest AI Smallest AI is a text-to-speech provider focused on low-latency...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Voicemail detection\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- ## **Vapi Voicemail Detection** With **Vapi Voicemail Detection**, your assistant will: - **Detect voicemail faster** (often within the first few seconds of the call). - **Handle real-time pickups** gracefully — if a human picks up mid-voicemail, the agent will switch back naturally. - **Interrupt the bot's first message** appropriately if voicemail is detected mid-sentence. - **Minimize false positives** by combining audio analysis (beeps) and transcription intelligence. All three providers — **Vapi, Google, and OpenAI** — support **interruption handling** and **false positive...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Voicemail detection\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"const vapi = new VapiClient({ token: process.env.VAPI_API_KEY }); const salesAssistant = await vapi.assistants.create({ name: \\\"Sales Outreach Assistant\\\", voice: { speed: 0.9, provider: \\\"vapi\\\", version: 2, voiceId: \\\"Elliot\\\" }, model: { model: \\\"gpt-4o\\\", messages: [{ role: \\\"system\\\", content: \\\"You are a professional sales representative calling prospects about our software solutions. Be friendly, concise, and respect their time. If you reach voicemail, keep your message under 30 seconds.\\\" }], provider: \\\"openai\\\", temperature: 0.3 }, firstMessage: \\\"Hi! This is Sarah from TechSolutions. I hope I'm...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Vapi Voices\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/vapi-voices\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"// Option 2: Specific voices with fallbacks const voiceWithFallbacks = { provider: \\\"azure\\\", voiceId: \\\"en-US-AriaNeural\\\", // Primary voice fallbackPlan: { voices: [ { provider: \\\"azure\\\", voiceId: \\\"es-ES-ElviraNeural\\\" }, { provider: \\\"azure\\\", voiceId: \\\"fr-FR-DeniseNeural\\\" }, { provider: \\\"azure\\\", voiceId: \\\"de-DE-KatjaNeural\\\" } ] } }; await vapi.assistants.update(assistantId, { voice }); ``` </Tab> <Tab title=\\\"Python (Server SDK)\\\"> ```python # Option 1: Automatic voice selection (recommended) voice = { \\\"provider\\\": \\\"azure\\\", \\\"voiceId\\\": \\\"multilingual-auto\\\" } # Option 2: Specific voices with fallbacks...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- ## 6. Create and attach a Query tool Create one [Query tool](/knowledge-base/using-query-tool) with three knowledge bases. The assistant selects the relevant knowledge bases for each question. Vapi retrieves from the uploaded files, so you don't need a custom `tool-calls` webhook handler. The API examples use the default function name, `defaultQueryTool`. Use that name in the Dashboard and in the [system prompt from step 5](#5-configure-system-prompt). Replace the file ID placeholders with the IDs from [step 1](#1-upload-the-sample-files). For complete request schemas, see the [Create...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Voicemail detection\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Voicemail Detection slug: calls/voicemail-detection description: >- Detect voicemail on outbound Vapi calls to handle it faster and more flexibly, keeping your voice agents efficient when a call reaches an answering machine. --- When you're running outbound voice agents, voicemails are a reality — but wasting time or missing opportunities because of them shouldn't be. **Vapi's voicemail detection** gives you faster, smarter, and more flexible handling of voicemail events, so you can keep your calls efficient, responsive, and professional. ## **Why Voicemail Detection Matters** -...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- ## 6. Create and attach a Query tool Create one [Query tool](/knowledge-base/using-query-tool) with three knowledge bases. The assistant selects the relevant knowledge bases for each question. Vapi retrieves from the uploaded files, so you don't need a custom `tool-calls` webhook handler. The API examples use the default function name, `defaultQueryTool`. Use that name in the Dashboard and in the [system prompt from step 5](#5-configure-system-prompt). Replace the file ID placeholders with the IDs from [step 1](#1-upload-the-sample-files). For complete request schemas, see the [Create...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Voicemail detection\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## **Why Voicemail Detection Matters** - **Save time** by avoiding long waits on unanswered calls. - **Optimize costs** by cutting down on wasted minutes. - **Improve UX** by ensuring your agent behaves naturally when encountering voicemail greetings. - **Boost response rates** by leaving cleaner, more intentional voicemail messages. --- ## **Detection Options** You can choose between several detection methods — but not all are created equal: | Detection Method | Strengths | Weaknesses | Recommendation | | :--------------- | :-------- | :--------- | :------------- | | **Vapi (Recommended)** |...\",\n      \"score\": 0.014492753623188406\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Configure automatic language detection Set up your transcriber to automatically detect and process multiple languages. <Tabs> <Tab title=\"Dashboard\"> 1. Navigate to **Assistants** in your [Vapi Dashboard](https://dashboard.vapi.ai/) 2. Create a new assistant or edit an existing one 3. In the **Transcriber** section: - **Provider**: Select `Deepgram` (recommended), `Google`, or `Gladia` - **Model**: For Deepgram, choose `Nova 3`; for Google, choose `Gemini 3.8 Flash`; for Gladia, choose `Solaria` - **Language / Mode**: Set `Multi` (Deepgram), `Multilingual` (Google), or choose the language...",
+        "score": 0.03128054740957967
+      },
+      {
+        "rank": 2,
+        "title": "Soniox",
+        "url": "https://docs.vapi.ai/providers/transcriber/soniox",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Soniox subtitle: Configure real-time, multilingual speech-to-text for Vapi assistants description: >- Connect Soniox to a Vapi assistant and configure Soniox real-time speech-to-text models for low-latency, multilingual transcription and endpointing. slug: providers/transcriber/soniox --- Soniox is a real-time speech-to-text (STT) provider that transcribes caller audio for Vapi assistants. See [Supported models](#supported-models) for the models you can use. ## What is Soniox? Soniox provides low-latency, multilingual transcription and semantic endpointing for voice assistants. ##...",
+        "score": 0.030679156908665108
+      },
+      {
+        "rank": 3,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "// Option 2: Specific voices with fallbacks const voiceWithFallbacks = { provider: \"azure\", voiceId: \"en-US-AriaNeural\", // Primary voice fallbackPlan: { voices: [ { provider: \"azure\", voiceId: \"es-ES-ElviraNeural\" }, { provider: \"azure\", voiceId: \"fr-FR-DeniseNeural\" }, { provider: \"azure\", voiceId: \"de-DE-KatjaNeural\" } ] } }; await vapi.assistants.update(assistantId, { voice }); ``` </Tab> <Tab title=\"Python (Server SDK)\"> ```python # Option 1: Automatic voice selection (recommended) voice = { \"provider\": \"azure\", \"voiceId\": \"multilingual-auto\" } # Option 2: Specific voices with fallbacks...",
+        "score": 0.028782894736842105
+      },
+      {
+        "rank": 4,
+        "title": "xAI",
+        "url": "https://docs.vapi.ai/providers/voice/xai",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: xAI subtitle: Use xAI for text-to-speech in Vapi description: >- Configure xAI as your Vapi assistant's text-to-speech provider, including supported voices, languages, and voice options. slug: providers/voice/xai --- xAI provides text-to-speech for Vapi voice agents. You can use xAI through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `xai` | ## Text-to-speech Set `voice.provider` to `xai` and choose one of the five voices Vapi currently...",
+        "score": 0.028693528693528692
+      },
+      {
+        "rank": 5,
+        "title": "Gladia",
+        "url": "https://docs.vapi.ai/providers/transcriber/gladia",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Gladia subtitle: Use Gladia for real-time speech-to-text in your Vapi voice agent description: >- Configure a Gladia transcription model, language, and provider settings for a Vapi assistant. slug: providers/transcriber/gladia --- ## Speech-to-text Set `transcriber.provider` to `gladia`. Vapi supports Gladia's real-time transcription models, automatic or manual language selection, partial transcripts, audio enhancement, and custom vocabulary controls. ```bash curl -X PATCH \"https://api.vapi.ai/assistant/ASSISTANT_ID\" \\ -H \"Authorization: Bearer $VAPI_API_KEY\" \\ -H \"Content-Type:...",
+        "score": 0.028177225029148854
+      },
+      {
+        "rank": 6,
+        "title": "AssemblyAI",
+        "url": "https://docs.vapi.ai/providers/transcriber/assembly-ai",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: AssemblyAI subtitle: Use AssemblyAI for real-time speech-to-text in Vapi description: >- Configure AssemblyAI speech models, multilingual transcription, language steering, and prompting for a Vapi assistant. slug: providers/transcriber/assembly-ai --- AssemblyAI provides real-time speech-to-text and turn detection for Vapi voice agents. ## Universal Pro models Universal Pro is AssemblyAI's flagship streaming model, purpose-built for voice agents and harsh audio environments. It has broad language coverage with native code-switching across up to 32 languages, plus conversational...",
+        "score": 0.02632034632034632
+      },
+      {
+        "rank": 7,
+        "title": "Speechmatics",
+        "url": "https://docs.vapi.ai/providers/transcriber/speechmatics",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Speechmatics subtitle: Use Speechmatics for real-time multilingual speech-to-text in Vapi description: >- Configure Speechmatics as your Vapi assistant's transcriber and review setup guidance and supported options. slug: providers/transcriber/speechmatics --- Speechmatics provides real-time multilingual transcription for Vapi assistants. You can use Vapi's managed integration or connect your own Speechmatics account in [Integrations](/providers/integrations). ## Speech-to-text Set `transcriber.provider` to `speechmatics`. Speechmatics uses its `default` real-time model, so no...",
+        "score": 0.022917757988475642
+      },
+      {
+        "rank": 8,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Set up multilingual voices Configure your assistant to use appropriate voices for each detected language. <Tabs> <Tab title=\"Dashboard\"> 1. In the **Voice** section of your assistant: - **Provider**: Select `Azure` (best multilingual coverage) - **Voice**: Choose `multilingual-auto` for automatic voice selection 2. To add backup voices for a primary-voice failure, open the **Advanced** tab, expand **Fallbacks**, and select **Add** under **Fallback Voices**. Fallback voices are used when the primary voice fails; they do not select a voice based on the caller's language. 3. Select...",
+        "score": 0.022399203583872575
+      },
+      {
+        "rank": 9,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Overview Configure your voice assistant to communicate in multiple languages with automatic language detection, native voice quality, and cultural context awareness. **In this guide, you'll learn to:** - Set up automatic language detection for speech recognition - Configure multilingual voice synthesis - Design language-aware system prompts - Test and optimize multilingual performance **Multilingual Support:** Multiple providers support automatic language detection. **Deepgram** (Nova 3 with \"Multi\" setting), **Google STT** (with \"Multilingual\" setting), and **Gladia** (automatic language...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 10,
+        "title": "Voicemail tool",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Voicemail tool subtitle: >- Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling slug: tools/voicemail-tool description: >- Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. --- ## Overview The Voicemail tool gives your assistant direct control over what happens when it reaches a voicemail system. Unlike [automatic voicemail detection](/calls/voicemail-detection), which operates independently of your assistant, this tool lets your assistant decide...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 11,
+        "title": "LMNT",
+        "url": "https://docs.vapi.ai/providers/voice/imnt",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: LMNT subtitle: Use LMNT text-to-speech voices with your Vapi voice agent description: >- Configure an LMNT voice for a Vapi assistant and find its voice ID in the Vapi Voice Library. slug: providers/voice/imnt --- LMNT provides streaming text-to-speech voices for Vapi assistants, including voices from its catalog and supported cloned voices. You can use LMNT through Vapi's default integration, or use your own LMNT account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `lmnt` and `voice.voiceId` to a voice. LMNT offers many...",
+        "score": 0.015625
+      },
+      {
+        "rank": 12,
+        "title": "Smallest AI",
+        "url": "https://docs.vapi.ai/providers/voice/smallest-ai",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Smallest AI subtitle: Use Smallest AI's text-to-speech voices for your Vapi voice agent description: >- Connect Smallest AI to Vapi to use its low-latency text-to-speech voices for your voice agent. Covers the model and how to select a voice in the API. slug: providers/voice/smallest-ai --- Smallest AI is a text-to-speech provider you can use for your voice agent's voice. Connect Smallest AI to use its voices on a Vapi assistant. This page covers what Smallest AI is and how to select a voice. ## What is Smallest AI Smallest AI is a text-to-speech provider focused on low-latency...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 13,
+        "title": "Voicemail detection",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- ## **Vapi Voicemail Detection** With **Vapi Voicemail Detection**, your assistant will: - **Detect voicemail faster** (often within the first few seconds of the call). - **Handle real-time pickups** gracefully — if a human picks up mid-voicemail, the agent will switch back naturally. - **Interrupt the bot's first message** appropriately if voicemail is detected mid-sentence. - **Minimize false positives** by combining audio analysis (beeps) and transcription intelligence. All three providers — **Vapi, Google, and OpenAI** — support **interruption handling** and **false positive...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 14,
+        "title": "Voicemail detection",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "const vapi = new VapiClient({ token: process.env.VAPI_API_KEY }); const salesAssistant = await vapi.assistants.create({ name: \"Sales Outreach Assistant\", voice: { speed: 0.9, provider: \"vapi\", version: 2, voiceId: \"Elliot\" }, model: { model: \"gpt-4o\", messages: [{ role: \"system\", content: \"You are a professional sales representative calling prospects about our software solutions. Be friendly, concise, and respect their time. If you reach voicemail, keep your message under 30 seconds.\" }], provider: \"openai\", temperature: 0.3 }, firstMessage: \"Hi! This is Sarah from TechSolutions. I hope I'm...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 15,
+        "title": "Vapi Voices",
+        "url": "https://docs.vapi.ai/providers/voice/vapi-voices",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi Voices subtitle: Our curated selection of high-quality voices description: >- Browse Vapi's curated voices, preview voice samples, review language support, and configure a Vapi voice on an assistant. slug: providers/voice/vapi-voices --- <Warning> Some legacy voices (Spencer, Neha, Harry, Cole, Paige, Hana, Lily, Kylie) were retired recently. If you were using any of these voices, please review the guide. [Learn more →](/providers/voice/vapi-voices/legacy-migration) </Warning> ## What are Vapi Voices? Vapi Voices is our carefully curated selection of high-quality voices...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 16,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "// Option 2: Specific voices with fallbacks const voiceWithFallbacks = { provider: \"azure\", voiceId: \"en-US-AriaNeural\", // Primary voice fallbackPlan: { voices: [ { provider: \"azure\", voiceId: \"es-ES-ElviraNeural\" }, { provider: \"azure\", voiceId: \"fr-FR-DeniseNeural\" }, { provider: \"azure\", voiceId: \"de-DE-KatjaNeural\" } ] } }; await vapi.assistants.update(assistantId, { voice }); ``` </Tab> <Tab title=\"Python (Server SDK)\"> ```python # Option 1: Automatic voice selection (recommended) voice = { \"provider\": \"azure\", \"voiceId\": \"multilingual-auto\" } # Option 2: Specific voices with fallbacks...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 17,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- ## 6. Create and attach a Query tool Create one [Query tool](/knowledge-base/using-query-tool) with three knowledge bases. The assistant selects the relevant knowledge bases for each question. Vapi retrieves from the uploaded files, so you don't need a custom `tool-calls` webhook handler. The API examples use the default function name, `defaultQueryTool`. Use that name in the Dashboard and in the [system prompt from step 5](#5-configure-system-prompt). Replace the file ID placeholders with the IDs from [step 1](#1-upload-the-sample-files). For complete request schemas, see the [Create...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 18,
+        "title": "Voicemail detection",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Voicemail Detection slug: calls/voicemail-detection description: >- Detect voicemail on outbound Vapi calls to handle it faster and more flexibly, keeping your voice agents efficient when a call reaches an answering machine. --- When you're running outbound voice agents, voicemails are a reality — but wasting time or missing opportunities because of them shouldn't be. **Vapi's voicemail detection** gives you faster, smarter, and more flexible handling of voicemail events, so you can keep your calls efficient, responsive, and professional. ## **Why Voicemail Detection Matters** -...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 19,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- ## 6. Create and attach a Query tool Create one [Query tool](/knowledge-base/using-query-tool) with three knowledge bases. The assistant selects the relevant knowledge bases for each question. Vapi retrieves from the uploaded files, so you don't need a custom `tool-calls` webhook handler. The API examples use the default function name, `defaultQueryTool`. Use that name in the Dashboard and in the [system prompt from step 5](#5-configure-system-prompt). Replace the file ID placeholders with the IDs from [step 1](#1-upload-the-sample-files). For complete request schemas, see the [Create...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 20,
+        "title": "Voicemail detection",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## **Why Voicemail Detection Matters** - **Save time** by avoiding long waits on unanswered calls. - **Optimize costs** by cutting down on wasted minutes. - **Improve UX** by ensuring your agent behaves naturally when encountering voicemail greetings. - **Boost response rates** by leaving cleaner, more intentional voicemail messages. --- ## **Detection Options** You can choose between several detection methods — but not all are created equal: | Detection Method | Strengths | Weaknesses | Recommendation | | :--------------- | :-------- | :--------- | :------------- | | **Vapi (Recommended)** |...",
+        "score": 0.014492753623188406
+      }
+    ]
+  }
+}

@@ -1,0 +1,95 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Performance metrics and methodology reference
+
+> The performance metrics reference explains how Vapi sources and calculates latency, cost, and quality data for each supported transcriber, model, and voice.
+
+Vapi measures latency from production calls. Cost metrics are calculated estimates. Quality metrics come from Vapi or third-party benchmarks.
+
+## Source summary
+
+| Metric                    | Component                          | What it measures                                   | Source                                                                                          |
+| ------------------------- | ---------------------------------- | -------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| **Latency**               | Transcriber, model, voice          | Typical response time                              | Median from Vapi production calls                                                               |
+| **Cost**                  | Transcriber, model, voice, hosting | Estimated cost per minute                          | [Calculated estimate based on typical usage](/assistants/model-intelligence/understanding-cost) |
+| **Word error rate (WER)** | Transcriber                        | The percentage of words the transcriber gets wrong | [Daily benchmark](https://www.daily.co/blog/benchmarking-stt-for-voice-agents/)                 |
+| **Intelligence**          | Model                              | Reasoning and task capability                      | [Artificial Analysis benchmark](https://artificialanalysis.ai/models)                           |
+| **Humanness**             | Voice                              | How human the voice sounds                         | [Vapi Humanness Index](https://humannessindex.vapi.ai/)                                         |
+
+## Latency
+
+Vapi reports the median response time for each component based on production calls.
+
+| Component   | Latency measurement                                  |
+| ----------- | ---------------------------------------------------- |
+| Transcriber | Time to convert speech to text                       |
+| Model       | Time to first token                                  |
+| Voice       | Time to first audio from the text-to-speech provider |
+
+The displayed total is simply the sum of the three component medians, so treat it as a rough estimate rather than an exact figure.
+
+> **Note**
+>
+> The total excludes [endpointing](/customization/speech-configuration) and transport time. It isn't a call's turn latency. See [per-turn latency on a call](/assistants/model-intelligence/understanding-latency#per-turn-latency-on-a-call) for how each call measures latency.
+
+See [how latency works](/assistants/model-intelligence/understanding-latency) for help understanding latency and why more capable models tend to be slower.
+
+## Cost
+
+In order to estimate cost, we came up with a number of assumptions based on actual Vapi data. However, costs vary greatly depending on actual call performance and agent behavior. The displayed cost is an estimated rate per minute, use it to compare models rather than predict your exact bill.
+
+> **Note**
+>
+> For contracted customers, certain pricing may vary depending on your agreement. Please contact your account team for the most accurate estimate.
+
+| Component   | Estimation basis                                                  |
+| ----------- | ----------------------------------------------------------------- |
+| Transcriber | Audio minutes for the caller and assistant                        |
+| Model       | Prompt size, tool definitions, prompt caching, and provider rates |
+| Voice       | Characters spoken based on typical speaking volume                |
+| Hosting     | The price per minute of call time that Vapi charges               |
+
+LLM cost depends on the assistant's configuration. Vapi uses the assistant's prompt and tool definitions, so two assistants on the same model can show different estimates. The calculation also uses each provider's cached-input rate when prompt caching is supported.
+
+> **Note**
+>
+> The estimate assumes a moderate cache-hit rate, so actual costs for large prompts are often lower. It excludes growing conversation history, so actual costs for long calls are often higher.
+
+See [how cost works](/assistants/model-intelligence/understanding-cost) for the formulas and assumptions behind each estimate.
+
+## Quality
+
+Each component has a quality metric that helps you compare performance.
+
+### Transcriber word error rate (WER)
+
+Word error rate (WER) measures the percentage of words a transcriber gets wrong. Lower values are better. A WER of 5% means about 1 in 20 words is transcribed incorrectly.
+
+Vapi sources WER from [Daily](https://www.daily.co/blog/benchmarking-stt-for-voice-agents/), a third-party speech-to-text benchmark. This provides a consistent comparison across providers instead of relying on self-reported accuracy.
+
+### Intelligence metric for models
+
+The **Intelligence** metric measures a model's reasoning and task capability. Vapi sources the score from the [Artificial Analysis](https://artificialanalysis.ai/models) Intelligence Index. This third-party benchmark scores models from 0 to 100 across reasoning and knowledge tasks.
+
+Voice agents run LLMs with reasoning turned off to keep latency low. The displayed scores reflect reasoning-off performance. The smartest voice agents run at around 20-30 intelligence score, be sure to compare models to each other for a relative benchmark.
+
+### Humanness metric for voices
+
+The **Humanness** metric measures how natural a voice sounds. Vapi measures it with the first-party [**Vapi Humanness Index**](https://humannessindex.vapi.ai/). The index uses a blind listening test to score voices from 1 to 100. A higher score means the voice is harder to distinguish from a human.
+
+## Data refresh schedule
+
+Vapi refreshes performance metrics weekly as models change and more call data becomes available. The metrics reflect each model at its last update rather than a continuous live feed.
+
+## Related
+
+#### [How voice agent component costs and estimates work](/assistants/model-intelligence/understanding-cost)
+
+The full formulas and assumptions behind the cost estimate.
+
+#### [How voice-to-voice latency works in voice agents](/assistants/model-intelligence/understanding-latency)
+
+What voice-to-voice latency measures and why it varies by model.

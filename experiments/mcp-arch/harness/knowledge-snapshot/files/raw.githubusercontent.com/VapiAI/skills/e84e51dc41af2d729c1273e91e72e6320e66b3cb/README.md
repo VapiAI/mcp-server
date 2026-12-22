@@ -1,0 +1,210 @@
+# Vapi Skills
+
+Agent skills for [Vapi](https://vapi.ai) — the developer platform for building voice AI agents. These skills follow the [Agent Skills specification](https://agentskills.io/specification) and can be used with any compatible AI coding assistant including Claude Code, Cursor, VS Code Copilot, Gemini CLI, and more.
+
+## Installation
+
+### Option 1: npx skills (works with all agents)
+
+```bash
+npx skills add VapiAI/skills
+```
+
+Install specific skills:
+
+```bash
+npx skills add VapiAI/skills --skill create-assistant
+npx skills add VapiAI/skills --skill create-tool
+npx skills add VapiAI/skills --skill create-campaign
+```
+
+Install for a specific agent:
+
+```bash
+npx skills add VapiAI/skills -a claude-code
+npx skills add VapiAI/skills -a cursor
+```
+
+### Option 2: Claude plugin (native integration)
+
+The marketplace lives at `VapiAI/skills` and the plugin is `vapi-voice-ai`. How you add it depends on where you use Claude.
+
+**Claude Code in a terminal** — run inside a `claude` session:
+
+```
+/plugin marketplace add VapiAI/skills
+/plugin install vapi-voice-ai@vapi-skills
+```
+
+**Claude Desktop: Chat or Cowork**
+
+1. Open **Customize → Plugins**.
+2. Choose **Add → Add marketplace** and enter `VapiAI/skills`.
+3. Find **vapi-voice-ai** in the list and click **Install**.
+
+**Claude Desktop: Code tab** — the `/plugin` commands above don't run in the Code tab, and it has no control for adding a marketplace. Register the marketplace once from your shell with the [Claude Code CLI](https://code.claude.com/docs/en/setup); the Code tab reads the same settings:
+
+```bash
+claude plugin marketplace add VapiAI/skills
+claude plugin install vapi-voice-ai@vapi-skills
+```
+
+Start a new Code tab session to pick up the skills. To manage the plugin afterwards, use **+ → Plugins** in the prompt box.
+
+> Chat/Cowork plugins sync through your claude.ai account, while the CLI and the Code tab share `~/.claude` on your machine. Installing on one side does not install on the other.
+
+### Option 3: ChatGPT and Codex plugin
+
+The checked-in Codex plugin is assembled from the canonical skill directories, so the
+Claude and `npx skills` layouts remain unchanged:
+
+```bash
+python3 scripts/build-codex-plugin.py
+python3 scripts/build-codex-plugin.py --check
+python3 scripts/build-codex-plugin.py --archive /tmp/vapi-voice-ai.zip
+codex plugin marketplace add .
+codex plugin add vapi-voice-ai@vapi-skills
+```
+
+The generated portable package contains the eleven production skills and the hosted Vapi MCP
+connection at `https://mcp.vapi.ai/mcp`. Sign in to Vapi over OAuth and choose an organization;
+no API key is needed for connected MCP operations. Direct SDK and REST examples still require
+a private API key on a trusted backend. Live capabilities depend on the discovered tool catalog.
+The package uses root `plugin.json` and `mcp.json` manifests. Its source and build scripts
+live in this skills repository; the hosted server implementation lives in
+[`VapiAI/mcp-server`](https://github.com/VapiAI/mcp-server), which is also linked
+in the plugin listing metadata.
+
+For public submission, create a new combined **With MCP** draft: OpenAI currently does not
+support adding MCP to an existing skills-only listing. Keep the existing listing available
+until the replacement is approved. See the [submission guide](https://developers.openai.com/plugins/deploy/submission).
+The assembly step normalizes provider-specific frontmatter and adds OpenAI skill interface
+settings under each generated `skills/<name>/agents/openai.yaml`; canonical skill directories
+remain unchanged.
+Copy-ready public listing metadata, reviewer tests, asset provenance, release notes, and the
+remaining account-owner decisions are recorded in
+[`codex-plugin/submission-materials.json`](./codex-plugin/submission-materials.json).
+
+### Option 4: Manual installation
+
+Copy any skill directory into your project's `.claude/skills/` (for Claude Code), `.cursor/skills/` (for Cursor), or the equivalent skills directory for your agent.
+
+## Vapi Documentation Server (MCP)
+
+This repository includes configuration for the [Vapi documentation MCP server](https://docs.vapi.ai), which gives your AI agent access to the full Vapi knowledge base via RAG. It activates automatically in agents that support MCP.
+
+The skills cover common workflows. The MCP docs server fills in the gaps — advanced configuration, troubleshooting, SDK details, and more.
+
+### Supported agents
+
+| Agent | Config File | Auto-detected |
+|-------|------------|---------------|
+| Claude Code | `.mcp.json` | Yes |
+| Cursor | `.cursor/mcp.json` | Yes |
+| VS Code Copilot | `.vscode/mcp.json` | Yes |
+
+**Requires:** Node.js (for `npx`). Uses [`mcp-remote`](https://www.npmjs.com/package/mcp-remote) to bridge the remote server. No API key needed for the docs server.
+
+### Manual setup
+
+If your agent doesn't auto-detect MCP configs:
+
+**Claude Code:**
+```bash
+claude mcp add vapi-docs -- npx -y mcp-remote https://docs.vapi.ai/_mcp/server
+```
+
+**Any agent (JSON config):**
+```json
+{
+  "mcpServers": {
+    "vapi-docs": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://docs.vapi.ai/_mcp/server"]
+    }
+  }
+}
+```
+
+## Available Skills
+
+| Skill | Description |
+|-------|-------------|
+| [setup-api-key](./setup-api-key) | Guide through obtaining and configuring a Vapi API key |
+| [create-assistant](./create-assistant) | Create voice AI assistants with models, voices, transcribers, tools, and hooks |
+| [create-structured-output](./create-structured-output) | Create, attach, run, and verify reusable post-call data extraction |
+| [vapi-prompt-builder](./vapi-prompt-builder) | Create, improve, or audit production-ready Vapi voice agent and Squad system prompts |
+| [create-tool](./create-tool) | Build custom tools for assistants — function calls, transfers, integrations |
+| [create-call](./create-call) | Initiate outbound phone calls, web calls, and batch calls |
+| [create-campaign](./create-campaign) | Create, schedule, monitor, duplicate, and manage outbound campaigns |
+| [create-squad](./create-squad) | Build multi-assistant squads with handoff workflows |
+| [create-phone-number](./create-phone-number) | Set up phone numbers from Twilio, Vonage, Telnyx, or Vapi |
+| [setup-webhook](./setup-webhook) | Configure server URLs to receive real-time call events |
+| [simulations](./simulations) | Design, run, and maintain realistic chat and voice simulation suites |
+
+## Experimental Reference Workflows
+
+Experimental workflows are not included in the standard `vapi-voice-ai` plugin and are not the recommended path for ordinary Vapi builds. Install one explicitly only when you want to reproduce or adapt that particular architecture.
+
+- [vapi-bootstrap-framework](./vapi-bootstrap-framework) — An opt-in recreation of the Bun + TypeScript framework used to build Vapi's landing-page agents from a `ROUGH_DRAFT.md`
+- [vapi-demo](./vapi-demo) — Build a Vapi-branded live demo dashboard for an assistant or squad that already works: streaming transcript, tool calls, and a use-case panel, deployed to Railway
+
+Install one directly with:
+
+```bash
+npx skills add https://github.com/VapiAI/skills/tree/main/vapi-bootstrap-framework
+npx skills add https://github.com/VapiAI/skills/tree/main/vapi-demo
+```
+
+## Configuration
+
+For direct Vapi API operations, set a private API key as an environment variable.
+Planning and drafting require no key; the hosted MCP plugin uses OAuth instead:
+
+```bash
+export VAPI_API_KEY="your-api-key"
+```
+
+Get your API key from the [Vapi Dashboard](https://dashboard.vapi.ai/org/api-keys) or use the `setup-api-key` skill.
+
+## SDK Support
+
+API-focused skills pair a conceptual JSON payload with separate implementation examples:
+
+- **TypeScript Server SDK** — `npm install @vapi-ai/server-sdk` when the current docs expose the resource method
+- **Python Server SDK** — `pip install vapi_server_sdk` when the current docs expose the resource method
+- **TypeScript or Python REST** — direct API examples when an SDK resource method is not documented
+- **cURL** — direct REST calls and shell-based verification
+
+The skills do not invent SDK methods. Revalidate language-specific syntax against the current Vapi documentation before producing final implementation code.
+
+## Quick Start
+
+1. **Get an API key**: Use the `setup-api-key` skill or visit https://dashboard.vapi.ai/org/api-keys
+2. **Create an assistant**: Use the `create-assistant` skill to build a voice AI agent
+3. **Add a phone number**: Use `create-phone-number` to get a phone number
+4. **Make a call**: Use `create-call` to test your assistant
+
+## API Reference
+
+- **Base URL**: `https://api.vapi.ai`
+- **Authentication**: Bearer token via `Authorization: Bearer $VAPI_API_KEY`
+- **Full API Docs**: https://docs.vapi.ai
+- **MCP Docs Server**: `https://docs.vapi.ai/_mcp/server` (auto-configured via `.mcp.json`)
+- **API Swagger**: https://api.vapi.ai/api
+
+## Validation
+
+Validate every skill with the repository's dependency-free validator:
+
+```bash
+python3 scripts/validate-agent-skills.py
+python3 -m unittest discover -s scripts -p 'test_*.py'
+python3 scripts/build-codex-plugin.py --check
+```
+
+Pass skill directory names to validate only selected skills. Packaging uses the same validator, so a skill cannot be packaged after failing validation.
+
+## License
+
+MIT

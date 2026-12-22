@@ -1,0 +1,85 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Documentation
+
+## Docs
+
+- [Get started](https://docs.vapi.ai/documentation/get-started/llms.txt): section index (llms.txt) listing 10 pages
+- [Assistants](https://docs.vapi.ai/documentation/assistants/llms.txt): section index (llms.txt) listing 6 pages
+- [Configuration methods](https://docs.vapi.ai/documentation/assistants/configuration-methods/llms.txt): section index (llms.txt) listing 2 pages
+- [Conversation behavior](https://docs.vapi.ai/documentation/assistants/conversation-behavior/llms.txt): section index (llms.txt) listing 14 pages
+- [Model configurations](https://docs.vapi.ai/documentation/assistants/model-configurations/llms.txt): section index (llms.txt) listing 7 pages
+- [Versioning](https://docs.vapi.ai/assistants/versioning/llms.txt): section index (llms.txt) listing 5 pages
+- [Traffic splitting](https://docs.vapi.ai/assistants/versioning/traffic-splitting/llms.txt): section index (llms.txt) listing 2 pages
+- [Model Intelligence](https://docs.vapi.ai/documentation/assistants/model-intelligence/llms.txt): section index (llms.txt) listing 5 pages
+- [GPT-Live](https://docs.vapi.ai/documentation/assistants/gpt-live/llms.txt): section index (llms.txt) listing 8 pages
+- [Custom voices](https://docs.vapi.ai/customization/custom-voices/custom-voice/llms.txt): section index (llms.txt) listing 3 pages
+- [Custom transcriber](https://docs.vapi.ai/customization/custom-transcriber/llms.txt): section index (llms.txt) listing 1 page
+- [Custom TTS](https://docs.vapi.ai/customization/custom-voices/custom-tts/llms.txt): section index (llms.txt) listing 1 page
+- [Custom LLMs](https://docs.vapi.ai/documentation/assistants/custom-ll-ms/llms.txt): section index (llms.txt) listing 3 pages
+- [Examples](https://docs.vapi.ai/documentation/assistants/examples/llms.txt): section index (llms.txt) listing 7 pages
+- [Tools](https://docs.vapi.ai/tools.md): Learn what a Vapi tool is, how a tool call flows between the model, Vapi, and your server, which tool types exist, and settings every tool shares, such as spoken messages and rejection plans.
+- [Tools](https://docs.vapi.ai/tools/llms.txt): section index (llms.txt) listing 20 pages
+- [API Request tool](https://docs.vapi.ai/tools/api-request/llms.txt): section index (llms.txt) listing 6 pages
+- [Transfer Call tool](https://docs.vapi.ai/tools/transfer-call/llms.txt): section index (llms.txt) listing 4 pages
+- [Hang Up tool](https://docs.vapi.ai/tools/hang-up/llms.txt): section index (llms.txt) listing 2 pages
+- [Handoff tool](https://docs.vapi.ai/squads/handoff/llms.txt): section index (llms.txt) listing 4 pages
+- [Voicemail tool](https://docs.vapi.ai/tools/voicemail-tool/llms.txt): section index (llms.txt) listing 1 page
+- [DTMF tool](https://docs.vapi.ai/tools/dtmf/llms.txt): section index (llms.txt) listing 1 page
+- [Send Text tool](https://docs.vapi.ai/tools/send-text/llms.txt): section index (llms.txt) listing 1 page
+- [SIP Request tool](https://docs.vapi.ai/tools/sip-request/llms.txt): section index (llms.txt) listing 1 page
+- [Knowledge bases](https://docs.vapi.ai/knowledge-base/llms.txt): section index (llms.txt) listing 3 pages
+- [MCP tools](https://docs.vapi.ai/tools/mcp/llms.txt): section index (llms.txt) listing 4 pages
+- [Integrations](https://docs.vapi.ai/tools/integrations/llms.txt): section index (llms.txt) listing 6 pages
+- [Static variables and aliases](https://docs.vapi.ai/tools/static-variables-and-aliases/llms.txt): section index (llms.txt) listing 4 pages
+- [Squads](https://docs.vapi.ai/documentation/squads/llms.txt): section index (llms.txt) listing 3 pages
+- [Examples](https://docs.vapi.ai/documentation/squads/examples/llms.txt): section index (llms.txt) listing 6 pages
+- [Phone numbers](https://docs.vapi.ai/documentation/phone-numbers/llms.txt): section index (llms.txt) listing 3 pages
+- [Telephony integrations](https://docs.vapi.ai/documentation/phone-numbers/telephony-integrations/llms.txt): section index (llms.txt) listing 3 pages
+- [SIP integration](https://docs.vapi.ai/documentation/phone-numbers/sip-integration/llms.txt): section index (llms.txt) listing 5 pages
+- [Providers](https://docs.vapi.ai/documentation/phone-numbers/sip-integration/providers/llms.txt): section index (llms.txt) listing 8 pages
+- [Vapi for CX](https://docs.vapi.ai/documentation/vapi-for-cx/llms.txt): section index (llms.txt) listing 1 page
+- [Carriers](https://docs.vapi.ai/documentation/vapi-for-cx/phone-systems/carriers/llms.txt): section index (llms.txt) listing 7 pages
+- [Phone systems](https://docs.vapi.ai/documentation/vapi-for-cx/phone-systems/phone-systems/llms.txt): section index (llms.txt) listing 9 pages
+- [Contact centers](https://docs.vapi.ai/documentation/vapi-for-cx/phone-systems/contact-centers/llms.txt): section index (llms.txt) listing 6 pages
+- [Phone Calling](https://docs.vapi.ai/phone-calling.md): Create and configure phone numbers in Vapi. Use a free US number to receive inbound calls, or import a number from a provider to place outbound and international calls.
+- [Place calls](https://docs.vapi.ai/documentation/phone-calling/place-calls/llms.txt): section index (llms.txt) listing 2 pages
+- [In-call control](https://docs.vapi.ai/documentation/phone-calling/in-call-control/llms.txt): section index (llms.txt) listing 7 pages
+- [Keypad tones (DTMF)](https://docs.vapi.ai/calls/dtmf/llms.txt): section index (llms.txt) listing 1 page
+- [Transfer calls](https://docs.vapi.ai/documentation/phone-calling/in-call-control/transfer-calls/llms.txt): section index (llms.txt) listing 4 pages
+- [Calls](https://docs.vapi.ai/phone-calling/llms.txt): section index (llms.txt) listing 2 pages
+- [Troubleshoot call errors](https://docs.vapi.ai/calls/troubleshoot-call-errors/llms.txt): section index (llms.txt) listing 1 page
+- [Call insights](https://docs.vapi.ai/documentation/phone-calling/call-insights/llms.txt): section index (llms.txt) listing 3 pages
+- [Outbound Campaigns](https://docs.vapi.ai/documentation/outbound-campaigns/llms.txt): section index (llms.txt) listing 2 pages
+- [Advanced](https://docs.vapi.ai/documentation/outbound-campaigns/advanced/llms.txt): section index (llms.txt) listing 6 pages
+- [Chat](https://docs.vapi.ai/documentation/chat/llms.txt): section index (llms.txt) listing 8 pages
+- [Workflows](https://docs.vapi.ai/documentation/workflows/llms.txt): section index (llms.txt) listing 1 page
+- [Server URLs](https://docs.vapi.ai/server-url.md): Set up server URLs so your application receives Vapi call events like status updates, transcripts, function calls, and end-of-call reports, and responds.
+- [Webhooks](https://docs.vapi.ai/server-url/llms.txt): section index (llms.txt) listing 6 pages
+- [Evals](https://docs.vapi.ai/documentation/observability/evals/llms.txt): section index (llms.txt) listing 3 pages
+- [Simulations](https://docs.vapi.ai/documentation/observability/simulations/llms.txt): section index (llms.txt) listing 8 pages
+- [Observability](https://docs.vapi.ai/documentation/observability/llms.txt): section index (llms.txt) listing 2 pages
+- [Structured outputs](https://docs.vapi.ai/assistants/structured-outputs/llms.txt): section index (llms.txt) listing 2 pages
+- [Scorecard](https://docs.vapi.ai/documentation/observability/scorecard/llms.txt): section index (llms.txt) listing 1 page
+- [Monitoring](https://docs.vapi.ai/documentation/observability/monitoring/llms.txt): section index (llms.txt) listing 1 page
+- [Logs](https://docs.vapi.ai/documentation/observability/logs/llms.txt): section index (llms.txt) listing 6 pages
+- [Best practices](https://docs.vapi.ai/documentation/best-practices/llms.txt): section index (llms.txt) listing 2 pages
+- [Testing](https://docs.vapi.ai/documentation/best-practices/testing/llms.txt): section index (llms.txt) listing 5 pages
+- [Resources](https://docs.vapi.ai/documentation/resources/llms.txt): section index (llms.txt) listing 3 pages
+- [Migrating from GPT-4.1](https://docs.vapi.ai/documentation/resources/migrating-from-gpt-4-1/llms.txt): section index (llms.txt) listing 5 pages
+- [Billing](https://docs.vapi.ai/documentation/resources/billing/llms.txt): section index (llms.txt) listing 6 pages
+- [How Vapi works](https://docs.vapi.ai/documentation/resources/how-vapi-works/llms.txt): section index (llms.txt) listing 1 page
+- [Integrations](https://docs.vapi.ai/providers/integrations/llms.txt): section index (llms.txt) listing 4 pages
+- [Transcribers (Speech-to-text)](https://docs.vapi.ai/providers/transcriber/overview/llms.txt): section index (llms.txt) listing 12 pages
+- [Large language models](https://docs.vapi.ai/providers/model/overview/llms.txt): section index (llms.txt) listing 18 pages
+- [Voices (Text-to-speech)](https://docs.vapi.ai/providers/voice/overview/llms.txt): section index (llms.txt) listing 15 pages
+- [Vapi Voices](https://docs.vapi.ai/providers/voice/vapi-voices/llms.txt): section index (llms.txt) listing 1 page
+- [Cloud storage](https://docs.vapi.ai/documentation/resources/providers/integrations/cloud-storage/llms.txt): section index (llms.txt) listing 5 pages
+- [Observability](https://docs.vapi.ai/documentation/resources/providers/integrations/observability/llms.txt): section index (llms.txt) listing 1 page
+- [Ecosystem](https://docs.vapi.ai/documentation/resources/providers/integrations/ecosystem/llms.txt): section index (llms.txt) listing 6 pages
+- [Support](https://docs.vapi.ai/support/llms.txt): section index (llms.txt) listing 3 pages
+- [Security and privacy](https://docs.vapi.ai/documentation/resources/security-and-privacy/llms.txt): section index (llms.txt) listing 15 pages
+- [Legal](https://docs.vapi.ai/documentation/resources/legal/llms.txt): section index (llms.txt) listing 1 page

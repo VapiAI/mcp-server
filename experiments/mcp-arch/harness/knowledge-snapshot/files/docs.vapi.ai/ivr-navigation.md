@@ -1,0 +1,147 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# IVR Navigation
+
+> Navigate IVR phone menus reliably with Vapi's DTMF tool, using pauses between keys, provider-specific pause characters, and prompting tips for accurate input.
+
+## Overview
+
+Vapi offers the [DTMF tool](/tools/dtmf) to enable your assistants to navigate IVR menus and press keys to enter values (for example, member IDs, account numbers, and dates).
+
+IVR systems can be sensitive to timing and formatting; this guide explains common challenges and provides practical recommendations to make IVR navigation reliable.
+
+## Recommendations
+
+### 1. Add short pauses between keys
+
+Some IVRs buffer audio or expect keys at a slower pace. Sending keys too quickly (for example, `123456#`) can cause missed or misread inputs. Prompt your assistant to insert brief pauses between keys, so it has better chances of success, as it gives the IVR more time to register each tone.
+
+Provider-specific pause characters
+
+* **Twilio and Telnyx**: Use `w` for a 0.5s pause, `W` for a 1s pause. Example: `1w2w3W4#`
+* **Vapi numbers, BYO SIP trunks, and Vonage**: Pause characters aren't supported. On Vapi numbers, the keys play back to back. If an IVR needs time between entries, send each entry after the prompt that asks for it.
+
+Start with 0.5s pauses and increase only if keys are still missed. For full provider support, see [Where keypad tones work](/calls/dtmf#where-keypad-tones-work).
+
+### 2. Give menus time to finish before responding
+
+IVR menus often speak slowly and include longer silences than typical user speech. If your assistant responds too quickly, it may send tones before the IVR has finished listing options and there's a chance that is not ready to receive inputs.
+
+* **Wait for all options to be spoken** before sending the first DTMF sequence.
+* **Stay silent while waiting** by replying with a single space character (" ") so nothing is spoken.
+* **Avoid overlapping speech** with IVR audio; prioritize listening until the option is clear.
+
+**Prompt Example**
+
+```txt
+[When navigating an IVR tree]
+  - WAIT for all options to be spoken before proceeding
+  - Once you have heard all options, use the dtmf tool with an input key that matches the option you want to select
+  - Avoid saying anything if using the dtmf tool at the same time
+
+[When waiting]
+  - Reply with an empty string like " " to ensure nothing is spoken
+
+[Call Flow]
+  1. Navigate IVR tree (if needed)
+    - In order to get connected with a live representative that can handle your request, you may need to navigate an IVR tree.
+    - This might sound like "Press 1 for..."
+    - Look for options that indicate operator assistance
+    - As soon as you get connected to a human, proceed to the next step
+```
+
+**LiveKit Smart Endpointing**
+
+Use a [startSpeakingPlan](https://docs.vapi.ai/customization/speech-configuration#start-speaking-plan) that allows slower cadence at the beginning of calls (commonly when interacting with IVRs) and faster cadence once a human answers.
+
+**`startSpeakingPlan`**
+
+```json title="startSpeakingPlan"
+{
+  "startSpeakingPlan": {
+    "smartEndpointingPlan": {
+      "provider": "livekit",
+      "waitFunction": "t < 30 ? (x * 500 + 300) : (20 + 500 * sqrt(x) + 2500 * x^3)"
+    }
+  }
+}
+```
+
+> **Info**
+>
+> In the waitFunction, `t` represents **time elapsed in seconds**. This function favors slower responses in the first 30 seconds, then accelerates for human conversations. Adjust the threshold and coefficients to match your IVR timing and human conversation cadence.
+
+### 3. Retry with progressively slower inputs or spoken fallback
+
+Some IVRs accept inputs more reliably on a second attempt or when keys arrive more slowly. If keys fail, retry with increased spacing; if tones still fail, speak the option out loud as a fallback.
+
+Examples:
+
+**`Progressive retries (Twilio and Telnyx)`**
+
+```txt title="Progressive retries (Twilio and Telnyx)"
+1st try  →  123#           (fast)
+2nd try  →  1w2w3#         (medium; 0.5s gaps)
+3rd try  →  1W2W3#         (slow; 1s gaps)
+```
+
+**`Fallback to spoken input`**
+
+```txt title="Fallback to spoken input"
+User: For Sales press 1 or say "Sales"
+Assistant: dtmf(keys=1)
+User: For Sales press 1 or say "Sales"
+Assistant: dtmf(keys=w1)
+User: For Sales press 1 or say "Sales"
+Assistant: Sales
+```
+
+### 4. Compare telephony transports for your target IVRs
+
+DTMF sending varies across telephony providers due to internal implementations. For the phone numbers and IVRs you target, test multiple transports and choose the most reliable for your use case.
+
+* **Try and compare**: Twilio, Telnyx, Vonage, Vapi numbers, and BYO SIP trunks
+* **Evaluate**: key recognition accuracy, latency between keys, and success rate across menu depths.
+
+### 5. Enter multiple keypad entries at once
+
+Some IVRs ask for several keys or letters in a single prompt (for example, by‑name directories that require the first three letters of a last name). In these cases, send all required keys in a single `dtmf` call, using pause characters between keys so the IVR reliably registers them.
+
+* **How**: Use `keys` with a combined sequence. On Twilio and Telnyx, insert `w` (0.5s pause) or `W` (1s pause) between entries.
+* **Why**: Multiple separate `dtmf` calls can arrive too slowly or be partially ignored; a single combined sequence is more consistent.
+
+**`Single dtmf with multiple keys`**
+
+```json title="Single dtmf with multiple keys"
+{
+  "role": "tool_calls",
+  "time": 1760710106938,
+  "message": "",
+  "toolCalls": [
+    {
+      "id": "call_CTgHfSj4lNZaqVjByk2eJooc",
+      "type": "function",
+      "function": {
+        "name": "dtmf",
+        "arguments": "{\"keys\": \"w2w1w2\"}"
+      }
+    }
+  ],
+  "secondsFromStart": 25.16
+}
+```
+
+**`By‑name directory example`**
+
+```txt title="By‑name directory example"
+# If the IVR says: "Enter the first 3 letters of the last name"
+# Map letters to keys using the IVR's on‑screen or spoken mapping (e.g., S=7, M=6, I=4)
+dtmf(keys=w7w6w4)
+```
+
+> **Info**
+>
+> When sending multiple keys at once on Twilio or Telnyx, keep brief pauses between keys (`w`/`W`) to match the IVR's capture speed. See [Provider-specific pause characters](#1-add-short-pauses-between-keys).

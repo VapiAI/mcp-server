@@ -1,0 +1,162 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Variables
+
+> Personalize Vapi assistant prompts and messages with dynamic variables in double curly braces, setting values at call time through assistantOverrides.
+
+## Overview
+
+Use dynamic variables in the system prompt or any message in the dashboard with double curly braces (e.g., `{{name}}`).
+
+To set values, make a phone call request through the API and set `assistantOverrides`. You cannot set variable values directly in the dashboard. For more information about overrides, see [Assistant overrides](/assistants/assistant-overrides).
+
+For example, set the assistant's first message to "Hello, `{{name}}`!" and assign `name` to `John` by passing `assistantOverrides` with `variableValues`:
+
+```json
+{
+  "variableValues": {
+    "name": "John"
+  }
+}
+```
+
+> **Note**
+>
+> With [Zero Data Retention (ZDR)](/security-and-privacy/zero-data-retention) enabled, variable values are used during the call and not stored afterward.
+
+## Using dynamic variables in a phone call
+
+#### Prepare Your Request
+
+Create a JSON payload with these key-value pairs:
+
+* **`assistantId`**: Replace `"your-assistant-id"` with your assistant's actual ID.
+* **`assistantOverride`**: Customize your assistant's behavior.
+  * **`variableValues`**: Include dynamic variables in the format `{ "variableName": "variableValue" }`. Example: `{ "name": "John" }`.
+* **`customer`**: Represent the call recipient.
+  * **`number`**: Replace `"+1xxxxxxxxxx"` with the recipient's phone number (E.164 format).
+* **`phoneNumberId`**: Replace `"your-phone-id"` with your registered phone number's ID. Find it on the [Phone number](https://dashboard.vapi.ai/phone-numbers) page.
+
+#### Send the Request
+
+Send the JSON payload to the `/call/phone` endpoint using your preferred method (e.g., HTTP POST request).
+
+```json
+{
+  "assistantId": "your-assistant-id",
+  "assistantOverrides": {
+    "variableValues": {
+      "name": "John"
+    }
+  },
+  "customer": {
+    "number": "+1xxxxxxxxxx"
+  },
+  "phoneNumberId": "your-phone-id"
+}
+```
+
+> **Note**
+>
+> Ensure `{{variableName}}` is included in all prompts where needed.
+
+## Default Variables
+
+These variables are automatically filled based on the current (UTC) time, so you don't need to set them manually in `variableValues`:
+
+| Variable                         | Description                                                                                                                                                  | Example                                              |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------- |
+| `{{now}}`                        | Current date and time (UTC). For other timezones, use the LiquidJS `date` filter -- see [Advanced date and time usage](#advanced-date-and-time-usage) below. | Jan 1, 2024 12:00 PM                                 |
+| `{{date}}`                       | Current date (UTC)                                                                                                                                           | Jan 1, 2024                                          |
+| `{{time}}`                       | Current time (UTC)                                                                                                                                           | 12:00 PM                                             |
+| `{{month}}`                      | Current month (UTC)                                                                                                                                          | January                                              |
+| `{{day}}`                        | Current day of month (UTC)                                                                                                                                   | 1                                                    |
+| `{{year}}`                       | Current year (UTC)                                                                                                                                           | 2024                                                 |
+| `{{customer.number}}`            | The customer's phone number (caller-ID for inbound calls, destination for outbound calls).                                                                   | +1xxxxxxxxxx                                         |
+| `{{customer.X}}`                 | Any other customer property you set when creating the call.                                                                                                  |                                                      |
+| `{{phoneNumber.number}}`         | The Vapi phone number that received the inbound call or placed the outbound call.                                                                            | +1xxxxxxxxxx                                         |
+| `{{phoneNumber.name}}`           | The display name you set on this phone number in the dashboard.                                                                                              | `Main Support Line`                                  |
+| `{{call.id}}`                    | The unique Vapi-generated ID for this call. Useful for correlating with your own logs, support tickets, or webhooks.                                         | `5fe26c8e-...`                                       |
+| `{{call.type}}`                  | The kind of call this is. Useful for branching prompt behavior between channels.                                                                             | `inboundPhoneCall` / `outboundPhoneCall` / `webCall` |
+| `{{transport.callSid}}`          | The provider-side call session ID (e.g. Twilio's `CallSid`). Useful for BYOT customers correlating with their own provider logs.                             | `CA1234...`                                          |
+| `{{transport.conversationType}}` | Whether the conversation is over `chat` or `voice`.                                                                                                          | `chat`                                               |
+| `{{transport.X}}`                | Any other transport-related property.                                                                                                                        |                                                      |
+
+> **Note**
+>
+> To pass these values **between tool calls within an assistant** (rather than templating them into prompts), see [Static variables and aliases](/tools/static-variables-and-aliases). That page documents the trust tiers for these variables -- which are signaling-derived and safe to use as a security boundary in tool calls, vs. conversation-derived ones that are not -- and shows how to inject them into tool calls deterministically, without LLM mediation.
+
+## Advanced date and time usage
+
+You can use advanced date and time formatting in any prompt or message that supports dynamic variables in the dashboard or API. We use [LiquidJS](https://liquidjs.com/) for formatting - see their docs for details.
+
+Format a date or time using the LiquidJS `date` filter:
+
+```liquid
+{{"now" | date: "%A, %B %d, %Y, %I:%M %p", "America/Los_Angeles"}}
+```
+
+Outputs: `Monday, January 01, 2024, 03:45 PM`
+
+**Examples:**
+
+* 24-hour time:
+  ```liquid
+  {{"now" | date: "%H:%M", "Europe/London"}}
+  ```
+  → `17:30`
+* Day of week:
+  ```liquid
+  {{"now" | date: "%A"}}
+  ```
+  → `Tuesday`
+* With customer number:
+  ```liquid
+  Hello, your number is {{customer.number}} and the time is {{"now" | date: "%I:%M %p", "America/New_York"}}
+  ```
+
+**Common formats:**
+
+| Format String | Output       | Description       |
+| ------------- | ------------ | ----------------- |
+| `%Y-%m-%d`    | 2024-01-01   | Year-Month-Day    |
+| `%I:%M %p`    | 03:45 PM     | Hour:Minute AM/PM |
+| `%H:%M`       | 15:45        | 24-hour time      |
+| `%A`          | Monday       | Day of week       |
+| `%b %d, %Y`   | Jan 01, 2024 | Abbrev. Month Day |
+
+## Using dynamic variables in the dashboard
+
+To use dynamic variables in the dashboard, include them in your prompts or messages using double curly braces. For example:
+
+```liquid
+Hello, {{name}}!
+```
+
+When you start a call, you must provide a value for each variable (like `name`) in the call configuration or via the API/SDK.
+
+> **Note**
+>
+> Always use double curly braces (`{{variableName}}`) to reference dynamic variables in your prompts and messages.
+
+## Setting assistant prompt using conversation type
+
+Using the `transport.conversationType` variable in your assistant's system prompt, you can modify how it behaves in chats or calls:
+
+```liquid
+[Identity]
+You are a helpful assistant, talking with a customer via {{transport.conversationType}}.
+
+[Response Guidelines]
+{% if transport.conversationType == "chat" -%}
+- Format numbers naturally; eg, a US phone number could be +1 (555) 123-4567
+- Use Markdown formatting for lists (both unordered and ordered)
+{%- elsif transport.conversationType == "voice" -%}
+- Always spell numbers in words; eg, 256 should be 'two hundred and fifty six'
+- Only ask one question at a time
+- Never use Markdown format; write everything as if it is being said aloud
+{%- endif -%}
+```

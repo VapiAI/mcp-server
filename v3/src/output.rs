@@ -1,42 +1,5 @@
 use crate::*;
 
-pub fn contains_redaction(value: &Value) -> bool {
-    match value {
-        Value::String(s) => s.eq_ignore_ascii_case("[redacted]"),
-        Value::Array(a) => a.iter().any(contains_redaction),
-        Value::Object(o) => o.values().any(contains_redaction),
-        _ => false,
-    }
-}
-
-fn redact(value: &mut Value) {
-    match value {
-        Value::Object(map) => {
-            for (key, v) in map {
-                let key = key.to_ascii_lowercase().replace(['-', '_'], "");
-                if [
-                    "secret",
-                    "password",
-                    "apikey",
-                    "authorization",
-                    "token",
-                    "privatekey",
-                    "headers",
-                ]
-                .iter()
-                .any(|s| key.ends_with(s))
-                {
-                    *v = json!("[redacted]");
-                } else {
-                    redact(v)
-                }
-            }
-        }
-        Value::Array(a) => a.iter_mut().for_each(redact),
-        _ => {}
-    }
-}
-
 // Keep previews valid JSON and point back to the exact field for a later read.
 fn preview(v: &Value, path: &str, depth: usize) -> Value {
     if depth >= 4 && (v.is_object() || v.is_array()) {
@@ -62,19 +25,49 @@ fn preview(v: &Value, path: &str, depth: usize) -> Value {
         Value::Object(o) => Value::Object(
             o.iter()
                 .map(|(k, x)| {
-                    (
-                        k.clone(),
-                        preview(
-                            x,
-                            &format!("{path}/{}", k.replace('~', "~0").replace('/', "~1")),
-                            depth + 1,
-                        ),
-                    )
+                    let path = format!("{path}/{}", k.replace('~', "~0").replace('/', "~1"));
+                    let item = match k.as_str() {
+                        "messages"
+                        | "messagesOpenAIFormatted"
+                        | "transcript"
+                        | "logs"
+                        | "log"
+                        | "callLogs"
+                        | "recording"
+                        | "stereoRecording"
+                            if !x.is_null() =>
+                        {
+                            json!({"pointer":path})
+                        }
+                        _ => preview(x, &path, depth + 1),
+                    };
+                    (k.clone(), item)
                 })
                 .collect(),
         ),
         _ => v.clone(),
     }
+}
+
+// When even the preview is large, return identifiers and pointers. Never
+// fall back to a chunk of the original payload without an explicit request.
+fn identity(value: &Value, pointer: String) -> Value {
+    let mut out = json!({"pointer":pointer});
+    for key in [
+        "id",
+        "name",
+        "status",
+        "type",
+        "startedAt",
+        "endedReason",
+        "assistantId",
+        "createdAt",
+    ] {
+        if let Some(s) = value[key].as_str().filter(|s| s.len() <= 120) {
+            out[key] = json!(s)
+        }
+    }
+    out
 }
 
 fn page(value: &Value, pointer: Option<&str>, offset: Option<usize>) -> Result<Value, String> {
@@ -86,6 +79,18 @@ fn page(value: &Value, pointer: Option<&str>, offset: Option<usize>) -> Result<V
         if compact.to_string().len() <= 8000 {
             return Ok(json!({"data":compact}));
         }
+        if let Some(rows) = v.as_array() {
+            let ids: Vec<_> = rows
+                .iter()
+                .take(10)
+                .enumerate()
+                .map(|(i, x)| identity(x, format!("/{i}")))
+                .collect();
+            if json!(ids).to_string().len() <= 7900 {
+                return Ok(json!({"data":ids,"items":rows.len()}));
+            }
+        }
+        return Ok(json!({"data":identity(v,String::new())}));
     }
     let encoded = v.to_string();
     if offset.is_none() && encoded.len() <= 8000 {
@@ -158,7 +163,7 @@ impl Snapshots {
         pointer: Option<&str>,
         offset: Option<usize>,
     ) -> Result<Value, String> {
-        redact(&mut value);
+        redact::apply(&mut value);
         let mut result = page(&value, pointer, offset)?;
         if result["data"] != value && pointer.is_none() && offset.is_none() {
             let id = uuid::Uuid::new_v4().to_string();
@@ -212,6 +217,28 @@ mod tests {
             cache.read(&params, Some("/a~1b/apiKey"), None).unwrap()["data"],
             "[redacted]"
         );
+    }
+
+    #[test]
+    fn transcript_requires_explicit_expansion() {
+        let cache = Snapshots::default();
+        for extra in [0, 100] {
+            let mut call = json!({"id":"123","artifact":{"transcript":"private text","messages":["private text"]}});
+            for i in 0..extra {
+                call[format!("extra{i}")] = json!("x".repeat(200))
+            }
+            let result = cache.render(call, None, None).unwrap();
+            assert_eq!(result["data"]["id"], "123");
+            assert!(!result.to_string().contains("private text"));
+            let expanded = cache
+                .read(
+                    &json!({"id":result["resultId"]}),
+                    Some("/artifact/transcript"),
+                    None,
+                )
+                .unwrap();
+            assert_eq!(expanded["data"], "private text");
+        }
     }
 
     #[test]

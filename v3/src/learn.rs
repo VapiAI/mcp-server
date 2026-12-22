@@ -148,6 +148,9 @@ pub async fn run(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Resu
             }
             let name = p["operation"].as_str().ok_or("Supply params.operation")?;
             let (tool, def) = c.routes.get(name).ok_or("Unknown operation")?;
+            if read_only && *tool != "read" {
+                return Err("Operation unavailable in read-only mode".into());
+            }
             if name == "calls.create" {
                 return Ok(
                     json!({"tool":tool,"body":{"required":["assistantId","phoneNumberId","number","callerName"],"optional":["firstMessage","scheduledAt"]}}),

@@ -15,3 +15,11 @@ When a result includes resultId, reuse it without repeating the original operati
 ```
 
 The cache is private to one stdio process. Snapshots expire after five minutes or earlier under pressure (eight entries or 32 MiB of serialized results). If a result expires, repeat only safe reads.
+
+Transcripts, message arrays and logs return pointers by default, even for short calls. If the preview itself is too large, the server returns identifiers and pointers. To summarize a call, the agent explicitly requests the transcript and follows nextOffset. MCP performs no model inference for these previews.
+
+```json
+{"operation":"calls.get","params":{"id":"CALL_ID"},"pointer":"/artifact/transcript"}
+```
+
+Use the path in the preview if the transcript is elsewhere. For calls.download-logs, expand the returned /logs pointer through result.page. For sensitive data, prefer a single field over retrieving the whole response.

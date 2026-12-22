@@ -5,6 +5,7 @@ mod call;
 mod cli;
 mod learn;
 mod output;
+mod redact;
 use rmcp::{RoleServer, ServerHandler, ServiceExt, model::*, service::RequestContext};
 use serde_json::{Value, json};
 use std::time::Duration;
@@ -43,7 +44,7 @@ impl Server {
             ),
             (
                 "write",
-                "Create, update or delete configuration. Send only intended fields in body. Inspect nested objects before replacing them. Deletes require user approval.",
+                "Create, update or delete configuration. Send only intended fields in body. Before assistants.update, read the full model, voice or transcriber being replaced. Preserve intended settings and check feature parity when switching providers. Deletes require user approval.",
             ),
             (
                 "act",
@@ -154,7 +155,7 @@ impl Server {
         {
             return Err("Use learn catalog to select the correct tool and operation".into());
         }
-        if body.as_ref().is_some_and(output::contains_redaction) {
+        if body.as_ref().is_some_and(redact::contains_placeholder) {
             return Err(Failure::new(
                 "REDACTED_INPUT",
                 None,
@@ -179,8 +180,17 @@ impl Server {
             }
             self.catalog.execute(op, params, body.as_ref()).await?
         };
+        let hide_logs = op == "calls.download-logs" && pointer.is_none() && offset.is_none();
         self.snapshots
-            .render(result, pointer.as_deref(), offset)
+            .render(
+                if hide_logs {
+                    json!({"logs":result})
+                } else {
+                    result
+                },
+                pointer.as_deref(),
+                offset,
+            )
             .map(|v| CallToolResult::structured(v).into())
             .map_err(Into::into)
     }

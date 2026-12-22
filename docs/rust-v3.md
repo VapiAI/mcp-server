@@ -16,9 +16,19 @@ cargo clippy --locked --all-targets -- -D warnings
 
 Set the client's command to the absolute path of `v3/target/debug/vapi-mcp`. Pass a PATH containing `vapi`. For automation, pass `VAPI_TOKEN` through the client environment. Published assistant version reads require that environment variable because the CLI lacks a version endpoint. Use the same API host for both clients. The version read uses `VAPI_BASE_URL` or https://api.vapi.ai. Only configure trusted endpoints. Set `VAPI_MCP_READ_ONLY=1` to hide and deny write and act.
 
-The server loads `vapi --schema` and `vapi --spec` at startup. [Route policy](../v3/src/cli.rs) selects commands and assigns their tool. Review that policy against both outputs before upgrading the CLI. Requests use CLI parameters and JSON on stdin with retries disabled. The server imposes a 90-second deadline including approvals and a 16 MiB CLI output limit. After cancellation or timeout verify state before retrying. A submitted action may still complete.
+The server loads `vapi --schema` and `vapi --spec` at startup. The [reviewed catalog](../v3/operations.tsv) binds each CLI command to its HTTP method, path and tool. Use the [regenerate skill](../.agents/skills/regenerate/SKILL.md) to review a CLI release. The harness checks fingerprints of request schemas, parameters and security declarations during npm test. Unreviewed rows are unavailable. See the [permission and feature discovery plan](discovery-plan.md). Requests use CLI parameters and JSON on stdin with retries disabled. The server imposes a 90-second deadline including approvals and a 16 MiB CLI output limit. After cancellation or timeout verify state before retrying. A submitted action may still complete.
 
 Clients must support MCP form elicitation for paid actions and deletes. Configure the host to present approvals to the user. Server checks rely on the host reporting that decision honestly. There is no model-supplied approval flag. The server supports a single-use continuation for protocols without an initialize handshake. Test client compatibility before enabling a hosted deployment.
+
+## Local and hosted authentication
+
+For local stdio, sign in once with `vapi auth login`, then launch the server under the same OS account and CLI profile. The CLI owns PKCE, the browser callback, credential storage and refresh. Leave `VAPI_TOKEN` unset when using that login. The client spawns the MCP executable directly. No MCP HTTP listener or local OAuth application is needed. For SSH, forward loopback ports 8484–8486 and run `vapi auth login --no-browser`. The browser must reach the CLI's callback.
+
+A saved login covers CLI operations. The published-version lookup for calls is the remaining exception. It fails closed without an explicit access token. Avoid mixing credentials across organizations or profiles. The preferred fix is a CLI command for the published assistant version so every request shares one login.
+
+The [local integration test](../experiments/mcp-arch/harness/test/local-auth.test.ts) checks the published CLI's S256 authorization URL and denied callback, then seeds a disposable credential in an isolated store and reads a fixture through stdio. It does not require a production login.
+
+This preview supports local stdio only. A URL-based client needs a separate HTTP server that implements [MCP HTTP authorization](https://modelcontextprotocol.io/specification/latest/basic/authorization).
 
 ## Campaign policy
 
@@ -44,4 +54,4 @@ npm test
 
 The Rust candidate launcher requires a loopback fixture and uses the local knowledge mirror. Keep live mode off. The [harness guide](../experiments/mcp-arch/harness/README.md) describes provider configuration for `npm run pilot -- --split dev`. Model runs send fixture prompts and tool results to the configured provider and can cost money.
 
-The offline smoke run measured 1,068 model-facing tool tokens for Rust and 14,611 for v2. The scripted W02 case verified an assistant greeting change against fixture state. Separate integration checks exercised discovery, docs, skills, approval and a mock outbound call. The full suite includes scorer controls and v2 tests. A model-driven comparison still needs a configured provider and model. No task success rate is established for this implementation.
+The offline smoke run measured 1,088 model-facing tool tokens for Rust and 14,611 for v2. The scripted W02 case verified an assistant greeting change against fixture state. Separate integration checks exercised discovery, docs, skills, approval and a mock outbound call. The full suite includes scorer controls and v2 tests. A model-driven comparison still needs a configured provider and model. No task success rate is established for this implementation.

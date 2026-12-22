@@ -2,6 +2,17 @@
 
 Build AI voice assistants and phone agents with [Vapi](https://vapi.ai) from any agent or app that speaks the [Model Context Protocol](https://modelcontextprotocol.com/).
 
+## Rust v3 preview
+
+Run `cd v3 && cargo build --locked` with Rust 1.99.1 and put the published `vapi` CLI 1.0.1 on PATH. Connect a stdio client to `v3/target/debug/vapi-mcp`. The hosted service and TypeScript package still use v2. See [setup, safety and evaluation](docs/rust-v3.md).
+
+| Tool | Purpose | Details |
+| --- | --- | --- |
+| `read` | Inspect resources and retrieve longer results | [Paging](docs/tools/read/usage.md) |
+| `write` | Edit configuration | [Updates and deletion](docs/tools/write/usage.md) |
+| `act` | Request approval for calls, simulations and billable actions | [Approval and disclosure](docs/tools/act/usage.md) |
+| `learn` | Explore the API, documentation and public skills | [Discovery](docs/tools/learn/usage.md) |
+
 ## Connect to the hosted server
 
 **You don't need to clone, install or run anything.** Vapi hosts this server for you:

@@ -1,0 +1,217 @@
+use crate::*;
+
+fn redact(value: &mut Value) {
+    match value {
+        Value::Object(map) => {
+            for (key, v) in map {
+                let key = key.to_ascii_lowercase().replace(['-', '_'], "");
+                if [
+                    "secret",
+                    "password",
+                    "apikey",
+                    "authorization",
+                    "token",
+                    "privatekey",
+                    "headers",
+                ]
+                .iter()
+                .any(|s| key.ends_with(s))
+                {
+                    *v = json!("[redacted]");
+                } else {
+                    redact(v)
+                }
+            }
+        }
+        Value::Array(a) => a.iter_mut().for_each(redact),
+        _ => {}
+    }
+}
+
+// Keep previews valid JSON and point back to the exact field for a later read.
+fn preview(v: &Value, path: &str, depth: usize) -> Value {
+    if depth >= 4 && (v.is_object() || v.is_array()) {
+        return json!({"pointer":path});
+    }
+    match v {
+        Value::String(s) if s.len() > 512 => {
+            json!({"pointer":path,"preview":s.chars().take(128).collect::<String>(),"chars":s.chars().count()})
+        }
+        Value::Array(a)
+            if a.len() > 10
+                && !(a.len() <= 100
+                    && a.iter().all(|v| v.as_str().is_some_and(|s| s.len() < 80))) =>
+        {
+            json!({"pointer":path,"items":a.len()})
+        }
+        Value::Array(a) => Value::Array(
+            a.iter()
+                .enumerate()
+                .map(|(i, x)| preview(x, &format!("{path}/{i}"), depth + 1))
+                .collect(),
+        ),
+        Value::Object(o) => Value::Object(
+            o.iter()
+                .map(|(k, x)| {
+                    (
+                        k.clone(),
+                        preview(
+                            x,
+                            &format!("{path}/{}", k.replace('~', "~0").replace('/', "~1")),
+                            depth + 1,
+                        ),
+                    )
+                })
+                .collect(),
+        ),
+        _ => v.clone(),
+    }
+}
+
+fn page(value: &Value, pointer: Option<&str>, offset: Option<usize>) -> Result<Value, String> {
+    let v = value
+        .pointer(pointer.unwrap_or(""))
+        .ok_or("Unknown JSON pointer")?;
+    if pointer.is_none() && offset.is_none() {
+        let compact = preview(v, "", 0);
+        if compact.to_string().len() <= 8000 {
+            return Ok(json!({"data":compact}));
+        }
+    }
+    let encoded = v.to_string();
+    if offset.is_none() && encoded.len() <= 8000 {
+        return Ok(json!({"data":v}));
+    }
+    let start = offset.unwrap_or(0);
+    let source = v.as_str().unwrap_or(&encoded);
+    let mut chars = source.chars().skip(start).peekable();
+    let mut chunk = String::new();
+    let mut bytes = 0;
+    while let Some(&c) = chars.peek() {
+        bytes += match c {
+            '\\' | '"' => 2,
+            c if c.is_control() => 6,
+            _ => c.len_utf8(),
+        };
+        if bytes > 7900 {
+            break;
+        }
+        chunk.push(chars.next().unwrap());
+    }
+    let next = chars.peek().map(|_| start + chunk.chars().count());
+    Ok(
+        json!({"data":chunk,"encoding":if v.is_string(){"text"}else{"json"},"offset":start,"nextOffset":next}),
+    )
+}
+
+// Each stdio process serves one client. Keep a bounded set of redacted snapshots
+// so a continuation never replays a mutation or changes under pagination.
+#[derive(Default)]
+pub struct Snapshots(std::sync::Mutex<std::collections::VecDeque<Snapshot>>);
+struct Snapshot {
+    id: String,
+    value: std::sync::Arc<Value>,
+    size: usize,
+    at: std::time::Instant,
+}
+
+impl Snapshots {
+    fn current(&self) -> std::sync::MutexGuard<'_, std::collections::VecDeque<Snapshot>> {
+        let mut items = self.0.lock().unwrap();
+        items.retain(|item| item.at.elapsed() < Duration::from_secs(300));
+        items
+    }
+    pub fn read(
+        &self,
+        params: &Value,
+        pointer: Option<&str>,
+        offset: Option<usize>,
+    ) -> Result<Value, String> {
+        let value = self
+            .current()
+            .iter()
+            .find(|item| params["id"] == item.id)
+            .map(|item| item.value.clone())
+            .ok_or("Unknown or expired result. Do not repeat a mutation.")?;
+        page(
+            &value,
+            pointer,
+            if pointer.is_none() {
+                Some(offset.unwrap_or(0))
+            } else {
+                offset
+            },
+        )
+    }
+    pub fn render(
+        &self,
+        mut value: Value,
+        pointer: Option<&str>,
+        offset: Option<usize>,
+    ) -> Result<Value, String> {
+        redact(&mut value);
+        let mut result = page(&value, pointer, offset)?;
+        if result["data"] != value && pointer.is_none() && offset.is_none() {
+            let id = uuid::Uuid::new_v4().to_string();
+            result["resultId"] = json!(id);
+            let size = value.to_string().len();
+            let mut items = self.current();
+            while !items.is_empty()
+                && (items.len() >= 8
+                    || items.iter().map(|x| x.size).sum::<usize>() + size > 32 * 1024 * 1024)
+            {
+                items.pop_front();
+            }
+            items.push_back(Snapshot {
+                id,
+                value: std::sync::Arc::new(value),
+                size,
+                at: std::time::Instant::now(),
+            });
+        }
+        Ok(result)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn page_unicode_and_redact_before_caching() {
+        let cache = Snapshots::default();
+        let log = "🎤\n\"".repeat(5000);
+        let response = cache
+            .render(json!({"a/b":{"log":log,"apiKey":"private"}}), None, None)
+            .unwrap();
+        assert_eq!(response["data"]["a/b"]["log"]["pointer"], "/a~1b/log");
+        let params = json!({"id":response["resultId"]});
+        let mut recovered = String::new();
+        let mut offset = 0;
+        loop {
+            let chunk = cache
+                .read(&params, Some("/a~1b/log"), Some(offset))
+                .unwrap();
+            assert!(chunk.to_string().len() <= 8192);
+            recovered.push_str(chunk["data"].as_str().unwrap());
+            let Some(next) = chunk["nextOffset"].as_u64() else {
+                break;
+            };
+            offset = next as usize;
+        }
+        assert_eq!(log, recovered);
+        assert_eq!(
+            cache.read(&params, Some("/a~1b/apiKey"), None).unwrap()["data"],
+            "[redacted]"
+        );
+    }
+
+    #[test]
+    fn bounded_arrays() {
+        let cache = Snapshots::default();
+        let response = cache
+            .render(json!(vec!["log".repeat(5000); 101]), None, None)
+            .unwrap();
+        assert_eq!(response["data"]["items"], 101);
+        assert!(response.to_string().len() < 200);
+    }
+}

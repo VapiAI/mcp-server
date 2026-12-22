@@ -29,6 +29,7 @@
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
+    "@vapi-ai/cli": "1.0.1",
     "ai": "7.0.137",
     "tsx": "^4.19.3",
     "typescript": "^5.8.3"

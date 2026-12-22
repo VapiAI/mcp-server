@@ -1,0 +1,13 @@
+[package]
+name = "vapi-mcp"
+version = "3.0.0-alpha.1"
+edition = "2024"
+
+[dependencies]
+rmcp = { version = "3.16", features = ["elicitation","schemars","transport-io","client","transport-streamable-http-client-reqwest"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+reqwest = { version = "0.13", features = ["json"] }
+schemars = "1"
+uuid = { version = "1", features = ["v4"] }

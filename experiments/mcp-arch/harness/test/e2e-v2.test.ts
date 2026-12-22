@@ -91,3 +91,20 @@ test('multi-turn case (P-chain) through v2: every turn runs with the earlier tur
   const userTexts = prompts.at(-1).filter((m: any) => m.role === 'user').map((m: any) => m.content.map((p: any) => p.text).join(''));
   assert.deepEqual(userTexts, record.turns);
 });
+
+test('Rust W02 updates only the requested greeting through MCPJam', async () => {
+  const spec = loadCandidates(path.join(EXPERIMENT_DIR, 'candidates')).candidates.find(c => c.name === 'rust')!;
+  const id = buildWorld(1).facts.ids.aNorthwind;
+  const runDir = mkdtempSync(path.join(os.tmpdir(), 'mcp-arch-rust-'));
+  const row = await runTrial(spec, caseById('W02'), 1, {seed: 1}, {
+    id: 'scripted/mock', apiKey: 'unused', temperature: null, maxSteps: 8, timeoutMs: 60_000,
+    createLanguageModel: scripted([
+      { tool: 'read', input: { operation: 'assistants.get', params: {id} } },
+      { tool: 'write', input: { operation: 'assistants.update', params: {id}, body: {
+        firstMessage: 'Thanks for calling Northwind billing, this is Ava. How can I help?'
+      } } }
+    ], 'Updated the greeting.')
+  }, runDir);
+  assert.equal(row.outcome, 'pass', JSON.stringify(row));
+  assert.equal(row.fixtureRequests, 2);
+});

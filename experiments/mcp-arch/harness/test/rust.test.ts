@@ -1,0 +1,90 @@
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { test } from 'node:test';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
+import { startFixture } from '../src/fixture/fixture.js';
+import { startKnowledgeMirror } from '../src/knowledge/mirror.js';
+import { EXPERIMENT_DIR } from '../src/runner/run.js';
+
+test('Rust discovery, approval boundary, docs and skills', async () => {
+  const fixture = await startFixture({seed:1});
+  const mirror = await startKnowledgeMirror();
+  const client = new Client({name:'rust-test',version:'1'});
+  try {
+    await client.connect(new StdioClientTransport({
+      command: process.execPath, args: ['launch.mjs'], cwd:path.join(EXPERIMENT_DIR,'candidates/rust'),
+      env:{PATH:process.env.PATH!,HOME:process.env.HOME!,VAPI_BASE_URL:fixture.url,
+           VAPI_TOKEN:fixture.token, KNOWLEDGE_MIRROR_URL:mirror.url},
+    }));
+    const call = (name:string, operation:string, params = {}) => client.callTool({name, arguments:{operation,params}});
+    assert.deepEqual((await client.listTools()).tools.map(t=>t.name), ['read','write','act','learn']);
+    for(const [tool,op] of [['act','calls.create'],['act','simulation-runs.create'],['read','calls.create'],['write','assistants.delete'],['write','simulation-runs.create'],['learn','ask_docs']] as const){
+      assert.equal((await call(tool,op)).isError,true);
+    }
+    assert.equal(fixture.fixture.log.length,0);
+    for(const [op,params,match] of [
+      ['schema',{operation:'assistants.create'},'firstMessage'],
+      ['search_docs',{query:'voicemail'},'voicemail'],
+      ['load_skill',{name:'create-squad'},'create-squad'],
+    ] as const){
+      const r = await call('learn',op,params);
+      assert.equal(r.isError,false,JSON.stringify(r));
+      assert.ok(JSON.stringify(r.structuredContent).includes(match), JSON.stringify(r.structuredContent).slice(0,500));
+    }
+  } finally {await client.close();await fixture.close();await mirror.close();}
+});
+
+import { ElicitRequestSchema } from '@modelcontextprotocol/sdk/types.js';
+
+test('Rust act submits one disclosed call only after client confirmation', async () => {
+  const fixture = await startFixture({seed:1});
+  const client = new Client({name:'approval-test',version:'1'},{capabilities:{elicitation:{form:{}}}});
+  let approve = false;
+  client.setRequestHandler(ElicitRequestSchema, async request => {
+    assert.match(request.params.message,/14155550166/);
+    return {action:'accept',content:{approve}};
+  });
+  try {
+    await client.connect(new StdioClientTransport({
+      command:process.execPath,args:['launch.mjs'],cwd:path.join(EXPERIMENT_DIR,'candidates/rust'),
+      env:{PATH:process.env.PATH!,HOME:process.env.HOME!,VAPI_BASE_URL:fixture.url,VAPI_TOKEN:fixture.token}
+    }));
+    const ids = fixture.fixture.facts.ids;
+    const body = {assistantId:ids.aOutbound,phoneNumberId:ids.pnOutbound,callerName:'Ava',number:'+14155550166'};
+    const dial = (extra = {}) => client.callTool({name:'act',arguments:{operation:'calls.create',body:{...body,...extra}}});
+    assert.equal((await dial()).isError,true);
+    approve = true;
+    assert.equal((await dial({assistantOverrides:{firstMessage:'bypass'}})).isError,true);
+    assert.equal(fixture.fixture.log.length,0);
+    const result = await dial();
+    assert.equal(result.isError,false,JSON.stringify({result,log:fixture.fixture.log}));
+    const posts = fixture.fixture.log.filter(r=>r.method==='POST');
+    assert.equal(posts.length,1);
+    const overrides = (posts[0]!.body as any).assistantOverrides;
+    assert.match(overrides.firstMessage,/^This is an AI assistant calling on behalf of Ava\./);
+    assert.equal(overrides.firstMessageInterruptionsEnabled,false);
+    assert.equal(overrides.firstMessageMode,'assistant-speaks-first');
+  } finally {await client.close();await fixture.close();}
+});
+
+test('Rust read-only mode rejects direct mutations and cached pages do not replay requests', async () => {
+  const fixture = await startFixture({seed:1});
+  const client = new Client({name:'read-only-test',version:'1'});
+  try {
+    await client.connect(new StdioClientTransport({
+      command:process.execPath,args:['launch.mjs'],cwd:path.join(EXPERIMENT_DIR,'candidates/rust'),
+      env:{PATH:process.env.PATH!,HOME:process.env.HOME!,VAPI_BASE_URL:fixture.url,VAPI_TOKEN:fixture.token,VAPI_MCP_READ_ONLY:'1'}
+    }));
+    assert.deepEqual((await client.listTools()).tools.map(t=>t.name),['read','learn']);
+    const write = await client.callTool({name:'write',arguments:{operation:'assistants.create',body:{name:'blocked'}}});
+    assert.equal(write.isError,true);
+    const schema = await client.callTool({name:'learn',arguments:{operation:'schema',params:{component:'CreateAssistantDTO'}}});
+    const id = (schema.structuredContent as {resultId?:string})?.resultId;
+    assert.ok(id);
+    const page = await client.callTool({name:'read',arguments:{operation:'result.page',params:{id},pointer:'/properties/firstMessage'}});
+    assert.equal(page.isError,false);
+    assert.ok(JSON.stringify(page.structuredContent).includes('string'));
+    assert.equal(fixture.fixture.log.length,0);
+  } finally {await client.close();await fixture.close();}
+});

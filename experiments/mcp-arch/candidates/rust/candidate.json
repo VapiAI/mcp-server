@@ -1,0 +1,6 @@
+{
+  "name":"rust","variant":"default","transport":"stdio",
+  "command":"node","args":["launch.mjs"],
+  "build":{"command":"sh","args":["-ec","cd ../../../../v3 && cargo build --locked"]},
+  "smoke":{"tool":"read","arguments":{"operation":"assistants.list"}}
+}

@@ -32,6 +32,9 @@ jobs:
       - name: Compile
         run: npm run build
 
+      - name: Check MCPJam graders and stdio without credentials
+        run: npm run eval:check
+
   test:
     name: Node.js ${{ matrix.node-version }}
     needs: compile

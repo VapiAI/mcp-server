@@ -40,7 +40,7 @@ impl Server {
         for (name, desc) in [
             (
                 "read",
-                "Read Vapi resources. For resultId use result.page with params.id to read the cached snapshot for five minutes without repeating an action. Use learn catalog for operations or learn schema for parameters. Use pointer (JSON Pointer) and offset (characters) to expand previews or continue nextOffset.",
+                "Read Vapi resources. Lists preserve API pages. Pass page and limit in params where supported. For resultId use result.page with params.id to read the cached snapshot for five minutes without repeating an action. Use learn catalog for operations or learn schema for parameters. Use pointer (JSON Pointer) and offset (characters) to expand previews or continue nextOffset.",
             ),
             (
                 "write",
@@ -188,6 +188,7 @@ impl Server {
                 } else {
                     result
                 },
+                cli::is_list(op),
                 pointer.as_deref(),
                 offset,
             )

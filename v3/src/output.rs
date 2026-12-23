@@ -70,6 +70,53 @@ fn identity(value: &Value, pointer: String) -> Value {
     out
 }
 
+// Keep all rows from one upstream request. When a page contains large
+// objects, shrink individual rows without changing its boundaries or cursors.
+fn list_preview(value: &Value) -> Value {
+    match value {
+        Value::Array(rows) => list_rows(rows, ""),
+        Value::Object(envelope) if value["results"].is_array() => Value::Object(
+            envelope
+                .iter()
+                .map(|(key, field)| {
+                    let item = match (key.as_str(), field) {
+                        ("results", Value::Array(rows)) => list_rows(rows, "/results"),
+                        _ => field.clone(),
+                    };
+                    (key.clone(), item)
+                })
+                .collect(),
+        ),
+        _ => preview(value, "", 0),
+    }
+}
+
+fn list_rows(rows: &[Value], prefix: &str) -> Value {
+    let mut items = Vec::with_capacity(rows.len());
+    let mut bytes = 0;
+    for (i, row) in rows.iter().enumerate() {
+        let item = preview(row, &format!("{prefix}/{i}"), 0);
+        bytes += item.to_string().len();
+        if bytes > 8000 {
+            return Value::Array(
+                rows.iter()
+                    .enumerate()
+                    .map(|(i, row)| {
+                        let path = format!("{prefix}/{i}");
+                        if row.is_object() {
+                            identity(row, path)
+                        } else {
+                            preview(row, &path, 0)
+                        }
+                    })
+                    .collect(),
+            );
+        }
+        items.push(item);
+    }
+    Value::Array(items)
+}
+
 fn page(value: &Value, pointer: Option<&str>, offset: Option<usize>) -> Result<Value, String> {
     let v = value
         .pointer(pointer.unwrap_or(""))
@@ -160,11 +207,16 @@ impl Snapshots {
     pub fn render(
         &self,
         mut value: Value,
+        list: bool,
         pointer: Option<&str>,
         offset: Option<usize>,
     ) -> Result<Value, String> {
         redact::apply(&mut value);
-        let mut result = page(&value, pointer, offset)?;
+        let mut result = if list && pointer.is_none() && offset.is_none() {
+            json!({"data":list_preview(&value)})
+        } else {
+            page(&value, pointer, offset)?
+        };
         if result["data"] != value && pointer.is_none() && offset.is_none() {
             let id = uuid::Uuid::new_v4().to_string();
             result["resultId"] = json!(id);
@@ -195,7 +247,12 @@ mod tests {
         let cache = Snapshots::default();
         let log = "🎤\n\"".repeat(5000);
         let response = cache
-            .render(json!({"a/b":{"log":log,"apiKey":"private"}}), None, None)
+            .render(
+                json!({"a/b":{"log":log,"apiKey":"private"}}),
+                false,
+                None,
+                None,
+            )
             .unwrap();
         assert_eq!(response["data"]["a/b"]["log"]["pointer"], "/a~1b/log");
         let params = json!({"id":response["resultId"]});
@@ -227,7 +284,7 @@ mod tests {
             for i in 0..extra {
                 call[format!("extra{i}")] = json!("x".repeat(200))
             }
-            let result = cache.render(call, None, None).unwrap();
+            let result = cache.render(call, false, None, None).unwrap();
             assert_eq!(result["data"]["id"], "123");
             assert!(!result.to_string().contains("private text"));
             let expanded = cache
@@ -242,10 +299,39 @@ mod tests {
     }
 
     #[test]
+    fn list_keeps_every_row_and_native_metadata() {
+        let rows:Vec<_>=(0..120).map(|i|json!({"id":format!("id{i}"),"name":format!("name{i}"),"description":"x".repeat(500),"transcript":"hidden"})).collect();
+        let metadata = json!({"currentPage":3,"hasNextPage":true,"nextCursor":"opaque"});
+        let cache = Snapshots::default();
+        let result = cache
+            .render(
+                json!({"results":rows,"metadata":metadata}),
+                true,
+                None,
+                None,
+            )
+            .unwrap();
+        assert_eq!(result["data"]["metadata"], metadata);
+        assert_eq!(result["data"]["results"].as_array().unwrap().len(), 120);
+        assert_eq!(result["data"]["results"][119]["id"], "id119");
+        assert_eq!(result["data"]["results"][119]["pointer"], "/results/119");
+        assert!(!result.to_string().contains("hidden"));
+        assert!(result.get("nextOffset").is_none());
+        let expanded = cache
+            .read(
+                &json!({"id":result["resultId"]}),
+                Some("/results/119/transcript"),
+                None,
+            )
+            .unwrap();
+        assert_eq!(expanded["data"], "hidden");
+    }
+
+    #[test]
     fn bounded_arrays() {
         let cache = Snapshots::default();
         let response = cache
-            .render(json!(vec!["log".repeat(5000); 101]), None, None)
+            .render(json!(vec!["log".repeat(5000); 101]), false, None, None)
             .unwrap();
         assert_eq!(response["data"]["items"], 101);
         assert!(response.to_string().len() < 200);

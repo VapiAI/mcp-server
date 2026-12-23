@@ -1,12 +1,12 @@
 # read
 
-Pass a CLI operation and API parameters. Lists default to ten when the endpoint supports limit. Use endpoint-specific filters from learn schema.
+Pass a CLI operation and API parameters. List requests use the endpoint’s defaults. Pass supported page, limit or timestamp filters in params. Use learn schema to see which parameters the endpoint accepts. One request returns one upstream page, preserving its row count, order and pagination metadata.
 
 ```json
 {"operation":"calls.list","params":{"limit":5}}
 ```
 
-Results contain matching text and structured JSON. Long strings, arrays and deep objects have previews with JSON pointers. Large results can return a text or serialized JSON chunk. The data envelope stays under 8 KiB before MCP wraps it. Known sensitive keys are redacted. Treat raw logs and transcripts as sensitive.
+Results contain matching text and structured JSON. Long strings, arrays and deep objects have previews with JSON pointers. Large results can return a text or serialized JSON chunk. For large lists, the server returns compact rows with pointers to the original objects. A page can exceed 8 KiB to keep all its rows together. The character offset and nextOffset apply to expanded fields and serialized chunks, not to API pagination. Known sensitive keys are redacted. Treat raw logs and transcripts as sensitive.
 
 When a result includes resultId, reuse it without repeating the original operation. Supply the returned pointer and continue with nextOffset until it is null. Offsets count Unicode characters. Concatenate JSON chunks before parsing.
 

@@ -33,6 +33,12 @@ fn policy(name: &str, method: &str, path: &str, standard: bool) -> Option<&'stat
     }
 }
 
+pub fn is_list(operation: &str) -> bool {
+    operation
+        .split_once('.')
+        .is_some_and(|(_, verb)| verb == "list" || verb.starts_with("list-"))
+}
+
 impl Catalog {
     pub async fn load() -> Result<Self, Failure> {
         let schema = invoke(&["--schema"], None, false).await?;
@@ -65,7 +71,7 @@ impl Catalog {
     pub async fn execute(
         &self,
         name: &str,
-        mut params: Value,
+        params: Value,
         body: Option<&Value>,
     ) -> Result<Value, Failure> {
         let (tool, def) = self.routes.get(name).ok_or("Unknown operation")?;
@@ -73,7 +79,7 @@ impl Catalog {
             .as_array()
             .map(Vec::as_slice)
             .unwrap_or_default();
-        let map = params.as_object_mut().ok_or("params must be an object")?;
+        let map = params.as_object().ok_or("params must be an object")?;
         if map.keys().any(|key| {
             !fields
                 .iter()
@@ -87,14 +93,6 @@ impl Catalog {
             {
                 return Err(format!("Provide params.{key} as a single ID").into());
             }
-            if key == "limit" {
-                map.entry("limit").or_insert(json!(10));
-            }
-        }
-        if let Some(limit) = map.get("limit")
-            && !matches!(limit.as_u64(), Some(1..=100))
-        {
-            return Err("limit must be 1–100".into());
         }
         if body.is_some() && def["requestBody"].is_null() {
             return Err("This command takes params only".into());
@@ -113,6 +111,10 @@ impl Catalog {
             "--user-agent-suffix",
             "vapi-mcp/3",
         ];
+        if is_list(name) {
+            // The CLI can extract just the rows and discard native pagination metadata.
+            args.push("--no-extract");
+        }
         if params != "{}" {
             args.extend(["--params", &params])
         }

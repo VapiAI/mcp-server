@@ -104,3 +104,29 @@ test('Rust read-only mode rejects direct mutations and cached pages do not repla
     assert.equal(fixture.fixture.log.length,0);
   } finally {await client.close();await fixture.close();}
 });
+
+test('Rust lists preserve upstream defaults, explicit limits, page numbers and metadata', async () => {
+  const fixture = await startFixture({seed: 1});
+  const client = new Client({name:'page-test', version:'1'});
+  try {
+    await client.connect(new StdioClientTransport({
+      command:process.execPath, args:['launch.mjs'], cwd:path.join(EXPERIMENT_DIR,'candidates/rust'),
+      env:{PATH:process.env.PATH!,HOME:process.env.HOME!,VAPI_BASE_URL:fixture.url,VAPI_TOKEN:fixture.token}
+    }));
+    async function list(operation: string, params = {}) {
+      const result = await client.callTool({name:'read', arguments:{operation,params}});
+      assert.equal(result.isError,false,JSON.stringify(result));
+      return (result.structuredContent as {data:any}).data;
+    }
+    const assistants = await list('assistants.list');
+    assert.equal(assistants.length,fixture.fixture.initial.assistants.length);
+    assert.ok(assistants.some((row: any) => row.name === 'Harbor Dental Receptionist'));
+    assert.equal((await list('calls.list',{limit:40})).length,40);
+    const page = await list('structured-outputs.list',{page:2,limit:1});
+    assert.equal(page.results.length,1);
+    assert.equal(page.metadata.currentPage,2);
+    assert.equal(page.metadata.itemsPerPage,1);
+    assert.equal(page.metadata.totalItems,fixture.fixture.initial.structuredOutputs.length);
+    assert.deepEqual(fixture.fixture.log.map(r => r.query),[{}, {limit:'40'}, {page:'2',limit:'1'}]);
+  } finally { await client.close(); await fixture.close(); }
+});

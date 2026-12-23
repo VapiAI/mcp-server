@@ -27,10 +27,7 @@ export function transformAssistantInput(
     name: input.name,
   };
 
-  assistantDto.model = {
-    provider: input.llm.provider as any,
-    model: input.llm.model,
-  };
+  assistantDto.model = { ...input.llm };
 
   if (input.toolIds && input.toolIds.length > 0) {
     assistantDto.model.toolIds = input.toolIds;
@@ -47,11 +44,7 @@ export function transformAssistantInput(
 
   assistantDto.transcriber = { ...input.transcriber };
 
-  assistantDto.voice = {
-    provider: input.voice.provider as any,
-    voiceId: input.voice.voiceId,
-    ...(input.voice.model ? { model: input.voice.model } : {}),
-  };
+  assistantDto.voice = { ...input.voice };
 
   if (input.firstMessage) {
     assistantDto.firstMessage = input.firstMessage;
@@ -76,7 +69,7 @@ export function transformUpdateAssistantInput(
 
   const hasToolIds = !!input.toolIds && input.toolIds.length > 0;
   if (input.llm || hasToolIds || input.instructions) {
-    // The API replaces the model object. Prompts and attached tools belong to
+    // The API replaces the model object. Prompts, knowledge and tools belong to
     // the assistant even though the API stores them under model.
     const existingModel: any = existing?.model ?? {};
     const model: any = input.llm && changesProviderOrModel(existingModel, input.llm)
@@ -84,14 +77,20 @@ export function transformUpdateAssistantInput(
           ...(existingModel.messages && { messages: existingModel.messages }),
           ...(existingModel.toolIds && { toolIds: existingModel.toolIds }),
           ...(existingModel.tools && { tools: existingModel.tools }),
+          ...(existingModel.knowledgeBase && { knowledgeBase: existingModel.knowledgeBase }),
           ...(existingModel.toolRefs && { toolRefs: existingModel.toolRefs }),
         }
       : { ...existingModel };
 
     if (input.llm) {
-      model.provider = input.llm.provider as any;
-      if (input.llm.model !== undefined) {
-        model.model = input.llm.model;
+      Object.assign(model, input.llm);
+      if (
+        model.provider === 'custom-llm' && model.headers && Object.keys(model.headers).length &&
+        input.llm.headers === undefined && !sameServerDestination(model.url, existingModel.url)
+      ) {
+        throw new ReplacementCredentialsRequiredError(
+          'When changing the custom LLM origin, supply new llm.headers or set llm.headers to {} to clear them.'
+        );
       }
     }
 
@@ -127,7 +126,7 @@ export function transformUpdateAssistantInput(
   if (input.voice) {
     const stored = existing?.voice;
     updateDto.voice = stored && !changesProviderOrModel(stored, input.voice) &&
-      getAssistantVoiceId(stored) === input.voice.voiceId
+      (input.voice.voiceId === undefined || getAssistantVoiceId(stored) === input.voice.voiceId)
       ? { ...stored, ...input.voice }
       : input.voice;
   }
@@ -154,6 +153,7 @@ function changesProviderOrModel(
 export function transformAssistantOutput(
   assistant: Vapi.Assistant
 ): z.infer<typeof AssistantOutputSchema> {
+  const voiceId = getAssistantVoiceId(assistant.voice);
   const voiceModel = getAssistantVoiceModel(assistant.voice);
   const transcriberModel = getAssistantTranscriberModel(assistant.transcriber);
   return {
@@ -167,7 +167,7 @@ export function transformAssistantOutput(
     },
     voice: {
       provider: assistant.voice?.provider || '11labs',
-      voiceId: getAssistantVoiceId(assistant.voice),
+      voiceId: voiceId ?? '',
       ...(voiceModel ? { model: voiceModel } : {}),
     },
     transcriber: {
@@ -178,11 +178,11 @@ export function transformAssistantOutput(
   };
 }
 
-function getAssistantVoiceId(voice?: Vapi.AssistantVoice): string {
-  if (!voice) return '';
+function getAssistantVoiceId(voice?: Vapi.AssistantVoice): string | undefined {
+  if (!voice) return undefined;
 
   const voiceAny = voice as any;
-  return voiceAny.voiceId || voiceAny.voice || '';
+  return voiceAny.voiceId || voiceAny.voice || undefined;
 }
 
 function getAssistantVoiceModel(voice?: Vapi.AssistantVoice): string {

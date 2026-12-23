@@ -154,7 +154,7 @@ describe('callHealth option', () => {
     try {
       const response = await client.listTools();
       if (options?.callHealth) {
-        expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(64 * 1024);
+        expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(76 * 1024);
       }
       return response.tools.map(tool => tool.name).sort();
     } finally {

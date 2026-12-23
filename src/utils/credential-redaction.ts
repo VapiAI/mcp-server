@@ -111,7 +111,7 @@ export function containsRedactionMarker(value: unknown): boolean {
  * Mask credential fields, header values and URLs in a copy for MCP output.
  * Internal code can still work with the original payload.
  */
-export function redactCredentials<T>(value: T): T {
+export function redactCredentials<T>(value: T, parent?: string): T {
   if (typeof value === 'string') return replaceUrlCredentials(value, () => REDACTED) as T;
   if (Array.isArray(value)) return value.map((item) => redactCredentials(item)) as T;
   if (!isRecord(value)) return value;
@@ -126,10 +126,15 @@ export function redactCredentials<T>(value: T): T {
         )];
       }
 
-      // The numeric model token limit is a setting. Keep the normal masking
-      // rules for credentials alongside it, including on a projected model.
-      if (key === 'model' && isRecord(item) && typeof item.maxTokens === 'number') {
-        return [key, { ...redactCredentials(item), maxTokens: item.maxTokens }];
+      // Projected settings may omit the provider. Limit exceptions to these
+      // API objects so headers, query parameters and diagnostics stay masked.
+      if (
+        (parent === 'model' && key === 'maxTokens' && typeof item === 'number') ||
+        (parent === 'model' && key === 'promptCacheKey' && typeof item === 'string') ||
+        (parent === 'transcriber' && Array.isArray(item) &&
+          ['keyterm', 'keyterms', 'keywords', 'keytermsPrompt'].includes(key))
+      ) {
+        return [key, redactCredentials(item)];
       }
 
       // JSON Schema property names are contract labels. Object schemas may omit type.
@@ -143,7 +148,7 @@ export function redactCredentials<T>(value: T): T {
           Object.entries(item).map(([property, schema]) => [property, redactCredentials(schema)])
         )];
       }
-      return [key, isSecretField(key) ? REDACTED : redactCredentials(item)];
+      return [key, isSecretField(key) ? REDACTED : redactCredentials(item, key)];
     })
   ) as T;
 }

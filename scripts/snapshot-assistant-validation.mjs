@@ -14,15 +14,15 @@ const spec = JSON.parse(source);
 if (spec.openapi !== '3.0.0') throw new Error(`Unexpected dialect: ${spec.openapi}`);
 const schemas = spec.components.schemas;
 const fields = {};
+const excludedModelFields = ['messages', 'tools', 'toolIds', 'toolRefs', 'knowledgeBase', 'workflow'];
 for (const field of ['voice', 'transcriber', 'llm']) {
-  const keys = field === 'voice' ? ['provider', 'voiceId', 'model'] : ['provider', 'model'];
   const apiField = field === 'llm' ? 'model' : field;
   fields[field] = schemas.CreateAssistantDTO.properties[apiField].oneOf.map(({ $ref }) => {
     const name = $ref.split('/').at(-1);
     const schema = schemas[name];
-    const providerKeys = field === 'transcriber' && name === 'DeepgramTranscriber'
-      ? [...keys, 'language', 'numerals', 'keyterm']
-      : keys;
+    // Instructions and tools have dedicated inputs. Preserve stored knowledge
+    // bases on update and reference workflows by ID instead of inlining them.
+    const providerKeys = Object.keys(schema.properties).filter(key => field !== 'llm' || !excludedModelFields.includes(key));
     return {
       name,
       // Keep the original required list, including fields outside the MCP
@@ -84,6 +84,7 @@ function closeReferences(value) {
   Object.values(value).forEach(closeReferences);
 }
 closeReferences(apiFields);
+closeReferences([fields.voice, fields.transcriber, fields.llm]);
 const snapshot = {
   source: { url, sha256: createHash('sha256').update(source).digest('hex') },
   name: {

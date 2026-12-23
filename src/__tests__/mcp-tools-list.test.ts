@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, jest, test } from '@jest/globals';
 import { Ajv } from 'ajv';
 import addFormats from 'ajv-formats';
@@ -112,7 +112,7 @@ describe('MCP tools/list compatibility baseline', () => {
     try {
       expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
       const response = await client.listTools();
-      expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(52 * 1024);
+      expect(Buffer.byteLength(JSON.stringify(response), 'utf8')).toBeLessThanOrEqual(64 * 1024);
       const normalizedCatalog = response.tools
         .map(({ name, description, inputSchema }) => ({
           name,
@@ -124,16 +124,29 @@ describe('MCP tools/list compatibility baseline', () => {
         );
 
       expect(normalizedCatalog).toHaveLength(28);
-      expect(normalizedCatalog).toEqual(expectedCatalog);
+      // scripts/refresh-schemas.mjs regenerates the fixture after a schema refresh.
+      if (process.env.UPDATE_TOOLS_LIST_FIXTURE === '1') {
+        writeFileSync(new URL('./fixtures/tools-list.json', import.meta.url), `${JSON.stringify(normalizedCatalog, null, 2)}\n`);
+      } else {
+        expect(normalizedCatalog).toEqual(expectedCatalog);
+      }
 
       // Check the advertised schema contract. Serialized size alone does not
       // establish description quality or agent task performance.
       for (const name of ['create_assistant', 'update_assistant']) {
         const tool = response.tools.find(tool => tool.name === name)!;
-        expect(tool.inputSchema.properties?.voice).toEqual(expect.objectContaining({
-          type: 'object', required: ['provider', 'voiceId'],
-          properties: { provider: { type: 'string' }, voiceId: { type: 'string' }, model: { type: 'string' } },
-        }));
+        // Provider unions list their providers and shared settings, and point
+        // to the provider catalog in read_vapi.
+        const { voice, transcriber } = tool.inputSchema.properties as Record<string, { properties: Record<string, { type?: string; enum?: string[] }>; description: string; additionalProperties: boolean }>;
+        expect(voice.properties.provider.enum).toEqual(expect.arrayContaining(['11labs', 'vapi']));
+        expect(voice.properties).toMatchObject({ voiceId: { type: 'string' }, model: { type: 'string' } });
+        expect(transcriber.properties.provider.enum).toEqual(expect.arrayContaining(['deepgram', 'soniox']));
+        expect(transcriber.properties).toMatchObject({ model: { type: 'string' }, language: { type: 'string' } });
+        for (const field of [voice, transcriber]) {
+          expect(field.additionalProperties).toBe(true);
+          expect(field.description).toContain(`"tool":"${name}"`);
+        }
+        expect(transcriber.description).toContain('search_api_schema');
       }
       expect(JSON.stringify(response.tools)).not.toMatch(/"(?:definitions|\$defs|\$ref)":/);
 

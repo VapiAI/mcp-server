@@ -13,10 +13,19 @@ import {
   transformAssistantOutput,
   transformUpdateAssistantInput,
 } from '../transformers/index.js';
-import { redactErrorMessage } from '../utils/credential-redaction.js';
+import { containsRedactionMarker, redactErrorMessage, ReplacementCredentialsRequiredError } from '../utils/credential-redaction.js';
 import { createToolHandler, prepareWrite } from './utils.js';
 import { selectResourceDetails } from './resource-details.js';
 import { createV1ListHandler } from './list.js';
+
+function checkedAssistantWrite<T>(body: T): T {
+  if (containsRedactionMarker(body)) {
+    throw new ReplacementCredentialsRequiredError(
+      'Redacted display values cannot be saved. Supply replacement credentials for those values.'
+    );
+  }
+  return body;
+}
 
 export const registerAssistantTools = (
   server: McpServer,
@@ -45,8 +54,7 @@ export const registerAssistantTools = (
       annotations: creates('Create Assistant'),
     },
     createToolHandler(async (data) => {
-      //   console.log('create_assistant', data);
-      const createAssistantDto = transformAssistantInput(data);
+      const createAssistantDto = await prepareWrite(async () => checkedAssistantWrite(transformAssistantInput(data)));
       const assistant = await vapiClient.assistants.create(createAssistantDto);
       return transformAssistantOutput(assistant);
     })
@@ -97,7 +105,7 @@ export const registerAssistantTools = (
         if (!existingAssistant) {
           throw new Error(`Assistant with ID ${assistantId} not found`);
         }
-        return transformUpdateAssistantInput(data, existingAssistant);
+        return checkedAssistantWrite(transformUpdateAssistantInput(data, existingAssistant));
       });
       const updatedAssistant = await vapiClient.assistants.update({
         ...updateAssistantDto,

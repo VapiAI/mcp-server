@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { z } from 'zod';
+import { typeSummary } from '../tools/input-schema.js';
 import { inputContract } from './assistant-openapi.js';
 import { toolInputContract } from './tool-discovery.js';
 
@@ -37,11 +38,56 @@ export function validateToolPayload(operation: Operation, type: unknown, input: 
   const result = validator(name).safeParse(input);
   if (!result.success) for (const issue of result.error.issues) ctx.addIssue({ ...issue });
 }
+
+type JsonSchema = z.core.JSONSchema.JSONSchema;
+
+// Some clients, including Claude clients, do not read fields that are defined
+// only inside oneOf/anyOf branches and send their values as JSON text. Declare
+// each field once at the top level with the union of its branch types; the
+// branches still describe the fields and constraints of each variant.
+function topLevelFields(contract: JsonSchema): Record<string, JsonSchema> {
+  const fields = { ...contract.properties } as Record<string, JsonSchema>;
+  const definitions = new Map<string, JsonSchema[]>();
+  for (const branch of contract.oneOf ?? contract.anyOf ?? []) {
+    for (const [key, field] of Object.entries(branch.properties ?? {})) {
+      if (typeof field !== 'boolean') definitions.set(key, [...definitions.get(key) ?? [], field]);
+    }
+  }
+  for (const [key, schemas] of definitions) {
+    if (Object.hasOwn(fields, key)) continue;
+    const descriptions = new Set(schemas.map(schema => schema.description));
+    const description = functionToolNote[key] ?? (descriptions.size === 1 ? schemas[0].description : undefined);
+    const summary = typeSummary(schemas);
+    // Clients such as Codex treat an array without items as an array of strings.
+    const arrayItems = schemas.filter(schema => schemaHasType(schema, 'array')).map(schema => schema.items);
+    const items = arrayItems.length
+      ? typeSummary(arrayItems.map(item => typeof item === 'object' && !Array.isArray(item) ? item : {}))
+      : undefined;
+    fields[key] = { ...summary, ...(items && { items }), ...(description && { description }) };
+  }
+  return fields;
+}
+
+const schemaHasType = (schema: JsonSchema, type: string) => [schema.type, ...(schema.anyOf ?? []).map(branch => typeof branch === 'boolean' ? undefined : branch.type)]
+  .flat().includes(type as never);
+
+// Other tool types take these at the top level; a function tool keeps them in
+// function, and top-level values there mean the removed 0.4.0 shape.
+const functionToolNote: Record<string, string> = {
+  name: 'The tool name for tool types that take it at the top level. For a function tool, use function.name.',
+  description: 'The tool description for tool types that take it at the top level. For a function tool, use function.description.',
+};
+
+function writeContract(operation: Operation): JsonSchema {
+  const contract = toolInputContract(toolOperations[operation], toolDefinitions, operation === 'update_tool' ? snapshot.id : undefined);
+  return { ...contract, properties: topLevelFields(contract) };
+}
+
+export const toolCreateInputContract = writeContract('create_tool');
+export const toolUpdateInputContract = writeContract('update_tool');
+
 // Validate the published DTO without using its parsed result: imports may strip
 // extension fields. The SDK receives the original API payload, without MCP defaults.
-export const toolCreateInputContract = toolInputContract(toolOperations.create_tool, toolDefinitions);
-export const toolUpdateInputContract = toolInputContract(toolOperations.update_tool, toolDefinitions, snapshot.id);
-
 export const ToolCreateSchema = z.record(z.string(), z.unknown()).superRefine((input, ctx) => {
   validateToolPayload('create_tool', input.type, input, ctx);
 }) as unknown as z.ZodType<ToolPayload>;

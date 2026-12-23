@@ -97,6 +97,8 @@ export const DEFAULT_TRANSCRIBER = {
 };
 
 export const ElevenLabsVoiceIds = {
+  Talia: 'talia',
+  // ElevenLabs retires this voice on 2026-12-31. Saved assistants still use the name.
   Sarah: 'sarah',
   Phillip: 'phillip',
   Steve: 'steve',
@@ -161,7 +163,7 @@ export const AssistantOutputSchema = BaseResponseSchema.extend({
   toolIds: z.array(z.string()).optional(),
 });
 
-const detailFields = z.array(z.string().min(1).max(256)).max(6).optional();
+const detailFields = z.array(z.string().min(1).max(256)).max(20).optional();
 
 export const GetAssistantInputSchema = z.object({
   id: apiField<string>('assistantId').describe('ID of the assistant to get'),

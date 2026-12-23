@@ -17,6 +17,17 @@ and request bodies. Builds and installs use it without network access. Refresh
 explicitly with `npm run schemas:snapshot`, or pass a saved spec with
 `npm run schemas:snapshot -- /path/spec.json`.
 
+`npm run schemas:refresh` does the whole refresh: it updates the snapshots,
+regenerates the `tools/list` test fixture, runs the typecheck, tests and package
+test, and writes a summary of provider and model changes (pass `--spec` to use a
+saved spec). Every Monday, `.github/workflows/refresh-schemas.yml` runs it from
+the default branch. When the snapshots changed, it opens a new pull request on an
+`automation/refresh-api-schemas/` branch, as a draft when a check fails, and
+closes older refresh pull requests that nobody else has pushed to. Older pull
+requests with someone else's commits stay open, and the new pull request lists
+them. If an untouched refresh pull request already has the same changes, the run
+updates its summary and draft state instead of opening another.
+
 `src/schemas/simulation-openapi.json` bundles the full simulation DTOs and their
 referenced definitions from the same public spec. The same refresh command
 updates all three snapshots. Simulation validation includes names, folder paths,
@@ -56,28 +67,34 @@ The adapter documents published contract corrections: overlapping enum/string
 delimiters are removed; the contradictory object/string-enum annotation on
 `BackoffPlan.type` is corrected. Provider variants reject undeclared fields.
 Spec defaults do not inject request fields; MCP defaults remain separate.
-For the original compact assistant tools, variants requiring fields outside
-the current interface remain excluded: custom
-voice, Neuphonic voice, custom transcriber, Speechmatics transcriber, and custom
-LLM. Adding their required fields needs an explicit interface extension.
+The assistant tools accept provider-specific `llm`, `voice` and `transcriber`
+settings. Neuphonic's `language` is an ISO language string such as `en`,
+despite the object type published for primary and fallback voices.
+Pass the prompt in `instructions` and saved tool IDs in `toolIds`. Use
+`llm.workflowId` for a saved Vapi workflow. Inline workflows and direct
+`llm.knowledgeBase` changes require the dashboard or Assistant API.
 
-Accepted transcriber settings vary by provider and may include `language`,
-`numerals`, and `keyterm`.
+The advertised input schema lists providers and common settings. Use
+`read_vapi` with `search_api_schema` and `tool` set to `create_assistant` or
+`update_assistant` to find schema names, then `get_api_schema` to inspect one.
+To confirm saved settings, call `get_assistant` with `fields` such as
+`voice.speed` and `transcriber.language`. Replace masked credentials before
+copying a configuration into a write.
+
 `update_assistant` preserves omitted settings on the current provider and model
 when the voice ID also stays the same for voice updates. If the input allows
 omitting the model, it stays as-is for a sparse edit. Supplied values such as
 `false` and empty arrays override stored settings.
 
 Changing a provider, model (including a version in the model ID), or voice ID
-replaces that component's configuration. Instructions, messages, and attached
-tools carry over across LLM switches. Other assistant settings can be changed
+replaces that component's configuration. Instructions, messages, attached tools
+and the stored knowledge base carry over across LLM switches. Other settings can change
 independently. Before switching, inspect the full current configuration in the
 Vapi dashboard or Assistant API and check what the target supports with
 `read_vapi` with `get_api_schema` or `search_docs`. Explicitly include supported settings
 `update_assistant` accepts, such as `language: "es"` if the target accepts it.
-Use the dashboard or API for settings outside the MCP input, such as
-pronunciation dictionaries or a dedicated LLM `version` field. Call out
-important settings that cannot be retained.
+Use the dashboard or API for assistant settings outside the MCP input, such as
+analysis plans or hooks. Call out important settings that cannot be retained.
 
 MCP adapters preserve field aliases for assistant and simulation inputs.
 Response summaries use MCP-specific representations.
@@ -107,7 +124,7 @@ omits provider/model catalogs, lengthy API documentation, and recursive schema
 definitions. The full OpenAPI-derived validator still runs before any API call;
 the advertised summary is intentionally broader. Catalog tests check the
 `tools/list` payload, including annotations and nested schemas. The limits
-are 52 KiB by default and 64 KiB with Call Health enabled.
+are 64 KiB by default and 76 KiB with Call Health enabled.
 
 `npm test` includes schema contract tests, independent Ajv parity cases, and
 validation-feedback tests. The existing live compatibility

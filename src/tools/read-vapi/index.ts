@@ -38,7 +38,7 @@ const inputFields = {
   limit: z.number().int().min(1).max(30).optional().describe('Maximum skill matches. Defaults to 10.'),
   topK: z.number().int().min(1).max(20).optional().describe('Maximum docs search hits. Defaults to 8.'),
   additionalQueries: z.array(z.string().trim().min(1).max(200)).max(2).optional().describe('Up to two extra phrases or identifiers for keyword_search.'),
-  tool: z.enum(['create_tool', 'update_tool']).optional().describe('Use the bundled schema for this tool operation.'),
+  tool: z.enum(['create_tool', 'update_tool', 'create_assistant', 'update_assistant']).optional().describe('Use the bundled schema for this tool operation.'),
   includeExcerpts: z.boolean().optional().describe('Include longer passages and available code examples with keyword_search.'),
 };
 
@@ -159,7 +159,7 @@ export function registerKnowledgeTool(server: McpServer, vapiClient: VapiClient,
       'search_docs (query) finds ranked sources for a topic; keyword_search (query) finds exact identifiers, fields, or endpoints and can return examples.',
       'fetch_page (url) reads source Markdown. Use it when snippets lack needed details or the user asks for a page. Continue with nextOffset as needed. Cite source URLs.',
       'ask_docs (query) requests a slower AI synthesis for broad orientation. If it yields no usable evidence, use source search.',
-      'search_api_schema (query) finds OpenAPI components. Use get_api_schema (name) for fields and enums. Pass tool=create_tool or update_tool for bundled configuration contracts, and reuse tool when following referencedSchemas. Use docs for endpoint guidance.',
+      'search_api_schema (query) finds OpenAPI components. Use get_api_schema (name) for fields and enums. Pass tool=create_tool, update_tool, create_assistant or update_assistant for the bundled contracts those tools validate against, and reuse tool when following referencedSchemas. Use docs for endpoint guidance.',
       'Look up product details yourself. Ask the user only for a missing fact or choice specific to their task. Send no credentials or private customer data to knowledge sources.',
     ].join(' '),
     inputSchema: KnowledgeInput,

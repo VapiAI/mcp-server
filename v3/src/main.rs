@@ -43,11 +43,11 @@ impl Server {
         for (name, desc) in [
             (
                 "read",
-                "Read Vapi resources. Lists preserve API pages. Pass page and limit in params where supported. For resultId use result.page with params.id to read the cached snapshot for five minutes without repeating an action. Use learn catalog for operations or learn schema for parameters. Use pointer (JSON Pointer) and offset (characters) to expand previews or continue nextOffset.",
+                "Read Vapi resources. Lists preserve API pages. Pass page and limit in params where supported. For resultId use result.page with params.id to read the cached snapshot for five minutes without repeating an action. Use learn catalog for operations or learn schema for parameters. Read /model without offset for settings only. Use /model/messages for the prompt. Expand previews with pointer (JSON Pointer) and continue nextOffset with offset (characters).",
             ),
             (
                 "write",
-                "Create, update or delete configuration. Send only intended fields in body. For assistants.update, omit model if unchanged. Replacing model can erase the system prompt. Use preserveMessages for settings-only edits. Read any section being replaced and check feature parity when switching providers. Deletes and simulation cancellations require user approval.",
+                "Create, update or delete configuration. Send only intended fields in body. For assistants.update, omit model if unchanged. Replacing model can erase the system prompt. Only set preserveMessages=true when replacing model and keeping its messages. Read any section being replaced and check feature parity when switching providers. Deletes and simulation cancellations require user approval.",
             ),
             (
                 "act",

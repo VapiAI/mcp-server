@@ -167,6 +167,17 @@ test('Rust requires a message choice and supports exact prompt editing and pass-
     assert.equal((await write(settings,true,'00000000-0000-4000-8000-000000000000')).isError,true);
     assert.deepEqual(fixture.fixture.log.map(r => r.method),['GET']);
 
+    const settingsRead = await client.callTool({name:'read',arguments:{
+      operation:'assistants.get',params:{id},pointer:'/model'
+    }});
+    const settingsView = settingsRead.structuredContent as {data:object,resultId:string};
+    assert.deepEqual(settingsView.data,{...settings,messages:{pointer:'/model/messages'}});
+    assert.ok(settingsView.resultId);
+    const savedPrompt = await client.callTool({name:'read',arguments:{
+      operation:'result.page',params:{id:settingsView.resultId},pointer:'/model/messages',offset:0
+    }});
+    assert.ok((savedPrompt.structuredContent as {data:string}).data.startsWith('[{'));
+
     // Follow the exact retrieval instructions, including multi-chunk JSON.
     const edited = [...messages, {role:'user', content:'🎤'.repeat(2500)}];
     assert.equal((await write({...settings,messages:edited})).isError,false);

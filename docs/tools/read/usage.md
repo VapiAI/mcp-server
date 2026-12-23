@@ -16,6 +16,8 @@ When a result includes resultId, reuse it without repeating the original operati
 
 The cache is private to one stdio process. Snapshots expire after five minutes or earlier under pressure (eight entries or 32 MiB of serialized results). If a result expires, repeat only safe reads.
 
+For assistant settings, use `pointer: "/model"` without an offset. This keeps messages collapsed. Use `/model/messages` to read the prompt or `/model` with `offset: 0` to fetch the full serialized model. See [assistant updates](../write/usage.md) to preserve messages during a settings change.
+
 Transcripts, message arrays and logs return pointers by default, even for short calls. If the preview itself is too large, the server returns identifiers and pointers. To summarize a call, the agent explicitly requests the transcript and follows nextOffset. MCP performs no model inference for these previews.
 
 ```json

@@ -121,6 +121,15 @@ fn page(value: &Value, pointer: Option<&str>, offset: Option<usize>) -> Result<V
     let v = value
         .pointer(pointer.unwrap_or(""))
         .ok_or("Unknown JSON pointer")?;
+    // Reading settings should not expand a prompt. Explicit messages and raw
+    // JSON chunks (offset supplied) still retrieve the exact stored values.
+    if pointer == Some("/model") && offset.is_none() && v["messages"].is_array() {
+        let settings = preview(v, "/model", 0);
+        if settings.to_string().len() <= 8000 {
+            return Ok(json!({"data":settings}));
+        }
+        return Ok(json!({"data":identity(v,"/model".into())}));
+    }
     if pointer.is_none() && offset.is_none() {
         let compact = preview(v, "", 0);
         if compact.to_string().len() <= 8000 {
@@ -226,7 +235,7 @@ impl Snapshots {
         } else {
             page(&value, pointer, offset)?
         };
-        if (pointer.is_none() && offset.is_none() && result["data"] != value)
+        if (offset.is_none() && value.pointer(pointer.unwrap_or("")) != Some(&result["data"]))
             || !result["nextOffset"].is_null()
         {
             let id = uuid::Uuid::new_v4().to_string();

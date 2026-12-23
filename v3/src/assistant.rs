@@ -1,6 +1,6 @@
 use crate::*;
 
-pub const MODEL_WARNING: &str = r#"assistants.update replaces body.model. To keep the system prompt, set top-level "preserveMessages":true and omit body.model.messages. Include all other model settings you want to keep. To edit the system prompt, use read with {"operation":"assistants.get","params":{"id":"ASSISTANT_ID"},"pointer":"/model/messages","offset":0}. Follow nextOffset until null, join data chunks, parse JSON, then send the full edited body.model.messages array including other roles. Never include /data in the pointer."#;
+pub const MODEL_WARNING: &str = r#"assistants.update replaces body.model. To keep the system prompt, set top-level "preserveMessages":true and omit body.model.messages. Include all other model settings you want to keep. To edit the system prompt, use read with {"operation":"assistants.get","params":{"id":"ASSISTANT_ID"},"pointer":"/model/messages","offset":0}. Continue via result.page with resultId as params.id, same pointer and offset=nextOffset until null. Join data chunks, parse JSON and send all edited messages, keeping other roles."#;
 
 /// Only pass through messages. All other model fields retain API replacement semantics.
 pub async fn prepare_update(
@@ -33,9 +33,7 @@ pub async fn prepare_update(
     }
 
     let id = params["id"].as_str().ok_or("Missing params.id")?;
-    let mut saved = catalog
-        .execute("assistants.get", json!({"id":id}), None)
-        .await?;
+    let mut saved = catalog.assistant(id).await?;
     if saved["id"] != id || !saved["model"].is_object() {
         return Err("Cannot verify the saved assistant model. No update sent.".into());
     }

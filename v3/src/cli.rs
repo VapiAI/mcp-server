@@ -5,15 +5,21 @@ use tokio::{
     process::Command,
 };
 
+pub struct Route {
+    pub tool: &'static str,
+    pub approval: bool,
+    pub def: Value,
+}
+
 pub struct Catalog {
     pub spec: Value,
-    pub routes: BTreeMap<String, (&'static str, Value)>,
+    pub routes: BTreeMap<String, Route>,
 }
 
 const OPERATIONS: &str = include_str!("../operations.tsv");
 
 // Unknown operations and changed routes stay unavailable until regeneration.
-fn policy(name: &str, method: &str, path: &str, standard: bool) -> Option<&'static str> {
+fn policy(name: &str, method: &str, path: &str, standard: bool) -> Option<(&'static str, bool)> {
     if !standard && name.starts_with("campaigns.") {
         return None;
     }
@@ -26,9 +32,10 @@ fn policy(name: &str, method: &str, path: &str, standard: bool) -> Option<&'stat
         return None;
     }
     match fields.nth(1)? {
-        "read" if method == "GET" => Some("read"),
-        "write" => Some("write"),
-        "act" => Some("act"),
+        "read" if method == "GET" => Some(("read", false)),
+        "write" if method != "DELETE" => Some(("write", false)),
+        "write-approved" => Some(("write", true)),
+        "act" => Some(("act", true)),
         _ => None,
     }
 }
@@ -41,6 +48,15 @@ pub fn is_list(operation: &str) -> bool {
 
 impl Catalog {
     pub async fn load() -> Result<Self, Failure> {
+        let version = invoke(&["--version"], None, false).await?;
+        let expected = OPERATIONS
+            .split_once(" | ")
+            .unwrap()
+            .0
+            .trim_start_matches("# ");
+        if version != expected {
+            return Err(format!("Incompatible CLI. Install {expected} for this catalog.").into());
+        }
         let schema = invoke(&["--schema"], None, false).await?;
         let spec = invoke(&["--spec"], None, false).await?;
         let mut routes = BTreeMap::new();
@@ -56,10 +72,17 @@ impl Catalog {
             ) else {
                 continue;
             };
-            if let Some(tool) = policy(name, method, path, standard) {
+            if let Some((tool, approval)) = policy(name, method, path, standard) {
                 let def = &spec["paths"][path][method.to_lowercase()];
                 if def.is_object() {
-                    routes.insert(name.to_owned(), (tool, def.clone()));
+                    routes.insert(
+                        name.to_owned(),
+                        Route {
+                            tool,
+                            approval,
+                            def: def.clone(),
+                        },
+                    );
                 }
             }
         }
@@ -68,13 +91,20 @@ impl Catalog {
         }
         Ok(Self { spec, routes })
     }
-    pub async fn execute(
+    pub async fn assistant(&self, id: &str) -> Result<Value, Failure> {
+        self.prepare("assistants.get", &json!({"id":id}), None)?
+            .send()
+            .await
+    }
+
+    pub fn prepare<'a>(
         &self,
-        name: &str,
-        params: Value,
-        body: Option<&Value>,
-    ) -> Result<Value, Failure> {
-        let (tool, def) = self.routes.get(name).ok_or("Unknown operation")?;
+        name: &'a str,
+        params: &'a Value,
+        body: Option<&'a Value>,
+    ) -> Result<Request<'a>, Failure> {
+        let route = self.routes.get(name).ok_or("Unknown operation")?;
+        let def = &route.def;
         let fields = def["parameters"]
             .as_array()
             .map(Vec::as_slice)
@@ -100,6 +130,33 @@ impl Catalog {
         if body.is_none() && def["requestBody"]["required"] == true {
             return Err("Missing body".into());
         }
+        Ok(Request {
+            name,
+            params,
+            body,
+            write: route.tool != "read",
+            approval: route.approval,
+        })
+    }
+}
+
+pub struct Request<'a> {
+    name: &'a str,
+    params: &'a Value,
+    body: Option<&'a Value>,
+    pub write: bool,
+    pub approval: bool,
+}
+
+impl Request<'_> {
+    pub async fn send(self) -> Result<Value, Failure> {
+        let Self {
+            name,
+            params,
+            body,
+            write,
+            ..
+        } = self;
         let (group, verb) = name.split_once('.').unwrap();
         let params = params.to_string();
         let mut args = vec![
@@ -121,7 +178,7 @@ impl Catalog {
         if body.is_some() {
             args.extend(["--json", "-"])
         }
-        invoke(&args, body, *tool != "read").await
+        invoke(&args, body, write).await
     }
 }
 
@@ -132,9 +189,28 @@ pub fn valid_id(s: &str) -> bool {
             .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
 }
 
+// The npm launcher waits for a native child. Drop both on timeout or cancellation.
+#[cfg(unix)]
+struct ProcessGroup(Option<u32>);
+
+#[cfg(unix)]
+impl Drop for ProcessGroup {
+    fn drop(&mut self) {
+        if let Some(pid) = self.0 {
+            // SAFETY: process_group(0) gives the spawned CLI its own group with this PID.
+            unsafe {
+                libc::killpg(pid as libc::pid_t, libc::SIGKILL);
+            }
+        }
+    }
+}
+
 async fn invoke(args: &[&str], body: Option<&Value>, write: bool) -> Result<Value, Failure> {
     const MAX: u64 = 16 * 1024 * 1024;
-    let mut child = Command::new("vapi")
+    let mut command = Command::new("vapi");
+    #[cfg(unix)]
+    command.process_group(0);
+    let mut child = command
         .args(args)
         .kill_on_drop(true)
         .stdin(Stdio::piped())
@@ -142,6 +218,8 @@ async fn invoke(args: &[&str], body: Option<&Value>, write: bool) -> Result<Valu
         .stderr(Stdio::piped())
         .spawn()
         .map_err(|_| "Install @vapi-ai/cli@1.0.1 and put vapi on PATH")?;
+    #[cfg(unix)]
+    let mut group = ProcessGroup(child.id());
     let mut stdin = child.stdin.take().unwrap();
     let mut stdout = child.stdout.take().unwrap().take(MAX + 1);
     let mut stderr = child.stderr.take().unwrap();
@@ -187,6 +265,10 @@ async fn invoke(args: &[&str], body: Option<&Value>, write: bool) -> Result<Valu
         .wait()
         .await
         .map_err(|_| Failure::interrupted("CLI_IO", write))?;
+    #[cfg(unix)]
+    {
+        group.0 = None;
+    }
     if !status.success() {
         return Err(Failure::cli(
             status.code(),
@@ -200,6 +282,9 @@ async fn invoke(args: &[&str], body: Option<&Value>, write: bool) -> Result<Valu
     }
     if sent.is_err() {
         return Err(Failure::interrupted("CLI_IO", write));
+    }
+    if args == ["--version"] {
+        return Ok(json!(String::from_utf8_lossy(&bytes).trim()));
     }
     if bytes.is_empty() {
         return Ok(Value::Null);
@@ -221,6 +306,10 @@ async fn invoke(args: &[&str], body: Option<&Value>, write: bool) -> Result<Valu
 
 #[test]
 fn only_reviewed_routes_are_exposed() {
+    assert_eq!(
+        policy("assistants.delete", "DELETE", "/assistant/{id}", true),
+        Some(("write", true))
+    );
     assert_eq!(policy("new.list", "GET", "/new", true), None);
     assert_eq!(policy("assistants.get", "GET", "/new", true), None);
     assert_eq!(
@@ -241,7 +330,7 @@ fn only_reviewed_routes_are_exposed() {
     }
     assert_eq!(
         policy("campaigns.list", "GET", "/campaign", true),
-        Some("read")
+        Some(("read", false))
     );
     assert_eq!(policy("campaigns.create", "POST", "/campaign", true), None);
 }

@@ -1778,6 +1778,7 @@ dependencies = [
 name = "vapi-mcp"
 version = "3.0.0-alpha.1"
 dependencies = [
+ "libc",
  "reqwest",
  "rmcp",
  "schemars",

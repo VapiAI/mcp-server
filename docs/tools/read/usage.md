@@ -8,7 +8,7 @@ Pass a CLI operation and API parameters. List requests use the endpoint’s defa
 
 Results contain matching text and structured JSON. Long strings, arrays and deep objects have previews with JSON pointers. Large results can return a text or serialized JSON chunk. For large lists, the server returns compact rows with pointers to the original objects. A page can exceed 8 KiB to keep all its rows together. The character offset and nextOffset apply to expanded fields and serialized chunks, not to API pagination. Known sensitive keys are redacted. Treat raw logs and transcripts as sensitive.
 
-When a result includes resultId, reuse it without repeating the original operation. Supply the returned pointer and continue with nextOffset until it is null. Offsets count Unicode characters. Concatenate JSON chunks before parsing.
+When a result includes resultId, reuse it without repeating the original operation. A direct read of a long field also returns a resultId when more chunks remain. Supply the same pointer and continue with nextOffset until it is null. Offsets count Unicode characters. Concatenate JSON chunks before parsing.
 
 ```json
 {"operation":"result.page","params":{"id":"RESULT_ID"},"pointer":"/0/artifact/transcript","offset":0}

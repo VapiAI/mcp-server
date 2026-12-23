@@ -35,7 +35,7 @@ for (const {operation:name,httpMethod:method,path} of ops.sort((a,b)=>a.operatio
   const old = rows.get(name);
   const same = old && old.method===method && old.path===path && old.hash===fingerprint;
   const tool = same ? old.tool : 'review';
-  if (!['read','write','act','blocked'].includes(tool)) {
+  if (!['read','write','write-approved','act','blocked'].includes(tool) || (method==='DELETE' && !['blocked','write-approved','act'].includes(tool))) {
     console.error(name,method,path,'needs review, previously',old?.tool ?? 'absent');
     pending++;
   }

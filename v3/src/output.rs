@@ -165,6 +165,13 @@ fn page(value: &Value, pointer: Option<&str>, offset: Option<usize>) -> Result<V
     )
 }
 
+#[derive(PartialEq)]
+pub enum Kind {
+    Schema,
+    List,
+    Resource,
+}
+
 // Each stdio process serves one client. Keep a bounded set of redacted snapshots
 // so a continuation never replays a mutation or changes under pagination.
 #[derive(Default)]
@@ -207,17 +214,21 @@ impl Snapshots {
     pub fn render(
         &self,
         mut value: Value,
-        list: bool,
+        kind: Kind,
         pointer: Option<&str>,
         offset: Option<usize>,
     ) -> Result<Value, String> {
-        redact::apply(&mut value);
-        let mut result = if list && pointer.is_none() && offset.is_none() {
+        if kind != Kind::Schema {
+            redact::apply(&mut value);
+        }
+        let mut result = if kind == Kind::List && pointer.is_none() && offset.is_none() {
             json!({"data":list_preview(&value)})
         } else {
             page(&value, pointer, offset)?
         };
-        if result["data"] != value && pointer.is_none() && offset.is_none() {
+        if (pointer.is_none() && offset.is_none() && result["data"] != value)
+            || !result["nextOffset"].is_null()
+        {
             let id = uuid::Uuid::new_v4().to_string();
             result["resultId"] = json!(id);
             let size = value.to_string().len();
@@ -249,7 +260,7 @@ mod tests {
         let response = cache
             .render(
                 json!({"a/b":{"log":log,"apiKey":"private"}}),
-                false,
+                Kind::Resource,
                 None,
                 None,
             )
@@ -284,7 +295,7 @@ mod tests {
             for i in 0..extra {
                 call[format!("extra{i}")] = json!("x".repeat(200))
             }
-            let result = cache.render(call, false, None, None).unwrap();
+            let result = cache.render(call, Kind::Resource, None, None).unwrap();
             assert_eq!(result["data"]["id"], "123");
             assert!(!result.to_string().contains("private text"));
             let expanded = cache
@@ -306,7 +317,7 @@ mod tests {
         let result = cache
             .render(
                 json!({"results":rows,"metadata":metadata}),
-                true,
+                Kind::List,
                 None,
                 None,
             )
@@ -331,7 +342,12 @@ mod tests {
     fn bounded_arrays() {
         let cache = Snapshots::default();
         let response = cache
-            .render(json!(vec!["log".repeat(5000); 101]), false, None, None)
+            .render(
+                json!(vec!["log".repeat(5000); 101]),
+                Kind::Resource,
+                None,
+                None,
+            )
             .unwrap();
         assert_eq!(response["data"]["items"], 101);
         assert!(response.to_string().len() < 200);

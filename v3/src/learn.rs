@@ -1,16 +1,22 @@
 use crate::*;
 use rmcp::transport::StreamableHttpClientTransport;
 
-fn public(path: &str) -> String {
+fn public(path: &str) -> Result<String, String> {
     match std::env::var("KNOWLEDGE_MIRROR_URL") {
-        Ok(base) => format!("{base}/{path}"),
-        Err(_) => format!("https://{path}"),
+        Ok(base) => {
+            let port = base
+                .strip_prefix("http://127.0.0.1:")
+                .and_then(|s| s.parse::<u16>().ok())
+                .ok_or("KNOWLEDGE_MIRROR_URL requires an HTTP loopback address and port")?;
+            Ok(format!("http://127.0.0.1:{port}/{path}"))
+        }
+        Err(_) => Ok(format!("https://{path}")),
     }
 }
 
 async fn fetch(path: &str) -> Result<String, String> {
     let mut response = http()
-        .get(public(path))
+        .get(public(path)?)
         .send()
         .await
         .and_then(|r| r.error_for_status())
@@ -114,7 +120,7 @@ async fn docs(op: &str, p: &Value) -> Result<Value, String> {
     if matches!(op, "search_docs" | "keyword_search") {
         args["topK"] = json!(5)
     }
-    let transport = StreamableHttpClientTransport::from_uri(public("docs.vapi.ai/_mcp/server"));
+    let transport = StreamableHttpClientTransport::from_uri(public("docs.vapi.ai/_mcp/server")?);
     let client = ().serve(transport).await.map_err(|_| "Docs server unavailable")?;
     let result = client
         .call_tool(
@@ -135,8 +141,8 @@ pub async fn run(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Resu
         "catalog" => Ok(json!(
             c.routes
                 .iter()
-                .filter(|(_, (k, _))| !read_only || *k == "read")
-                .map(|(n, (k, _))| (n, k))
+                .filter(|(_, route)| !read_only || route.tool == "read")
+                .map(|(n, route)| (n, route.tool))
                 .collect::<std::collections::BTreeMap<_, _>>()
         )),
         "schema" => {
@@ -147,13 +153,15 @@ pub async fn run(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Resu
                     .ok_or("Unknown component".into());
             }
             let name = p["operation"].as_str().ok_or("Supply params.operation")?;
-            let (tool, def) = c.routes.get(name).ok_or("Unknown operation")?;
-            if read_only && *tool != "read" {
+            let route = c.routes.get(name).ok_or("Unknown operation")?;
+            let tool = route.tool;
+            let def = &route.def;
+            if read_only && tool != "read" {
                 return Err("Operation unavailable in read-only mode".into());
             }
             if name == "calls.create" {
                 return Ok(
-                    json!({"tool":tool,"body":{"required":["assistantId","phoneNumberId","number","callerName"],"optional":["firstMessage","scheduledAt"]}}),
+                    json!({"tool":tool,"approvalRequired":route.approval,"body":{"required":["assistantId","phoneNumberId","number","callerName"],"optional":["firstMessage","scheduledAt"]}}),
                 );
             }
             let schema = &def["requestBody"]["content"]["application/json"]["schema"];
@@ -164,7 +172,7 @@ pub async fn run(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Resu
             let fields = body["properties"]
                 .as_object()
                 .map(|o| o.keys().collect::<Vec<_>>());
-            let mut info = json!({"tool":tool,"description":def["summary"],"params":def["parameters"],"body":schema,"fields":fields,"required":body["required"]});
+            let mut info = json!({"tool":tool,"approvalRequired":route.approval,"description":def["summary"],"params":def["parameters"],"body":schema,"fields":fields,"required":body["required"]});
             if name == "assistants.update" {
                 info["warning"] = json!(assistant::MODEL_WARNING);
             }

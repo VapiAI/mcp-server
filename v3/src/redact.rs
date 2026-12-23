@@ -5,9 +5,7 @@ const MASK: &str = "[redacted]";
 pub fn contains_placeholder(value: &Value) -> bool {
     match value {
         Value::String(s) => {
-            s.contains(MASK)
-                || s.contains("[REDACTED]")
-                || s.to_ascii_lowercase().contains("%5bredacted%5d")
+            s.trim().eq_ignore_ascii_case(MASK) || s.trim().eq_ignore_ascii_case("%5bredacted%5d")
         }
         Value::Array(a) => a.iter().any(contains_placeholder),
         Value::Object(o) => o.values().any(contains_placeholder),
@@ -51,8 +49,15 @@ fn credential_url(text: &str) -> bool {
 pub fn apply(value: &mut Value) {
     match value {
         Value::Object(map) => {
+            let pair = map.contains_key("value");
+            let mask_value = ["key", "name"].iter().any(|field| {
+                map.get(*field)
+                    .and_then(Value::as_str)
+                    .is_some_and(sensitive)
+            });
             for (key, v) in map {
-                if sensitive(key) {
+                // A parameter's key names its value. Standalone keys can be credentials.
+                if (key == "value" && mask_value) || (sensitive(key) && !(pair && key == "key")) {
                     *v = json!(MASK)
                 } else {
                     apply(v)
@@ -73,4 +78,18 @@ fn masks_credentials_but_keeps_ids() {
     assert_eq!(v["links"], json!([MASK, MASK, MASK]));
     assert!(contains_placeholder(&v));
     assert!(!v.to_string().contains("private"));
+}
+
+#[test]
+fn masks_parameter_values_without_hiding_names() {
+    let mut v = json!([{"key":"X-Api-Key","value":"private"},{"name":"Authorization","value":["private"]},{"key":"alias","value":"ok"},{"key":"private"}]);
+    apply(&mut v);
+    assert_eq!(
+        v,
+        json!([{"key":"X-Api-Key","value":MASK},{"name":"Authorization","value":MASK},{"key":"alias","value":"ok"},{"key":MASK}])
+    );
+    assert!(!contains_placeholder(&json!(
+        "Replace names with [redacted]."
+    )));
+    assert!(contains_placeholder(&json!("%5BREDACTED%5D")));
 }

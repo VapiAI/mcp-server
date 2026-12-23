@@ -33,6 +33,53 @@ impl std::fmt::Display for Failure {
 }
 impl std::error::Error for Failure {}
 
+// Echo only a bounded field path and a known constraint. The rest of a
+// validator message may include submitted values or credentials.
+fn validation_hint(error: &Value) -> Option<String> {
+    let detail = &error["details"]["message"];
+    let messages = detail
+        .as_array()
+        .map(Vec::as_slice)
+        .unwrap_or_else(|| std::slice::from_ref(detail));
+    messages
+        .iter()
+        .chain([&error["message"]])
+        .find_map(|value| {
+            let (field, reason) = value.as_str()?.split_once(' ')?;
+            if field.is_empty()
+                || field.len() > 96
+                || !field
+                    .bytes()
+                    .all(|b| b.is_ascii_alphanumeric() || b"._[]".contains(&b))
+            {
+                return None;
+            }
+            let constraint = [
+                "must be one of",
+                "must be a number",
+                "must be an integer",
+                "must be a string",
+                "must be a boolean",
+                "must be an array",
+                "must be an object",
+                "must be a valid",
+                "should not be empty",
+                "is required",
+                "must not be empty",
+            ]
+            .into_iter()
+            .find(|c| reason.starts_with(c))?;
+            let hint = match constraint {
+                "must be one of" => "must match an allowed value",
+                "must be a valid" => "has an invalid format",
+                other => other,
+            };
+            Some(format!(
+                "{field} {hint}. Check learn schema for this field."
+            ))
+        })
+}
+
 impl Failure {
     pub fn interrupted(code: &'static str, write: bool) -> Self {
         Self::new(code, None, "Execution interrupted.", write)
@@ -100,6 +147,11 @@ impl Failure {
         let uncertain = write
             && !matches!(exit, Some(2..=4))
             && matches!(status, None | Some(408 | 429 | 500..));
+        if code == "VALIDATION"
+            && let Some(hint) = validation_hint(e)
+        {
+            return Self::new(code, status, &hint, false);
+        }
         Self::new(code, status, message, uncertain)
     }
 }
@@ -107,6 +159,16 @@ impl Failure {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn validation_hints_only_echo_field_and_constraint() {
+        let bytes = json!({"error":{"code":400,"message":"Bad Request","details":{"message":["voice.voiceId must be one of: private, secret"]}}}).to_string();
+        let f = Failure::cli(Some(1), bytes.as_bytes(), true);
+        assert_eq!(
+            f.error,
+            "voice.voiceId must match an allowed value. Check learn schema for this field."
+        );
+    }
+
     #[test]
     fn errors_do_not_echo_untrusted_text() {
         for (exit, status, code, uncertain) in [

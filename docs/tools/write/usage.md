@@ -6,7 +6,7 @@ Pass the path ID in params and configuration in body. Read the object first and 
 {"operation":"assistants.update","params":{"id":"ASSISTANT_ID"},"body":{"firstMessage":"Hello, how can I help?"}}
 ```
 
-Deletes require explicit approval for the individual request. The server exposes no bulk delete command. Campaign creation and editing, live call updates and file uploads are excluded.
+Deletes and simulation cancellations require explicit approval for the individual request. The server exposes no bulk delete command. Campaign creation and editing, live call updates and file uploads are excluded.
 
 ## Assistant configuration
 
@@ -38,6 +38,6 @@ Fetch the full messages array with `read`. The pointer starts at the assistant i
 
 If the initial assistant preview returned a `resultId`, use [result.page](../read/usage.md) with that ID and the same pointer and offset to read from one snapshot.
 
-Repeat the chosen request with `offset` set to each returned `nextOffset` until it is null. Join the `data` strings in order and parse the JSON once. Edit the system message and send the complete array in `body.model.messages`, keeping the other roles and their order. Omit `preserveMessages`. Use an empty array only to clear all messages.
+If a direct read returns a `nextOffset`, use its `resultId` as `params.id` in `result.page` with the same pointer. Set `offset` to each returned `nextOffset` until it is null. Join the `data` strings in order and parse the JSON once. Edit the system message and send the complete array in `body.model.messages`, keeping the other roles and their order. Omit `preserveMessages`. Use an empty array only to clear all messages.
 
 When replacing `model`, MCP rejects requests that supply both options or neither. When switching providers, compare prompt support, tools, languages, streaming options and provider-specific parameters. Re-read the assistant to verify the change and retained settings.

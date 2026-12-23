@@ -47,7 +47,7 @@ impl Server {
             ),
             (
                 "write",
-                "Create, update or delete configuration. Send only intended fields in body. For assistants.update, omit model if unchanged. Replacing model can erase the system prompt. Use preserveMessages for settings-only edits. Read any section being replaced and check feature parity when switching providers. Deletes require user approval.",
+                "Create, update or delete configuration. Send only intended fields in body. For assistants.update, omit model if unchanged. Replacing model can erase the system prompt. Use preserveMessages for settings-only edits. Read any section being replaced and check feature parity when switching providers. Deletes and simulation cancellations require user approval.",
             ),
             (
                 "act",
@@ -66,7 +66,7 @@ impl Server {
                 .catalog
                 .routes
                 .iter()
-                .filter(|(_, (tool, _))| *tool == name)
+                .filter(|(_, route)| route.tool == name)
                 .map(|(n, _)| n.as_str())
                 .collect();
             if name == "learn" {
@@ -119,10 +119,30 @@ impl Server {
         }
         tools
     }
+    async fn prepare_body(
+        &self,
+        op: &str,
+        params: &Value,
+        body: &mut Option<Value>,
+        preserve: bool,
+    ) -> Result<(), Failure> {
+        match op {
+            "assistants.update" => {
+                let body = body.as_mut().ok_or("Missing body")?;
+                assistant::prepare_update(&self.catalog, params, body, preserve).await?;
+            }
+            "calls.create" => {
+                let input = body.take().ok_or("Missing body")?;
+                *body = Some(call::prepare(&self.catalog, input).await?);
+            }
+            _ => {}
+        }
+        Ok(())
+    }
+
     async fn run(
         &self,
         request: &CallToolRequestParams,
-        input: Input,
         ctx: &RequestContext<RoleServer>,
     ) -> Result<CallToolResponse, Failure> {
         let tool = request.name.as_ref();
@@ -133,7 +153,10 @@ impl Server {
             preserve_messages,
             pointer,
             offset,
-        } = input;
+        } = serde_json::from_value::<Input>(Value::Object(
+            request.arguments.clone().unwrap_or_default(),
+        ))
+        .map_err(|_| "Invalid arguments. Supply operation, optional params and body.")?;
         let op = operation.as_str();
         let params = params.unwrap_or(json!({}));
         let safe = matches!(tool, "read" | "learn");
@@ -162,7 +185,7 @@ impl Server {
                     .catalog
                     .routes
                     .get(op)
-                    .is_some_and(|(kind, _)| *kind == tool)
+                    .is_some_and(|route| route.tool == tool)
         {
             return Err("Use learn catalog to select the correct tool and operation".into());
         }
@@ -174,31 +197,49 @@ impl Server {
                 false,
             ));
         }
-        if tool == "act" || op.contains(".delete") {
+        let prepared = if tool == "learn" || docs {
+            if docs
+                && (body.is_some()
+                    || params.as_object().is_none_or(|p| p.len() != 1)
+                    || params["query"].as_str().is_none_or(|s| s.trim().is_empty()))
+            {
+                return Err("Supply only params.query for ask_docs".into());
+            }
+            None
+        } else {
+            let prepare =
+                self.prepare_body(op, &params, &mut body, preserve_messages.unwrap_or(false));
+            stage(ctx, false, prepare).await?;
+            Some(self.catalog.prepare(op, &params, body.as_ref())?)
+        };
+        if docs || prepared.as_ref().is_some_and(|r| r.approval) {
             let details = json!({"params":params,"body":body}).to_string();
             let message = format!(
                 "Approve Vapi {op}? This can incur charges or permanently affect data. Request: {details}"
             );
-            if let Some(challenge) = self.pending.require(ctx, request, message).await? {
+            if let Some(challenge) =
+                stage(ctx, false, self.pending.require(ctx, request, message)).await?
+            {
                 return Ok(challenge);
             }
         }
-        let result = if tool == "learn" || docs {
-            learn::run(&self.catalog, op, &params, self.read_only).await?
-        } else {
-            if op == "assistants.update" {
-                assistant::prepare_update(
-                    &self.catalog,
-                    &params,
-                    body.as_mut().ok_or("Missing body")?,
-                    preserve_messages.unwrap_or(false),
+        let result = match prepared {
+            Some(req) => stage(ctx, req.write, req.send()).await?,
+            None => {
+                stage(
+                    ctx,
+                    docs,
+                    learn::run(&self.catalog, op, &params, self.read_only),
                 )
-                .await?;
+                .await?
             }
-            if op == "calls.create" {
-                body = Some(call::prepare(&self.catalog, body.ok_or("Missing body")?).await?)
-            }
-            self.catalog.execute(op, params, body.as_ref()).await?
+        };
+        let kind = if tool == "learn" && op == "schema" {
+            output::Kind::Schema
+        } else if cli::is_list(op) {
+            output::Kind::List
+        } else {
+            output::Kind::Resource
         };
         let hide_logs = op == "calls.download-logs" && pointer.is_none() && offset.is_none();
         self.snapshots
@@ -208,12 +249,28 @@ impl Server {
                 } else {
                     result
                 },
-                cli::is_list(op),
+                kind,
                 pointer.as_deref(),
                 offset,
             )
             .map(|v| CallToolResult::structured(v).into())
             .map_err(Into::into)
+    }
+}
+
+// Waiting for a human and executing a mutation each get a full deadline.
+// Only an interruption in the submission stage has an uncertain outcome.
+async fn stage<T, E: Into<Failure>>(
+    ctx: &RequestContext<RoleServer>,
+    submitting: bool,
+    task: impl Future<Output = Result<T, E>>,
+) -> Result<T, Failure> {
+    tokio::select! {
+        biased;
+        _=ctx.ct.cancelled()=>Err(Failure::interrupted("CANCELLED",submitting)),
+        result=tokio::time::timeout(Duration::from_secs(90),task)=> {
+            result.map_err(|_|Failure::interrupted("DEADLINE",submitting))?.map_err(Into::into)
+        }
     }
 }
 
@@ -233,34 +290,45 @@ impl ServerHandler for Server {
         r: CallToolRequestParams,
         ctx: RequestContext<RoleServer>,
     ) -> Result<CallToolResponse, rmcp::ErrorData> {
-        let fut = async {
-            let input =
-                serde_json::from_value(Value::Object(r.arguments.clone().unwrap_or_default()))
-                    .map_err(
-                        |_| "Invalid arguments. Supply operation, optional params and body.",
-                    )?;
-            self.run(&r, input, &ctx).await
-        };
-        let write = matches!(r.name.as_ref(), "write" | "act");
-        let result = tokio::select! {
-            _=ctx.ct.cancelled()=>Err(Failure::interrupted("CANCELLED",write)),
-            r=tokio::time::timeout(Duration::from_secs(90),fut)=>r.unwrap_or_else(|_|Err(Failure::interrupted("DEADLINE",write)))
-        };
-        Ok(match result {
+        Ok(match self.run(&r, &ctx).await {
             Ok(v) => v,
             Err(e) => CallToolResult::structured_error(json!(e)).into(),
         })
     }
 }
 
+fn read_only(value: &str) -> Result<bool, &'static str> {
+    match value.trim().to_ascii_lowercase().as_str() {
+        "true" | "1" | "yes" | "on" => Ok(true),
+        "false" | "0" | "no" | "off" => Ok(false),
+        _ => Err("Invalid VAPI_MCP_READ_ONLY. Use true or false."),
+    }
+}
+
+#[test]
+fn read_only_rejects_unknown_settings() {
+    for value in ["true", "TRUE", "1", " yes ", "on"] {
+        assert_eq!(read_only(value), Ok(true));
+    }
+    for value in ["false", "FALSE", "0", "no", "off"] {
+        assert_eq!(read_only(value), Ok(false));
+    }
+    assert!(read_only("tru").is_err());
+    assert!(read_only("").is_err());
+}
+
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let read_only = std::env::var_os("VAPI_MCP_READ_ONLY")
+        .map(|s| read_only(&s.to_string_lossy()))
+        .transpose()?
+        .unwrap_or(false);
     let catalog = tokio::time::timeout(Duration::from_secs(15), cli::Catalog::load()).await??;
     Server {
         snapshots: Default::default(),
         pending: Default::default(),
         catalog,
-        read_only: std::env::var("VAPI_MCP_READ_ONLY").as_deref() == Ok("1"),
+        read_only,
     }
     .serve(rmcp::transport::stdio())
     .await?

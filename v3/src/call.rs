@@ -47,7 +47,7 @@ impl Dial {
         let disclose = |s: String| -> Result<String, String> {
             let message = format!("This is an AI assistant calling on behalf of {name}. {s}");
             if message.encode_utf16().count() > 1000 {
-                return Err("Shorten the greeting including disclosure to 1000 characters".into());
+                return Err("Shorten the message including disclosure to 1000 characters".into());
             }
             Ok(message.trim_end().to_owned())
         };
@@ -70,6 +70,10 @@ impl Dial {
                 .ok_or("Invalid recording consent plan")?;
             overrides["firstMessage"] = json!(greeting);
             overrides["compliancePlan"] = json!({"recordingConsentPlan":{"type":kind,"message":disclose(text(&consent["message"])?)?}});
+        }
+        let voicemail = text(&assistant["voicemailMessage"])?;
+        if !voicemail.is_empty() {
+            overrides["voicemailMessage"] = json!(disclose(voicemail)?);
         }
         let mut dto = json!({"assistantId":self.assistant_id,"phoneNumberId":self.phone_number_id,"customer":{"number":self.number},"assistantOverrides":overrides});
         if let Some(version) = version {
@@ -94,9 +98,7 @@ pub async fn prepare(catalog: &cli::Catalog, body: Value) -> Result<Value, Failu
     {
         return Err("Provide phoneNumberId and an E.164 number".into());
     }
-    let saved = catalog
-        .execute("assistants.get", json!({"id":dial.assistant_id}), None)
-        .await?;
+    let saved = catalog.assistant(&dial.assistant_id).await?;
     if saved["id"] != dial.assistant_id {
         return Err("Assistant lookup mismatch".into());
     }
@@ -144,11 +146,15 @@ mod tests {
     }
     #[test]
     fn pinned_consent_precedes_greeting() {
-        let saved = json!({"firstMessage":["Hello","there"],"compliancePlan":{"recordingConsentPlan":{"type":"stay-on-line","message":"Recording."}}});
+        let saved = json!({"firstMessage":["Hello","there"],"voicemailMessage":"Call back.","compliancePlan":{"recordingConsentPlan":{"type":"stay-on-line","message":"Recording."}}});
         assert!(dial().build(&saved, None).is_err());
         let dto = dial().build(&saved, Some("v1")).unwrap();
         assert_eq!(dto["assistantVersion"], "v1");
         let overrides = &dto["assistantOverrides"];
+        assert_eq!(
+            overrides["voicemailMessage"],
+            "This is an AI assistant calling on behalf of Ava. Call back."
+        );
         assert_eq!(overrides["firstMessage"], "Hello there");
         assert_eq!(
             overrides["compliancePlan"]["recordingConsentPlan"]["message"],
@@ -158,6 +164,11 @@ mod tests {
     #[test]
     fn reject_audio_templates_and_overlong_openers() {
         for message in [" HTTPS://example.org/audio".into(), "x".repeat(990)] {
+            assert!(
+                dial()
+                    .build(&json!({"voicemailMessage":message}), Some("v1"))
+                    .is_err()
+            );
             assert!(
                 dial()
                     .build(&json!({"firstMessage":message}), Some("v1"))

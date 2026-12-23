@@ -12,6 +12,7 @@
     "pretest": "npm run catalog",
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "test": "node --import tsx --test test/*.test.ts",
+    "test:rust": "node --import tsx --test test/rust.test.ts test/local-auth.test.ts",
     "test:controls": "node --import tsx --test test/controls.test.ts",
     "validate-candidates": "tsx src/cli.ts validate",
     "build-candidates": "tsx src/cli.ts build",

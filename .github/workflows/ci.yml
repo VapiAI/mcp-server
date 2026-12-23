@@ -38,6 +38,19 @@ jobs:
       - name: Test
         run: cargo test --locked
 
+      - name: Set up Node for offline MCP tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+
+      - name: Test the CLI catalog and Rust server over stdio
+        working-directory: experiments/mcp-arch/harness
+        run: |
+          cargo build --locked --manifest-path ../../../v3/Cargo.toml
+          npm ci --ignore-scripts
+          npm run catalog
+          npm run test:rust
+
   compile:
     runs-on: ubuntu-latest
 

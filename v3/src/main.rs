@@ -43,7 +43,7 @@ impl Server {
         for (name, desc) in [
             (
                 "read",
-                "Read Vapi resources. Lists preserve API pages. Pass page and limit in params where supported. For resultId use result.page with params.id to read the cached snapshot for five minutes without repeating an action. Use learn catalog for operations or learn schema for parameters. Read /model without offset for settings only. Use /model/messages for the prompt. Expand previews with pointer (JSON Pointer) and continue nextOffset with offset (characters).",
+                "Read Vapi resources. Lists preserve API pages. Pass page and limit in params where supported. For resultId use result.page with params.id to read the cached snapshot for five minutes without repeating an action. Use learn catalog for operations or learn schema for parameters. For transcript searches use calls.list then result.search immediately with the LIST resultId as params.id, params.field=/artifact/transcript and params.query (literal text). Avoid fetching each call. Read /model without offset for settings only. Use /model/messages for the prompt. Expand previews with pointer (JSON Pointer) and continue nextOffset with offset (characters).",
             ),
             (
                 "write",
@@ -81,7 +81,7 @@ impl Server {
                 ]
             }
             if name == "read" {
-                names.push("result.page")
+                names.extend(["result.page", "result.search"])
             }
             if name == "act" {
                 names.push("ask_docs")
@@ -170,12 +170,18 @@ impl Server {
         if preserve_messages.is_some() && (tool != "write" || op != "assistants.update") {
             return Err("preserveMessages is only available for write assistants.update".into());
         }
-        if tool == "read" && op == "result.page" {
-            return self
-                .snapshots
-                .read(&params, pointer.as_deref(), offset)
-                .map(|v| CallToolResult::structured(v).into())
-                .map_err(Into::into);
+        if tool == "read" && matches!(op, "result.page" | "result.search") {
+            let result = if op == "result.page" {
+                self.snapshots.read(&params, pointer.as_deref(), offset)?
+            } else {
+                if pointer.is_some() || offset.is_some() {
+                    return Err(
+                        "Use params.field for result.search and omit pointer and offset".into(),
+                    );
+                }
+                self.snapshots.search(&params)?
+            };
+            return Ok(CallToolResult::structured(result).into());
         }
         let docs = tool == "act" && op == "ask_docs";
         if (tool == "learn" && op == "ask_docs")

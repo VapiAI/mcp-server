@@ -44,8 +44,13 @@ fn validation_hint(error: &Value) -> Option<String> {
     messages
         .iter()
         .chain([&error["message"]])
-        .find_map(|value| {
-            let (field, reason) = value.as_str()?.split_once(' ')?;
+        .filter_map(Value::as_str)
+        .find_map(|line| {
+            let cli = line.strip_prefix("Request body failed schema validation:\n- ");
+            let (field, reason) = match cli {
+                Some(detail) => detail.lines().next()?.split_once(": ")?,
+                None => line.split_once(' ')?,
+            };
             if field.is_empty()
                 || field.len() > 96
                 || !field
@@ -53,6 +58,9 @@ fn validation_hint(error: &Value) -> Option<String> {
                     .all(|b| b.is_ascii_alphanumeric() || b"._[]".contains(&b))
             {
                 return None;
+            }
+            if cli.is_some() {
+                return cli_constraint(reason).map(|hint| format!("{field} {hint}."));
             }
             let constraint = [
                 "must be one of",
@@ -78,6 +86,30 @@ fn validation_hint(error: &Value) -> Option<String> {
                 "{field} {hint}. Check learn schema for this field."
             ))
         })
+}
+
+// The CLI prints rejected inputs in its diagnostics. Only retain schema limits
+// or a recognized JSON type, never the submitted value.
+fn cli_constraint(reason: &str) -> Option<String> {
+    if let Some(expected) = reason.strip_prefix("Expected type '") {
+        let (kind, _) = expected.split_once("', found ")?;
+        if matches!(
+            kind,
+            "string" | "number" | "integer" | "boolean" | "array" | "object"
+        ) {
+            return Some(format!("requires a value of type {kind}"));
+        }
+    }
+    for (delimiter, rule) in [
+        (" is greater than the maximum of ", "must be at most"),
+        (" is less than the minimum of ", "must be at least"),
+    ] {
+        if let Some((_, limit)) = reason.split_once(delimiter) {
+            let limit = limit.parse::<i64>().ok()?;
+            return Some(format!("{rule} {limit}"));
+        }
+    }
+    None
 }
 
 impl Failure {

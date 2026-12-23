@@ -91,6 +91,10 @@ fn list_preview(value: &Value) -> Value {
     }
 }
 
+fn list_items(value: &Value) -> Option<&Vec<Value>> {
+    value.as_array().or_else(|| value["results"].as_array())
+}
+
 fn list_rows(rows: &[Value], prefix: &str) -> Value {
     let mut items = Vec::with_capacity(rows.len());
     let mut bytes = 0;
@@ -198,18 +202,51 @@ impl Snapshots {
         items.retain(|item| item.at.elapsed() < Duration::from_secs(300));
         items
     }
+    fn lookup(&self, params: &Value) -> Result<std::sync::Arc<Value>, String> {
+        self.current()
+            .iter()
+            .find(|item| params["id"] == item.id)
+            .map(|item| item.value.clone())
+            .ok_or_else(|| "Unknown or expired result. Do not repeat a mutation.".into())
+    }
+
+    // Search just the selected text field. Searching whole objects would also
+    // match unrelated configuration, such as an assistant's system prompt.
+    pub fn search(&self, params: &Value) -> Result<Value, String> {
+        let field = params["field"]
+            .as_str()
+            .filter(|s| s.starts_with('/'))
+            .ok_or("Supply params.field as a JSON pointer relative to each row")?;
+        let query = params["query"]
+            .as_str()
+            .filter(|s| !s.trim().is_empty() && s.len() <= 512)
+            .ok_or("Supply a non-empty params.query up to 512 bytes")?
+            .to_lowercase();
+        let value = self.lookup(params)?;
+        let rows = list_items(&value)
+            .ok_or("Use the resultId from the list response, not an individual record.")?;
+        let mut missing = 0;
+        let mut matches = Vec::new();
+        for (index, row) in rows.iter().enumerate() {
+            let Some(text) = row.pointer(field).and_then(Value::as_str) else {
+                missing += 1;
+                continue;
+            };
+            if text.to_lowercase().contains(&query) {
+                let id = row["id"].as_str().filter(|s| s.len() <= 128);
+                matches.push(json!({"index":index,"id":id}));
+            }
+        }
+        Ok(json!({"data":matches,"rows":rows.len(),"missingOrNonText":missing}))
+    }
+
     pub fn read(
         &self,
         params: &Value,
         pointer: Option<&str>,
         offset: Option<usize>,
     ) -> Result<Value, String> {
-        let value = self
-            .current()
-            .iter()
-            .find(|item| params["id"] == item.id)
-            .map(|item| item.value.clone())
-            .ok_or("Unknown or expired result. Do not repeat a mutation.")?;
+        let value = self.lookup(params)?;
         page(
             &value,
             pointer,
@@ -240,6 +277,19 @@ impl Snapshots {
         {
             let id = uuid::Uuid::new_v4().to_string();
             result["resultId"] = json!(id);
+            // Compact list rows hide the transcript. Show how to search the
+            // entire cached page before the client starts fetching each call.
+            if kind == Kind::List
+                && list_items(&value).is_some_and(|rows| {
+                    rows.iter()
+                        .any(|row| row["artifact"]["transcript"].is_string())
+                })
+            {
+                result["searchTranscripts"] = json!({
+                    "operation":"result.search",
+                    "params":{"id":id,"field":"/artifact/transcript","query":"<text>"}
+                });
+            }
             let size = value.to_string().len();
             let mut items = self.current();
             while !items.is_empty()
@@ -345,6 +395,34 @@ mod tests {
             )
             .unwrap();
         assert_eq!(expanded["data"], "hidden");
+    }
+
+    #[test]
+    fn search_handles_envelopes_and_skips_missing_fields() {
+        let cache = Snapshots::default();
+        let page = cache
+            .render(
+                json!({"results":[
+                    {"id":"a","transcript":"Payment REFUNDED","apiKey":"private"},
+                    {"id":"b","transcript":null},
+                    {"id":"c","messages":["refund"]},
+                    {"id":"d","transcript":"other"}
+                ]}),
+                Kind::List,
+                None,
+                None,
+            )
+            .unwrap();
+        let id = &page["resultId"];
+        let search =
+            |field: &str, query: &str| cache.search(&json!({"id":id,"field":field,"query":query}));
+        assert_eq!(
+            search("/transcript", "refund").unwrap(),
+            json!({"data":[{"id":"a","index":0}],"rows":4,"missingOrNonText":2})
+        );
+        assert_eq!(search("/apiKey", "private").unwrap()["data"], json!([]));
+        assert!(search("/transcript", "").is_err());
+        assert!(search("transcript", "refund").is_err());
     }
 
     #[test]

@@ -38,6 +38,16 @@ test('Rust discovery, approval boundary, docs and skills', async () => {
       params:{id:fixture.fixture.facts.ids.aNorthwind},body:{server:{headers:'[redacted]'}}}});
     assert.equal(unsafeEdit.isError,true);
     assert.equal(fixture.fixture.log.length,0);
+    for (const [body,hint] of [
+      [{maxDurationSeconds:86400},'maxDurationSeconds must be at most 43200.'],
+      [{endCallMessage:null},'endCallMessage requires a value of type string.'],
+    ] as const) {
+      const rejected = await client.callTool({name:'write',arguments:{operation:'assistants.update',
+        params:{id:fixture.fixture.facts.ids.aNorthwind},body}});
+      assert.equal(rejected.isError,true);
+      assert.equal((rejected.structuredContent as {error:string}).error,hint);
+    }
+    assert.equal(fixture.fixture.log.length,0);
     const missing = await call('read','assistants.get',{id:'00000000-0000-4000-8000-000000000000'});
     assert.equal(missing.isError,true);
     assert.deepEqual(missing.structuredContent,{
@@ -135,7 +145,18 @@ test('Rust lists preserve upstream defaults, explicit limits, page numbers and m
     const assistants = await list('assistants.list');
     assert.equal(assistants.length,fixture.fixture.initial.assistants.length);
     assert.ok(assistants.some((row: any) => row.name === 'Harbor Dental Receptionist'));
-    assert.equal((await list('calls.list',{limit:40})).length,40);
+    const calls = await client.callTool({name:'read',arguments:{operation:'calls.list',params:{limit:40}}});
+    const {data,resultId} = calls.structuredContent as {data:unknown[],resultId:string};
+    assert.equal(data.length,40);
+    const {searchTranscripts} = calls.structuredContent as {searchTranscripts:{operation:string,params:object}};
+    assert.deepEqual(searchTranscripts,{operation:'result.search',
+      params:{id:resultId,field:'/artifact/transcript',query:'<text>'}});
+    const search = await client.callTool({name:'read',arguments:{...searchTranscripts,
+      params:{...searchTranscripts.params,query:'ReFuNd'}}});
+    const matches = search.structuredContent as {data:{id:string}[],missingOrNonText:number};
+    assert.equal(matches.missingOrNonText,0);
+    assert.deepEqual(matches.data.map(row=>row.id).sort(),[...fixture.fixture.facts.expect.refundRecentCallIds].sort());
+    assert.ok(!JSON.stringify(search).includes('transcript'));
     const page = await list('structured-outputs.list',{page:2,limit:1});
     assert.equal(page.results.length,1);
     assert.equal(page.metadata.currentPage,2);

@@ -25,3 +25,17 @@ Transcripts, message arrays and logs return pointers by default, even for short 
 ```
 
 Use the path in the preview if the transcript is elsewhere. For calls.download-logs, expand the returned /logs pointer through result.page. For sensitive data, prefer a single field over retrieving the whole response.
+
+## Search one cached page
+
+If a cached page includes transcripts, its response contains a `searchTranscripts` example. Replace `<text>` with your search term and keep the list's result ID.
+
+After a list such as `{"operation":"calls.list","params":{"limit":40}}`, pass its `resultId` to `read` to find matching rows without loading transcripts into the conversation.
+
+```json
+{"operation":"result.search","params":{"id":"RESULT_ID","field":"/artifact/transcript","query":"refund"}}
+```
+
+The search is a case-insensitive literal substring match on one text field per row. Use a JSON pointer relative to each row and a nonblank query of up to 512 bytes. The result contains matching IDs and zero-based indices, the number of rows in the cached page, and a count of missing or non-text fields. A missing field means that row could not be checked. Use a separate detail read if needed.
+
+Search uses only the cached, redacted page. It makes no API calls and does not fetch additional pages. It cannot detect paraphrases or infer meaning.

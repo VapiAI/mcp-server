@@ -130,3 +130,47 @@ test('Rust lists preserve upstream defaults, explicit limits, page numbers and m
     assert.deepEqual(fixture.fixture.log.map(r => r.query),[{}, {limit:'40'}, {page:'2',limit:'1'}]);
   } finally { await client.close(); await fixture.close(); }
 });
+
+test('Rust requires a message choice and supports exact prompt editing and pass-through', async () => {
+  const fixture = await startFixture({seed:1});
+  const client = new Client({name:'prompt-test', version:'1'});
+  try {
+    await client.connect(new StdioClientTransport({
+      command:process.execPath, args:['launch.mjs'], cwd:path.join(EXPERIMENT_DIR,'candidates/rust'),
+      env:{PATH:process.env.PATH!, HOME:process.env.HOME!, VAPI_BASE_URL:fixture.url, VAPI_TOKEN:fixture.token}
+    }));
+    const id = fixture.fixture.facts.ids.aHarbor;
+    const {messages, ...settings} = fixture.fixture.initial.assistants.find(a => a.id === id)!.model;
+    const write = (model:object, preserveMessages?:boolean, target = id) =>
+      client.callTool({name:'write', arguments:{operation:'assistants.update', params:{id:target}, body:{model}, preserveMessages}});
+    const missing = await write(settings);
+    assert.equal(missing.isError, true);
+    assert.match(JSON.stringify(missing.structuredContent), /preserveMessages/);
+    assert.match(JSON.stringify(missing.structuredContent), /\/model\/messages/);
+    assert.equal((await write({...settings,messages},true)).isError,true);
+    assert.equal((await write({...settings,messages:{pointer:'/model/messages'}})).isError,true);
+    assert.equal(fixture.fixture.log.length,0);
+    assert.equal((await write(settings,true,'00000000-0000-4000-8000-000000000000')).isError,true);
+    assert.deepEqual(fixture.fixture.log.map(r => r.method),['GET']);
+
+    // Follow the exact retrieval instructions, including multi-chunk JSON.
+    const edited = [...messages, {role:'user', content:'🎤'.repeat(2500)}];
+    assert.equal((await write({...settings,messages:edited})).isError,false);
+    let offset:number|null = 0;
+    let json = '';
+    do {
+      const read = await client.callTool({name:'read',arguments:{
+        operation:'assistants.get', params:{id}, pointer:'/model/messages', offset
+      }});
+      assert.equal(read.isError,false);
+      const chunk = read.structuredContent as {data:string,nextOffset:number|null};
+      json += chunk.data;
+      offset = chunk.nextOffset;
+    } while (offset !== null);
+    assert.deepEqual(JSON.parse(json),edited);
+    const kept = await write({...settings,maxTokens:750},true);
+    assert.equal(kept.isError,false);
+    assert.deepEqual(fixture.fixture.log.at(-1)?.body,{model:{...settings,maxTokens:750,messages:edited}});
+    assert.ok(!JSON.stringify(kept).includes('🎤'));
+  } finally { await client.close(); await fixture.close(); }
+});

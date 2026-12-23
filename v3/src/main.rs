@@ -1,6 +1,7 @@
 mod error;
 use error::Failure;
 mod approval;
+mod assistant;
 mod call;
 mod cli;
 mod learn;
@@ -24,6 +25,8 @@ struct Input {
     operation: String,
     params: Option<Value>,
     body: Option<Value>,
+    #[serde(rename = "preserveMessages")]
+    preserve_messages: Option<bool>,
     pointer: Option<String>,
     offset: Option<usize>,
 }
@@ -44,7 +47,7 @@ impl Server {
             ),
             (
                 "write",
-                "Create, update or delete configuration. Send only intended fields in body. Before assistants.update, read the full model, voice or transcriber being replaced. Preserve intended settings and check feature parity when switching providers. Deletes require user approval.",
+                "Create, update or delete configuration. Send only intended fields in body. For assistants.update, omit model if unchanged. Replacing model can erase the system prompt. Use preserveMessages for settings-only edits. Read any section being replaced and check feature parity when switching providers. Deletes require user approval.",
             ),
             (
                 "act",
@@ -91,6 +94,10 @@ impl Server {
                 props["body"] =
                     json!({"type":"object","description":"JSON request body in API camelCase"})
             }
+            if name == "write" {
+                props["preserveMessages"] =
+                    json!({"type":"boolean","description":assistant::MODEL_WARNING});
+            }
             let schema = json!({"type":"object","properties":props,"required":["operation"],"additionalProperties":false});
             let mut tool = Tool::new(name, desc, schema.as_object().unwrap().clone())
                 .with_annotations(
@@ -123,6 +130,7 @@ impl Server {
             operation,
             params,
             mut body,
+            preserve_messages,
             pointer,
             offset,
         } = input;
@@ -135,6 +143,9 @@ impl Server {
             || (!safe && (self.read_only || pointer.is_some() || offset.is_some()))
         {
             return Err("Invalid input or read-only policy".into());
+        }
+        if preserve_messages.is_some() && (tool != "write" || op != "assistants.update") {
+            return Err("preserveMessages is only available for write assistants.update".into());
         }
         if tool == "read" && op == "result.page" {
             return self
@@ -175,6 +186,15 @@ impl Server {
         let result = if tool == "learn" || docs {
             learn::run(&self.catalog, op, &params, self.read_only).await?
         } else {
+            if op == "assistants.update" {
+                assistant::prepare_update(
+                    &self.catalog,
+                    &params,
+                    body.as_mut().ok_or("Missing body")?,
+                    preserve_messages.unwrap_or(false),
+                )
+                .await?;
+            }
             if op == "calls.create" {
                 body = Some(call::prepare(&self.catalog, body.ok_or("Missing body")?).await?)
             }

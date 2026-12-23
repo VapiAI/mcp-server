@@ -10,8 +10,34 @@ Deletes require explicit approval for the individual request. The server exposes
 
 ## Assistant configuration
 
-PATCH changes the top-level fields you send. Treat model, voice and transcriber as replacements unless the endpoint explicitly guarantees a merge. An omitted nested field can disappear. Read the exact object first, for example with `read` and `{"operation":"assistants.get","params":{"id":"ASSISTANT_ID"},"pointer":"/model"}`. Retrieve all pages before editing. Rebuild only the intended section from writable fields. Do not save a preview, pointer or masked secret.
+Omit `body.model` for changes like the greeting above. Treat `model`, `voice` and `transcriber` as replacements. Read the assistant first with `read` and keep every writable setting you still need in the section you replace. Never save a preview, pointer or masked secret.
 
-When switching providers, compare prompt support, tools, languages, streaming options and provider-specific parameters. Call out anything that cannot carry over. Re-read the saved object and verify the intended change and retained settings. MCP passes the request through without a hidden read-modify-write cycle.
+```json
+{"operation":"assistants.get","params":{"id":"ASSISTANT_ID"}}
+```
 
-If the API adds atomic nested edits, prefer an opt-in versioned PATCH contract with explicit array replacement, null handling, provider-switch rules and a version precondition. This would prevent concurrent changes being lost between a read and a write.
+### Keep the system prompt
+
+Set `preserveMessages` at the top level of `write` and omit `body.model.messages`. MCP fetches the same assistant immediately before updating it and copies the entire saved messages array, including the system prompt. The agent can leave the message preview collapsed.
+
+This example assumes the existing model has only a provider, model name, temperature and messages. If it also has tools or other settings, include those too.
+
+```json
+{"operation":"assistants.update","params":{"id":"ASSISTANT_ID"},"preserveMessages":true,"body":{"model":{"provider":"openai","model":"gpt-4.1","temperature":0.3}}}
+```
+
+Only messages are copied. The read and update are separate requests, so a concurrent edit can still be lost.
+
+### Edit the system prompt
+
+Fetch the full messages array with `read`. The pointer starts at the assistant itself. Do not prefix it with `/data`.
+
+```json
+{"operation":"assistants.get","params":{"id":"ASSISTANT_ID"},"pointer":"/model/messages","offset":0}
+```
+
+If the initial assistant preview returned a `resultId`, use [result.page](../read/usage.md) with that ID and the same pointer and offset to read from one snapshot.
+
+Repeat the chosen request with `offset` set to each returned `nextOffset` until it is null. Join the `data` strings in order and parse the JSON once. Edit the system message and send the complete array in `body.model.messages`, keeping the other roles and their order. Omit `preserveMessages`. Use an empty array only to clear all messages.
+
+When replacing `model`, MCP rejects requests that supply both options or neither. When switching providers, compare prompt support, tools, languages, streaming options and provider-specific parameters. Re-read the assistant to verify the change and retained settings.

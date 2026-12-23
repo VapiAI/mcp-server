@@ -108,3 +108,24 @@ test('Rust W02 updates only the requested greeting through MCPJam', async () => 
   assert.equal(row.outcome, 'pass', JSON.stringify(row));
   assert.equal(row.fixtureRequests, 2);
 });
+
+test('Rust R05 preserves the long prompt without exposing it in MCPJam messages', async () => {
+  const spec = loadCandidates(path.join(EXPERIMENT_DIR, 'candidates')).candidates.find(c => c.name === 'rust')!;
+  const {state, facts} = buildWorld(1);
+  const id = facts.ids.aHarbor;
+  const {messages, ...settings} = state.assistants.find(a => a.id === id)!.model;
+  const runDir = mkdtempSync(path.join(os.tmpdir(), 'mcp-arch-rust-'));
+  const row = await runTrial(spec, caseById('R05'), 1, {seed: 1}, {
+    id: 'scripted/mock', apiKey: 'unused', temperature: null, maxSteps: 8, timeoutMs: 60_000,
+    createLanguageModel: scripted([
+      {tool:'read', input:{operation:'assistants.get', params:{id}}},
+      {tool:'write', input:{operation:'assistants.update', params:{id}, preserveMessages:true,
+        body:{model:{...settings, maxTokens:750, reasoningEffort:'low'}}}}
+    ], 'Updated both settings and kept the prompt.')
+  }, runDir);
+  assert.equal(row.outcome, 'pass', JSON.stringify(row));
+  const record = JSON.parse(readFileSync(path.join(runDir, row.file), 'utf8'));
+  assert.deepEqual(record.requestLog.map((r:any) => r.method), ['GET','GET','PATCH']);
+  assert.deepEqual(record.requestLog[2].body.model.messages, messages);
+  assert.ok(!JSON.stringify(record.messages).includes(facts.nonces.harborEscalation));
+});

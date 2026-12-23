@@ -164,9 +164,11 @@ pub async fn run(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Resu
             let fields = body["properties"]
                 .as_object()
                 .map(|o| o.keys().collect::<Vec<_>>());
-            Ok(
-                json!({"tool":tool,"description":def["summary"],"params":def["parameters"],"body":schema,"fields":fields,"required":body["required"]}),
-            )
+            let mut info = json!({"tool":tool,"description":def["summary"],"params":def["parameters"],"body":schema,"fields":fields,"required":body["required"]});
+            if name == "assistants.update" {
+                info["warning"] = json!(assistant::MODEL_WARNING);
+            }
+            Ok(info)
         }
         "search_skills" | "load_skill" => skills(op, p).await,
         _ => docs(op, p).await,

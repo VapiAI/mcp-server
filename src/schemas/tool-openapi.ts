@@ -3,8 +3,6 @@ import { z } from 'zod';
 import { typeSummary } from '../tools/input-schema.js';
 import { inputContract } from './assistant-openapi.js';
 import { toolInputContract } from './tool-discovery.js';
-import { withTargetId } from './target-id.js';
-import { legacyCreateToolInput, legacyToolFields, normalizeLegacyToolFields, usesLegacyToolShape } from './legacy-tool-input.js';
 
 type Operation = 'create_tool' | 'update_tool';
 export type ToolPayload = Record<string, unknown> & { type: string };
@@ -40,10 +38,6 @@ export function validateToolPayload(operation: Operation, type: unknown, input: 
   const result = validator(name).safeParse(input);
   if (!result.success) for (const issue of result.error.issues) ctx.addIssue({ ...issue });
 }
-// Validate the published DTO without using its parsed result: imports may strip
-// extension fields. The SDK receives the original API payload, without MCP defaults.
-const toolIdSchema = z.fromJSONSchema(snapshot.id, { defaultTarget: 'openapi-3.0' }) as z.ZodType<string>;
-const legacyUpdateToolInput = withTargetId(legacyToolFields.extend({ type: z.string().optional() }), 'toolId', toolIdSchema);
 
 type JsonSchema = z.core.JSONSchema.JSONSchema;
 
@@ -78,14 +72,12 @@ const schemaHasType = (schema: JsonSchema, type: string) => [schema.type, ...(sc
   .flat().includes(type as never);
 
 // Other tool types take these at the top level; a function tool keeps them in
-// function, and top-level values there mean the deprecated 0.4.0 shape.
+// function, and top-level values there mean the removed 0.4.0 shape.
 const functionToolNote: Record<string, string> = {
   name: 'The tool name for tool types that take it at the top level. For a function tool, use function.name.',
   description: 'The tool description for tool types that take it at the top level. For a function tool, use function.description.',
 };
 
-// Advertise only the current API shape. The validators below still accept the
-// deprecated 0.4.0 shape, and its results carry a deprecation notice.
 function writeContract(operation: Operation): JsonSchema {
   const contract = toolInputContract(toolOperations[operation], toolDefinitions, operation === 'update_tool' ? snapshot.id : undefined);
   return { ...contract, properties: topLevelFields(contract) };
@@ -94,46 +86,14 @@ function writeContract(operation: Operation): JsonSchema {
 export const toolCreateInputContract = writeContract('create_tool');
 export const toolUpdateInputContract = writeContract('update_tool');
 
-const apiCreateTool = z.record(z.string(), z.unknown()).superRefine((input, ctx) => {
+// Validate the published DTO without using its parsed result: imports may strip
+// extension fields. The SDK receives the original API payload, without MCP defaults.
+export const ToolCreateSchema = z.record(z.string(), z.unknown()).superRefine((input, ctx) => {
   validateToolPayload('create_tool', input.type, input, ctx);
-}) as unknown as z.ZodType<ToolPayload, Record<string, unknown>>;
-// Parsed inputs that arrived in the deprecated 0.4.0 shape, so handlers can say so.
-const legacyShapeInputs = new WeakSet<object>();
-export const usedLegacyToolShape = (data: object) => legacyShapeInputs.has(data);
-
-function toolShape<T>(current: z.ZodType<T>, legacy: z.ZodType<T>) {
-  return z.record(z.string(), z.unknown()).transform((input, ctx) => {
-    const legacyShape = usesLegacyToolShape(input);
-    const result = (legacyShape ? legacy : current).safeParse(input);
-    if (result.success && legacyShape && typeof result.data === 'object' && result.data !== null) legacyShapeInputs.add(result.data);
-    if (result.success) return result.data;
-    for (const issue of result.error.issues) ctx.addIssue({ ...issue });
-    return z.NEVER;
-  });
-}
-
-export const ToolCreateSchema = toolShape(
-  apiCreateTool,
-  legacyCreateToolInput
-    .transform((input): Record<string, unknown> => ({ type: input.type, ...normalizeLegacyToolFields(input) }))
-    .pipe(apiCreateTool),
-);
-
-export const legacyToolReplacements = Symbol('legacyToolReplacements');
-type ToolUpdatePayload = Record<string, unknown> & {
-  id: string;
-  [legacyToolReplacements]?: Set<string>;
-};
-
-export const ToolUpdateSchema = toolShape<ToolUpdatePayload>(
-  withTargetId(z.looseObject({}), 'toolId', toolIdSchema),
-  legacyUpdateToolInput.transform((input): ToolUpdatePayload => ({
-    ...normalizeLegacyToolFields(input),
-    ...(input.type !== undefined && { type: input.type }),
-    id: input.id,
-    ...(input.additionalFields && { [legacyToolReplacements]: new Set(Object.keys(input.additionalFields)) }),
-  })),
-);
+}) as unknown as z.ZodType<ToolPayload>;
+export const ToolUpdateSchema = z.looseObject({
+  id: z.fromJSONSchema(snapshot.id, { defaultTarget: 'openapi-3.0' }) as z.ZodType<string>,
+});
 export function validateToolUpdate(type: string, input: Record<string, unknown>): Record<string, unknown> {
   return z.record(z.string(), z.unknown()).superRefine((value, ctx) => {
     if (value.type !== undefined && value.type !== type) ctx.addIssue({ code: 'custom', path: ['type'], message: 'Tool type must match the existing tool.' });

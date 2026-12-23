@@ -1,8 +1,7 @@
 # Select resource fields
 
 Use `id` for the resource a tool reads or updates. Older target arguments
-such as `assistantId`, `callId`, `phoneNumberId`, and `toolId` still work
-as deprecated aliases. If you send both names, their values must match.
+such as `assistantId`, `callId`, `phoneNumberId`, and `toolId` have been removed for target IDs. Use `id` in saved calls.
 Keep named IDs for related resources, such as `assistantId` when routing a
 phone number or `runId` when reading an item in a simulation run.
 

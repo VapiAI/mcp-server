@@ -11,7 +11,6 @@ import {
   CreateToolInputSchema,
   UpdateToolInputSchema,
 } from '../schemas/index.js';
-import { legacyToolReplacements } from '../schemas/tool-openapi.js';
 import {
   isRedactedHeader,
   REDACTED,
@@ -328,24 +327,12 @@ export function transformUpdateToolInput(
   input: z.infer<typeof UpdateToolInputSchema>,
   existing?: Vapi.GetToolsResponse
 ): Record<string, unknown> {
-  const { id, [legacyToolReplacements]: replacements, ...body } = input;
-  // For untyped legacy function edits, the saved type disambiguates name and
-  // description from their top-level API meanings on other tool types.
-  if (existing?.type === 'function' && (typeof body.name === 'string' || typeof body.description === 'string')) {
-    const { name, description } = body;
-    body.function = {
-      ...(typeof name === 'string' && { name }),
-      ...(typeof description === 'string' && { description }),
-      ...body.function as object,
-    };
-    delete body.name;
-    delete body.description;
-  }
+  const { id, ...body } = input;
   // PATCH replaces these objects. Preserve existing configuration for sparse edits.
   for (const key of ['function', 'server'] as const) {
     const submitted = body[key];
     if (!submitted || typeof submitted !== 'object' || Array.isArray(submitted)) continue;
-    const stored = replacements?.has(key) ? undefined : existing?.[key as keyof Vapi.GetToolsResponse];
+    const stored = existing?.[key as keyof Vapi.GetToolsResponse];
     body[key] = { ...stored as object, ...submitted };
   }
 

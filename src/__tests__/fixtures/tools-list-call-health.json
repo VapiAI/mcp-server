@@ -5,25 +5,7 @@
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": false,
-      "anyOf": [
-        {
-          "required": [
-            "id"
-          ]
-        },
-        {
-          "required": [
-            "callId"
-          ]
-        }
-      ],
       "properties": {
-        "callId": {
-          "deprecated": true,
-          "description": "DEPRECATED: use id instead.",
-          "format": "uuid",
-          "type": "string"
-        },
         "goalId": {
           "description": "Goal ID. Omit to read every goal of the call's assistant (at most 3).",
           "format": "uuid",
@@ -35,6 +17,9 @@
           "type": "string"
         }
       },
+      "required": [
+        "id"
+      ],
       "type": "object"
     }
   },
@@ -44,18 +29,6 @@
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": false,
-      "anyOf": [
-        {
-          "required": [
-            "id"
-          ]
-        },
-        {
-          "required": [
-            "issueId"
-          ]
-        }
-      ],
       "properties": {
         "affectedCallsCursor": {
           "description": "affectedCalls.nextCursor from a previous result. Returns only the next page of affected calls.",
@@ -79,12 +52,6 @@
           "format": "uuid",
           "type": "string"
         },
-        "issueId": {
-          "deprecated": true,
-          "description": "DEPRECATED: use id instead.",
-          "format": "uuid",
-          "type": "string"
-        },
         "seriesCursor": {
           "description": "seriesNextCursor from a previous result. Returns only the issue detail. Resend the same timeZone; omit the window.",
           "maxLength": 2048,
@@ -100,6 +67,9 @@
           "type": "string"
         }
       },
+      "required": [
+        "id"
+      ],
       "type": "object"
     }
   },
@@ -123,12 +93,6 @@
         "callTimeLt": {
           "description": "Calls that ended before this time (RFC 3339). Default: now.",
           "format": "date-time",
-          "type": "string"
-        },
-        "goalId": {
-          "deprecated": true,
-          "description": "DEPRECATED: use id instead.",
-          "format": "uuid",
           "type": "string"
         },
         "id": {
@@ -331,12 +295,6 @@
           "pattern": "^[1-9][0-9]{0,18}$",
           "type": "string"
         },
-        "goalId": {
-          "deprecated": true,
-          "description": "DEPRECATED: use id instead.",
-          "format": "uuid",
-          "type": "string"
-        },
         "id": {
           "description": "Goal to replace. Omit to create a new goal.",
           "format": "uuid",
@@ -382,18 +340,6 @@
     "inputSchema": {
       "$schema": "http://json-schema.org/draft-07/schema#",
       "additionalProperties": false,
-      "anyOf": [
-        {
-          "required": [
-            "id"
-          ]
-        },
-        {
-          "required": [
-            "issueId"
-          ]
-        }
-      ],
       "properties": {
         "action": {
           "description": "resolve: fixed; dismiss: not a real problem; restore: make it active again.",
@@ -415,12 +361,6 @@
           "format": "uuid",
           "type": "string"
         },
-        "issueId": {
-          "deprecated": true,
-          "description": "DEPRECATED: use id instead.",
-          "format": "uuid",
-          "type": "string"
-        },
         "reason": {
           "description": "Why, recorded in the issue history. Required to dismiss.",
           "maxLength": 2048,
@@ -429,6 +369,7 @@
         }
       },
       "required": [
+        "id",
         "action",
         "expectedRowVersion"
       ],

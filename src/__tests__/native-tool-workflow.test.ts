@@ -92,7 +92,7 @@ test.each([
   expect(createTool).toHaveBeenCalledWith({ type, ...config });
   expect(created).toMatchObject({ id: toolId, type });
 
-  const attached = await invoke('update_assistant', { assistantId, toolIds: [...originalAssistant.model.toolIds, toolId] });
+  const attached = await invoke('update_assistant', { id: assistantId, toolIds: [...originalAssistant.model.toolIds, toolId] });
   expect(getAssistant).toHaveBeenCalledWith({ id: assistantId });
   expect(updateAssistant).toHaveBeenCalledWith({
     id: assistantId,
@@ -102,11 +102,11 @@ test.each([
     },
   });
   expect(attached.toolIds).toEqual([...originalAssistant.model.toolIds, toolId]);
-  const fetched = await invoke('get_assistant', { assistantId });
+  const fetched = await invoke('get_assistant', { id: assistantId });
   expect(fetched.toolIds).toEqual([...originalAssistant.model.toolIds, toolId]);
   expect(savedAssistant).toEqual({ ...originalAssistant, model: { ...originalAssistant.model, toolIds: [...originalAssistant.model.toolIds, toolId] } });
 
-  const inspected = await invoke('get_tool', { toolId });
+  const inspected = await invoke('get_tool', { id: toolId });
   expect(getTool).toHaveBeenCalledWith({ id: toolId });
   expect(inspected).toMatchObject({ type });
 });
@@ -140,7 +140,7 @@ test.each([
   await invoke('update_tool', { id: toolId, ...update });
   expect(getTool).toHaveBeenCalledWith({ id: toolId });
   expect(updateTool).toHaveBeenCalledWith({ id: toolId, body: update });
-  const inspected = await invoke('get_tool', { toolId });
+  const inspected = await invoke('get_tool', { id: toolId });
   expect(inspected).toMatchObject({ type });
   expect(nativeTools[toolId]).toMatchObject(update);
 });

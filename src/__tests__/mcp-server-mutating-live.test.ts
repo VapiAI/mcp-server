@@ -51,7 +51,7 @@ phoneRoutingTest('routes a staging phone number from a squad to an assistant and
     await client.connect(clientTransport);
     try {
       const result = await client.callTool({
-        name: 'update_phone_number', arguments: { phoneNumberId, assistantId },
+        name: 'update_phone_number', arguments: { id: phoneNumberId, assistantId },
       });
       const updated = parseToolResponse(result);
       if (result.isError) {
@@ -123,7 +123,7 @@ provisionTest('provisions and reads back a staging Vapi phone number', async () 
     expect(created).toMatchObject({ provider: 'vapi', assistantId, phoneNumber: expect.stringMatching(/^\+1\d{10}$/) });
     const route = { id: createdId, assistantId, phoneNumber: created.phoneNumber };
     expect(await invoke('list_phone_numbers')).toEqual(expect.arrayContaining([expect.objectContaining(route)]));
-    expect(await invoke('get_phone_number', { phoneNumberId: createdId })).toMatchObject(route);
+    expect(await invoke('get_phone_number', { id: createdId })).toMatchObject(route);
   } finally {
     try {
       if (createdId) {
@@ -212,26 +212,26 @@ liveDescribe('live Vapi create/update compatibility', () => {
       expect(createdAssistant.name).toBe(createdAssistantName);
 
       const retrievedAssistant = await invoke('get_assistant', {
-        assistantId,
+        id: assistantId,
       });
       expect(retrievedAssistant.id).toBe(assistantId);
       expect(retrievedAssistant.name).toBe(createdAssistantName);
 
       const updatedAssistant = await invoke('update_assistant', {
-        assistantId,
+        id: assistantId,
         name: updatedAssistantName,
       });
       expect(updatedAssistant.id).toBe(assistantId);
       expect(updatedAssistant.name).toBe(updatedAssistantName);
 
       const persistedAssistant = await invoke('get_assistant', {
-        assistantId,
+        id: assistantId,
       });
       expect(persistedAssistant.name).toBe(updatedAssistantName);
 
       // An instructions-only update must not drop the model's provider.
       const reinstructedAssistant = await invoke('update_assistant', {
-        assistantId,
+        id: assistantId,
         instructions: 'Disposable compatibility test prompt',
       });
       expect(reinstructedAssistant.llm).toEqual(persistedAssistant.llm);
@@ -247,25 +247,24 @@ liveDescribe('live Vapi create/update compatibility', () => {
       expect(typeof toolId).toBe('string');
       expect(createdTool.name).toBe(createdToolName);
 
-      const retrievedTool = await invoke('get_tool', { toolId });
+      const retrievedTool = await invoke('get_tool', { id: toolId });
       expect(retrievedTool.id).toBe(toolId);
       expect(retrievedTool.name).toBe(createdToolName);
 
       const updatedTool = await invoke('update_tool', {
         id: toolId,
-        name: updatedToolName,
-        description: 'Updated disposable compatibility test tool',
+        function: { name: updatedToolName, description: 'Updated disposable compatibility test tool' },
       });
       expect(updatedTool.id).toBe(toolId);
       expect(updatedTool.name).toBe(updatedToolName);
 
-      const persistedTool = await invoke('get_tool', { toolId });
+      const persistedTool = await invoke('get_tool', { id: toolId });
       expect(persistedTool.name).toBe(updatedToolName);
 
       // A description-only update preserves the tool name.
       const redescribedTool = await invoke('update_tool', {
         id: toolId,
-        description: 'Redescribed disposable compatibility test tool',
+        function: { description: 'Redescribed disposable compatibility test tool' },
       });
       expect(redescribedTool.name).toBe(updatedToolName);
     } catch (error) {

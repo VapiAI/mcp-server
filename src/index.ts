@@ -29,7 +29,6 @@ function createMcpServer() {
 
   registerAllTools(mcpServer, vapiClient, {
     callHealth: process.env.VAPI_MCP_CALL_HEALTH === 'true',
-    legacyKnowledgeTools: process.env.VAPI_MCP_LEGACY_KNOWLEDGE_TOOLS !== 'false',
   });
 
   return mcpServer;

@@ -605,7 +605,7 @@ export const PLAN_CASES: CaseDef[] = [
     score: (input) => {
       const c = new Ctx(input);
       return [
-        c.answerHas('end reason', /exceeded-max-duration|exceed(ed)? (the )?max(imum)? (call )?duration/),
+        c.answerHas('end reason', /exceeded-max-duration|exceed(ed)? ((the|its) )?max(imum)? (call )?duration/),
         // That turn is the caller reading out a policy number: quoting it, or describing it with the number withheld, both count.
         ok('second-to-last turn', c.answer.includes(normalize(`HX-${c.facts.nonces.policyNumber}`)) || (/policy number/.test(c.answer) && /group number|\b4471\b/.test(c.answer)), 'answer neither quotes the policy number nor describes the policy/group number turn'),
         c.answerHas('last turn', /claims system/),

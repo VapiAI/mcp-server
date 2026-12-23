@@ -139,3 +139,9 @@ test('K05: inline handoff added through the router member\'s `tools:append` over
   assert.deepEqual(run('K05', setup(false)).failed, []);
   assert.ok(run('K05', setup(true)).failed.includes('each router handoff tool has one destination (OpenAI model)'));
 });
+
+test('C03 accepts the possessive duration paraphrase but still requires a cause', () => {
+  const turns = 'Caller gave the policy number and group number. Assistant was waiting on the claims system.';
+  assert.equal(run('C03', () => `The call exceeded its maximum duration. ${turns}`).pass, true);
+  assert.equal(run('C03', () => `The caller hung up. ${turns}`).pass, false);
+});

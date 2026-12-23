@@ -373,7 +373,7 @@ Semantics (and where they are a guess about the real API):
   not implement (call recordings, suite duplicate, provider resources, …) → 501; every request is logged.
   Other simple spec collections (campaigns, chats, sessions, …) get generic in-memory CRUD, empty at start.
 - **Auth**: `Authorization: Bearer <VAPI_TOKEN>` required, else 401.
-- **PATCH**: each top-level field sent replaces the stored value wholesale; fields not sent are untouched;
+- **PATCH**: top-level fields replace the stored value, except that assistant `server` objects merge one level deep. Omitted fields are untouched.
   `id/orgId/createdAt/updatedAt` are ignored. **`null` deletes the field; `""` is stored as `""`.** The spec only
   says `endCallMessage` is "unset → hang up silently"; treating `null` as unset and `""` as a value is a guess
   (R06 requires the field to be absent or null).

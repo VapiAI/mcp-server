@@ -119,3 +119,13 @@ test('pm world supports the scorecard cases', () => {
     assert.notEqual(facts.expect.pm.allCallsThisWeek, 6, 'other assistants took calls this week');
   }
 });
+
+test('assistant PATCH shallow-merges server settings while replacing the model', () => {
+  const f = new VapiFixture();
+  const c = new FixtureClient(f);
+  const path = `/assistant/${f.facts.ids.aHarbor}`;
+  const url = 'https://example.org/hook';
+  c.patch(path, {server: {url, timeoutSeconds: 10, headers: {old: '1'}}});
+  c.patch(path, {server: {timeoutSeconds: 15, headers: {new: '2'}}});
+  assert.deepEqual(c.get(path).server, {url, timeoutSeconds: 15, headers: {new: '2'}});
+});

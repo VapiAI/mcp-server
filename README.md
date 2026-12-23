@@ -118,6 +118,8 @@ To run a build from this repository instead, see [Local Development Config](#loc
 
 ## Peek under the hood
 
+See [MCPJam evaluations](docs/mcpjam-evaluations.md) to compare agent behavior over stdio.
+
 ### Available Tools
 
 #### Documentation and reference

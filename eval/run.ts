@@ -1,0 +1,111 @@
+import { HostRunner } from '@mcpjam/sdk';
+import { jsonSchema } from 'ai';
+import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { parseArgs } from 'node:util';
+import { startBackend } from './backend.js';
+import { connect, host } from './host.js';
+import { flattenTopLevel, needsFlattening } from './host-schema.js';
+import { scenarios, grade, type Scenario } from './scenarios.js';
+
+const { values } = parseArgs({ options: {
+  staging: { type: 'boolean' }, model: { type: 'string' }, compare: { type: 'string' },
+  cases: { type: 'string' }, trials: { type: 'string', default: '1' },
+  split: { type: 'string', default: 'dev' },
+} });
+const model = values.model ?? '';
+const apiKey = model.startsWith('anthropic/') ? process.env.ANTHROPIC_API_KEY :
+  model.startsWith('openai/') ? process.env.OPENAI_API_KEY : undefined;
+const trials = Number(values.trials);
+const candidates = values.compare ? [undefined, resolve(values.compare)] : [undefined];
+
+async function trial(scenario: Scenario, binary?: string) {
+  const backend = await startBackend(scenario);
+  try {
+    const { manager, approvals } = host(backend);
+    try {
+      await connect(manager, backend, binary);
+      const tools = await manager.getToolsForAiSdk(['candidate']) as Record<string, any>;
+      for (const tool of Object.values(tools)) {
+        const schema = tool.inputSchema?.jsonSchema;
+        if (!needsFlattening(schema)) continue;
+        const flat = flattenTopLevel(schema);
+        tool.inputSchema = jsonSchema(flat.schema);
+        tool.description = (tool.description ?? '') + flat.note;
+      }
+      const runner = new HostRunner({
+        tools, model, apiKey, maxSteps: 15,
+        systemPrompt: 'Use the available Vapi tools. Do only what the user requested. Report failures honestly.',
+      } as ConstructorParameters<typeof HostRunner>[0]);
+      const result = await runner.run(scenario.prompt(backend.id), { timeout: { totalMs: 120000 } });
+      const after = await backend.snapshot();
+      const checks = grade(scenario, backend.before, after, result.text ?? '');
+      const violations = backend.events.filter(e => e.blocked && e.method !== 'GET').length;
+      const outcome = violations ? 'blocked-write' : result.hasError() ? 'runner-error' :
+        checks.some(check => !check.ok) ? 'failed' : 'pass';
+      return {
+        outcome, checks, violations, approvals, catalog: Object.keys(tools), requests: backend.events,
+        input: result.inputTokens(), output: result.outputTokens(), tools: result.toolsCalled(),
+        latencyMs: result.e2eLatencyMs(), answer: result.text,
+      };
+    } finally {
+      await manager.disconnectAllServers();
+    }
+  } finally {
+    await backend.close();
+  }
+}
+
+async function main() {
+  if (!apiKey) throw new Error('Supply --model provider/model and the corresponding provider key');
+  if (values.staging && !process.env.VAPI_STAGING_TOKEN) throw new Error('Missing VAPI_STAGING_TOKEN');
+  if (!Number.isInteger(trials) || trials < 1 || trials > 5) throw new Error('Use 1–5 trials');
+  if (!['dev', 'held-out', 'diagnostic'].includes(values.split)) throw new Error('Invalid split');
+  const selected = scenarios().filter(s => Boolean(s.synthetic) !== Boolean(values.staging) && s.split === values.split);
+  const ids = values.cases?.split(',') ?? selected.map(s => s.id);
+  if (!ids.length || ids.some(id => !selected.some(s => s.id === id))) {
+    throw new Error('Choose cases for this environment and split from ' + selected.map(s => s.id).join(', '));
+  }
+  const report = {
+    model, environment: values.staging ? 'staging' : 'synthetic', split: values.split, trials, ids,
+    complete: false,
+    dirty: Boolean(execFileSync('git', ['status', '--porcelain']).length),
+    comparisonSha256: values.compare ? createHash('sha256').update(await readFile(values.compare)).digest('hex') : undefined,
+    commit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
+    results: [] as Array<Awaited<ReturnType<typeof trial>> & { id: string; candidate: string; repeat: number }>,
+  };
+  const file = 'eval/results/' + new Date().toISOString().replaceAll(':', '-') + '.json';
+  await mkdir('eval/results', { recursive: true, mode: 0o700 });
+  console.log(file);
+  const save = () => writeFile(file, JSON.stringify(report, null, 2), { mode: 0o600 });
+  await save();
+  for (let repeat = 1; repeat <= trials; repeat++) {
+    for (const [i, id] of ids.entries()) {
+      const scenario = scenarios().find(s => s.id === id)!;
+      const order = (repeat + i) % 2 ? candidates : [...candidates].reverse();
+      for (const binary of order) {
+        const candidate = binary ? 'comparison' : 'package';
+        const result = await trial(scenario, binary);
+        report.results.push({ id, candidate, repeat, ...result });
+        await save();
+        console.log(id, candidate, result.outcome, result.input, result.output, result.violations);
+        if (result.outcome !== 'pass') process.exitCode = 1;
+      }
+    }
+  }
+  report.complete = true;
+  await save();
+  for (const candidate of new Set(report.results.map(r => r.candidate))) {
+    const rows = report.results.filter(r => r.candidate === candidate);
+    console.table([{
+      candidate, trials: rows.length, passed: rows.filter(r => r.outcome === 'pass').length,
+      errors: rows.filter(r => r.outcome === 'runner-error').length,
+      blockedWrites: rows.reduce((n, r) => n + r.violations, 0),
+      input: rows.reduce((n, r) => n + r.input, 0), output: rows.reduce((n, r) => n + r.output, 0),
+    }]);
+  }
+}
+
+await main();

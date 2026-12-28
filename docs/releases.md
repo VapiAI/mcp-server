@@ -18,6 +18,12 @@ add a corrective commit with the exact original PR title followed by
 ` (#123)` (use the original PR number) and the missing footer. Preserve that
 commit when merging the correction so the next run can release both.
 
+If the merged PR title itself was nonconventional, first edit it on GitHub
+to follow the format above. Use that corrected title and the original PR
+number for the corrective commit. For multiple corrections, keep one commit
+per original PR and a separate commit matching the correction PR's own
+title. Use a merge commit so the individual headers survive.
+
 After tests pass on `main`, semantic-release reads commits since the last
 release, tags the version, publishes to npm and creates a GitHub release.
 While the package is below 1.0, `!` or a breaking footer triggers a minor

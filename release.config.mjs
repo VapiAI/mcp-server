@@ -8,6 +8,10 @@ const parserOpts = {
   noteKeywords: ['BREAKING CHANGE', 'BREAKING-CHANGE'],
 };
 
+// These PRs passed CI before #111 introduced title checks. Their headers and
+// breaking footers must still match. Remove after the first release past v0.5.1.
+const legacyTitles = new Set([94, 116, 117]);
+
 // Check the same unreleased messages the analyzer sees, including batched merges.
 function checkReleaseMessage(commits, { number, title, body }) {
   const footers = (body ?? '').match(/^BREAKING[ -]CHANGE: .+$/gm) ?? [];
@@ -16,7 +20,7 @@ function checkReleaseMessage(commits, { number, title, body }) {
     return (header === title || header === `${title} (#${number})`) &&
       footers.every(footer => lines.includes(footer));
   });
-  if (!headerPattern.test(title) || !preserved) {
+  if (!preserved || (!legacyTitles.has(number) && !headerPattern.test(title))) {
     throw new Error(`Missing conventional title or breaking footer for #${number}. See docs/releases.md.`);
   }
 }

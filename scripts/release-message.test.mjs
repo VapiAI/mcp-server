@@ -38,3 +38,15 @@ test('empty history is a no-op and a nonconventional push fails visibly', () => 
   assert.throws(() => check(['original commit'], () => []), /No conventional/);
   check(['fix: handle missing IDs'], () => []);
 });
+
+test('only the three legacy PRs can retain nonconventional titles', () => {
+  const legacy = { ...pr, title: 'Legacy title' };
+  const messages = ['fix: publish changes', legacy.title + '\n\n' + footer];
+  for (const number of [94, 116, 117]) {
+    const pulls = () => [{ ...legacy, number }];
+    check(messages, pulls);
+    assert.throws(() => check([messages[0], legacy.title], pulls), /Missing/);
+    assert.throws(() => check([messages[0]], pulls), /Missing/);
+  }
+  assert.throws(() => check(messages, () => [legacy]), /#123/);
+});

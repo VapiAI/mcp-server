@@ -36,6 +36,36 @@ The default catalog blocks all campaign operations, including campaign contacts.
 
 With CLI 1.0.1 the default profile exposes 112 of 136 CLI operations across 20 resource groups. This count excludes local paging and knowledge operations. It measures catalog coverage, not endpoint conformance.
 
+## Discover operations
+
+Use the model-facing `learn` tool or read the same local references through an MCP client that supports resources. Neither path sends API requests for schema information.
+
+| Resource | Equivalent learn arguments |
+| --- | --- |
+| `vapi://catalog` | `{"operation":"catalog"}` |
+| `vapi://operations/assistants.update` | `{"operation":"schema","params":{"operation":"assistants.update"}}` |
+| `vapi://schemas/Server` | `{"operation":"schema","params":{"component":"Server"}}` |
+
+The operation catalog follows the client and read-only policies. Schema components describe public types. They confer no access. Use `params.field` to inspect one property such as `maxDurationSeconds`. Use `params.variant` for a discriminator value such as `function` on `tools.update`. Large references use the same preview and `read` continuation as tool results.
+
+## Make a targeted edit
+
+Pass exactly one edit to `write` with the target ID. Omit `body` and `preserveMessages`.
+
+```json
+{"operation":"assistants.update","params":{"id":"ASSISTANT_ID"},"edit":{"appendSystemPrompt":"\nOffer a callback."}}
+```
+
+```json
+{"operation":"assistants.update","params":{"id":"ASSISTANT_ID"},"edit":{"modelSettings":{"maxTokens":750,"reasoningEffort":"low"}}}
+```
+
+```json
+{"operation":"tools.update","params":{"id":"TOOL_ID"},"edit":{"functionDescription":"Look up available appointments."}}
+```
+
+The server loads the target and sends the edited model or function through the CLI. The agent can leave the original prompt and parameter schema on the server. Appending requires exactly one text system message and refuses an existing suffix. The server rejects sections containing masked values or sensitive fields. The read and update are separate requests. Avoid concurrent edits to the same section and check state after an uncertain outcome. Ordinary body updates keep the API's replacement semantics.
+
 ## Handling failures
 
 Check `isError` on the MCP response. Structured failures include `code`, `error` (safe guidance), `outcome` and an optional HTTP `status`. The [error parser](../v3/src/error.rs) uses the CLI exit category and JSON envelope. Local CLI validation and authentication errors do not imply a server response. For recognized validation errors the parser returns the field and constraint. It discards raw diagnostics and limits captured stderr to 64 KiB. If a write has an uncertain outcome, inspect the resource or call history before considering a retry. Writes containing literal redaction placeholders are rejected before submission.
@@ -54,4 +84,4 @@ npm test
 
 The Rust candidate launcher requires a loopback fixture and uses the local knowledge mirror. For offline tests, `KNOWLEDGE_MIRROR_URL` accepts only `http://127.0.0.1:PORT`. Keep live mode off. The [harness guide](../experiments/mcp-arch/harness/README.md) describes provider configuration for `npm run pilot -- --split dev`. Model runs send fixture prompts and tool results to the configured provider and can cost money.
 
-The offline smoke run measured 1,241 model-facing tool tokens for Rust and 14,611 for v2. The scripted W02 case verified an assistant greeting change against fixture state. Separate integration checks exercised discovery, docs, skills, approval and a mock outbound call. The full suite includes scorer controls and v2 tests. A model-driven comparison still needs a configured provider and model. No task success rate is established for this implementation.
+The offline smoke run measured 1,486 model-facing tool tokens for Rust and 14,611 for v2. The scripted W02 case verified an assistant greeting change against fixture state. Separate integration checks exercised discovery, docs, skills, approval and a mock outbound call. The full suite includes scorer controls and v2 tests. A model-driven comparison still needs a configured provider and model. No task success rate is established for this implementation.

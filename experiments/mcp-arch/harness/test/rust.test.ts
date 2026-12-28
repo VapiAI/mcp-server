@@ -34,6 +34,24 @@ test('Rust discovery, approval boundary, docs and skills', async () => {
       for (const tool of ['read','write','act']) assert.equal((await call(tool,op)).isError,true);
     }
     assert.equal(fixture.fixture.log.length,0);
+    assert.equal((await client.listResources()).resources[0]?.uri,'vapi://catalog');
+    assert.equal((await client.listResourceTemplates()).resourceTemplates.length,2);
+    for (const [uri,op,params] of [
+      ['vapi://catalog','catalog',{}],
+      ['vapi://operations/assistants.update','schema',{operation:'assistants.update'}],
+      ['vapi://schemas/Server','schema',{component:'Server'}],
+    ] as const) {
+      const resource = (await client.readResource({uri})).contents[0]!;
+      assert.equal(resource.mimeType,'application/json');
+      assert.ok('text' in resource); const value = JSON.parse(resource.text);
+      assert.deepEqual(value.data,((await call('learn',op,params)).structuredContent as {data:unknown}).data);
+    }
+    await assert.rejects(client.readResource({uri:'vapi://operations/campaigns.list'}));
+    const duration = await call('learn','schema',{operation:'assistants.update',field:'maxDurationSeconds'});
+    assert.equal((duration.structuredContent as {data:{maximum:number}}).data.maximum,43200);
+    assert.equal((await call('learn','schema',{operation:'tools.update',variant:'function'})).isError,false);
+    assert.equal((await call('learn','schema',{component:'Server',field:'bogus'})).isError,true);
+    assert.equal(fixture.fixture.log.length,0);
     const unsafeEdit = await client.callTool({name:'write',arguments:{operation:'assistants.update',
       params:{id:fixture.fixture.facts.ids.aNorthwind},body:{server:{headers:'[redacted]'}}}});
     assert.equal(unsafeEdit.isError,true);
@@ -114,6 +132,7 @@ test('Rust read-only mode rejects direct mutations and cached pages do not repla
       env:{PATH:process.env.PATH!,HOME:process.env.HOME!,VAPI_BASE_URL:fixture.url,VAPI_TOKEN:fixture.token,VAPI_MCP_READ_ONLY:'TRUE'}
     }));
     assert.deepEqual((await client.listTools()).tools.map(t=>t.name),['read','learn']);
+    await assert.rejects(client.readResource({uri:'vapi://operations/assistants.update'}));
     const write = await client.callTool({name:'write',arguments:{operation:'assistants.create',body:{name:'blocked'}}});
     assert.equal(write.isError,true);
     const headers = await client.callTool({name:'learn', arguments:{operation:'schema',params:{component:'Server'},pointer:'/properties/headers'}});
@@ -223,6 +242,35 @@ test('Rust requires a message choice and supports exact prompt editing and pass-
     assert.equal(kept.isError,false);
     assert.deepEqual(fixture.fixture.log.at(-1)?.body,{model:{...settings,maxTokens:750,messages:edited}});
     assert.ok(!JSON.stringify(kept).includes('🎤'));
+    const suffix = '\nOffer a callback.';
+    const append = (extra = {}) => client.callTool({name:'write',arguments:{
+      operation:'assistants.update',params:{id},edit:{appendSystemPrompt:suffix},...extra
+    }});
+    const start = fixture.fixture.log.length;
+    for(const extra of [{body:{}},{preserveMessages:true},{edit:{functionDescription:'no'}},{edit:{appendSystemPrompt:' '}}]){
+      assert.equal((await append(extra)).isError,true);
+    }
+    assert.equal(fixture.fixture.log.length,start);
+    assert.equal((await append()).isError,false);
+    assert.deepEqual(fixture.fixture.log.at(-1)?.body,{model:{...settings,maxTokens:750,
+      messages:edited.map(m => m.role === 'system' ? {...m,content:m.content + suffix} : m)}});
+    assert.equal((await append()).isError,true);
+    assert.equal(fixture.fixture.log.length,start+3);
+    const update = {maxTokens:400,reasoningEffort:'low'};
+    for (const modelSettings of [{},{maxTokens:0},{...update,provider:'other'},{messages:[]}]){
+      assert.equal((await append({edit:{modelSettings}})).isError,true);
+    }
+    assert.equal(fixture.fixture.log.length,start+3);
+    const lastModel = fixture.fixture.log.at(-2)?.body as {model:object};
+    assert.equal((await append({edit:{modelSettings:update}})).isError,false);
+    assert.deepEqual(fixture.fixture.log.at(-1)?.body,{model:{...lastModel.model,...update}});
+    const tool = fixture.fixture.initial.tools.find(t=>t.type==='function')!;
+    const description = 'Updated description';
+    const changed = await client.callTool({name:'write',arguments:{
+      operation:'tools.update',params:{id:tool.id},edit:{functionDescription:description}
+    }});
+    assert.equal(changed.isError,false);
+    assert.deepEqual(fixture.fixture.log.at(-1)?.body,{function:{...tool.function,description}});
   } finally { await client.close(); await fixture.close(); }
 });
 

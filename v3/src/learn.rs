@@ -136,7 +136,32 @@ async fn docs(op: &str, p: &Value) -> Result<Value, String> {
         .unwrap_or_else(|| json!(result.content)))
 }
 
-pub async fn run(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Result<Value, String> {
+// Select one field or discriminator branch without expanding recursive DTOs.
+fn select<'a>(c: &'a cli::Catalog, mut schema: &'a Value, p: &Value) -> Result<&'a Value, String> {
+    if let Some(field) = p.get("field") {
+        schema = schema["properties"]
+            .get(field.as_str().ok_or("Expected a field name")?)
+            .ok_or("Unknown field")?;
+        if let Some(reference) = schema["$ref"].as_str().and_then(|s| s.strip_prefix('#')) {
+            schema = c.spec.pointer(reference).ok_or("Unknown field reference")?;
+        }
+    }
+    if let Some(variant) = p.get("variant") {
+        let mapping = &schema["discriminator"]["mapping"];
+        let reference = mapping
+            .get(variant.as_str().ok_or("Expected a variant name")?)
+            .and_then(Value::as_str)
+            .and_then(|s| s.strip_prefix('#'))
+            .ok_or("Unknown variant. Inspect the discriminator mapping.")?;
+        schema = c
+            .spec
+            .pointer(reference)
+            .ok_or("Unknown variant reference")?;
+    }
+    Ok(schema)
+}
+
+pub fn reference(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Result<Value, String> {
     match op {
         "catalog" => Ok(json!(
             c.routes
@@ -147,10 +172,13 @@ pub async fn run(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Resu
         )),
         "schema" => {
             if let Some(key) = p["component"].as_str() {
-                return c.spec["components"]["schemas"]
+                if p.get("operation").is_some() {
+                    return Err("Choose one operation or component".into());
+                }
+                let component = c.spec["components"]["schemas"]
                     .get(key)
-                    .cloned()
-                    .ok_or("Unknown component".into());
+                    .ok_or("Unknown component")?;
+                return select(c, component, p).cloned();
             }
             let name = p["operation"].as_str().ok_or("Supply params.operation")?;
             let route = c.routes.get(name).ok_or("Unknown operation")?;
@@ -169,15 +197,28 @@ pub async fn run(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Resu
                 .as_str()
                 .and_then(|r| c.spec.pointer(r.trim_start_matches('#')))
                 .unwrap_or(schema);
+            if p.get("field").is_some() || p.get("variant").is_some() {
+                return select(c, body, p).cloned();
+            }
             let fields = body["properties"]
                 .as_object()
                 .map(|o| o.keys().collect::<Vec<_>>());
             let mut info = json!({"tool":tool,"approvalRequired":route.approval,"description":def["summary"],"params":def["parameters"],"body":schema,"fields":fields,"required":body["required"]});
+            if let Some(variants) = body["discriminator"]["mapping"].as_object() {
+                info["variants"] = json!(variants.keys().collect::<Vec<_>>());
+            }
             if name == "assistants.update" {
                 info["warning"] = json!(assistant::MODEL_WARNING);
             }
             Ok(info)
         }
+        _ => Err("Unknown reference".into()),
+    }
+}
+
+pub async fn run(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Result<Value, String> {
+    match op {
+        "catalog" | "schema" => reference(c, op, p, read_only),
         "search_skills" | "load_skill" => skills(op, p).await,
         _ => docs(op, p).await,
     }

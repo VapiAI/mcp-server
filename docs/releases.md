@@ -1,22 +1,15 @@
 # Releasing the package
 
 Use a Conventional Commit title, optionally prefixed with a Linear issue.
-When squashing, replace GitHub's suggested commit title with the PR title
-and copy any breaking footer from the PR description. GitHub's `(#123)`
-suffix is fine. For merge or rebase, put both in one commit that lands on
-`main`. A title in a merge commit's body alone won't trigger a release.
+CI checks titles on pull requests targeting `main`. The repository uses
+squash merges and defaults the commit message to the PR title and description.
+Keep the suggested title and any breaking footer when merging. For example:
 
 ```text
 [AX-123] feat(tools)!: rename lookup_customer to find_customer
 
 BREAKING CHANGE: Replace lookup_customer in prompts and allowlists with find_customer.
 ```
-
-Before tagging, CI checks the actual unreleased messages against their merged
-PRs. If the title or a `BREAKING CHANGE:` or `BREAKING-CHANGE:` line was lost,
-add a corrective commit with the exact original PR title followed by
-` (#123)` (use the original PR number) and the missing footer. Preserve that
-commit when merging the correction so the next run can release both.
 
 After tests pass on `main`, semantic-release reads commits since the last
 release, tags the version, publishes to npm and creates a GitHub release.

@@ -1,0 +1,17 @@
+{
+  "source": "/Users/chrisgarbervapi/GitHub/docs/fern/apis/api",
+  "builtAt": "2026-12-07T21:06:12.383Z",
+  "pathOverridesApplied": 113,
+  "pathOverridesForAbsentOps": [
+    "POST /enterprise",
+    "GET /knowledge-base",
+    "POST /knowledge-base",
+    "GET /knowledge-base/{id}",
+    "DELETE /knowledge-base/{id}",
+    "PATCH /knowledge-base/{id}",
+    "GET /analytics",
+    "GET /logs"
+  ],
+  "schemaOverridesApplied": 594,
+  "schemaOverridesForAbsentSchemas": 7
+}

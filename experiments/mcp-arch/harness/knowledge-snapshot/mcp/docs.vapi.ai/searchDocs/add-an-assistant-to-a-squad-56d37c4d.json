@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Slack\",\n      \"url\": \"https://docs.vapi.ai/tools/slack\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Slack subtitle: Connect your assistant to Slack for seamless message sending slug: tools/slack description: >- Connect a Vapi assistant to Slack to send messages to a configured channel during phone calls, notifying your team or sharing updates in real time. --- The Slack integration allows your Vapi assistant to send messages to a pre-configured Slack channel during phone calls. This enables your assistant to notify team members, send updates, or share information directly through Slack. ## Prerequisites Before you can use the Slack integration, you need to: 1. Have a Slack...\",\n      \"score\": 0.025458570524984188\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"GoHighLevel\",\n      \"url\": \"https://docs.vapi.ai/tools/go-high-level\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: GoHighLevel subtitle: >- Connect your assistant to GoHighLevel for seamless appointment scheduling, contact creation, and availability checking slug: tools/go-high-level description: >- Connect a Vapi assistant to GoHighLevel to manage appointments, checking contacts, creating leads, querying calendar availability, and booking events. --- The GoHighLevel integration empowers your Vapi voice agents to directly interact with your clients\\\\' GoHighLevel calendars. Your agents can use a suite of tools to manage the appointment lifecycle: check if a contact already exists using the **Get...\",\n      \"score\": 0.025362318840579712\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Google Sheets\",\n      \"url\": \"https://docs.vapi.ai/tools/google-sheets\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Google Sheets subtitle: Connect your assistant to Google Sheets for seamless data entry slug: tools/google-sheets description: >- Connect a Vapi assistant to Google Sheets to add new rows during phone calls, recording caller information and data directly into your spreadsheets. --- The Google Sheets integration allows your Vapi assistant to interact with Google Sheets in a simple way: 1. Add new rows to existing Google Sheets This enables your assistant to record information and add data to spreadsheets directly during phone calls. The Google Sheets integration currently only...\",\n      \"score\": 0.02512945476698142\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/squads\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Usage To use Squads, you can create a `squad` when starting a call and specify `members` as a list of assistants and destinations. Assistants can be either persistent or transient. The first member is the assistant that will start the call. We recommend using [Handoff Tools](/squads/handoff) to specify which destinations the current assistant can handoff too, and when to handoff to each assistant. Each assistant within the squad can use its saved handoff tools as well as handoff tools from Assistant Overrides (see below). ```json { \\\"squad\\\": { \\\"members\\\": [ { \\\"assistantId\\\":...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Success Packages and add-ons\",\n      \"url\": \"https://docs.vapi.ai/billing/manage-packages-and-add-ons\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Manage Success Packages and add-ons subtitle: Change your Success Package and buy capacity or compliance add-ons description: >- Learn how to upgrade, downgrade, or remove a Success Package, and buy concurrent call line, organization, and HIPAA add-ons in the Vapi Dashboard. slug: billing/manage-packages-and-add-ons --- This page applies if your Dashboard sidebar shows **Billing & Payment**. If you see **Billing & Add-Ons** under **Settings** instead, see [Manage pay-as-you-go billing and credits](/billing/manage-pay-as-you-go-billing) or [Purchase call...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Migrate to GPT-Live\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/migrate\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## From a single assistant ### 1. Take inventory Write down what the assistant does and what it depends on: | Area | What to record | | --- | --- | | Caller's goal | What a successful call achieves | | Prompt | The system prompt, and which parts are about conversation and which are procedures | | Tools | Each tool, its type, and when it should be used | | Voice | The current provider and voice, and what matters about it | | Call connection | Browser, Twilio, SIP, WebSocket, or another provider | | Hooks | Idle messages and any other hooks | | Transfers | Destinations, and whether any are warm...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Success Packages and add-ons\",\n      \"url\": \"https://docs.vapi.ai/billing/manage-packages-and-add-ons\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Manage Success Packages and add-ons subtitle: Change your Success Package and buy capacity or compliance add-ons description: >- Learn how to upgrade, downgrade, or remove a Success Package, and buy concurrent call line, organization, and HIPAA add-ons in the Vapi Dashboard. slug: billing/manage-packages-and-add-ons --- This page applies if your Dashboard sidebar shows **Billing & Payment**. If you see **Billing & Add-Ons** under **Settings** instead, see [Manage pay-as-you-go billing and credits](/billing/manage-pay-as-you-go-billing) or [Purchase call...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Silent handoffs\",\n      \"url\": \"https://docs.vapi.ai/squads/silent-handoffs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Silent Handoffs slug: squads/silent-handoffs description: >- Hand off a Vapi call between squad assistants silently, so the caller never hears a transfer, by configuring the destination assistant's first message. --- - **The Problem**: In traditional AI call flows, when handing off from one agent to another, announcing the handoff verbally can confuse or annoy callers and disrupt the conversation's flow. - **The Solution**: Silent handoffs keep the call experience _uninterrupted_, so the user doesn’t know multiple assistants are involved. The conversation flows more naturally,...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Success Packages and add-ons\",\n      \"url\": \"https://docs.vapi.ai/billing/manage-packages-and-add-ons\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Manage Success Packages and add-ons subtitle: Change your Success Package and buy capacity or compliance add-ons description: >- Learn how to upgrade, downgrade, or remove a Success Package, and buy concurrent call line, organization, and HIPAA add-ons in the Vapi Dashboard. slug: billing/manage-packages-and-add-ons --- This page applies if your Dashboard sidebar shows **Billing & Payment**. If you see **Billing & Add-Ons** under **Settings** instead, see [Manage pay-as-you-go billing and credits](/billing/manage-pay-as-you-go-billing) or [Purchase call...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Versioning with squads\",\n      \"url\": \"https://docs.vapi.ai/assistants/versioning/versioning-with-squads\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: How squad versioning works with assistant versions subtitle: >- Pin squad members to assistant versions or follow the latest, and view squad version history as you build description: >- Create and review squad versions, pin members to specific published assistant versions or use Latest, and choose a squad version for outbound calls. slug: assistants/versioning/versioning-with-squads --- ## How squad versioning works When you save a changed [squad](/squads) configuration, Vapi creates the next numbered version and marks it **Current**. Saving without a configuration change does not...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Migrate to GPT-Live\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/migrate\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"Three things changed besides the split: - **Explicit delegation triggers.** The speaker only starts work when it delegates, so every kind of task, including ending the call, is listed. - **Waiting is designed.** In the classic flow, the assistant read times out after a lookup and then asked for the name. The speaker now asks for the name while the lookup runs. - **Results are for speaking.** The reasoner returns short facts that the speaker can use directly. If the reasoner prompt grows to cover several distinct procedures, group them into [reasoner skills](/gpt-live/skills). ### 4. Map the...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Live call control\",\n      \"url\": \"https://docs.vapi.ai/calls/call-features\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Control settings Live call control is configured in the assistant's `monitorPlan`. It's on by default and doesn't require authentication by default. | Field | Default | Effect | | --- | --- | --- | | `controlEnabled` | `true` | Issues a `controlUrl` for the assistant's calls | | `controlAuthenticationEnabled` | `false` | Requires a public API key on every control command | For the Call Listen fields, see [Listen settings](/calls/call-listen#listen-settings). ### Turn live call control on or off Set `controlEnabled` to `false` to turn off live call control for an assistant. If any assistant...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"E-commerce order management\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/ecommerce-order-management\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: E‑commerce order management squad subtitle: >- Separate assistants for orders, returns, and VIP concierge with intelligent transfers slug: squads/examples/ecommerce-order-management description: >- Build a multi-assistant experience for order tracking, returns processing, and VIP handling using Squads. --- ## Overview Use Squads to split responsibilities: an Orders assistant handles tracking/status, a Returns assistant manages eligibility and labels, and a VIP assistant provides white‑glove support. **Squad Capabilities:** * Order lookup and status updates * Return eligibility and...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Google Calendar\",\n      \"url\": \"https://docs.vapi.ai/tools/google-calendar\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Google Calendar subtitle: >- Connect your assistant to Google Calendar for seamless appointment scheduling and availability checking slug: tools/google-calendar description: >- Connect a Vapi assistant to Google Calendar to create events by voice and check availability, letting it schedule appointments during a call. --- The Google Calendar integration allows your Vapi assistant to interact with Google Calendar in two ways: 1. Create calendar events through voice commands 2. Check calendar availability for scheduling This enables your assistant to schedule appointments, meetings,...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/squads\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Introduction to Squads (Multi-Assistant Conversations) subtitle: Use Squads to handle complex workflows and tasks slug: squads description: >- Break complex workflows into multiple specialized Vapi assistants that hand off during a call, reducing hallucination, cost, and latency versus one assistant. --- Squads let you break complex workflows into multiple specialized assistants that hand off to each other during a conversation. Each assistant in a Squad handles a specific part of your workflow; for example, one assistant for lead qualification that transfers to another for...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Clinic triage & scheduling\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/clinic-triage-scheduling\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Clinic triage and scheduling squad subtitle: >- Route patients between triage, emergency, and scheduler assistants with context-preserving transfers slug: squads/examples/clinic-triage-scheduling description: >- Build a multi-assistant clinic experience with specialized assistants for triage, emergency handling, and scheduling using Squads. --- ## Overview Compose multiple assistants into a Squad for safe, specialized healthcare flows: a triage assistant assesses symptoms, an emergency assistant handles urgent cases, and a scheduler books appointments. **Squad Capabilities:** *...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/squads\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Introduction to Squads (Multi-Assistant Conversations) subtitle: Use Squads to handle complex workflows and tasks slug: squads description: >- Break complex workflows into multiple specialized Vapi assistants that hand off during a call, reducing hallucination, cost, and latency versus one assistant. --- Squads let you break complex workflows into multiple specialized assistants that hand off to each other during a conversation. Each assistant in a Squad handles a specific part of your workflow; for example, one assistant for lead qualification that transfers to another for...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"JWT authentication\",\n      \"url\": \"https://docs.vapi.ai/customization/jwt-authentication\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: JWT authentication subtitle: Sign short-lived tokens on your server for Web SDK calls and API requests slug: customization/jwt-authentication description: >- Create public and private Vapi JWTs signed with HS256 and your private API key, set the required claims, restrict origins and assistants, and fix 401 and 403 errors. --- <Warning> Sign tokens only on your server. Never send your private API key to a browser, a mobile app, or any other client. </Warning> A Vapi JSON Web Token (JWT) is a short-lived credential that you sign on your server with your private API key. Vapi doesn't...\",\n      \"score\": 0.014285714285714285\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Slack",
+        "url": "https://docs.vapi.ai/tools/slack",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Slack subtitle: Connect your assistant to Slack for seamless message sending slug: tools/slack description: >- Connect a Vapi assistant to Slack to send messages to a configured channel during phone calls, notifying your team or sharing updates in real time. --- The Slack integration allows your Vapi assistant to send messages to a pre-configured Slack channel during phone calls. This enables your assistant to notify team members, send updates, or share information directly through Slack. ## Prerequisites Before you can use the Slack integration, you need to: 1. Have a Slack...",
+        "score": 0.025458570524984188
+      },
+      {
+        "rank": 2,
+        "title": "GoHighLevel",
+        "url": "https://docs.vapi.ai/tools/go-high-level",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: GoHighLevel subtitle: >- Connect your assistant to GoHighLevel for seamless appointment scheduling, contact creation, and availability checking slug: tools/go-high-level description: >- Connect a Vapi assistant to GoHighLevel to manage appointments, checking contacts, creating leads, querying calendar availability, and booking events. --- The GoHighLevel integration empowers your Vapi voice agents to directly interact with your clients\\' GoHighLevel calendars. Your agents can use a suite of tools to manage the appointment lifecycle: check if a contact already exists using the **Get...",
+        "score": 0.025362318840579712
+      },
+      {
+        "rank": 3,
+        "title": "Google Sheets",
+        "url": "https://docs.vapi.ai/tools/google-sheets",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Google Sheets subtitle: Connect your assistant to Google Sheets for seamless data entry slug: tools/google-sheets description: >- Connect a Vapi assistant to Google Sheets to add new rows during phone calls, recording caller information and data directly into your spreadsheets. --- The Google Sheets integration allows your Vapi assistant to interact with Google Sheets in a simple way: 1. Add new rows to existing Google Sheets This enables your assistant to record information and add data to spreadsheets directly during phone calls. The Google Sheets integration currently only...",
+        "score": 0.02512945476698142
+      },
+      {
+        "rank": 4,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/squads",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Usage To use Squads, you can create a `squad` when starting a call and specify `members` as a list of assistants and destinations. Assistants can be either persistent or transient. The first member is the assistant that will start the call. We recommend using [Handoff Tools](/squads/handoff) to specify which destinations the current assistant can handoff too, and when to handoff to each assistant. Each assistant within the squad can use its saved handoff tools as well as handoff tools from Assistant Overrides (see below). ```json { \"squad\": { \"members\": [ { \"assistantId\":...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 5,
+        "title": "Success Packages and add-ons",
+        "url": "https://docs.vapi.ai/billing/manage-packages-and-add-ons",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Manage Success Packages and add-ons subtitle: Change your Success Package and buy capacity or compliance add-ons description: >- Learn how to upgrade, downgrade, or remove a Success Package, and buy concurrent call line, organization, and HIPAA add-ons in the Vapi Dashboard. slug: billing/manage-packages-and-add-ons --- This page applies if your Dashboard sidebar shows **Billing & Payment**. If you see **Billing & Add-Ons** under **Settings** instead, see [Manage pay-as-you-go billing and credits](/billing/manage-pay-as-you-go-billing) or [Purchase call...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 6,
+        "title": "Migrate to GPT-Live",
+        "url": "https://docs.vapi.ai/gpt-live/migrate",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## From a single assistant ### 1. Take inventory Write down what the assistant does and what it depends on: | Area | What to record | | --- | --- | | Caller's goal | What a successful call achieves | | Prompt | The system prompt, and which parts are about conversation and which are procedures | | Tools | Each tool, its type, and when it should be used | | Voice | The current provider and voice, and what matters about it | | Call connection | Browser, Twilio, SIP, WebSocket, or another provider | | Hooks | Idle messages and any other hooks | | Transfers | Destinations, and whether any are warm...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 7,
+        "title": "Success Packages and add-ons",
+        "url": "https://docs.vapi.ai/billing/manage-packages-and-add-ons",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Manage Success Packages and add-ons subtitle: Change your Success Package and buy capacity or compliance add-ons description: >- Learn how to upgrade, downgrade, or remove a Success Package, and buy concurrent call line, organization, and HIPAA add-ons in the Vapi Dashboard. slug: billing/manage-packages-and-add-ons --- This page applies if your Dashboard sidebar shows **Billing & Payment**. If you see **Billing & Add-Ons** under **Settings** instead, see [Manage pay-as-you-go billing and credits](/billing/manage-pay-as-you-go-billing) or [Purchase call...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 8,
+        "title": "Silent handoffs",
+        "url": "https://docs.vapi.ai/squads/silent-handoffs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Silent Handoffs slug: squads/silent-handoffs description: >- Hand off a Vapi call between squad assistants silently, so the caller never hears a transfer, by configuring the destination assistant's first message. --- - **The Problem**: In traditional AI call flows, when handing off from one agent to another, announcing the handoff verbally can confuse or annoy callers and disrupt the conversation's flow. - **The Solution**: Silent handoffs keep the call experience _uninterrupted_, so the user doesn’t know multiple assistants are involved. The conversation flows more naturally,...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 9,
+        "title": "Success Packages and add-ons",
+        "url": "https://docs.vapi.ai/billing/manage-packages-and-add-ons",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Manage Success Packages and add-ons subtitle: Change your Success Package and buy capacity or compliance add-ons description: >- Learn how to upgrade, downgrade, or remove a Success Package, and buy concurrent call line, organization, and HIPAA add-ons in the Vapi Dashboard. slug: billing/manage-packages-and-add-ons --- This page applies if your Dashboard sidebar shows **Billing & Payment**. If you see **Billing & Add-Ons** under **Settings** instead, see [Manage pay-as-you-go billing and credits](/billing/manage-pay-as-you-go-billing) or [Purchase call...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 10,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.015625
+      },
+      {
+        "rank": 11,
+        "title": "Versioning with squads",
+        "url": "https://docs.vapi.ai/assistants/versioning/versioning-with-squads",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: How squad versioning works with assistant versions subtitle: >- Pin squad members to assistant versions or follow the latest, and view squad version history as you build description: >- Create and review squad versions, pin members to specific published assistant versions or use Latest, and choose a squad version for outbound calls. slug: assistants/versioning/versioning-with-squads --- ## How squad versioning works When you save a changed [squad](/squads) configuration, Vapi creates the next numbered version and marks it **Current**. Saving without a configuration change does not...",
+        "score": 0.015625
+      },
+      {
+        "rank": 12,
+        "title": "Migrate to GPT-Live",
+        "url": "https://docs.vapi.ai/gpt-live/migrate",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "Three things changed besides the split: - **Explicit delegation triggers.** The speaker only starts work when it delegates, so every kind of task, including ending the call, is listed. - **Waiting is designed.** In the classic flow, the assistant read times out after a lookup and then asked for the name. The speaker now asks for the name while the lookup runs. - **Results are for speaking.** The reasoner returns short facts that the speaker can use directly. If the reasoner prompt grows to cover several distinct procedures, group them into [reasoner skills](/gpt-live/skills). ### 4. Map the...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 13,
+        "title": "Live call control",
+        "url": "https://docs.vapi.ai/calls/call-features",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Control settings Live call control is configured in the assistant's `monitorPlan`. It's on by default and doesn't require authentication by default. | Field | Default | Effect | | --- | --- | --- | | `controlEnabled` | `true` | Issues a `controlUrl` for the assistant's calls | | `controlAuthenticationEnabled` | `false` | Requires a public API key on every control command | For the Call Listen fields, see [Listen settings](/calls/call-listen#listen-settings). ### Turn live call control on or off Set `controlEnabled` to `false` to turn off live call control for an assistant. If any assistant...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 14,
+        "title": "E-commerce order management",
+        "url": "https://docs.vapi.ai/squads/examples/ecommerce-order-management",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: E‑commerce order management squad subtitle: >- Separate assistants for orders, returns, and VIP concierge with intelligent transfers slug: squads/examples/ecommerce-order-management description: >- Build a multi-assistant experience for order tracking, returns processing, and VIP handling using Squads. --- ## Overview Use Squads to split responsibilities: an Orders assistant handles tracking/status, a Returns assistant manages eligibility and labels, and a VIP assistant provides white‑glove support. **Squad Capabilities:** * Order lookup and status updates * Return eligibility and...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 15,
+        "title": "Google Calendar",
+        "url": "https://docs.vapi.ai/tools/google-calendar",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Google Calendar subtitle: >- Connect your assistant to Google Calendar for seamless appointment scheduling and availability checking slug: tools/google-calendar description: >- Connect a Vapi assistant to Google Calendar to create events by voice and check availability, letting it schedule appointments during a call. --- The Google Calendar integration allows your Vapi assistant to interact with Google Calendar in two ways: 1. Create calendar events through voice commands 2. Check calendar availability for scheduling This enables your assistant to schedule appointments, meetings,...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 16,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/squads",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Introduction to Squads (Multi-Assistant Conversations) subtitle: Use Squads to handle complex workflows and tasks slug: squads description: >- Break complex workflows into multiple specialized Vapi assistants that hand off during a call, reducing hallucination, cost, and latency versus one assistant. --- Squads let you break complex workflows into multiple specialized assistants that hand off to each other during a conversation. Each assistant in a Squad handles a specific part of your workflow; for example, one assistant for lead qualification that transfers to another for...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 17,
+        "title": "Clinic triage & scheduling",
+        "url": "https://docs.vapi.ai/squads/examples/clinic-triage-scheduling",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Clinic triage and scheduling squad subtitle: >- Route patients between triage, emergency, and scheduler assistants with context-preserving transfers slug: squads/examples/clinic-triage-scheduling description: >- Build a multi-assistant clinic experience with specialized assistants for triage, emergency handling, and scheduling using Squads. --- ## Overview Compose multiple assistants into a Squad for safe, specialized healthcare flows: a triage assistant assesses symptoms, an emergency assistant handles urgent cases, and a scheduler books appointments. **Squad Capabilities:** *...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 18,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 19,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/squads",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Introduction to Squads (Multi-Assistant Conversations) subtitle: Use Squads to handle complex workflows and tasks slug: squads description: >- Break complex workflows into multiple specialized Vapi assistants that hand off during a call, reducing hallucination, cost, and latency versus one assistant. --- Squads let you break complex workflows into multiple specialized assistants that hand off to each other during a conversation. Each assistant in a Squad handles a specific part of your workflow; for example, one assistant for lead qualification that transfers to another for...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 20,
+        "title": "JWT authentication",
+        "url": "https://docs.vapi.ai/customization/jwt-authentication",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: JWT authentication subtitle: Sign short-lived tokens on your server for Web SDK calls and API requests slug: customization/jwt-authentication description: >- Create public and private Vapi JWTs signed with HS256 and your private API key, set the required claims, restrict origins and assistants, and fix 401 and 403 errors. --- <Warning> Sign tokens only on your server. Never send your private API key to a browser, a mobile app, or any other client. </Warning> A Vapi JSON Web Token (JWT) is a short-lived credential that you sign on your server with your private API key. Vapi doesn't...",
+        "score": 0.014285714285714285
+      }
+    ]
+  }
+}

@@ -1,0 +1,182 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Soniox
+
+> Connect Soniox to a Vapi assistant and configure Soniox real-time speech-to-text models for low-latency, multilingual transcription and endpointing.
+
+Soniox is a real-time speech-to-text (STT) provider that transcribes caller audio for Vapi assistants. See [Supported models](#supported-models) for the models you can use.
+
+## What is Soniox?
+
+Soniox provides low-latency, multilingual transcription and semantic endpointing for voice assistants.
+
+## Speech-to-text
+
+Set `transcriber.provider` to `soniox` and `transcriber.model` to one of the [supported models](#supported-models). Set `transcriber.languages` to an empty array for automatic language detection.
+
+```bash
+curl -X PATCH "https://api.vapi.ai/assistant/ASSISTANT_ID" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "transcriber": {
+      "provider": "soniox",
+      "model": "stt-rt-v5",
+      "languages": []
+    }
+  }'
+```
+
+For additional API configuration options, review the [`SonioxTranscriber` fields](/api-reference/assistants/create#request.body.transcriber.SonioxTranscriber) in the Create Assistant API reference.
+
+### Supported models
+
+| Model                   | Model ID    |
+| ----------------------- | ----------- |
+| Soniox STT Real-Time v6 | `stt-rt-v6` |
+| Soniox STT Real-Time v5 | `stt-rt-v5` |
+
+If you don't set `transcriber.model`, Vapi uses `stt-rt-v6`.
+
+### Automatic language detection
+
+Set `transcriber.languages` to an empty array to let Soniox automatically detect and transcribe any supported language, including code-switching within a conversation. You can provide expected language codes, such as `["en", "es"]`, instead. Vapi defaults `transcriber.languageHintsStrict` to `true`, which restricts transcription to the provided languages. Set it to `false` to use the values as hints while allowing other supported languages. See [Soniox language hints](https://soniox.com/docs/stt/concepts/language-hints) for provider details.
+
+### Supported languages
+
+The following languages are currently accepted by Vapi for Soniox. See [Soniox supported languages](https://soniox.com/docs/stt/concepts/supported-languages) for provider details.
+
+| Language    | Language code |
+| ----------- | ------------- |
+| Afrikaans   | `af`          |
+| Albanian    | `sq`          |
+| Arabic      | `ar`          |
+| Azerbaijani | `az`          |
+| Basque      | `eu`          |
+| Belarusian  | `be`          |
+| Bengali     | `bn`          |
+| Bosnian     | `bs`          |
+| Bulgarian   | `bg`          |
+| Catalan     | `ca`          |
+| Chinese     | `zh`          |
+| Croatian    | `hr`          |
+| Czech       | `cs`          |
+| Danish      | `da`          |
+| Dutch       | `nl`          |
+| English     | `en`          |
+| Estonian    | `et`          |
+| Finnish     | `fi`          |
+| French      | `fr`          |
+| Galician    | `gl`          |
+| German      | `de`          |
+| Greek       | `el`          |
+| Gujarati    | `gu`          |
+| Hebrew      | `he`          |
+| Hindi       | `hi`          |
+| Hungarian   | `hu`          |
+| Indonesian  | `id`          |
+| Italian     | `it`          |
+| Japanese    | `ja`          |
+| Kannada     | `kn`          |
+| Kazakh      | `kk`          |
+| Korean      | `ko`          |
+| Latvian     | `lv`          |
+| Lithuanian  | `lt`          |
+| Macedonian  | `mk`          |
+| Malay       | `ms`          |
+| Malayalam   | `ml`          |
+| Marathi     | `mr`          |
+| Norwegian   | `no`          |
+| Persian     | `fa`          |
+| Polish      | `pl`          |
+| Portuguese  | `pt`          |
+| Punjabi     | `pa`          |
+| Romanian    | `ro`          |
+| Russian     | `ru`          |
+| Serbian     | `sr`          |
+| Slovak      | `sk`          |
+| Slovenian   | `sl`          |
+| Spanish     | `es`          |
+| Swahili     | `sw`          |
+| Swedish     | `sv`          |
+| Tagalog     | `tl`          |
+| Tamil       | `ta`          |
+| Telugu      | `te`          |
+| Thai        | `th`          |
+| Turkish     | `tr`          |
+| Ukrainian   | `uk`          |
+| Urdu        | `ur`          |
+| Vietnamese  | `vi`          |
+| Welsh       | `cy`          |
+
+## End-of-turn detection
+
+End-of-turn detection, also called endpointing, is how Soniox decides when the caller has finished speaking. For `stt-rt-v5` and `stt-rt-v6`, you can tune it with the settings below.
+
+In the Dashboard, open the assistant's transcriber **Advanced settings** to adjust **Endpoint sensitivity** and **Endpoint latency level**. Through the API, set these `transcriber` fields:
+
+| Field                            | Default | Behavior                                                                                                                                                                     |
+| -------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `endpointSensitivity`            | `0.3`   | Higher values make Soniox end turns sooner. Negative values make it more patient with pauses mid-sentence.                                                                   |
+| `endpointLatencyAdjustmentLevel` | `2`     | Controls how aggressively Soniox reduces the wait before ending a turn, from `0` (most patient) to `3` (most aggressive). Higher levels can split speech into more segments. |
+
+For callers reading long numbers or pausing between parts of a name, lower `endpointLatencyAdjustmentLevel` first. If turns still end too early, lower `endpointSensitivity`.
+
+Soniox advises against negative sensitivity with a latency level above `0`, because the settings work against each other.
+
+For example, this assistant waits longer for pauses:
+
+```json
+{
+  "transcriber": {
+    "provider": "soniox",
+    "model": "stt-rt-v6",
+    "endpointSensitivity": -0.3,
+    "endpointLatencyAdjustmentLevel": 0
+  }
+}
+```
+
+## Low-confidence filter
+
+You can discard transcripts that Soniox returns with low confidence, so the assistant does not respond to uncertain speech. In the dashboard, open the transcriber **Advanced settings** and turn on the **Low-confidence filter** to set a threshold. Via the API, set `transcriber.confidenceThreshold` to a value between `0` and `1`.
+
+```bash
+curl -X PATCH "https://api.vapi.ai/assistant/ASSISTANT_ID" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "transcriber": {
+      "provider": "soniox",
+      "model": "stt-rt-v5",
+      "confidenceThreshold": 0.4
+    }
+  }'
+```
+
+Confidence is the mean of the per-token scores for the transcript. Any final transcript below the threshold is discarded. When `confidenceThreshold` is unset, nothing is discarded by this setting. See the [`SonioxTranscriber` fields](/api-reference/assistants/create#request.body.transcriber.SonioxTranscriber) for the full configuration.
+
+## Echo filtering
+
+With `stt-rt-v6`, Vapi sends the assistant's speech to Soniox as context. Soniox uses it to filter the assistant's own voice out of the caller's transcript, such as echo from a speakerphone, and to improve caller transcription. This is on by default. To turn it off, set `transcriber.agentTextInputEnabled` to `false`. Other Soniox models don't support this setting.
+
+```bash
+curl -X PATCH "https://api.vapi.ai/assistant/ASSISTANT_ID" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "transcriber": {
+      "provider": "soniox",
+      "model": "stt-rt-v6",
+      "agentTextInputEnabled": false
+    }
+  }'
+```
+
+## Related
+
+* Configure a [transcriber fallback plan](/customization/transcriber-fallback-plan).
+* Review the [Soniox speech-to-text models](https://soniox.com/docs/stt/models).

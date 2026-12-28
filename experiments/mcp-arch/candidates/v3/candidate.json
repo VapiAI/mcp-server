@@ -1,0 +1,12 @@
+{
+  "name": "v3",
+  "variant": "default",
+  "transport": "stdio",
+  "command": "node",
+  "args": ["dist/index.js"],
+  "cwd": ".",
+  "env": {},
+  "build": { "command": "npm", "args": ["run", "setup"] },
+  "readyTimeoutMs": 20000,
+  "notes": "MCP v3 prototype: catalog generated from the whole OpenAPI spec (spec/openapi.json snapshot of the docs repo with its openapi-overrides.yml applied) plus overrides.yml. Four tools: search_api, describe_api, read_vapi, write_vapi. Progressive disclosure with resultId follow-ups, merge-safe writes with edits, confirmation for destructive/paid operations. Set VAPI_MCP_READ_ONLY=true in env for read-only mode."
+}

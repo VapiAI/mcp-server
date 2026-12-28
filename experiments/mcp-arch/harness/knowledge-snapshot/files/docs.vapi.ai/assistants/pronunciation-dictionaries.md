@@ -1,0 +1,395 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Pronunciation dictionaries
+
+> Control how a Vapi assistant pronounces specific words, names, and acronyms using pronunciation dictionaries with phoneme and alias rules by voice provider.
+
+## Overview
+
+Pronunciation dictionaries allow you to customize how your AI assistant pronounces specific words, names, acronyms, or technical terms. This feature is particularly useful for ensuring consistent pronunciation of brand names, proper nouns, or industry-specific terminology that might be mispronounced by default.
+
+Pronunciation dictionaries are supported by the following voice providers:
+
+* **ElevenLabs** — phoneme rules (IPA and CMU Arpabet) and alias rules
+* **Cartesia** — "sounds-like" aliases and IPA notation (sonic-3 model only)
+* **Vapi built-in voices** — pronunciation dictionaries via a unified locator
+
+## Dictionary routing
+
+Adding a pronunciation dictionary to a Vapi Voice can change its underlying text-to-speech provider. For example, adding a Cartesia dictionary to a supported Vapi Voice v2 configuration routes the voice through Cartesia Sonic 3.5, with xAI as a fallback.
+
+Voice markup is provider-specific. xAI uses [speech tags](https://docs.x.ai/developers/model-capabilities/audio/text-to-speech#speech-tags), while Cartesia uses [SSML-like tags](https://docs.cartesia.ai/build-with-cartesia/capability-guides/ssml-tags). Vapi does not translate markup between providers, so a tag supported by one provider might be spoken aloud by another instead of being applied.
+
+Choose your pacing approach based on whether portability or precise timing matters more:
+
+* **For pacing across providers**, use commas, semicolons, and periods. These produce more consistent pacing across TTS providers than provider-specific markup.
+* **For precise timing**, use markup supported by the active primary provider. For example, a supported Vapi Voice v2 configuration with a Cartesia dictionary routes through Cartesia, so use Cartesia [`<break>` tags](https://docs.cartesia.ai/build-with-cartesia/capability-guides/ssml-tags#pauses-and-breaks).
+
+Test prompt formatting after adding or removing a pronunciation dictionary. If you use provider-specific markup, also test the fallback route; the xAI fallback might not interpret Cartesia markup as intended.
+
+## How Pronunciation Dictionaries Work
+
+#### Create Pronunciation Rules
+
+Define specific words or phrases and how they should be pronounced using either phonetic notation or word substitutions.
+
+#### Upload Dictionary to Vapi
+
+Create a pronunciation dictionary through Vapi's API with your custom rules.
+
+#### Configure Your Assistant
+
+Associate the pronunciation dictionary with your assistant's voice configuration.
+
+#### Automatic Application
+
+When your assistant encounters the specified words during conversation, it will use your custom pronunciations automatically.
+
+## Sample Audio Examples
+
+Below are examples demonstrating the difference between pronunciations with and without pronunciation dictionaries:
+
+Corrected pronunciations:
+
+* "Nginx" → "Engine-X" (using alias rule)
+* "Kubernetes" → "/ˌkuːbərˈneɪtiːz/" (using phoneme rule)
+
+**Without Pronunciation Dictionary:**
+
+**With Pronunciation Dictionary:**
+
+## Prerequisites
+
+* A Vapi assistant configured with an **ElevenLabs**, **Cartesia**, or **Vapi** voice
+* For ElevenLabs: understanding of phonetic notation (IPA or CMU Arpabet) for phoneme-based rules
+* For Cartesia: the `sonic-3` voice model (pronunciation dictionaries are only available on sonic-3)
+* Access to Vapi's API for dictionary creation
+
+## Types of Pronunciation Rules
+
+### ElevenLabs Rules
+
+#### Phoneme Rules
+
+Phoneme rules specify exact pronunciation using phonetic alphabets. These provide the most precise control over pronunciation.
+
+**Supported Alphabets:**
+
+* **IPA (International Phonetic Alphabet)**: More universal, uses symbols like `/tə'meɪtoʊ/`
+* **CMU Arpabet**: ASCII-based format, uses notation like `T AH M EY T OW`
+
+**Model Compatibility:**
+Phoneme rules only work with specific ElevenLabs models:
+
+* `eleven_turbo_v2`
+* `eleven_flash_v2`
+
+#### Alias Rules
+
+Alias rules replace words with alternative spellings or phrases. These work with all ElevenLabs models and are useful for:
+
+* Converting acronyms to full phrases (e.g., "UN" → "United Nations")
+* Providing phonetic spellings for difficult words
+* Standardizing pronunciation across different contexts
+
+### Cartesia Rules
+
+Cartesia pronunciation dictionaries use a `text` and `alias` format. Each entry maps a word to its pronunciation. Cartesia supports two alias styles:
+
+* **Sounds-like guidance**: A plain-English hint for how to say the word (e.g., `"VAH-pee"`)
+* **IPA notation**: Precise phonetic spelling wrapped in angle brackets (e.g., `"<<ˈ|v|ɑ|ˈ|p|i>>"`)
+
+> **Note**
+>
+> Cartesia pronunciation dictionaries are only available with the `sonic-3` (or newer) model. In the dashboard, the pronunciation dictionary option only appears once you select a supported model.
+
+## Implementation
+
+### ElevenLabs
+
+#### Create a Pronunciation Dictionary
+
+Use Vapi's API to create a pronunciation dictionary with your custom rules.
+
+```bash
+POST https://api.vapi.ai/provider/11labs/pronunciation-dictionary
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+```
+
+```json
+{
+  "name": "My Custom Dictionary",
+  "rules": [
+    {
+      "stringToReplace": "tomato",
+      "type": "phoneme",
+      "phoneme": "/tə'meɪtoʊ/",
+      "alphabet": "ipa"
+    },
+    {
+      "stringToReplace": "Vapi",
+      "type": "phoneme", 
+      "phoneme": "V AE P IY",
+      "alphabet": "cmu-arpabet"
+    },
+    {
+      "stringToReplace": "UN",
+      "type": "alias",
+      "alias": "United Nations"
+    }
+  ]
+}
+```
+
+The API will respond with:
+
+```json
+{
+  "pronunciationDictionaryId": "rjshI10OgN6KxqtJBqO4",
+  "versionId": "xJl0ImZzi3cYp61T0UQG",
+  "name": "My Custom Dictionary",
+  "rules": [
+    {
+      "stringToReplace": "UN",
+      "type": "alias",
+      "alias": "United Nations"
+    }
+  ],
+  "createdAt": "2024-01-15T10:30:00Z"
+}
+```
+
+#### Configure Your Assistant's Voice
+
+Update your assistant configuration to use the pronunciation dictionary.
+
+```json
+{
+  "voice": {
+    "model": "eleven_turbo_v2_5",
+    "voiceId": "sarah",
+    "provider": "11labs",
+    "stability": 0.5,
+    "similarityBoost": 0.75,
+    "pronunciationDictionaryLocators": [
+      {
+        "pronunciationDictionaryId": "rjshI10OgN6KxqtJBqO4",
+        "versionId": "xJl0ImZzi3cYp61T0UQG"
+      }
+    ]
+  }
+}
+```
+
+> **Note**
+>
+> When a pronunciation dictionary is added, SSML parsing will be automatically enabled for your assistant.
+
+#### Test Your Pronunciation
+
+Create a test call or use the Vapi playground to verify that your custom pronunciations are working correctly.
+
+### Cartesia
+
+#### Create a Pronunciation Dictionary
+
+Use Vapi's API to create a Cartesia pronunciation dictionary.
+
+```bash
+POST https://api.vapi.ai/provider/cartesia/pronunciation-dictionary
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+```
+
+```json
+{
+  "name": "My Cartesia Dictionary",
+  "items": [
+    {
+      "text": "Vapi",
+      "alias": "VAH-pee"
+    },
+    {
+      "text": "Nginx",
+      "alias": "Engine-X"
+    },
+    {
+      "text": "GIF",
+      "alias": "<<ˈ|dʒ|ɪ|f>>"
+    }
+  ]
+}
+```
+
+The API will respond with a dictionary object containing an `id` you'll use in the next step.
+
+#### Configure Your Assistant's Voice
+
+Add the pronunciation dictionary ID to your Cartesia voice configuration.
+
+```json
+{
+  "voice": {
+    "model": "sonic-3",
+    "voiceId": "your-cartesia-voice-id",
+    "provider": "cartesia",
+    "pronunciationDictId": "dict_abc123"
+  }
+}
+```
+
+#### Test Your Pronunciation
+
+Create a test call or use the Vapi playground to verify that your custom pronunciations are working correctly.
+
+### Vapi Built-in Voices
+
+#### Create an ElevenLabs Pronunciation Dictionary
+
+For Vapi v1 built-in voices, create the pronunciation dictionary through the ElevenLabs endpoint shown above. The response includes both a dictionary ID and a `versionId`. Keep the dictionary ID, and keep the `versionId` if you want to pin that version.
+
+Vapi built-in voices use a unified `pronunciationDictionary` field, but most v1 built-in voices route through ElevenLabs under the hood. Do not assume a Cartesia dictionary ID works with every Vapi built-in voice. Cartesia dictionary IDs only apply to Vapi voices that are routed to a Cartesia Sonic voice path.
+
+#### Configure Your Assistant's Voice
+
+Add the ElevenLabs pronunciation dictionary locator to your Vapi voice configuration.
+
+```json
+{
+  "voice": {
+    "provider": "vapi",
+    "version": 1,
+    "voiceId": "Kylie",
+    "pronunciationDictionary": [
+      {
+        "pronunciationDictId": "rjshI10OgN6KxqtJBqO4",
+        "versionId": "xJl0ImZzi3cYp61T0UQG"
+      }
+    ]
+  }
+}
+```
+
+> **Note**
+>
+> For ElevenLabs-backed dictionaries, `versionId` is optional. Set it to pin the exact dictionary version that the Vapi voice should use. To use the dictionary's latest version, leave out `versionId` and set `provider` to `11labs`.
+
+#### Test Your Pronunciation
+
+Create a test call or use the Vapi playground to verify that your custom pronunciations are working correctly.
+
+## Using Your Own ElevenLabs Account (BYOK)
+
+If you're using your own ElevenLabs API key (Bring Your Own Key), you can create pronunciation dictionaries directly in your ElevenLabs account and reference them in Vapi:
+
+1. Create a pronunciation dictionary in your ElevenLabs account
+2. Note the `pronunciationDictionaryId` and `versionId` from ElevenLabs
+3. Use these IDs in your Vapi assistant configuration:
+
+```json
+{
+  "voice": {
+    "model": "eleven_turbo_v2_5",
+    "voiceId": "your-voice-id",
+    "provider": "11labs",
+    "pronunciationDictionaryLocators": [
+      {
+        "pronunciationDictionaryId": "your-elevenlabs-dict-id",
+        "versionId": "your-elevenlabs-version-id"
+      }
+    ]
+  }
+}
+```
+
+## Managing Pronunciation Dictionaries
+
+### ElevenLabs
+
+#### List Your Dictionaries
+
+```bash
+GET https://api.vapi.ai/provider/11labs/pronunciation-dictionary
+Authorization: Bearer YOUR_API_KEY
+```
+
+#### Update Dictionary Rules
+
+```bash
+PATCH https://api.vapi.ai/provider/11labs/pronunciation-dictionary/{dictionaryId}
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+```
+
+```json
+{
+  "rules": [
+    {
+      "stringToReplace": "tomato",
+      "type": "phoneme",
+      "phoneme": "/tə'mɑːtoʊ/",
+      "alphabet": "ipa"
+    }
+  ]
+}
+```
+
+### Cartesia
+
+#### List Your Dictionaries
+
+```bash
+GET https://api.vapi.ai/provider/cartesia/pronunciation-dictionary
+Authorization: Bearer YOUR_API_KEY
+```
+
+#### Update Dictionary Items
+
+```bash
+PATCH https://api.vapi.ai/provider/cartesia/pronunciation-dictionary/{dictionaryId}
+Content-Type: application/json
+Authorization: Bearer YOUR_API_KEY
+```
+
+```json
+{
+  "items": [
+    {
+      "text": "Vapi",
+      "alias": "VAH-pee"
+    }
+  ]
+}
+```
+
+## Best Practices
+
+> **Note**
+>
+> * **Case Sensitivity**: Pronunciation dictionary searches are case-sensitive. Create separate entries for different capitalizations if needed.
+> * **Order Matters**: Rules are applied in the order they appear in the dictionary. The first matching rule is used.
+> * **Testing**: Always test pronunciation changes with your specific voice and model combination.
+> * **Phoneme Accuracy**: Ensure proper stress marking for multi-syllable words when using phoneme rules.
+> * **Model Compatibility**: ElevenLabs phoneme rules only work with `eleven_turbo_v2` and `eleven_flash_v2`. Cartesia pronunciation dictionaries require the `sonic-3` model.
+
+## Common Issues
+
+**Pronunciation Not Applied**
+
+* Verify you're using a compatible model (ElevenLabs phoneme rules need specific models; Cartesia needs `sonic-3`)
+* Check that the word to replace exactly matches the text in your content (case-sensitive)
+* Ensure the pronunciation dictionary is properly referenced in your voice configuration
+
+**SSML Conflicts**
+
+* When pronunciation dictionaries are enabled, SSML parsing is automatically activated
+* Ensure any existing SSML tags in your content are properly formatted
+
+**Performance Impact**
+
+* Large dictionaries may slightly increase processing time
+* Consider organizing rules by frequency of use for optimal performance

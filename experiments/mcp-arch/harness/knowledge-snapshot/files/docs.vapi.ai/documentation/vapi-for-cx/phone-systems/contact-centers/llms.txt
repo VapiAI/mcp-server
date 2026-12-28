@@ -1,0 +1,15 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Contact centers
+
+## Docs
+
+- [Genesys Cloud](https://docs.vapi.ai/phone-systems/genesys.md): Send calls from a Genesys Cloud Architect flow to your Vapi for CX agent's number, and hand callers back to a Genesys number that queues them for your people.
+- [Five9](https://docs.vapi.ai/phone-systems/five9.md): Send calls from a Five9 IVR script to your Vapi for CX agent's number, then return callers to the script when the agent is done or hand them to a Five9 number.
+- [Amazon Connect](https://docs.vapi.ai/phone-systems/amazon-connect.md): Send calls from an Amazon Connect flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Connect number.
+- [Cisco Webex](https://docs.vapi.ai/phone-systems/cisco-webex.md): Send calls from a Webex Contact Center flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Webex number.
+- [Talkdesk](https://docs.vapi.ai/phone-systems/talkdesk.md): Send calls from a Talkdesk Studio flow to your Vapi for CX agent's number, and hand callers back to a Talkdesk number whose flow queues them for your people.
+- [NICE CXone](https://docs.vapi.ai/phone-systems/nice-cxone.md): Send calls from a NICE CXone Studio script to your Vapi for CX agent's number, and hand callers back to a CXone number whose script requests an agent.

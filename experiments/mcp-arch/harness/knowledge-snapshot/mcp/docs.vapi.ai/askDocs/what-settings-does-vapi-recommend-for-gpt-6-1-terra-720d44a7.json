@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Vapi recommends setting `provider` to `openai`, `model` to `gpt-6.1-terra`, `reasoningEffort` to `low`, and `serviceTier` to `fast` inside your assistant's existing `model` object [^1].\n\n## Recommended settings\n\nSet these fields inside your assistant's existing `model` object, and keep its other fields, such as `messages` and `tools`, as they are [^1].\n\n```json\n{\n  \"model\": {\n    \"provider\": \"openai\",\n    \"model\": \"gpt-6.1-terra\",\n    \"reasoningEffort\": \"low\",\n    \"serviceTier\": \"fast\"\n  }\n}\n```\n\nFor 5.6 Terra, set `model` to `gpt-5.6-terra` and keep the other settings the same [^1].\n\n## Things to keep in mind\n\nThe guidance was last updated in November 2026 and may change as the models evolve, so check the page again before each migration [^1]. The page is a starting point, and your assistant may behave differently in ways Vapi's tests didn't show, so test your own key scenarios before you switch [^1].\n\nThe migration overview also notes that OpenAI is retiring `gpt-4.1` on January 14, 2027, and that Vapi recommends starting with Sapien. If Sapien doesn't fit your assistant, it points to the Terra and Luna prompt tips as alternatives [^2].\n\nIn summary, use `gpt-6.1-terra` with `reasoningEffort: \"low\"` and `serviceTier: \"fast\"` under the `openai` provider, and validate with your own test scenarios before switching your live assistant.\n\n[^1]: https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra\n[^2]: https://docs.vapi.ai/migrating-from-gpt-4-1"
+    }
+  ]
+}

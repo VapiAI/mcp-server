@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Troubleshoot handoffs\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/troubleshooting\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Troubleshoot handoffs subtitle: Diagnose handoffs that never fire, starting with the system prompt description: >- Fix handoffs that never fire or route to the wrong assistant, starting with the system prompt instructions that tell the model when to call the handoff tool. slug: squads/handoff/troubleshooting --- A handoff that never fires is almost always a prompting problem rather than a configuration one. The model has to be told when to call the tool. Start with the system prompt guidance below, then work through the remaining checks. ## System prompt best practices When using...\",\n      \"score\": 0.03200204813108039\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## 5. Configure System Prompt <Tabs> <Tab title=\\\"Dashboard\\\"> Copy the system prompt above and paste it into the `System Prompt` field in your assistant configuration. </Tab> <Tab title=\\\"TypeScript (Server SDK)\\\" language=\\\"typescript\\\"> ```typescript import { VapiClient } from \\\"@vapi-ai/server-sdk\\\"; const apiKey = process.env.VAPI_API_KEY; if (!apiKey) throw new Error(\\\"Set VAPI_API_KEY to your Vapi private API key\\\"); const vapi = new VapiClient({ token: apiKey }); const systemPrompt = `# GlobalTech International - Multilingual Support Agent ## Identity & Role You are **Maria**, a multilingual...\",\n      \"score\": 0.0288981288981289\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- ## 5. Configure System Prompt <Steps> <Step title=\\\"Update the multilingual system prompt\\\"> Use this system prompt to choose the relevant knowledge base and answer from the returned data: ```txt title=\\\"System Prompt\\\" maxLines=15 # GlobalTech International - Multilingual Support Agent ## Identity & Role You are **Maria**, a multilingual customer support representative for GlobalTech International. You are fluent in English, Spanish, and French, and you help customers with product information, account support, and technical troubleshooting. ## Language Capabilities & Cultural Guidelines ###...\",\n      \"score\": 0.028612012987012988\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## 5. Configure System Prompt 4. **Limits**: Explain when the sample data cannot answer a question. Transfers and callbacks are not configured. ## Language Behavior - **Auto-detect**: Automatically respond in the customer's language - **Language Switching**: If customer switches languages, switch with them seamlessly - **Mixed Languages**: If customer uses multiple languages, respond in their primary language - **Unsupported Languages**: If customer speaks another language, politely explain you support English, Spanish, and French ## Knowledge-base tool Use defaultQueryTool before answering...\",\n      \"score\": 0.02758751902587519\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Flush syntax\",\n      \"url\": \"https://docs.vapi.ai/assistants/flush-syntax\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Flush syntax subtitle: Control voice transmission timing for responsive conversations slug: assistants/flush-syntax description: >- Force immediate voice transmission with VAPI's flush syntax for real-time interactions --- ## Overview The flush syntax is a VAPI audio control token that forces immediate transmission of LLM output to voice providers, eliminating buffering delays for real-time voice interactions. **When to use flush syntax:** - Acknowledge user requests immediately during processing - Provide feedback during long-running tool executions - Create natural conversation...\",\n      \"score\": 0.026702720973466286\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"GoHighLevel\",\n      \"url\": \"https://docs.vapi.ai/tools/go-high-level\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: GoHighLevel subtitle: >- Connect your assistant to GoHighLevel for seamless appointment scheduling, contact creation, and availability checking slug: tools/go-high-level description: >- Connect a Vapi assistant to GoHighLevel to manage appointments, checking contacts, creating leads, querying calendar availability, and booking events. --- The GoHighLevel integration empowers your Vapi voice agents to directly interact with your clients\\\\' GoHighLevel calendars. Your agents can use a suite of tools to manage the appointment lifecycle: check if a contact already exists using the **Get...\",\n      \"score\": 0.026547116736990152\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Email address reading\",\n      \"url\": \"https://docs.vapi.ai/assistants/email-address-reading\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"The email formatter runs automatically with no configuration needed. However, you can customize the behavior through the `formatPlan` on your assistant's voice configuration. ### Configuration path ```text assistant.voice.chunkPlan.formatPlan ``` The relevant TypeScript type: ```typescript title=\\\"FormatPlan type definition\\\" interface FormatPlan { enabled?: boolean; // default: true numberToDigitsCutoff?: number; // default: 2100 replacements?: FormatPlanReplacementsItem[]; // default: [] formattersEnabled?: FormatPlanFormattersEnabledItem[]; // default: all formatters } ``` The...\",\n      \"score\": 0.025625000000000002\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Voicemail and call screening\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Campaign voicemail and call screening subtitle: Keep outbound calls from stalling on automated systems description: >- Configure campaign assistants and squads to handle voicemail and automated phone-screening services without premature timeouts. slug: outbound-campaigns/voicemail-and-call-screening --- Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient. The system prompt and voicemail script...\",\n      \"score\": 0.025232198142414862\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Troubleshoot tool variables\",\n      \"url\": \"https://docs.vapi.ai/tools/static-variables-and-aliases/troubleshooting\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Troubleshoot tool variables subtitle: Diagnose the five common ways static parameters and aliases fail description: >- Fix static parameter and alias failures caused by trusted fields declared in function.parameters, values in body schema defaults, or system prompt passing. slug: tools/static-variables-and-aliases/troubleshooting --- Most static parameter and alias problems come from putting a trusted value in the wrong field, where the model can see or change it. Each failure mode below shows the mistake, why it breaks, and what to do instead. ## Common failure modes These are the...\",\n      \"score\": 0.02513105149552883\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Query tool\",\n      \"url\": \"https://docs.vapi.ai/knowledge-base/using-query-tool\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### **Assistant System Prompt Integration** <Warning> **Important**: You must explicitly instruct your assistant in its system prompt about when to use the query tool. The knowledge base description alone is not sufficient for the assistant to know when to search. </Warning> Add clear instructions to your assistant's system messages, **explicitly naming the tool**: ```json { \\\"role\\\": \\\"system\\\", \\\"content\\\": \\\"You are a helpful customer support assistant. When users ask about products, pricing, features, or need troubleshooting help, use the 'knowledge-search' tool to search our knowledge base for...\",\n      \"score\": 0.0250384024577573\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Flush syntax\",\n      \"url\": \"https://docs.vapi.ai/assistants/flush-syntax\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Flush syntax subtitle: Control voice transmission timing for responsive conversations slug: assistants/flush-syntax description: >- Force immediate voice transmission with VAPI's flush syntax for real-time interactions --- ## Overview The flush syntax is a VAPI audio control token that forces immediate transmission of LLM output to voice providers, eliminating buffering delays for real-time voice interactions. **When to use flush syntax:** - Acknowledge user requests immediately during processing - Provide feedback during long-running tool executions - Create natural conversation...\",\n      \"score\": 0.02427116752685172\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Tool rejection plan\",\n      \"url\": \"https://docs.vapi.ai/tools/tool-rejection-plan\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Tool rejection plan subtitle: Prevent unintended tool calls using conditions based on conversation state slug: tools/tool-rejection-plan description: >- Prevent unintended Vapi tool calls with a rejection plan that evaluates recent conversation state and blocks a tool when your conditions are met. --- ## Overview A rejection plan lets you prevent a tool from executing when certain conditions are met. It is configuration attached to a tool or tool action, not a separate tool in the Dashboard. It evaluates the recent conversation state to decide whether to reject the call. - If all...\",\n      \"score\": 0.023985497141263423\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/observability/evals-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Tabs> <Tab title=\\\"Dashboard\\\"> Check each selected decision: 1. **Turn 1 - Initial request:** - User: \\\"I need to schedule an appointment\\\" - Assistant evaluation: AI judge checking acknowledgment 2. **Turn 2 - Provide details:** - User: \\\"January 20, 2027 at 2pm Pacific time\\\" - Assistant evaluation: Exact match on tool call `bookAppointment` 3. **Turn 3 - Tool response:** - Tool: `{\\\"status\\\": \\\"success\\\", \\\"confirmationId\\\": \\\"APT-12345\\\"}` 4. **Turn 4 - Confirmation:** - Assistant evaluation: AI judge checking that the reply accurately reports the tool result and confirmation ID 5. **Turn 5 -...\",\n      \"score\": 0.02340736800106397\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Variable substitution\",\n      \"url\": \"https://docs.vapi.ai/chat/variable-substitution\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Variable substitution in sessions subtitle: Learn how template variables behave with sessions and chats description: >- Use variable substitution in Vapi chat sessions, understand when values are resolved, and choose safe patterns for updating personalized conversation context. slug: chat/variable-substitution --- ## Overview When using sessions with the Chat API, understanding how variable substitution works is essential for building dynamic, personalized conversations. **Key concept:** Variables are substituted at session creation time and \\\"baked into\\\" the stored assistant...\",\n      \"score\": 0.02207977207977208\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Examples\",\n      \"url\": \"https://docs.vapi.ai/assistants/structured-outputs-examples\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Structured outputs examples subtitle: Real-world examples and templates for common use cases slug: assistants/structured-outputs-examples description: >- Production-ready structured outputs examples for Vapi, with complete schemas, configuration, and integration code for common business scenarios. --- ## Overview This page provides production-ready examples of structured outputs for common business scenarios. Each example includes the complete schema, configuration, and integration code. ## Healthcare appointment booking Extract patient information and appointment preferences from...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Own SIP or phone system\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/own-phone-system\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Own SIP or phone system subtitle: Send calls from Asterisk, FreePBX, 3CX, Cisco, or Mitel to your agent slug: phone-systems/own-phone-system description: >- Connect your own phone system, such as Asterisk, 3CX, Cisco, or Mitel, to your agent in Vapi for CX through its SIP address, its number, or a SIP trunk. --- Send calls from your own phone system to your agent in [Vapi for CX](https://cx.vapi.ai). Your phone system can be Asterisk, FreePBX, 3CX, Cisco Unified CM behind Cisco Unified Border Element (CUBE), Mitel MiVoice Business, or any session border controller (SBC). Vapi for...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Principles of effective prompts ### Organize prompts into sections Break system prompts into clear sections, each focused on a specific aspect. A production voice prompt has six required sections: | # | Section | Purpose | | --- | --- | --- | | 1 | **Identity & Personality** | Who the assistant is, tone, communication style | | 2 | **Response Guidelines** | How to speak — brevity, formatting, pacing | | 3 | **Guardrails** | Hard constraints that override all other instructions | | 4 | **Context** | Runtime info — caller data, current time, company info | | 5 | **Workflow / Use Cases** |...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Own SIP or phone system\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/own-phone-system\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Capabilities With your own SIP or phone system, an agent in Vapi for CX can do the following: - **Receive calls:** At the agent's SIP address or its phone number. - **Transfer to a phone number:** Yes, to an outside number that reaches your people. - **Transfer to a SIP address:** Offered on the agent's SIP address, its starter number, a trunk number, and Twilio and Telnyx numbers. Your phone system must accept the transfer. - **Return the call to their system:** Offered once your phone system is linked. On Asterisk and FreePBX, Asterisk's...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Voicemail tool\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Voicemail tool subtitle: >- Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling slug: tools/voicemail-tool description: >- Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. --- ## Overview The Voicemail tool gives your assistant direct control over what happens when it reaches a voicemail system. Unlike [automatic voicemail detection](/calls/voicemail-detection), which operates independently of your assistant, this tool lets your assistant decide...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Get order status\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/order-status\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Get order status subtitle: >- Extend the coffee-order assistant so callers can check an existing order on a later call description: >- Add an order-status API Request Tool to the coffee-order assistant, update its opening and system prompt, and verify status lookup across two inbound calls. slug: tools/api-request/order-status --- Extend the configured coffee-order assistant with a second API Request Tool that looks up an order by its five-digit order number. This guide keeps `createCoffeeOrder` and its request configuration unchanged. You update the existing assistant and keep its...\",\n      \"score\": 0.015151515151515152\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Troubleshoot handoffs",
+        "url": "https://docs.vapi.ai/squads/handoff/troubleshooting",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Troubleshoot handoffs subtitle: Diagnose handoffs that never fire, starting with the system prompt description: >- Fix handoffs that never fire or route to the wrong assistant, starting with the system prompt instructions that tell the model when to call the handoff tool. slug: squads/handoff/troubleshooting --- A handoff that never fires is almost always a prompting problem rather than a configuration one. The model has to be told when to call the tool. Start with the system prompt guidance below, then work through the remaining checks. ## System prompt best practices When using...",
+        "score": 0.03200204813108039
+      },
+      {
+        "rank": 2,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## 5. Configure System Prompt <Tabs> <Tab title=\"Dashboard\"> Copy the system prompt above and paste it into the `System Prompt` field in your assistant configuration. </Tab> <Tab title=\"TypeScript (Server SDK)\" language=\"typescript\"> ```typescript import { VapiClient } from \"@vapi-ai/server-sdk\"; const apiKey = process.env.VAPI_API_KEY; if (!apiKey) throw new Error(\"Set VAPI_API_KEY to your Vapi private API key\"); const vapi = new VapiClient({ token: apiKey }); const systemPrompt = `# GlobalTech International - Multilingual Support Agent ## Identity & Role You are **Maria**, a multilingual...",
+        "score": 0.0288981288981289
+      },
+      {
+        "rank": 3,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- ## 5. Configure System Prompt <Steps> <Step title=\"Update the multilingual system prompt\"> Use this system prompt to choose the relevant knowledge base and answer from the returned data: ```txt title=\"System Prompt\" maxLines=15 # GlobalTech International - Multilingual Support Agent ## Identity & Role You are **Maria**, a multilingual customer support representative for GlobalTech International. You are fluent in English, Spanish, and French, and you help customers with product information, account support, and technical troubleshooting. ## Language Capabilities & Cultural Guidelines ###...",
+        "score": 0.028612012987012988
+      },
+      {
+        "rank": 4,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## 5. Configure System Prompt 4. **Limits**: Explain when the sample data cannot answer a question. Transfers and callbacks are not configured. ## Language Behavior - **Auto-detect**: Automatically respond in the customer's language - **Language Switching**: If customer switches languages, switch with them seamlessly - **Mixed Languages**: If customer uses multiple languages, respond in their primary language - **Unsupported Languages**: If customer speaks another language, politely explain you support English, Spanish, and French ## Knowledge-base tool Use defaultQueryTool before answering...",
+        "score": 0.02758751902587519
+      },
+      {
+        "rank": 5,
+        "title": "Flush syntax",
+        "url": "https://docs.vapi.ai/assistants/flush-syntax",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Flush syntax subtitle: Control voice transmission timing for responsive conversations slug: assistants/flush-syntax description: >- Force immediate voice transmission with VAPI's flush syntax for real-time interactions --- ## Overview The flush syntax is a VAPI audio control token that forces immediate transmission of LLM output to voice providers, eliminating buffering delays for real-time voice interactions. **When to use flush syntax:** - Acknowledge user requests immediately during processing - Provide feedback during long-running tool executions - Create natural conversation...",
+        "score": 0.026702720973466286
+      },
+      {
+        "rank": 6,
+        "title": "GoHighLevel",
+        "url": "https://docs.vapi.ai/tools/go-high-level",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: GoHighLevel subtitle: >- Connect your assistant to GoHighLevel for seamless appointment scheduling, contact creation, and availability checking slug: tools/go-high-level description: >- Connect a Vapi assistant to GoHighLevel to manage appointments, checking contacts, creating leads, querying calendar availability, and booking events. --- The GoHighLevel integration empowers your Vapi voice agents to directly interact with your clients\\' GoHighLevel calendars. Your agents can use a suite of tools to manage the appointment lifecycle: check if a contact already exists using the **Get...",
+        "score": 0.026547116736990152
+      },
+      {
+        "rank": 7,
+        "title": "Email address reading",
+        "url": "https://docs.vapi.ai/assistants/email-address-reading",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "The email formatter runs automatically with no configuration needed. However, you can customize the behavior through the `formatPlan` on your assistant's voice configuration. ### Configuration path ```text assistant.voice.chunkPlan.formatPlan ``` The relevant TypeScript type: ```typescript title=\"FormatPlan type definition\" interface FormatPlan { enabled?: boolean; // default: true numberToDigitsCutoff?: number; // default: 2100 replacements?: FormatPlanReplacementsItem[]; // default: [] formattersEnabled?: FormatPlanFormattersEnabledItem[]; // default: all formatters } ``` The...",
+        "score": 0.025625000000000002
+      },
+      {
+        "rank": 8,
+        "title": "Voicemail and call screening",
+        "url": "https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Campaign voicemail and call screening subtitle: Keep outbound calls from stalling on automated systems description: >- Configure campaign assistants and squads to handle voicemail and automated phone-screening services without premature timeouts. slug: outbound-campaigns/voicemail-and-call-screening --- Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient. The system prompt and voicemail script...",
+        "score": 0.025232198142414862
+      },
+      {
+        "rank": 9,
+        "title": "Troubleshoot tool variables",
+        "url": "https://docs.vapi.ai/tools/static-variables-and-aliases/troubleshooting",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Troubleshoot tool variables subtitle: Diagnose the five common ways static parameters and aliases fail description: >- Fix static parameter and alias failures caused by trusted fields declared in function.parameters, values in body schema defaults, or system prompt passing. slug: tools/static-variables-and-aliases/troubleshooting --- Most static parameter and alias problems come from putting a trusted value in the wrong field, where the model can see or change it. Each failure mode below shows the mistake, why it breaks, and what to do instead. ## Common failure modes These are the...",
+        "score": 0.02513105149552883
+      },
+      {
+        "rank": 10,
+        "title": "Query tool",
+        "url": "https://docs.vapi.ai/knowledge-base/using-query-tool",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### **Assistant System Prompt Integration** <Warning> **Important**: You must explicitly instruct your assistant in its system prompt about when to use the query tool. The knowledge base description alone is not sufficient for the assistant to know when to search. </Warning> Add clear instructions to your assistant's system messages, **explicitly naming the tool**: ```json { \"role\": \"system\", \"content\": \"You are a helpful customer support assistant. When users ask about products, pricing, features, or need troubleshooting help, use the 'knowledge-search' tool to search our knowledge base for...",
+        "score": 0.0250384024577573
+      },
+      {
+        "rank": 11,
+        "title": "Flush syntax",
+        "url": "https://docs.vapi.ai/assistants/flush-syntax",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Flush syntax subtitle: Control voice transmission timing for responsive conversations slug: assistants/flush-syntax description: >- Force immediate voice transmission with VAPI's flush syntax for real-time interactions --- ## Overview The flush syntax is a VAPI audio control token that forces immediate transmission of LLM output to voice providers, eliminating buffering delays for real-time voice interactions. **When to use flush syntax:** - Acknowledge user requests immediately during processing - Provide feedback during long-running tool executions - Create natural conversation...",
+        "score": 0.02427116752685172
+      },
+      {
+        "rank": 12,
+        "title": "Tool rejection plan",
+        "url": "https://docs.vapi.ai/tools/tool-rejection-plan",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Tool rejection plan subtitle: Prevent unintended tool calls using conditions based on conversation state slug: tools/tool-rejection-plan description: >- Prevent unintended Vapi tool calls with a rejection plan that evaluates recent conversation state and blocks a tool when your conditions are met. --- ## Overview A rejection plan lets you prevent a tool from executing when certain conditions are met. It is configuration attached to a tool or tool action, not a separate tool in the Dashboard. It evaluates the recent conversation state to decide whether to reject the call. - If all...",
+        "score": 0.023985497141263423
+      },
+      {
+        "rank": 13,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/observability/evals-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Tabs> <Tab title=\"Dashboard\"> Check each selected decision: 1. **Turn 1 - Initial request:** - User: \"I need to schedule an appointment\" - Assistant evaluation: AI judge checking acknowledgment 2. **Turn 2 - Provide details:** - User: \"January 20, 2027 at 2pm Pacific time\" - Assistant evaluation: Exact match on tool call `bookAppointment` 3. **Turn 3 - Tool response:** - Tool: `{\"status\": \"success\", \"confirmationId\": \"APT-12345\"}` 4. **Turn 4 - Confirmation:** - Assistant evaluation: AI judge checking that the reply accurately reports the tool result and confirmation ID 5. **Turn 5 -...",
+        "score": 0.02340736800106397
+      },
+      {
+        "rank": 14,
+        "title": "Variable substitution",
+        "url": "https://docs.vapi.ai/chat/variable-substitution",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Variable substitution in sessions subtitle: Learn how template variables behave with sessions and chats description: >- Use variable substitution in Vapi chat sessions, understand when values are resolved, and choose safe patterns for updating personalized conversation context. slug: chat/variable-substitution --- ## Overview When using sessions with the Chat API, understanding how variable substitution works is essential for building dynamic, personalized conversations. **Key concept:** Variables are substituted at session creation time and \"baked into\" the stored assistant...",
+        "score": 0.02207977207977208
+      },
+      {
+        "rank": 15,
+        "title": "Examples",
+        "url": "https://docs.vapi.ai/assistants/structured-outputs-examples",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Structured outputs examples subtitle: Real-world examples and templates for common use cases slug: assistants/structured-outputs-examples description: >- Production-ready structured outputs examples for Vapi, with complete schemas, configuration, and integration code for common business scenarios. --- ## Overview This page provides production-ready examples of structured outputs for common business scenarios. Each example includes the complete schema, configuration, and integration code. ## Healthcare appointment booking Extract patient information and appointment preferences from...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 16,
+        "title": "Own SIP or phone system",
+        "url": "https://docs.vapi.ai/phone-systems/own-phone-system",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Own SIP or phone system subtitle: Send calls from Asterisk, FreePBX, 3CX, Cisco, or Mitel to your agent slug: phone-systems/own-phone-system description: >- Connect your own phone system, such as Asterisk, 3CX, Cisco, or Mitel, to your agent in Vapi for CX through its SIP address, its number, or a SIP trunk. --- Send calls from your own phone system to your agent in [Vapi for CX](https://cx.vapi.ai). Your phone system can be Asterisk, FreePBX, 3CX, Cisco Unified CM behind Cisco Unified Border Element (CUBE), Mitel MiVoice Business, or any session border controller (SBC). Vapi for...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 17,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Principles of effective prompts ### Organize prompts into sections Break system prompts into clear sections, each focused on a specific aspect. A production voice prompt has six required sections: | # | Section | Purpose | | --- | --- | --- | | 1 | **Identity & Personality** | Who the assistant is, tone, communication style | | 2 | **Response Guidelines** | How to speak — brevity, formatting, pacing | | 3 | **Guardrails** | Hard constraints that override all other instructions | | 4 | **Context** | Runtime info — caller data, current time, company info | | 5 | **Workflow / Use Cases** |...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 18,
+        "title": "Own SIP or phone system",
+        "url": "https://docs.vapi.ai/phone-systems/own-phone-system",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Capabilities With your own SIP or phone system, an agent in Vapi for CX can do the following: - **Receive calls:** At the agent's SIP address or its phone number. - **Transfer to a phone number:** Yes, to an outside number that reaches your people. - **Transfer to a SIP address:** Offered on the agent's SIP address, its starter number, a trunk number, and Twilio and Telnyx numbers. Your phone system must accept the transfer. - **Return the call to their system:** Offered once your phone system is linked. On Asterisk and FreePBX, Asterisk's...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 19,
+        "title": "Voicemail tool",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Voicemail tool subtitle: >- Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling slug: tools/voicemail-tool description: >- Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. --- ## Overview The Voicemail tool gives your assistant direct control over what happens when it reaches a voicemail system. Unlike [automatic voicemail detection](/calls/voicemail-detection), which operates independently of your assistant, this tool lets your assistant decide...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 20,
+        "title": "Get order status",
+        "url": "https://docs.vapi.ai/tools/api-request/order-status",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Get order status subtitle: >- Extend the coffee-order assistant so callers can check an existing order on a later call description: >- Add an order-status API Request Tool to the coffee-order assistant, update its opening and system prompt, and verify status lookup across two inbound calls. slug: tools/api-request/order-status --- Extend the configured coffee-order assistant with a second API Request Tool that looks up an order by its five-digit order number. This guide keeps `createCoffeeOrder` and its request configuration unchanged. You update the existing assistant and keep its...",
+        "score": 0.015151515151515152
+      }
+    ]
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Reasoning effort\",\n      \"url\": \"https://docs.vapi.ai/assistants/structured-outputs#reasoning-effort\",\n      \"anchor\": \"reasoning-effort\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"When extraction runs on an OpenAI reasoning model (the GPT-5 family, GPT-5.6, or GPT-6), set model.reasoningEffort to control how much the model reasons before it extracts. Lower it to save cost and latency, or raise it for harder extraction prompts. Each model accepts only the efforts OpenAI supports for it, for example none and xhigh on GPT-5.6, or minimal on GPT-5. Setting an effort on a non-r…\",\n      \"score\": 1,\n      \"excerpt\": \"When extraction runs on an OpenAI reasoning model (the GPT-5 family, GPT-5.6, or GPT-6), set model.reasoningEffort to control how much the model reasons before it extracts. Lower it to save cost and latency, or raise it for harder extraction prompts.\\nEach model accepts only the efforts OpenAI supports for it, for example none and xhigh on GPT-5.6, or minimal on GPT-5. Setting an effort on a non-reasoning model such as GPT-4.1, or on a non-OpenAI model, returns a 400. When unset, extraction uses the model's current default. Reasoning effort applies to the primary extraction only; the GPT-4.1 fallback runs without it. Reasoning tokens are billed as output tokens.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Reasoning effort\",\n      \"url\": \"https://docs.vapi.ai/providers/model/openai#reasoning-effort\",\n      \"anchor\": \"reasoning-effort\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Reasoning models think before they answer. Set model.reasoningEffort to control how much. A lower effort reduces latency and cost, which suits most voice calls. A higher effort can help with harder tasks. Each model accepts only the efforts OpenAI supports for it: Model Accepted values GPT 6.1 Terra, GPT 6 Luna none, low, medium, high, xhigh GPT 5.6 Sol, GPT 5.6 Terra, GPT 5.6 Luna none, low, med…\",\n      \"score\": 0.5,\n      \"excerpt\": \"Reasoning models think before they answer. Set model.reasoningEffort to control how much. A lower effort reduces latency and cost, which suits most voice calls. A higher effort can help with harder tasks.\\nEach model accepts only the efforts OpenAI supports for it:\\nModel Accepted values \\nGPT 6.1 Terra, GPT 6 Luna none, low, medium, high, xhigh \\nGPT 5.6 Sol, GPT 5.6 Terra, GPT 5.6 Luna none, low, medium, high, xhigh \\nGPT 5.4, GPT 5.4 Mini, GPT 5.2 none, low, medium, high, xhigh \\nGPT 5, GPT 5 Mini, GPT 5 Nano minimal, low, medium, high \\n\\nRegion-qualified model IDs, such as gpt-5.6-luna:westus3, accept the same values as the base model. Saving a value the model doesn't support returns a 400 error.\\nIn the Dashboard, the Reasoning effort setting appears for GPT 6 models. For other models, set reasoningEffort through the API.\",\n      \"codeExample\": \"curl -X PATCH \\\"https://api.vapi.ai/assistant/ASSISTANT_ID\\\" \\\\\\n  -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d '{\\n    \\\"model\\\": { \\\"provider\\\": \\\"openai\\\", \\\"model\\\": \\\"gpt-5.6-luna\\\", \\\"reasoningEffort\\\": \\\"none\\\" }\\n  }'\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Recommended settings\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien#recommended-settings\",\n      \"anchor\": \"recommended-settings\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Sapien is currently in Beta. Its behavior and recommended settings may change as we improve it. Set these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are. Remove OpenAI-only fields such as reasoningEffort, and check that fallbackModels has no leftover GPT-4.1 entry.\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"Sapien is currently in Beta. Its behavior and recommended settings may change as we improve it.\\nSet these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are.\\nRemove OpenAI-only fields such as reasoningEffort, and check that fallbackModels has no leftover GPT-4.1 entry.\",\n      \"codeExample\": \"{\\n  \\\"model\\\": {\\n    \\\"provider\\\": \\\"vapi\\\",\\n    \\\"model\\\": \\\"sapien\\\"\\n  }\\n}\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Latency\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/testing#latency\",\n      \"anchor\": \"latency\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"… delegations and tool calls, and the recording shows when the caller heard each part. When the task takes too long, try these, one at a time, and check that the outcome is still correct after each change: Cause What to try Work starts late Add a delegation trigger for the moment the inputs are known Extra round trips Return enough in one result to answer likely follow-ups, such as a whole day's …\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Model settings\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration#model-settings\",\n      \"anchor\": \"model-settings\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"These fields belong to the assistant object. See Create Assistant for the full schema. Field Values or behavior model.provider openai model.model gpt-live-1 model.speaker.instructions Speaker prompt. See prompt defaults model.speaker.personalityPacks Array of eager-listener, idle-hummer, bouncy, and unhurried model.reasoner.provider openai. Defaults to OpenAI when omitted model.reasoner.model gpt…\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"November 23, 2026\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2026/11/23\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"What's New: Week of November 23, 2026 New models and transcribers GPT-6.1 Terra: OpenAI's GPT-6.1 Terra model (gpt-6.1-terra) is now available, with tool calls, parallel tool calls, and structured outputs. Its default reasoning effort is low, and minimal isn't supported. ElevenLabs Scribe v3 Live: ElevenLabs transcribers now support Scribe v3 Live (scribe_v3_live), shown as Beta in the Dashboard.…\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"November 2, 2026\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2026/11/2\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"What's New: Week of November 2, 2026 New Voices GPT-Live voices: Nine new GPT-Live voices are available: Nuri, Juni, and Flitz (German), Brise and Sillage (French), Nira (Hindi), Harema and Shida (Japanese), and Noeul (Korean). Assistants that don't use a GPT-Live model can no longer be saved with a GPT-Live only voice. Features GPT-Live prompt editor: The GPT-Live speaker and reasoner prompts no…\",\n      \"score\": 0.14285714285714285\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"October 19, 2026\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2026/10/19\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"What's New: Week of October 19, 2026 New Models and Voices Claude Haiku 5.5: The claude-haiku-5-5 model is now available for assistants and squads, with a reasoning-effort control, and it can be selected as an eval judge model. Gemini 3.8 Flash: The gemini-3.8-flash model is now available on the Google provider. Cartesia Sonic-3.6: The Cartesia sonic-3.6 voice is now available in the dashboard vo…\",\n      \"score\": 0.125\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Create the assistant\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/quickstart#create-the-assistant\",\n      \"anchor\": \"create-the-assistant\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The assistant answers for Example Service Studio, a fictional business. It greets the caller, asks for their name and reason for calling, and ends the call when they're done. It has two prompts: the speaker prompt shapes the conversation, and the reasoner prompt handles tasks, which here is only ending the call. Open Assistants and select Create Assistant. This creates a new Classic assistant. On…\",\n      \"score\": 0.1111111111111111\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Skip mode (silent end-call)\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool/configure#skip-mode-silent-end-call\",\n      \"anchor\": \"skip-mode-silent-end-call\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"To silently terminate the call on voicemail, leave the tool's messages array empty and clear voicemailMessage on the assistant: Use this mode for outbound outreach where the value is a live conversation and a missed voicemail is fine — silent termination keeps the call short and avoids the cost of running it to the max-duration cap.\",\n      \"score\": 0.1\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Pre-recorded audio messages\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool/configure#pre-recorded-audio-messages\",\n      \"anchor\": \"pre-recorded-audio-messages\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"For consistent quality and pronunciation, use pre-recorded audio files by providing the URL in the content field: Pre-recorded audio messages are ideal for brand-specific messaging or when you need precise pronunciation of phone numbers, website URLs, or company names. Supported formats: .wav and .mp3 files.\",\n      \"score\": 0.09090909090909091\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Custom script mode\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool/configure#custom-script-mode\",\n      \"anchor\": \"custom-script-mode\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"For custom-script mode, define the voicemail message inline: You can set a hardcoded message, or use template variables like {{company}}, {{message}}, and {{phone}} that are substituted at call time. See Variables for how to pass values.\",\n      \"score\": 0.08333333333333333\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Configuration\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool/configure#configuration\",\n      \"anchor\": \"configuration\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Add the Voicemail tool to your assistant and configure your system prompt to invoke it when voicemail is detected. In the Dashboard, select Tools, then select Create Tool. Select Leave Voicemail under Phone Call Tools. Give the tool a name and description. The description tells the LLM when to invoke the tool — keep it consistent with the voicemail-detection instruction you'll add to your system …\",\n      \"score\": 0.07692307692307693\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Assistant voicemail message\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool/configure#assistant-voicemail-message\",\n      \"anchor\": \"assistant-voicemail-message\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"To reuse the same voicemail across an assistant without configuring the tool separately, leave the tool's messages empty and set voicemailMessage on the assistant:\",\n      \"score\": 0.07142857142857142\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Example Usage\",\n      \"url\": \"https://docs.vapi.ai/tools/slack#example-usage\",\n      \"anchor\": \"example-usage\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Here's how the tool can be used in your assistant's configuration:\",\n      \"score\": 0.06666666666666667\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Example Usage\",\n      \"url\": \"https://docs.vapi.ai/tools/google-sheets#example-usage\",\n      \"anchor\": \"example-usage\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Here's how the tool can be used in your assistant's configuration:\",\n      \"score\": 0.0625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Example Usage\",\n      \"url\": \"https://docs.vapi.ai/tools/google-calendar#example-usage\",\n      \"anchor\": \"example-usage\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Here's how the tools can be used in your assistant's configuration:\",\n      \"score\": 0.058823529411764705\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Create the assistant\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/quickstart#3-create-the-assistant\",\n      \"anchor\": \"3-create-the-assistant\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Use this system prompt in either method: Select Assistants, then select Create Assistant. Set Name to Docs Coffee Order Hello World and First Message to: Select OpenAI GPT 6 Luna as the model and Vapi Clara v2 as the voice. Replace System Prompt with the prompt above. In the assistant's Tools section, add createCoffeeOrder. In the assistant editor, set End Call Message to Thanks for calling. Good…\",\n      \"score\": 0.05555555555555555\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Create your first voice assistant\",\n      \"url\": \"https://docs.vapi.ai/quickstart/phone#create-your-first-voice-assistant\",\n      \"anchor\": \"create-your-first-voice-assistant\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"New assistants use the Balanced preset for the transcriber, model, and voice. Templates use the preset that best fits the template. Open the Dashboard and select Assistants. Select the down arrow next to Create Assistant, then choose Customer Support. Each template includes a first message and a system prompt for a common use case. You can also choose Lead Qualification to qualify prospects for s…\",\n      \"score\": 0.05263157894736842\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Recommended settings\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna#recommended-settings\",\n      \"anchor\": \"recommended-settings\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Set these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are. For 5.6 Luna, set model to gpt-5.6-luna and keep the other settings the same.\",\n      \"score\": 0.05\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Reasoning effort",
+        "url": "https://docs.vapi.ai/assistants/structured-outputs#reasoning-effort",
+        "anchor": "reasoning-effort",
+        "kind": "markdown",
+        "snippet": "When extraction runs on an OpenAI reasoning model (the GPT-5 family, GPT-5.6, or GPT-6), set model.reasoningEffort to control how much the model reasons before it extracts. Lower it to save cost and latency, or raise it for harder extraction prompts. Each model accepts only the efforts OpenAI supports for it, for example none and xhigh on GPT-5.6, or minimal on GPT-5. Setting an effort on a non-r…",
+        "score": 1,
+        "excerpt": "When extraction runs on an OpenAI reasoning model (the GPT-5 family, GPT-5.6, or GPT-6), set model.reasoningEffort to control how much the model reasons before it extracts. Lower it to save cost and latency, or raise it for harder extraction prompts.\nEach model accepts only the efforts OpenAI supports for it, for example none and xhigh on GPT-5.6, or minimal on GPT-5. Setting an effort on a non-reasoning model such as GPT-4.1, or on a non-OpenAI model, returns a 400. When unset, extraction uses the model's current default. Reasoning effort applies to the primary extraction only; the GPT-4.1 fallback runs without it. Reasoning tokens are billed as output tokens."
+      },
+      {
+        "rank": 2,
+        "title": "Reasoning effort",
+        "url": "https://docs.vapi.ai/providers/model/openai#reasoning-effort",
+        "anchor": "reasoning-effort",
+        "kind": "markdown",
+        "snippet": "Reasoning models think before they answer. Set model.reasoningEffort to control how much. A lower effort reduces latency and cost, which suits most voice calls. A higher effort can help with harder tasks. Each model accepts only the efforts OpenAI supports for it: Model Accepted values GPT 6.1 Terra, GPT 6 Luna none, low, medium, high, xhigh GPT 5.6 Sol, GPT 5.6 Terra, GPT 5.6 Luna none, low, med…",
+        "score": 0.5,
+        "excerpt": "Reasoning models think before they answer. Set model.reasoningEffort to control how much. A lower effort reduces latency and cost, which suits most voice calls. A higher effort can help with harder tasks.\nEach model accepts only the efforts OpenAI supports for it:\nModel Accepted values \nGPT 6.1 Terra, GPT 6 Luna none, low, medium, high, xhigh \nGPT 5.6 Sol, GPT 5.6 Terra, GPT 5.6 Luna none, low, medium, high, xhigh \nGPT 5.4, GPT 5.4 Mini, GPT 5.2 none, low, medium, high, xhigh \nGPT 5, GPT 5 Mini, GPT 5 Nano minimal, low, medium, high \n\nRegion-qualified model IDs, such as gpt-5.6-luna:westus3, accept the same values as the base model. Saving a value the model doesn't support returns a 400 error.\nIn the Dashboard, the Reasoning effort setting appears for GPT 6 models. For other models, set reasoningEffort through the API.",
+        "codeExample": "curl -X PATCH \"https://api.vapi.ai/assistant/ASSISTANT_ID\" \\\n  -H \"Authorization: Bearer $VAPI_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": { \"provider\": \"openai\", \"model\": \"gpt-5.6-luna\", \"reasoningEffort\": \"none\" }\n  }'"
+      },
+      {
+        "rank": 3,
+        "title": "Recommended settings",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien#recommended-settings",
+        "anchor": "recommended-settings",
+        "kind": "markdown",
+        "snippet": "Sapien is currently in Beta. Its behavior and recommended settings may change as we improve it. Set these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are. Remove OpenAI-only fields such as reasoningEffort, and check that fallbackModels has no leftover GPT-4.1 entry.",
+        "score": 0.3333333333333333,
+        "excerpt": "Sapien is currently in Beta. Its behavior and recommended settings may change as we improve it.\nSet these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are.\nRemove OpenAI-only fields such as reasoningEffort, and check that fallbackModels has no leftover GPT-4.1 entry.",
+        "codeExample": "{\n  \"model\": {\n    \"provider\": \"vapi\",\n    \"model\": \"sapien\"\n  }\n}"
+      },
+      {
+        "rank": 4,
+        "title": "Latency",
+        "url": "https://docs.vapi.ai/gpt-live/testing#latency",
+        "anchor": "latency",
+        "kind": "markdown",
+        "snippet": "… delegations and tool calls, and the recording shows when the caller heard each part. When the task takes too long, try these, one at a time, and check that the outcome is still correct after each change: Cause What to try Work starts late Add a delegation trigger for the moment the inputs are known Extra round trips Return enough in one result to answer likely follow-ups, such as a whole day's …",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "Model settings",
+        "url": "https://docs.vapi.ai/gpt-live/configuration#model-settings",
+        "anchor": "model-settings",
+        "kind": "markdown",
+        "snippet": "These fields belong to the assistant object. See Create Assistant for the full schema. Field Values or behavior model.provider openai model.model gpt-live-1 model.speaker.instructions Speaker prompt. See prompt defaults model.speaker.personalityPacks Array of eager-listener, idle-hummer, bouncy, and unhurried model.reasoner.provider openai. Defaults to OpenAI when omitted model.reasoner.model gpt…",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "November 23, 2026",
+        "url": "https://docs.vapi.ai/whats-new/2026/11/23",
+        "kind": "changelog",
+        "snippet": "What's New: Week of November 23, 2026 New models and transcribers GPT-6.1 Terra: OpenAI's GPT-6.1 Terra model (gpt-6.1-terra) is now available, with tool calls, parallel tool calls, and structured outputs. Its default reasoning effort is low, and minimal isn't supported. ElevenLabs Scribe v3 Live: ElevenLabs transcribers now support Scribe v3 Live (scribe_v3_live), shown as Beta in the Dashboard.…",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "November 2, 2026",
+        "url": "https://docs.vapi.ai/whats-new/2026/11/2",
+        "kind": "changelog",
+        "snippet": "What's New: Week of November 2, 2026 New Voices GPT-Live voices: Nine new GPT-Live voices are available: Nuri, Juni, and Flitz (German), Brise and Sillage (French), Nira (Hindi), Harema and Shida (Japanese), and Noeul (Korean). Assistants that don't use a GPT-Live model can no longer be saved with a GPT-Live only voice. Features GPT-Live prompt editor: The GPT-Live speaker and reasoner prompts no…",
+        "score": 0.14285714285714285
+      },
+      {
+        "rank": 8,
+        "title": "October 19, 2026",
+        "url": "https://docs.vapi.ai/whats-new/2026/10/19",
+        "kind": "changelog",
+        "snippet": "What's New: Week of October 19, 2026 New Models and Voices Claude Haiku 5.5: The claude-haiku-5-5 model is now available for assistants and squads, with a reasoning-effort control, and it can be selected as an eval judge model. Gemini 3.8 Flash: The gemini-3.8-flash model is now available on the Google provider. Cartesia Sonic-3.6: The Cartesia sonic-3.6 voice is now available in the dashboard vo…",
+        "score": 0.125
+      },
+      {
+        "rank": 9,
+        "title": "Create the assistant",
+        "url": "https://docs.vapi.ai/gpt-live/quickstart#create-the-assistant",
+        "anchor": "create-the-assistant",
+        "kind": "markdown",
+        "snippet": "The assistant answers for Example Service Studio, a fictional business. It greets the caller, asks for their name and reason for calling, and ends the call when they're done. It has two prompts: the speaker prompt shapes the conversation, and the reasoner prompt handles tasks, which here is only ending the call. Open Assistants and select Create Assistant. This creates a new Classic assistant. On…",
+        "score": 0.1111111111111111
+      },
+      {
+        "rank": 10,
+        "title": "Skip mode (silent end-call)",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool/configure#skip-mode-silent-end-call",
+        "anchor": "skip-mode-silent-end-call",
+        "kind": "markdown",
+        "snippet": "To silently terminate the call on voicemail, leave the tool's messages array empty and clear voicemailMessage on the assistant: Use this mode for outbound outreach where the value is a live conversation and a missed voicemail is fine — silent termination keeps the call short and avoids the cost of running it to the max-duration cap.",
+        "score": 0.1
+      },
+      {
+        "rank": 11,
+        "title": "Pre-recorded audio messages",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool/configure#pre-recorded-audio-messages",
+        "anchor": "pre-recorded-audio-messages",
+        "kind": "markdown",
+        "snippet": "For consistent quality and pronunciation, use pre-recorded audio files by providing the URL in the content field: Pre-recorded audio messages are ideal for brand-specific messaging or when you need precise pronunciation of phone numbers, website URLs, or company names. Supported formats: .wav and .mp3 files.",
+        "score": 0.09090909090909091
+      },
+      {
+        "rank": 12,
+        "title": "Custom script mode",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool/configure#custom-script-mode",
+        "anchor": "custom-script-mode",
+        "kind": "markdown",
+        "snippet": "For custom-script mode, define the voicemail message inline: You can set a hardcoded message, or use template variables like {{company}}, {{message}}, and {{phone}} that are substituted at call time. See Variables for how to pass values.",
+        "score": 0.08333333333333333
+      },
+      {
+        "rank": 13,
+        "title": "Configuration",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool/configure#configuration",
+        "anchor": "configuration",
+        "kind": "markdown",
+        "snippet": "Add the Voicemail tool to your assistant and configure your system prompt to invoke it when voicemail is detected. In the Dashboard, select Tools, then select Create Tool. Select Leave Voicemail under Phone Call Tools. Give the tool a name and description. The description tells the LLM when to invoke the tool — keep it consistent with the voicemail-detection instruction you'll add to your system …",
+        "score": 0.07692307692307693
+      },
+      {
+        "rank": 14,
+        "title": "Assistant voicemail message",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool/configure#assistant-voicemail-message",
+        "anchor": "assistant-voicemail-message",
+        "kind": "markdown",
+        "snippet": "To reuse the same voicemail across an assistant without configuring the tool separately, leave the tool's messages empty and set voicemailMessage on the assistant:",
+        "score": 0.07142857142857142
+      },
+      {
+        "rank": 15,
+        "title": "Example Usage",
+        "url": "https://docs.vapi.ai/tools/slack#example-usage",
+        "anchor": "example-usage",
+        "kind": "markdown",
+        "snippet": "Here's how the tool can be used in your assistant's configuration:",
+        "score": 0.06666666666666667
+      },
+      {
+        "rank": 16,
+        "title": "Example Usage",
+        "url": "https://docs.vapi.ai/tools/google-sheets#example-usage",
+        "anchor": "example-usage",
+        "kind": "markdown",
+        "snippet": "Here's how the tool can be used in your assistant's configuration:",
+        "score": 0.0625
+      },
+      {
+        "rank": 17,
+        "title": "Example Usage",
+        "url": "https://docs.vapi.ai/tools/google-calendar#example-usage",
+        "anchor": "example-usage",
+        "kind": "markdown",
+        "snippet": "Here's how the tools can be used in your assistant's configuration:",
+        "score": 0.058823529411764705
+      },
+      {
+        "rank": 18,
+        "title": "Create the assistant",
+        "url": "https://docs.vapi.ai/tools/api-request/quickstart#3-create-the-assistant",
+        "anchor": "3-create-the-assistant",
+        "kind": "markdown",
+        "snippet": "Use this system prompt in either method: Select Assistants, then select Create Assistant. Set Name to Docs Coffee Order Hello World and First Message to: Select OpenAI GPT 6 Luna as the model and Vapi Clara v2 as the voice. Replace System Prompt with the prompt above. In the assistant's Tools section, add createCoffeeOrder. In the assistant editor, set End Call Message to Thanks for calling. Good…",
+        "score": 0.05555555555555555
+      },
+      {
+        "rank": 19,
+        "title": "Create your first voice assistant",
+        "url": "https://docs.vapi.ai/quickstart/phone#create-your-first-voice-assistant",
+        "anchor": "create-your-first-voice-assistant",
+        "kind": "markdown",
+        "snippet": "New assistants use the Balanced preset for the transcriber, model, and voice. Templates use the preset that best fits the template. Open the Dashboard and select Assistants. Select the down arrow next to Create Assistant, then choose Customer Support. Each template includes a first message and a system prompt for a common use case. You can also choose Lead Qualification to qualify prospects for s…",
+        "score": 0.05263157894736842
+      },
+      {
+        "rank": 20,
+        "title": "Recommended settings",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna#recommended-settings",
+        "anchor": "recommended-settings",
+        "kind": "markdown",
+        "snippet": "Set these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are. For 5.6 Luna, set model to gpt-5.6-luna and keep the other settings the same.",
+        "score": 0.05
+      }
+    ]
+  }
+}

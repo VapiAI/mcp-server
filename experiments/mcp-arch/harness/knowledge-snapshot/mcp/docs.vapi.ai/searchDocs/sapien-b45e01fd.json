@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Migration guide\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...\",\n      \"score\": 0.032018442622950824\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrating from GPT-4.1 subtitle: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch description: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first. slug: migrating-from-gpt-4-1 --- The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available. ## GPT-4.1 deprecation OpenAI is...\",\n      \"score\": 0.031754032258064516\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrating from GPT-4.1 subtitle: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch description: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first. slug: migrating-from-gpt-4-1 --- The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available. ## GPT-4.1 deprecation OpenAI is...\",\n      \"score\": 0.031746031746031744\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...\",\n      \"score\": 0.031544957774465976\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Recommended settings Sapien is currently in **Beta**. Its behavior and recommended settings may change as we improve it. Set these fields inside your assistant's existing `model` object, and keep its other fields, such as `messages` and `tools`, as they are. ```json { \\\"model\\\": { \\\"provider\\\": \\\"vapi\\\", \\\"model\\\": \\\"sapien\\\" } } ``` Remove OpenAI-only fields such as `reasoningEffort`, and check that `fallbackModels` has no leftover GPT-4.1 entry.\",\n      \"score\": 0.02946236559139785\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...\",\n      \"score\": 0.02877846790890269\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...\",\n      \"score\": 0.027242401779095628\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...\",\n      \"score\": 0.025893752088205813\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...\",\n      \"score\": 0.02571241401899771\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## What to do Sapien is in beta, so its behavior and recommended settings may change. If latency and intelligence matter for your assistant, consider Sapien, a model that Vapi builds and hosts. Sapien's median time to first token is ~250 ms, around 50% faster than GPT-4.1 (~535 ms). On our voice-agent test suite it also scored higher than GPT-4.1 on intelligence, and it costs less. <div > <img src=\\\"file:static/images/model-migration/sapien-ttft-light.svg\\\" alt=\\\"Median time to first token: Sapien about 250 ms, GPT-4.1 about 535 ms. Lower is faster.\\\" loading=\\\"lazy\\\" /> <img...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrating from GPT-4.1 subtitle: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch description: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first. slug: migrating-from-gpt-4-1 --- The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available. ## GPT-4.1 deprecation OpenAI is...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Pronunciation dictionaries\",\n      \"url\": \"https://docs.vapi.ai/assistants/pronunciation-dictionaries\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Pronunciation dictionaries subtitle: Control how your AI assistant pronounces specific words and phrases slug: assistants/pronunciation-dictionaries description: >- Control how a Vapi assistant pronounces specific words, names, and acronyms using pronunciation dictionaries with phoneme and alias rules by voice provider. --- ## Overview Pronunciation dictionaries allow you to customize how your AI assistant pronounces specific words, names, acronyms, or technical terms. This feature is particularly useful for ensuring consistent pronunciation of brand names, proper nouns, or...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Cartesia\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/cartesia\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Cartesia subtitle: Use Cartesia text-to-speech voices in Vapi description: >- Configure Cartesia as your Vapi assistant's text-to-speech provider, including supported languages and voice options. slug: providers/voice/cartesia --- Cartesia provides text-to-speech for Vapi voice agents. You can use Cartesia through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `cartesia` | ## Text-to-speech Set `voice.provider` to `cartesia` and...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Glossary\",\n      \"url\": \"https://docs.vapi.ai/glossary\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Definitions subtitle: Useful terms and definitions for Vapi & voice AI applications slug: glossary description: >- Definitions of key voice AI and Vapi terms, from transcription, LLM, and TTS to backchanneling, endpointing, and other concepts used across the docs. --- ## A ### At-cost \\\"At-cost\\\" is often use when discussing pricing. It means \\\"without profit to the seller\\\". Vapi charges at-cost for requests made to [STT](/glossary#stt), [LLM](/glossary#large-language-model), & [TTS](/glossary#tts) providers. ## B ### Backchanneling A...\",\n      \"score\": 0.013888888888888888\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...\",\n      \"score\": 0.013888888888888888\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Migration guide",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...",
+        "score": 0.032018442622950824
+      },
+      {
+        "rank": 2,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrating from GPT-4.1 subtitle: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch description: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first. slug: migrating-from-gpt-4-1 --- The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available. ## GPT-4.1 deprecation OpenAI is...",
+        "score": 0.031754032258064516
+      },
+      {
+        "rank": 3,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrating from GPT-4.1 subtitle: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch description: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first. slug: migrating-from-gpt-4-1 --- The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available. ## GPT-4.1 deprecation OpenAI is...",
+        "score": 0.031746031746031744
+      },
+      {
+        "rank": 4,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...",
+        "score": 0.031544957774465976
+      },
+      {
+        "rank": 5,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Recommended settings Sapien is currently in **Beta**. Its behavior and recommended settings may change as we improve it. Set these fields inside your assistant's existing `model` object, and keep its other fields, such as `messages` and `tools`, as they are. ```json { \"model\": { \"provider\": \"vapi\", \"model\": \"sapien\" } } ``` Remove OpenAI-only fields such as `reasoningEffort`, and check that `fallbackModels` has no leftover GPT-4.1 entry.",
+        "score": 0.02946236559139785
+      },
+      {
+        "rank": 6,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...",
+        "score": 0.02877846790890269
+      },
+      {
+        "rank": 7,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...",
+        "score": 0.027242401779095628
+      },
+      {
+        "rank": 8,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...",
+        "score": 0.025893752088205813
+      },
+      {
+        "rank": 9,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...",
+        "score": 0.02571241401899771
+      },
+      {
+        "rank": 10,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## What to do Sapien is in beta, so its behavior and recommended settings may change. If latency and intelligence matter for your assistant, consider Sapien, a model that Vapi builds and hosts. Sapien's median time to first token is ~250 ms, around 50% faster than GPT-4.1 (~535 ms). On our voice-agent test suite it also scored higher than GPT-4.1 on intelligence, and it costs less. <div > <img src=\"file:static/images/model-migration/sapien-ttft-light.svg\" alt=\"Median time to first token: Sapien about 250 ms, GPT-4.1 about 535 ms. Lower is faster.\" loading=\"lazy\" /> <img...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 11,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 12,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 13,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrating from GPT-4.1 subtitle: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch description: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first. slug: migrating-from-gpt-4-1 --- The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available. ## GPT-4.1 deprecation OpenAI is...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 14,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 15,
+        "title": "Pronunciation dictionaries",
+        "url": "https://docs.vapi.ai/assistants/pronunciation-dictionaries",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Pronunciation dictionaries subtitle: Control how your AI assistant pronounces specific words and phrases slug: assistants/pronunciation-dictionaries description: >- Control how a Vapi assistant pronounces specific words, names, and acronyms using pronunciation dictionaries with phoneme and alias rules by voice provider. --- ## Overview Pronunciation dictionaries allow you to customize how your AI assistant pronounces specific words, names, acronyms, or technical terms. This feature is particularly useful for ensuring consistent pronunciation of brand names, proper nouns, or...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 16,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 17,
+        "title": "Cartesia",
+        "url": "https://docs.vapi.ai/providers/voice/cartesia",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Cartesia subtitle: Use Cartesia text-to-speech voices in Vapi description: >- Configure Cartesia as your Vapi assistant's text-to-speech provider, including supported languages and voice options. slug: providers/voice/cartesia --- Cartesia provides text-to-speech for Vapi voice agents. You can use Cartesia through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `cartesia` | ## Text-to-speech Set `voice.provider` to `cartesia` and...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 18,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 19,
+        "title": "Glossary",
+        "url": "https://docs.vapi.ai/glossary",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Definitions subtitle: Useful terms and definitions for Vapi & voice AI applications slug: glossary description: >- Definitions of key voice AI and Vapi terms, from transcription, LLM, and TTS to backchanneling, endpointing, and other concepts used across the docs. --- ## A ### At-cost \"At-cost\" is often use when discussing pricing. It means \"without profit to the seller\". Vapi charges at-cost for requests made to [STT](/glossary#stt), [LLM](/glossary#large-language-model), & [TTS](/glossary#tts) providers. ## B ### Backchanneling A...",
+        "score": 0.013888888888888888
+      },
+      {
+        "rank": 20,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...",
+        "score": 0.013888888888888888
+      }
+    ]
+  }
+}

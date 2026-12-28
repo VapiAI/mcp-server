@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "target": "ES2022", "module": "ESNext", "moduleResolution": "Bundler", "strict": true, "noEmit": true, "skipLibCheck": true, "lib": ["ES2022", "DOM"], "types": ["node"], "typeRoots": ["./node_modules/@types"], "baseUrl": ".", "paths": { "*": ["./node_modules/*"] } },
+  "include": ["../tuned/fern/custom/**/*.ts", "../tuned/custom-src/**/*.ts"]
+}

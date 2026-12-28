@@ -1,0 +1,16 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Carriers
+
+## Docs
+
+- [Twilio](https://docs.vapi.ai/phone-systems/twilio.md): Connect a Twilio number to an agent in Vapi for CX with your Account SID and auth token, add handoffs, and see what connecting does to Studio and Flex flows.
+- [Telnyx](https://docs.vapi.ai/phone-systems/telnyx.md): Connect a Telnyx number to an agent in Vapi for CX with an API key, add the Outbound Voice Profile handoffs and calls out need, and see the SIP trunk route.
+- [Vonage](https://docs.vapi.ai/phone-systems/vonage.md): Connect a Vonage number to an agent in Vapi for CX with your Vonage API key and secret, hand callers to a phone number, and see what a Vonage line can't do.
+- [Bandwidth](https://docs.vapi.ai/phone-systems/bandwidth.md): Send Bandwidth numbers to an agent through a Voice Configuration Package and a Vapi SIP trunk, pick them in Vapi for CX, and add a realm for calls out.
+- [Plivo](https://docs.vapi.ai/phone-systems/plivo.md): Point a Plivo Zentrunk trunk at Vapi, add the trunk and number in Vapi's dashboard, pick the number in Vapi for CX, and see how handoffs work on a Plivo line.
+- [SignalWire](https://docs.vapi.ai/phone-systems/signalwire.md): Connect a SignalWire number to an agent with an SWML script and a SIP trunk in Vapi's dashboard, pick it in Vapi for CX, and add a second script for calls out.
+- [Jambonz](https://docs.vapi.ai/phone-systems/jambonz.md): Make the agent's SIP address in Vapi for CX, dial it from your Jambonz application, take callers back with an actionHook, and add a trunk for calls out.

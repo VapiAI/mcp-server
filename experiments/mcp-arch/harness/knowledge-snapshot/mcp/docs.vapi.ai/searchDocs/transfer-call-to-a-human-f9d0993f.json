@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Troubleshoot call transfers\",\n      \"url\": \"https://docs.vapi.ai/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"</Step> <Step title=\\\"Identify who controls the transfer\\\"> When the assistant includes `phone-call-control` in `serverMessages`, Vapi sends a `phone-call-control` request to your server instead of transferring the call itself. Your server then decides whether and how to transfer. Check your server's response and your phone provider's call record before changing this setting. <CodeBlocks> ```json title=\\\"Vapi transfers the call\\\" { \\\"serverMessages\\\": [\\\"status-update\\\", \\\"end-of-call-report\\\", \\\"tool-calls\\\"] } ``` ```json title=\\\"Your server controls the transfer\\\" { \\\"serverMessages\\\": [\\\"status-update\\\",...\",\n      \"score\": 0.023614523614523618\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Assistant-based warm transfer\",\n      \"url\": \"https://docs.vapi.ai/calls/assistant-based-warm-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## If the transfer fails If the transfer doesn't complete, the caller returns to the original assistant, which says `fallbackPlan.message`. The default is `Could not transfer the call.` If `fallbackPlan.endCallEnabled` isn't set, the caller stays on the call with the original assistant. If the call ends after the fallback message, its `endedReason` shows why the transfer failed: | What happened | `endedReason` | | --- | --- | | The destination was busy, didn't answer, or the call to it failed | `call.forwarding.operator-busy` | | The transfer assistant called `transferCancel` |...\",\n      \"score\": 0.023333333333333334\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Troubleshoot call transfers\",\n      \"url\": \"https://docs.vapi.ai/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"</Step> <Step title=\\\"Identify who controls the transfer\\\"> When the assistant includes `phone-call-control` in `serverMessages`, Vapi sends a `phone-call-control` request to your server instead of transferring the call itself. Your server then decides whether and how to transfer. Check your server's response and your phone provider's call record before changing this setting. <CodeBlocks> ```json title=\\\"Vapi transfers the call\\\" { \\\"serverMessages\\\": [\\\"status-update\\\", \\\"end-of-call-report\\\", \\\"tool-calls\\\"] } ``` ```json title=\\\"Your server controls the transfer\\\" { \\\"serverMessages\\\": [\\\"status-update\\\",...\",\n      \"score\": 0.020668564800168723\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Troubleshoot call errors\",\n      \"url\": \"https://docs.vapi.ai/calls/troubleshoot-call-errors\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Transfer failed **What the caller experiences:** The assistant says it's transferring the call, but the transfer doesn't go through. The caller may hear silence, get disconnected, or return to the original assistant (for warm transfers). **What you see in the dashboard:** Transcript shows the transfer attempt, followed by the error. <Accordion title=\\\"General transfer errors\\\"> | Error code | Meaning | Fix | |---|---|---| | `call.in-progress.error-transfer-failed` | Transfer attempt failed | Verify the destination number is correct and reachable | |...\",\n      \"score\": 0.020526315789473684\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Cisco Webex\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/cisco-webex\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Cisco Webex subtitle: >- Send Webex Contact Center calls to your agent and hand callers back to your queues slug: phone-systems/cisco-webex description: >- Send calls from a Webex Contact Center flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Webex number. --- Send calls from a Webex Contact Center flow to your agent's number in [Vapi for CX](https://cx.vapi.ai). On tenants with Bridged Transfer, Cisco's documentation describes your flow taking the caller back when the agent ends its part. ## Capabilities With Webex Contact Center, an...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Transfer Call tool\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"To create the tool and add it to an assistant, see [Set up the Transfer Call tool](/tools/transfer-call/setup). If a transfer doesn't start, connect, or return the caller to the assistant, see [Troubleshoot call transfers](/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops). ## What happens during a transfer Every transfer follows the same steps until the destination call leg starts: 1. The model calls the transfer call tool. 2. If the tool has no stored destination, Vapi sends a [`transfer-destination-request`](/server-url/events#transfer-destination-request) to your server...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Build with tools\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/tools\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Build with tools subtitle: >- Connect your service so the assistant can look things up, take actions, and answer questions description: >- How GPT-Live uses tools. Design tool inputs and results, handle actions that change state, return results correctly, handle slow and external work, and connect retrieval, transfers, and MCP tools. slug: gpt-live/tools --- In a GPT-Live assistant, the reasoner calls your tools. The speaker never calls them directly: it delegates, the reasoner decides which tool to use, and it returns what it found for the speaker to use in the conversation. Your...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Transfer Call tool\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"To create the tool and add it to an assistant, see [Set up the Transfer Call tool](/tools/transfer-call/setup). If a transfer doesn't start, connect, or return the caller to the assistant, see [Troubleshoot call transfers](/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops). ## What happens during a transfer Every transfer follows the same steps until the destination call leg starts: 1. The model calls the transfer call tool. 2. If the tool has no stored destination, Vapi sends a [`transfer-destination-request`](/server-url/events#transfer-destination-request) to your server...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Twilio\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/twilio\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Twilio subtitle: Connect Twilio numbers with your Account SID and auth token slug: phone-systems/twilio description: >- Connect a Twilio number to an agent in Vapi for CX with your Account SID and auth token, add handoffs, and see what connecting does to Studio and Flex flows. --- Connect a Twilio number to your agent by pasting your Account SID and auth token into [Vapi for CX](https://cx.vapi.ai). The number stays in your Twilio account. <Warning> On a Studio or Flex flow? Connecting a number with this form takes it off its flow. To keep the flow, read [Studio and...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Transfer Call tool\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"To create the tool and add it to an assistant, see [Set up the Transfer Call tool](/tools/transfer-call/setup). If a transfer doesn't start, connect, or return the caller to the assistant, see [Troubleshoot call transfers](/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops). ## What happens during a transfer Every transfer follows the same steps until the destination call leg starts: 1. The model calls the transfer call tool. 2. If the tool has no stored destination, Vapi sends a [`transfer-destination-request`](/server-url/events#transfer-destination-request) to your server...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Amazon Connect\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/amazon-connect\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Amazon Connect subtitle: Send Amazon Connect calls to your agent and let your flow take callers back slug: phone-systems/amazon-connect description: >- Send calls from an Amazon Connect flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Connect number. --- Send calls from an Amazon Connect flow to your agent's number in [Vapi for CX](https://cx.vapi.ai). AWS's documentation describes the caller dropping back into your flow when the agent ends its part. ## Capabilities With Amazon Connect, an agent in Vapi for CX can do the following: -...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Blind transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/blind-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure blind transfer modes subtitle: Connect a caller immediately, with an optional summary in a SIP header description: >- Configure blind call transfers in the Vapi Dashboard or API, choose a SIP transfer method, add a summary header, verify routing, and diagnose failures. slug: tools/transfer-call/blind-transfer --- Blind transfer sends the active call to a destination without speaking to the destination first. Use it when the destination can accept the call immediately and does not need a spoken introduction. This guide starts with an existing transfer call tool. To create...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Cisco Webex\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/cisco-webex\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Cisco Webex subtitle: >- Send Webex Contact Center calls to your agent and hand callers back to your queues slug: phone-systems/cisco-webex description: >- Send calls from a Webex Contact Center flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Webex number. --- Send calls from a Webex Contact Center flow to your agent's number in [Vapi for CX](https://cx.vapi.ai). On tenants with Bridged Transfer, Cisco's documentation describes your flow taking the caller back when the agent ends its part. ## Capabilities With Webex Contact Center, an...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Transfer Call tool\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Transfer Call tool subtitle: Route an active phone call to a phone number or SIP URI description: >- How the Vapi Transfer Call tool (transferCall in the API) routes a phone call to a phone number or SIP URI, how each transfer mode behaves, what the destination receives, and how failed transfers end. slug: tools/transfer-call --- The transfer call tool lets an assistant route an active phone call to a phone number or Session Initiation Protocol (SIP) URI. Use it to connect a caller with a person, department, or external phone system based on the conversation. To move a call between...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"8x8\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/8x8\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: 8x8 subtitle: Forward 8x8 calls to your agent and hand callers back to your team slug: phone-systems/8x8 description: >- Send calls from an 8x8 Contact Center script or 8x8 Work to your agent in Vapi for CX, and hand callers back to your 8x8 script, a queue, or an 8x8 number. --- Point an 8x8 Contact Center script step, or an 8x8 Work Auto Attendant, at your agent's number in [Vapi for CX](https://cx.vapi.ai). On 8x8 Contact Center, 8x8 documents a script exit that takes the caller back to your queue. ## Capabilities With 8x8, an agent in Vapi for CX can do the following: -...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Set up the Transfer Call tool\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/setup\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Set up the Transfer Call tool subtitle: >- Create a transfer call tool, add destinations and messages, and assign it to an assistant description: >- Create a Vapi transfer call tool in the Dashboard or API, add phone-number and SIP destinations, configure transfer and refusal messages, and assign it to an assistant. slug: tools/transfer-call/setup --- Create a transfer call tool, give it destinations and messages, and add it to an assistant. For how transfers behave, which mode to choose, and what happens when a transfer fails, see the [Transfer Call tool...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"8x8\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/8x8\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: 8x8 subtitle: Forward 8x8 calls to your agent and hand callers back to your team slug: phone-systems/8x8 description: >- Send calls from an 8x8 Contact Center script or 8x8 Work to your agent in Vapi for CX, and hand callers back to your 8x8 script, a queue, or an 8x8 number. --- Point an 8x8 Contact Center script step, or an 8x8 Work Auto Attendant, at your agent's number in [Vapi for CX](https://cx.vapi.ai). On 8x8 Contact Center, 8x8 documents a script exit that takes the caller back to your queue. ## Capabilities With 8x8, an agent in Vapi for CX can do the following: -...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Transfer Call tool\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"To create the tool and add it to an assistant, see [Set up the Transfer Call tool](/tools/transfer-call/setup). If a transfer doesn't start, connect, or return the caller to the assistant, see [Troubleshoot call transfers](/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops). ## What happens during a transfer Every transfer follows the same steps until the destination call leg starts: 1. The model calls the transfer call tool. 2. If the tool has no stored destination, Vapi sends a [`transfer-destination-request`](/server-url/events#transfer-destination-request) to your server...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Property management routing\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/property-management\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Property management routing squad subtitle: Route maintenance vs leasing with a router assistant and domain specialists slug: squads/examples/property-management description: >- Build a property management Squad with a router assistant plus maintenance and leasing specialists for accurate transfers. --- ## Overview Replace visual flows with a Squad: a Router assistant classifies the inquiry and transfers to Maintenance or Leasing specialists. Use a dynamic transfer tool for human escalation. **Squad Capabilities:** * Tenant verification and inquiry classification * Maintenance vs...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Blind transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/blind-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure blind transfer modes subtitle: Connect a caller immediately, with an optional summary in a SIP header description: >- Configure blind call transfers in the Vapi Dashboard or API, choose a SIP transfer method, add a summary header, verify routing, and diagnose failures. slug: tools/transfer-call/blind-transfer --- Blind transfer sends the active call to a destination without speaking to the destination first. Use it when the destination can accept the call immediately and does not need a spoken introduction. This guide starts with an existing transfer call tool. To create...\",\n      \"score\": 0.014705882352941176\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Troubleshoot call transfers",
+        "url": "https://docs.vapi.ai/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "</Step> <Step title=\"Identify who controls the transfer\"> When the assistant includes `phone-call-control` in `serverMessages`, Vapi sends a `phone-call-control` request to your server instead of transferring the call itself. Your server then decides whether and how to transfer. Check your server's response and your phone provider's call record before changing this setting. <CodeBlocks> ```json title=\"Vapi transfers the call\" { \"serverMessages\": [\"status-update\", \"end-of-call-report\", \"tool-calls\"] } ``` ```json title=\"Your server controls the transfer\" { \"serverMessages\": [\"status-update\",...",
+        "score": 0.023614523614523618
+      },
+      {
+        "rank": 2,
+        "title": "Assistant-based warm transfer",
+        "url": "https://docs.vapi.ai/calls/assistant-based-warm-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## If the transfer fails If the transfer doesn't complete, the caller returns to the original assistant, which says `fallbackPlan.message`. The default is `Could not transfer the call.` If `fallbackPlan.endCallEnabled` isn't set, the caller stays on the call with the original assistant. If the call ends after the fallback message, its `endedReason` shows why the transfer failed: | What happened | `endedReason` | | --- | --- | | The destination was busy, didn't answer, or the call to it failed | `call.forwarding.operator-busy` | | The transfer assistant called `transferCancel` |...",
+        "score": 0.023333333333333334
+      },
+      {
+        "rank": 3,
+        "title": "Troubleshoot call transfers",
+        "url": "https://docs.vapi.ai/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "</Step> <Step title=\"Identify who controls the transfer\"> When the assistant includes `phone-call-control` in `serverMessages`, Vapi sends a `phone-call-control` request to your server instead of transferring the call itself. Your server then decides whether and how to transfer. Check your server's response and your phone provider's call record before changing this setting. <CodeBlocks> ```json title=\"Vapi transfers the call\" { \"serverMessages\": [\"status-update\", \"end-of-call-report\", \"tool-calls\"] } ``` ```json title=\"Your server controls the transfer\" { \"serverMessages\": [\"status-update\",...",
+        "score": 0.020668564800168723
+      },
+      {
+        "rank": 4,
+        "title": "Troubleshoot call errors",
+        "url": "https://docs.vapi.ai/calls/troubleshoot-call-errors",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Transfer failed **What the caller experiences:** The assistant says it's transferring the call, but the transfer doesn't go through. The caller may hear silence, get disconnected, or return to the original assistant (for warm transfers). **What you see in the dashboard:** Transcript shows the transfer attempt, followed by the error. <Accordion title=\"General transfer errors\"> | Error code | Meaning | Fix | |---|---|---| | `call.in-progress.error-transfer-failed` | Transfer attempt failed | Verify the destination number is correct and reachable | |...",
+        "score": 0.020526315789473684
+      },
+      {
+        "rank": 5,
+        "title": "Cisco Webex",
+        "url": "https://docs.vapi.ai/phone-systems/cisco-webex",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Cisco Webex subtitle: >- Send Webex Contact Center calls to your agent and hand callers back to your queues slug: phone-systems/cisco-webex description: >- Send calls from a Webex Contact Center flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Webex number. --- Send calls from a Webex Contact Center flow to your agent's number in [Vapi for CX](https://cx.vapi.ai). On tenants with Bridged Transfer, Cisco's documentation describes your flow taking the caller back when the agent ends its part. ## Capabilities With Webex Contact Center, an...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 6,
+        "title": "Transfer Call tool",
+        "url": "https://docs.vapi.ai/tools/transfer-call",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "To create the tool and add it to an assistant, see [Set up the Transfer Call tool](/tools/transfer-call/setup). If a transfer doesn't start, connect, or return the caller to the assistant, see [Troubleshoot call transfers](/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops). ## What happens during a transfer Every transfer follows the same steps until the destination call leg starts: 1. The model calls the transfer call tool. 2. If the tool has no stored destination, Vapi sends a [`transfer-destination-request`](/server-url/events#transfer-destination-request) to your server...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 7,
+        "title": "Build with tools",
+        "url": "https://docs.vapi.ai/gpt-live/tools",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Build with tools subtitle: >- Connect your service so the assistant can look things up, take actions, and answer questions description: >- How GPT-Live uses tools. Design tool inputs and results, handle actions that change state, return results correctly, handle slow and external work, and connect retrieval, transfers, and MCP tools. slug: gpt-live/tools --- In a GPT-Live assistant, the reasoner calls your tools. The speaker never calls them directly: it delegates, the reasoner decides which tool to use, and it returns what it found for the speaker to use in the conversation. Your...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 8,
+        "title": "Transfer Call tool",
+        "url": "https://docs.vapi.ai/tools/transfer-call",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "To create the tool and add it to an assistant, see [Set up the Transfer Call tool](/tools/transfer-call/setup). If a transfer doesn't start, connect, or return the caller to the assistant, see [Troubleshoot call transfers](/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops). ## What happens during a transfer Every transfer follows the same steps until the destination call leg starts: 1. The model calls the transfer call tool. 2. If the tool has no stored destination, Vapi sends a [`transfer-destination-request`](/server-url/events#transfer-destination-request) to your server...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 9,
+        "title": "Twilio",
+        "url": "https://docs.vapi.ai/phone-systems/twilio",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Twilio subtitle: Connect Twilio numbers with your Account SID and auth token slug: phone-systems/twilio description: >- Connect a Twilio number to an agent in Vapi for CX with your Account SID and auth token, add handoffs, and see what connecting does to Studio and Flex flows. --- Connect a Twilio number to your agent by pasting your Account SID and auth token into [Vapi for CX](https://cx.vapi.ai). The number stays in your Twilio account. <Warning> On a Studio or Flex flow? Connecting a number with this form takes it off its flow. To keep the flow, read [Studio and...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 10,
+        "title": "Transfer Call tool",
+        "url": "https://docs.vapi.ai/tools/transfer-call",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "To create the tool and add it to an assistant, see [Set up the Transfer Call tool](/tools/transfer-call/setup). If a transfer doesn't start, connect, or return the caller to the assistant, see [Troubleshoot call transfers](/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops). ## What happens during a transfer Every transfer follows the same steps until the destination call leg starts: 1. The model calls the transfer call tool. 2. If the tool has no stored destination, Vapi sends a [`transfer-destination-request`](/server-url/events#transfer-destination-request) to your server...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 11,
+        "title": "Amazon Connect",
+        "url": "https://docs.vapi.ai/phone-systems/amazon-connect",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Amazon Connect subtitle: Send Amazon Connect calls to your agent and let your flow take callers back slug: phone-systems/amazon-connect description: >- Send calls from an Amazon Connect flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Connect number. --- Send calls from an Amazon Connect flow to your agent's number in [Vapi for CX](https://cx.vapi.ai). AWS's documentation describes the caller dropping back into your flow when the agent ends its part. ## Capabilities With Amazon Connect, an agent in Vapi for CX can do the following: -...",
+        "score": 0.015625
+      },
+      {
+        "rank": 12,
+        "title": "Blind transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call/blind-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure blind transfer modes subtitle: Connect a caller immediately, with an optional summary in a SIP header description: >- Configure blind call transfers in the Vapi Dashboard or API, choose a SIP transfer method, add a summary header, verify routing, and diagnose failures. slug: tools/transfer-call/blind-transfer --- Blind transfer sends the active call to a destination without speaking to the destination first. Use it when the destination can accept the call immediately and does not need a spoken introduction. This guide starts with an existing transfer call tool. To create...",
+        "score": 0.015625
+      },
+      {
+        "rank": 13,
+        "title": "Cisco Webex",
+        "url": "https://docs.vapi.ai/phone-systems/cisco-webex",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Cisco Webex subtitle: >- Send Webex Contact Center calls to your agent and hand callers back to your queues slug: phone-systems/cisco-webex description: >- Send calls from a Webex Contact Center flow to your Vapi for CX agent's number, then return callers to the flow or hand them to a Webex number. --- Send calls from a Webex Contact Center flow to your agent's number in [Vapi for CX](https://cx.vapi.ai). On tenants with Bridged Transfer, Cisco's documentation describes your flow taking the caller back when the agent ends its part. ## Capabilities With Webex Contact Center, an...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 14,
+        "title": "Transfer Call tool",
+        "url": "https://docs.vapi.ai/tools/transfer-call",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Transfer Call tool subtitle: Route an active phone call to a phone number or SIP URI description: >- How the Vapi Transfer Call tool (transferCall in the API) routes a phone call to a phone number or SIP URI, how each transfer mode behaves, what the destination receives, and how failed transfers end. slug: tools/transfer-call --- The transfer call tool lets an assistant route an active phone call to a phone number or Session Initiation Protocol (SIP) URI. Use it to connect a caller with a person, department, or external phone system based on the conversation. To move a call between...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 15,
+        "title": "8x8",
+        "url": "https://docs.vapi.ai/phone-systems/8x8",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: 8x8 subtitle: Forward 8x8 calls to your agent and hand callers back to your team slug: phone-systems/8x8 description: >- Send calls from an 8x8 Contact Center script or 8x8 Work to your agent in Vapi for CX, and hand callers back to your 8x8 script, a queue, or an 8x8 number. --- Point an 8x8 Contact Center script step, or an 8x8 Work Auto Attendant, at your agent's number in [Vapi for CX](https://cx.vapi.ai). On 8x8 Contact Center, 8x8 documents a script exit that takes the caller back to your queue. ## Capabilities With 8x8, an agent in Vapi for CX can do the following: -...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 16,
+        "title": "Set up the Transfer Call tool",
+        "url": "https://docs.vapi.ai/tools/transfer-call/setup",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Set up the Transfer Call tool subtitle: >- Create a transfer call tool, add destinations and messages, and assign it to an assistant description: >- Create a Vapi transfer call tool in the Dashboard or API, add phone-number and SIP destinations, configure transfer and refusal messages, and assign it to an assistant. slug: tools/transfer-call/setup --- Create a transfer call tool, give it destinations and messages, and add it to an assistant. For how transfers behave, which mode to choose, and what happens when a transfer fails, see the [Transfer Call tool...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 17,
+        "title": "8x8",
+        "url": "https://docs.vapi.ai/phone-systems/8x8",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: 8x8 subtitle: Forward 8x8 calls to your agent and hand callers back to your team slug: phone-systems/8x8 description: >- Send calls from an 8x8 Contact Center script or 8x8 Work to your agent in Vapi for CX, and hand callers back to your 8x8 script, a queue, or an 8x8 number. --- Point an 8x8 Contact Center script step, or an 8x8 Work Auto Attendant, at your agent's number in [Vapi for CX](https://cx.vapi.ai). On 8x8 Contact Center, 8x8 documents a script exit that takes the caller back to your queue. ## Capabilities With 8x8, an agent in Vapi for CX can do the following: -...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 18,
+        "title": "Transfer Call tool",
+        "url": "https://docs.vapi.ai/tools/transfer-call",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "To create the tool and add it to an assistant, see [Set up the Transfer Call tool](/tools/transfer-call/setup). If a transfer doesn't start, connect, or return the caller to the assistant, see [Troubleshoot call transfers](/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops). ## What happens during a transfer Every transfer follows the same steps until the destination call leg starts: 1. The model calls the transfer call tool. 2. If the tool has no stored destination, Vapi sends a [`transfer-destination-request`](/server-url/events#transfer-destination-request) to your server...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 19,
+        "title": "Property management routing",
+        "url": "https://docs.vapi.ai/squads/examples/property-management",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Property management routing squad subtitle: Route maintenance vs leasing with a router assistant and domain specialists slug: squads/examples/property-management description: >- Build a property management Squad with a router assistant plus maintenance and leasing specialists for accurate transfers. --- ## Overview Replace visual flows with a Squad: a Router assistant classifies the inquiry and transfers to Maintenance or Leasing specialists. Use a dynamic transfer tool for human escalation. **Squad Capabilities:** * Tenant verification and inquiry classification * Maintenance vs...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 20,
+        "title": "Blind transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call/blind-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure blind transfer modes subtitle: Connect a caller immediately, with an optional summary in a SIP header description: >- Configure blind call transfers in the Vapi Dashboard or API, choose a SIP transfer method, add a summary header, verify routing, and diagnose failures. slug: tools/transfer-call/blind-transfer --- Blind transfer sends the active call to a destination without speaking to the destination first. Use it when the destination can accept the call immediately and does not need a spoken introduction. This guide starts with an existing transfer call tool. To create...",
+        "score": 0.014705882352941176
+      }
+    ]
+  }
+}

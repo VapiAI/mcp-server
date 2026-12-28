@@ -1,0 +1,21 @@
+{
+  "name": "mcp-arch-candidate-v2",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Launcher for this repo's current MCP server (src/, registerAllTools) pointed at the eval fixture. Dependency versions pinned to the root package-lock.json.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "@vapi-ai/server-sdk": "3.0.0",
+    "dotenv": "16.4.7",
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

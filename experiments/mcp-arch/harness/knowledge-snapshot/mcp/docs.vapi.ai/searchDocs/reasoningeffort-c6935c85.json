@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Structured outputs\",\n      \"url\": \"https://docs.vapi.ai/assistants/structured-outputs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"Use regular expressions for custom validation: ```json { \\\"type\\\": \\\"string\\\", \\\"pattern\\\": \\\"^[A-Z]{2}-\\\\\\\\d{6}$\\\", \\\"description\\\": \\\"Order ID like US-123456\\\" } ``` ### Conditional logic Use `if/then/else` for conditional requirements: ```json { \\\"type\\\": \\\"object\\\", \\\"properties\\\": { \\\"serviceType\\\": { \\\"type\\\": \\\"string\\\", \\\"enum\\\": [\\\"emergency\\\", \\\"scheduled\\\"] }, \\\"appointmentTime\\\": { \\\"type\\\": \\\"string\\\", \\\"format\\\": \\\"date-time\\\" } }, \\\"if\\\": { \\\"properties\\\": { \\\"serviceType\\\": {\\\"const\\\": \\\"scheduled\\\"} } }, \\\"then\\\": { \\\"required\\\": [\\\"appointmentTime\\\"] } } ``` ## Conditional generation By default, every linked structured output runs...\",\n      \"score\": 0.03252247488101534\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"OpenAI\",\n      \"url\": \"https://docs.vapi.ai/providers/model/openai\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: OpenAI subtitle: Use OpenAI GPT models with your Vapi voice agent description: >- Configure OpenAI as your Vapi assistant's language model and choose from the GPT models Vapi supports. slug: providers/model/openai --- OpenAI provides language models for Vapi voice agents. You can use OpenAI through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Language model | `openai` | ## Language model Set `model.provider` to `openai` and `model.model` to a GPT model....\",\n      \"score\": 0.02928692699490662\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Recommended settings Sapien is currently in **Beta**. Its behavior and recommended settings may change as we improve it. Set these fields inside your assistant's existing `model` object, and keep its other fields, such as `messages` and `tools`, as they are. ```json { \\\"model\\\": { \\\"provider\\\": \\\"vapi\\\", \\\"model\\\": \\\"sapien\\\" } } ``` Remove OpenAI-only fields such as `reasoningEffort`, and check that `fallbackModels` has no leftover GPT-4.1 entry.\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Update Call\",\n      \"url\": \"https://docs.vapi.ai/api-reference/calls/update\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"AnthropicBedrockModelFallbackModels: type: string enum: - claude-3-opus-20240229 - claude-3-sonnet-20240229 - claude-3-haiku-20240307 - claude-3-5-sonnet-20240620 - claude-3-5-sonnet-20241022 - claude-3-5-haiku-20241022 - claude-3-7-sonnet-20250219 - claude-opus-4-20250514 - claude-opus-4-5-20251101 - claude-opus-4-6 - claude-sonnet-4-20250514 - claude-sonnet-4-5-20250929 - claude-sonnet-4-6 - claude-haiku-4-5-20251001 - claude-haiku-5-5 - global.anthropic.claude-sonnet-4-6 - global.anthropic.claude-haiku-4-5-20251001-v1:0 description: >- At most one same-provider Bedrock fallback model,...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Server Message\",\n      \"url\": \"https://docs.vapi.ai/api-reference/webhooks/server-message\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Get Call\",\n      \"url\": \"https://docs.vapi.ai/api-reference/calls/get\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"AnthropicBedrockModelFallbackModels: type: string enum: - claude-3-opus-20240229 - claude-3-sonnet-20240229 - claude-3-haiku-20240307 - claude-3-5-sonnet-20240620 - claude-3-5-sonnet-20241022 - claude-3-5-haiku-20241022 - claude-3-7-sonnet-20250219 - claude-opus-4-20250514 - claude-opus-4-5-20251101 - claude-opus-4-6 - claude-sonnet-4-20250514 - claude-sonnet-4-5-20250929 - claude-sonnet-4-6 - claude-haiku-4-5-20251001 - claude-haiku-5-5 - global.anthropic.claude-sonnet-4-6 - global.anthropic.claude-haiku-4-5-20251001-v1:0 description: >- At most one same-provider Bedrock fallback model,...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Client Message\",\n      \"url\": \"https://docs.vapi.ai/api-reference/webhooks/client-message\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"List Calls\",\n      \"url\": \"https://docs.vapi.ai/api-reference/calls/list\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"AnthropicBedrockModelFallbackModels: type: string enum: - claude-3-opus-20240229 - claude-3-sonnet-20240229 - claude-3-haiku-20240307 - claude-3-5-sonnet-20240620 - claude-3-5-sonnet-20241022 - claude-3-5-haiku-20241022 - claude-3-7-sonnet-20250219 - claude-opus-4-20250514 - claude-opus-4-5-20251101 - claude-opus-4-6 - claude-sonnet-4-20250514 - claude-sonnet-4-5-20250929 - claude-sonnet-4-6 - claude-haiku-4-5-20251001 - claude-haiku-5-5 - global.anthropic.claude-sonnet-4-6 - global.anthropic.claude-haiku-4-5-20251001-v1:0 description: >- At most one same-provider Bedrock fallback model,...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"List Assistants\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/list\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Delete Call\",\n      \"url\": \"https://docs.vapi.ai/api-reference/calls/delete\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"AnthropicBedrockModelFallbackModels: type: string enum: - claude-3-opus-20240229 - claude-3-sonnet-20240229 - claude-3-haiku-20240307 - claude-3-5-sonnet-20240620 - claude-3-5-sonnet-20241022 - claude-3-5-haiku-20241022 - claude-3-7-sonnet-20250219 - claude-opus-4-20250514 - claude-opus-4-5-20251101 - claude-opus-4-6 - claude-sonnet-4-20250514 - claude-sonnet-4-5-20250929 - claude-sonnet-4-6 - claude-haiku-4-5-20251001 - claude-haiku-5-5 - global.anthropic.claude-sonnet-4-6 - global.anthropic.claude-haiku-4-5-20251001-v1:0 description: >- At most one same-provider Bedrock fallback model,...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Create Call\",\n      \"url\": \"https://docs.vapi.ai/api-reference/calls/create\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Design conversations\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/design\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### What context does the reasoner receive? The speaker and reasoner see different things. You need this to predict how the assistant handles changes. | | Speaker | Reasoner | | --- | --- | --- | | Live audio | Hears the caller and speaks continuously | Doesn't hear audio. Works from the conversation transcript | | Conversation | Is part of it | Receives the transcript available when the request starts | | Instructions | Speaker prompt, plus any personality packs | Reasoner prompt and any loaded skills. The speaker prompt isn't copied over | | Tools | None. It asks the reasoner | Your tools....\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"List Tools\",\n      \"url\": \"https://docs.vapi.ai/api-reference/tools/list\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Model Presets\",\n      \"url\": \"https://docs.vapi.ai/assistants/model-intelligence/presets\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### High Intelligence **High Intelligence** prioritizes reasoning and conversation quality. Use it when the assistant needs to handle nuance, follow multi-step logic, or reason reliably across tools and context. Choose **High Intelligence** when any of the following apply. - Conversations are complex, open-ended, or high-stakes. - The assistant needs to reason through multi-step problems or use tools reliably. - Accuracy and quality matter more than speed or cost. More capable models respond a little slower and cost more per minute than **Balanced**. See [how latency...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"List Calls\",\n      \"url\": \"https://docs.vapi.ai/api-reference/calls/list\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Reasoner skills\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/skills\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Reasoner skills subtitle: Organize specialist procedures and tools behind one continuing conversation description: >- Use reasoner skills in GPT-Live to group a procedure with its tools, so the reasoner loads the right instructions for each task while the caller hears one assistant. slug: gpt-live/skills --- As an assistant takes on more kinds of work, its reasoner prompt fills with procedures that only apply some of the time. Scheduling needs rules about dates, confirmation, and changes. Answering service questions needs different guidance. Keeping all of it in one prompt makes...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Create Squad\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/create\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Settings and compatibility\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Reasoner skills Set `model.reasoner.skills` to an array of skills. See [Reasoner skills](/gpt-live/skills) for how to design them. | Field | Behavior | Limit | | --- | --- | --- | | `name` | Unique within the assistant. Start with a lowercase letter; use lowercase letters, digits, hyphens, or underscores. The speaker and reasoner both see it | 64 characters | | `description` | Tells the reasoner when to load the skill; also included in the speaker's skill summary | 1,024 characters | | `content` | The full procedure. Only the reasoner sees it, once the skill is loaded | 32,000 characters |...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"List Chats\",\n      \"url\": \"https://docs.vapi.ai/api-reference/chats/list\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Reasoner skills\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/skills\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Reasoner skills subtitle: Organize specialist procedures and tools behind one continuing conversation description: >- Use reasoner skills in GPT-Live to group a procedure with its tools, so the reasoner loads the right instructions for each task while the caller hears one assistant. slug: gpt-live/skills --- As an assistant takes on more kinds of work, its reasoner prompt fills with procedures that only apply some of the time. Scheduling needs rules about dates, confirmation, and changes. Answering service questions needs different guidance. Keeping all of it in one prompt makes...\",\n      \"score\": 0.014084507042253521\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Structured outputs",
+        "url": "https://docs.vapi.ai/assistants/structured-outputs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "Use regular expressions for custom validation: ```json { \"type\": \"string\", \"pattern\": \"^[A-Z]{2}-\\\\d{6}$\", \"description\": \"Order ID like US-123456\" } ``` ### Conditional logic Use `if/then/else` for conditional requirements: ```json { \"type\": \"object\", \"properties\": { \"serviceType\": { \"type\": \"string\", \"enum\": [\"emergency\", \"scheduled\"] }, \"appointmentTime\": { \"type\": \"string\", \"format\": \"date-time\" } }, \"if\": { \"properties\": { \"serviceType\": {\"const\": \"scheduled\"} } }, \"then\": { \"required\": [\"appointmentTime\"] } } ``` ## Conditional generation By default, every linked structured output runs...",
+        "score": 0.03252247488101534
+      },
+      {
+        "rank": 2,
+        "title": "OpenAI",
+        "url": "https://docs.vapi.ai/providers/model/openai",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: OpenAI subtitle: Use OpenAI GPT models with your Vapi voice agent description: >- Configure OpenAI as your Vapi assistant's language model and choose from the GPT models Vapi supports. slug: providers/model/openai --- OpenAI provides language models for Vapi voice agents. You can use OpenAI through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Language model | `openai` | ## Language model Set `model.provider` to `openai` and `model.model` to a GPT model....",
+        "score": 0.02928692699490662
+      },
+      {
+        "rank": 3,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Recommended settings Sapien is currently in **Beta**. Its behavior and recommended settings may change as we improve it. Set these fields inside your assistant's existing `model` object, and keep its other fields, such as `messages` and `tools`, as they are. ```json { \"model\": { \"provider\": \"vapi\", \"model\": \"sapien\" } } ``` Remove OpenAI-only fields such as `reasoningEffort`, and check that `fallbackModels` has no leftover GPT-4.1 entry.",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 4,
+        "title": "Update Call",
+        "url": "https://docs.vapi.ai/api-reference/calls/update",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "AnthropicBedrockModelFallbackModels: type: string enum: - claude-3-opus-20240229 - claude-3-sonnet-20240229 - claude-3-haiku-20240307 - claude-3-5-sonnet-20240620 - claude-3-5-sonnet-20241022 - claude-3-5-haiku-20241022 - claude-3-7-sonnet-20250219 - claude-opus-4-20250514 - claude-opus-4-5-20251101 - claude-opus-4-6 - claude-sonnet-4-20250514 - claude-sonnet-4-5-20250929 - claude-sonnet-4-6 - claude-haiku-4-5-20251001 - claude-haiku-5-5 - global.anthropic.claude-sonnet-4-6 - global.anthropic.claude-haiku-4-5-20251001-v1:0 description: >- At most one same-provider Bedrock fallback model,...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 5,
+        "title": "Server Message",
+        "url": "https://docs.vapi.ai/api-reference/webhooks/server-message",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 6,
+        "title": "Get Call",
+        "url": "https://docs.vapi.ai/api-reference/calls/get",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "AnthropicBedrockModelFallbackModels: type: string enum: - claude-3-opus-20240229 - claude-3-sonnet-20240229 - claude-3-haiku-20240307 - claude-3-5-sonnet-20240620 - claude-3-5-sonnet-20241022 - claude-3-5-haiku-20241022 - claude-3-7-sonnet-20250219 - claude-opus-4-20250514 - claude-opus-4-5-20251101 - claude-opus-4-6 - claude-sonnet-4-20250514 - claude-sonnet-4-5-20250929 - claude-sonnet-4-6 - claude-haiku-4-5-20251001 - claude-haiku-5-5 - global.anthropic.claude-sonnet-4-6 - global.anthropic.claude-haiku-4-5-20251001-v1:0 description: >- At most one same-provider Bedrock fallback model,...",
+        "score": 0.015625
+      },
+      {
+        "rank": 7,
+        "title": "Client Message",
+        "url": "https://docs.vapi.ai/api-reference/webhooks/client-message",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...",
+        "score": 0.015625
+      },
+      {
+        "rank": 8,
+        "title": "List Calls",
+        "url": "https://docs.vapi.ai/api-reference/calls/list",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "AnthropicBedrockModelFallbackModels: type: string enum: - claude-3-opus-20240229 - claude-3-sonnet-20240229 - claude-3-haiku-20240307 - claude-3-5-sonnet-20240620 - claude-3-5-sonnet-20241022 - claude-3-5-haiku-20241022 - claude-3-7-sonnet-20250219 - claude-opus-4-20250514 - claude-opus-4-5-20251101 - claude-opus-4-6 - claude-sonnet-4-20250514 - claude-sonnet-4-5-20250929 - claude-sonnet-4-6 - claude-haiku-4-5-20251001 - claude-haiku-5-5 - global.anthropic.claude-sonnet-4-6 - global.anthropic.claude-haiku-4-5-20251001-v1:0 description: >- At most one same-provider Bedrock fallback model,...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 9,
+        "title": "List Assistants",
+        "url": "https://docs.vapi.ai/api-reference/assistants/list",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 10,
+        "title": "Delete Call",
+        "url": "https://docs.vapi.ai/api-reference/calls/delete",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "AnthropicBedrockModelFallbackModels: type: string enum: - claude-3-opus-20240229 - claude-3-sonnet-20240229 - claude-3-haiku-20240307 - claude-3-5-sonnet-20240620 - claude-3-5-sonnet-20241022 - claude-3-5-haiku-20241022 - claude-3-7-sonnet-20250219 - claude-opus-4-20250514 - claude-opus-4-5-20251101 - claude-opus-4-6 - claude-sonnet-4-20250514 - claude-sonnet-4-5-20250929 - claude-sonnet-4-6 - claude-haiku-4-5-20251001 - claude-haiku-5-5 - global.anthropic.claude-sonnet-4-6 - global.anthropic.claude-haiku-4-5-20251001-v1:0 description: >- At most one same-provider Bedrock fallback model,...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 11,
+        "title": "Create Call",
+        "url": "https://docs.vapi.ai/api-reference/calls/create",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 12,
+        "title": "Design conversations",
+        "url": "https://docs.vapi.ai/gpt-live/design",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### What context does the reasoner receive? The speaker and reasoner see different things. You need this to predict how the assistant handles changes. | | Speaker | Reasoner | | --- | --- | --- | | Live audio | Hears the caller and speaks continuously | Doesn't hear audio. Works from the conversation transcript | | Conversation | Is part of it | Receives the transcript available when the request starts | | Instructions | Speaker prompt, plus any personality packs | Reasoner prompt and any loaded skills. The speaker prompt isn't copied over | | Tools | None. It asks the reasoner | Your tools....",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 13,
+        "title": "List Tools",
+        "url": "https://docs.vapi.ai/api-reference/tools/list",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 14,
+        "title": "Model Presets",
+        "url": "https://docs.vapi.ai/assistants/model-intelligence/presets",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### High Intelligence **High Intelligence** prioritizes reasoning and conversation quality. Use it when the assistant needs to handle nuance, follow multi-step logic, or reason reliably across tools and context. Choose **High Intelligence** when any of the following apply. - Conversations are complex, open-ended, or high-stakes. - The assistant needs to reason through multi-step problems or use tools reliably. - Accuracy and quality matter more than speed or cost. More capable models respond a little slower and cost more per minute than **Balanced**. See [how latency...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 15,
+        "title": "List Calls",
+        "url": "https://docs.vapi.ai/api-reference/calls/list",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 16,
+        "title": "Reasoner skills",
+        "url": "https://docs.vapi.ai/gpt-live/skills",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Reasoner skills subtitle: Organize specialist procedures and tools behind one continuing conversation description: >- Use reasoner skills in GPT-Live to group a procedure with its tools, so the reasoner loads the right instructions for each task while the caller hears one assistant. slug: gpt-live/skills --- As an assistant takes on more kinds of work, its reasoner prompt fills with procedures that only apply some of the time. Scheduling needs rules about dates, confirmation, and changes. Answering service questions needs different guidance. Keeping all of it in one prompt makes...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 17,
+        "title": "Create Squad",
+        "url": "https://docs.vapi.ai/api-reference/squads/create",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 18,
+        "title": "Settings and compatibility",
+        "url": "https://docs.vapi.ai/gpt-live/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Reasoner skills Set `model.reasoner.skills` to an array of skills. See [Reasoner skills](/gpt-live/skills) for how to design them. | Field | Behavior | Limit | | --- | --- | --- | | `name` | Unique within the assistant. Start with a lowercase letter; use lowercase letters, digits, hyphens, or underscores. The speaker and reasoner both see it | 64 characters | | `description` | Tells the reasoner when to load the skill; also included in the speaker's skill summary | 1,024 characters | | `content` | The full procedure. Only the reasoner sees it, once the skill is loaded | 32,000 characters |...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 19,
+        "title": "List Chats",
+        "url": "https://docs.vapi.ai/api-reference/chats/list",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "request is billed at standard rates, for example when Fast mode isn't available for the model on Vapi, OpenAI downgrades the request, or the request runs on Azure OpenAI. Supported models and their Fast mode rates: https://docs.vapi.ai/providers/model/openai reasoningEffort: $ref: '#/components/schemas/OpenAiModelReasoningEffort' description: >- Reasoning effort for reasoning-capable OpenAI models. For `gpt-realtime-2`: forwarded to V2 stream's session.update as `reasoning.effort`. For non-realtime OpenAI models, model-aware validation limits newly public values while preserving the existing...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 20,
+        "title": "Reasoner skills",
+        "url": "https://docs.vapi.ai/gpt-live/skills",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Reasoner skills subtitle: Organize specialist procedures and tools behind one continuing conversation description: >- Use reasoner skills in GPT-Live to group a procedure with its tools, so the reasoner loads the right instructions for each task while the caller hears one assistant. slug: gpt-live/skills --- As an assistant takes on more kinds of work, its reasoner prompt fills with procedures that only apply some of the time. Scheduling needs rules about dates, confirmation, and changes. Answering service questions needs different guidance. Keeping all of it in one prompt makes...",
+        "score": 0.014084507042253521
+      }
+    ]
+  }
+}

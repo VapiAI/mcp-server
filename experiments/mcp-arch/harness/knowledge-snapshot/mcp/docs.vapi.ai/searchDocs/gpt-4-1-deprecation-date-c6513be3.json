@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrating from GPT-4.1 subtitle: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch description: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first. slug: migrating-from-gpt-4-1 --- The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available. ## GPT-4.1 deprecation OpenAI is...\",\n      \"score\": 0.032266458495966696\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"April 15, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/4/15\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"1. **New GPT-4.1 Models Available**: You can now use `'gpt-4.1'`, `'gpt-4.1-mini'`, and `'gpt-4.1-nano'` as options for the `model` and `fallbackModels` with your [OpenAI models](https://api.vapi.ai/api#:~:text=OpenAIModel). These models may offer improved performance or features over previous versions. <Frame caption=\\\"New GPT-4.1 Models Available\\\"> <img src=\\\"file:static/images/changelog/gpt-4.1-models.png\\\" alt=\\\"New GPT-4.1 Models Available\\\" /> </Frame>\",\n      \"score\": 0.031009615384615385\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrating from GPT-4.1 subtitle: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch description: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first. slug: migrating-from-gpt-4-1 --- The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available. ## GPT-4.1 deprecation OpenAI is...\",\n      \"score\": 0.030834914611005692\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"May 15, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/5/15\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# New Azure OpenAI GPT 4.1 Models 1. **Access to New Azure OpenAI Models**: You can now use new GPT 4.1 models in Azure OpenAI such as `gpt-4.1-2025-04-14`, `gpt-4.1-mini-2025-04-14`, and `gpt-4.1-nano-2025-04-14`. <Warning>The above models will be available to configure through the console at a later date. For now, configure your assistant to use these models through [the API](https://docs.vapi.ai/api-reference/assistants/update).</Warning>\",\n      \"score\": 0.030536130536130537\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"GPT-4.1 to Terra\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to 5.6 Terra or 6.1 Terra subtitle: The prompt habits that help 5.6 and 6.1 Terra, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to gpt-5.6-terra or gpt-6.1-terra with recommended settings, behavior differences, and prompt changes that helped. slug: migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6.1...\",\n      \"score\": 0.029709507042253523\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...\",\n      \"score\": 0.02938045560996381\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"GPT-4.1 to Luna\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to 5.6 Luna or 6 Luna subtitle: The prompt habits that help 5.6 and 6 Luna, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to gpt-5.6-luna or gpt-6-luna with recommended settings, behavior differences, and prompt changes that helped. slug: migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6 Luna against...\",\n      \"score\": 0.02928692699490662\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Migrate to GPT-Live\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/migrate\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"Three things changed besides the split: - **Explicit delegation triggers.** The speaker only starts work when it delegates, so every kind of task, including ending the call, is listed. - **Waiting is designed.** In the classic flow, the assistant read times out after a lookup and then asked for the name. The speaker now asks for the name while the lookup runs. - **Results are for speaking.** The reasoner returns short facts that the speaker can use directly. If the reasoner prompt grows to cover several distinct procedures, group them into [reasoner skills](/gpt-live/skills). ### 4. Map the...\",\n      \"score\": 0.024562989752863168\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"GPT-4.1 to Terra\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to 5.6 Terra or 6.1 Terra subtitle: The prompt habits that help 5.6 and 6.1 Terra, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to gpt-5.6-terra or gpt-6.1-terra with recommended settings, behavior differences, and prompt changes that helped. slug: migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6.1...\",\n      \"score\": 0.02411038489469862\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"GPT-4.1 to Luna\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to 5.6 Luna or 6 Luna subtitle: The prompt habits that help 5.6 and 6 Luna, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to gpt-5.6-luna or gpt-6-luna with recommended settings, behavior differences, and prompt changes that helped. slug: migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6 Luna against...\",\n      \"score\": 0.02041026698278528\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"October 8, 2024\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2024/10/8\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"1. **New GPT-4o Model Support for Azure OpenAI**: You can now specify the `gpt-4o-2024-08-06` model in the `models` field when configuring Azure OpenAI credentials. Use this model to access the latest GPT-4 operational capabilities in your applications. 2. **Specify Timestamps as Strings in `/logs`**: We now expect timestamps as strings when working with logs. Please make sure to handle this accordingly in your applications.\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Migrate to Squads\",\n      \"url\": \"https://docs.vapi.ai/workflows/legacy-migration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Workflows migration guide subtitle: Learn how to migrate from Workflows to Squads before August 18, 2026 slug: workflows/legacy-migration description: >- Migrate your Vapi Workflows to Squads before Workflows is retired on August 18, 2026. --- <Warning> Workflows will be retired on **August 18, 2026**. From August 19, 2026 onward, existing workflows will no longer run. You will no longer be able to create new workflows on the dashboard. Migrate existing workflows to **Assistants** or **Squads** before the retirement date to avoid disruption. </Warning> ## What's changing Workflows...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Settings and compatibility\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"OpenAI\",\n      \"url\": \"https://docs.vapi.ai/providers/model/openai\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: OpenAI subtitle: Use OpenAI GPT models with your Vapi voice agent description: >- Configure OpenAI as your Vapi assistant's language model and choose from the GPT models Vapi supports. slug: providers/model/openai --- OpenAI provides language models for Vapi voice agents. You can use OpenAI through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Language model | `openai` | ## Language model Set `model.provider` to `openai` and `model.model` to a GPT model....\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Settings and compatibility\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Compatibility GPT-Live supports a different set of features from Vapi's other voice architectures. These limits describe Vapi's GPT-Live integration. A capability in OpenAI's API or in ChatGPT isn't necessarily available through Vapi. ### Calls and voice | Feature | Support | | --- | --- | | Browser WebRTC, native Twilio, and Vapi SIP | Supported | | Raw WebSocket | Supported with mono, signed 16-bit little-endian PCM at 24 kHz. Set the rate explicitly | | Native Telnyx or Vonage | Not supported | | 31 preset OpenAI voices | Supported. See [voices](#voices) | | Custom or cloned voices, or...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## What to do Sapien is in beta, so its behavior and recommended settings may change. If latency and intelligence matter for your assistant, consider Sapien, a model that Vapi builds and hosts. Sapien's median time to first token is ~250 ms, around 50% faster than GPT-4.1 (~535 ms). On our voice-agent test suite it also scored higher than GPT-4.1 on intelligence, and it costs less. <div > <img src=\\\"file:static/images/model-migration/sapien-ttft-light.svg\\\" alt=\\\"Median time to first token: Sapien about 250 ms, GPT-4.1 about 535 ms. Lower is faster.\\\" loading=\\\"lazy\\\" /> <img...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/observability/evals-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Step 1: Create your first evaluation Start with a booking assistant whose policy requires a timezone before booking. This example checks whether it asks for the missing timezone. Include prior messages establishing any other prerequisites, such as verified identity, so asking for the timezone is the appropriate next decision. Choose an equivalent decision from your own assistant's requirements if it doesn't handle bookings. <Tabs> <Tab title=\\\"Dashboard\\\"> <Steps> <Step title=\\\"Navigate to Evals\\\"> 1. Log in to [dashboard.vapi.ai](https://dashboard.vapi.ai) 2. Click on **Evals** in the left...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Settings and compatibility\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Azure OpenAI\",\n      \"url\": \"https://docs.vapi.ai/providers/model/azure-openai\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Azure OpenAI subtitle: Use custom Azure OpenAI instances with your own rate limits and configurations description: >- Connect an Azure OpenAI resource to Vapi. Configure credentials, deployment names, supported models, regions, and endpoints. slug: providers/model/azure-openai --- **Video Tutorial:** <iframe src=\\\"https://www.loom.com/embed/951976f68e564ed39691fd150489afee\\\" title=\\\"Loom video player\\\" frameborder=\\\"0\\\" allow=\\\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\\\" referrerpolicy=\\\"strict-origin-when-cross-origin\\\" width=\\\"100%\\\"...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"GPT-4.1 to Terra\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to 5.6 Terra or 6.1 Terra subtitle: The prompt habits that help 5.6 and 6.1 Terra, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to gpt-5.6-terra or gpt-6.1-terra with recommended settings, behavior differences, and prompt changes that helped. slug: migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6.1...\",\n      \"score\": 0.014084507042253521\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrating from GPT-4.1 subtitle: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch description: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first. slug: migrating-from-gpt-4-1 --- The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available. ## GPT-4.1 deprecation OpenAI is...",
+        "score": 0.032266458495966696
+      },
+      {
+        "rank": 2,
+        "title": "April 15, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/4/15",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "1. **New GPT-4.1 Models Available**: You can now use `'gpt-4.1'`, `'gpt-4.1-mini'`, and `'gpt-4.1-nano'` as options for the `model` and `fallbackModels` with your [OpenAI models](https://api.vapi.ai/api#:~:text=OpenAIModel). These models may offer improved performance or features over previous versions. <Frame caption=\"New GPT-4.1 Models Available\"> <img src=\"file:static/images/changelog/gpt-4.1-models.png\" alt=\"New GPT-4.1 Models Available\" /> </Frame>",
+        "score": 0.031009615384615385
+      },
+      {
+        "rank": 3,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrating from GPT-4.1 subtitle: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See what we recommend moving your assistant to, and test it on copies before you switch description: >- OpenAI is retiring GPT-4.1 on January 14, 2027. See which model Vapi recommends moving your assistant to, with prompt tips and a migration guide that tests the change on copies first. slug: migrating-from-gpt-4-1 --- The figures on this page come from benchmarks the Vapi team ran in November 2026. Our recommendation will change as new models become available. ## GPT-4.1 deprecation OpenAI is...",
+        "score": 0.030834914611005692
+      },
+      {
+        "rank": 4,
+        "title": "May 15, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/5/15",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# New Azure OpenAI GPT 4.1 Models 1. **Access to New Azure OpenAI Models**: You can now use new GPT 4.1 models in Azure OpenAI such as `gpt-4.1-2025-04-14`, `gpt-4.1-mini-2025-04-14`, and `gpt-4.1-nano-2025-04-14`. <Warning>The above models will be available to configure through the console at a later date. For now, configure your assistant to use these models through [the API](https://docs.vapi.ai/api-reference/assistants/update).</Warning>",
+        "score": 0.030536130536130537
+      },
+      {
+        "rank": 5,
+        "title": "GPT-4.1 to Terra",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to 5.6 Terra or 6.1 Terra subtitle: The prompt habits that help 5.6 and 6.1 Terra, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to gpt-5.6-terra or gpt-6.1-terra with recommended settings, behavior differences, and prompt changes that helped. slug: migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6.1...",
+        "score": 0.029709507042253523
+      },
+      {
+        "rank": 6,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to Sapien subtitle: >- How Sapien behaves compared with GPT-4.1, the prompt habits that help it most, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to Sapien with recommended model settings, behavior differences to plan for, and prompt changes that helped in testing. slug: migrating-from-gpt-4-1/gpt-4-1-to-sapien --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested Sapien...",
+        "score": 0.02938045560996381
+      },
+      {
+        "rank": 7,
+        "title": "GPT-4.1 to Luna",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to 5.6 Luna or 6 Luna subtitle: The prompt habits that help 5.6 and 6 Luna, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to gpt-5.6-luna or gpt-6-luna with recommended settings, behavior differences, and prompt changes that helped. slug: migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6 Luna against...",
+        "score": 0.02928692699490662
+      },
+      {
+        "rank": 8,
+        "title": "Migrate to GPT-Live",
+        "url": "https://docs.vapi.ai/gpt-live/migrate",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "Three things changed besides the split: - **Explicit delegation triggers.** The speaker only starts work when it delegates, so every kind of task, including ending the call, is listed. - **Waiting is designed.** In the classic flow, the assistant read times out after a lookup and then asked for the name. The speaker now asks for the name while the lookup runs. - **Results are for speaking.** The reasoner returns short facts that the speaker can use directly. If the reasoner prompt grows to cover several distinct procedures, group them into [reasoner skills](/gpt-live/skills). ### 4. Map the...",
+        "score": 0.024562989752863168
+      },
+      {
+        "rank": 9,
+        "title": "GPT-4.1 to Terra",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to 5.6 Terra or 6.1 Terra subtitle: The prompt habits that help 5.6 and 6.1 Terra, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to gpt-5.6-terra or gpt-6.1-terra with recommended settings, behavior differences, and prompt changes that helped. slug: migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6.1...",
+        "score": 0.02411038489469862
+      },
+      {
+        "rank": 10,
+        "title": "GPT-4.1 to Luna",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to 5.6 Luna or 6 Luna subtitle: The prompt habits that help 5.6 and 6 Luna, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to gpt-5.6-luna or gpt-6-luna with recommended settings, behavior differences, and prompt changes that helped. slug: migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6 Luna against...",
+        "score": 0.02041026698278528
+      },
+      {
+        "rank": 11,
+        "title": "October 8, 2024",
+        "url": "https://docs.vapi.ai/whats-new/2024/10/8",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "1. **New GPT-4o Model Support for Azure OpenAI**: You can now specify the `gpt-4o-2024-08-06` model in the `models` field when configuring Azure OpenAI credentials. Use this model to access the latest GPT-4 operational capabilities in your applications. 2. **Specify Timestamps as Strings in `/logs`**: We now expect timestamps as strings when working with logs. Please make sure to handle this accordingly in your applications.",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 12,
+        "title": "Migrate to Squads",
+        "url": "https://docs.vapi.ai/workflows/legacy-migration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Workflows migration guide subtitle: Learn how to migrate from Workflows to Squads before August 18, 2026 slug: workflows/legacy-migration description: >- Migrate your Vapi Workflows to Squads before Workflows is retired on August 18, 2026. --- <Warning> Workflows will be retired on **August 18, 2026**. From August 19, 2026 onward, existing workflows will no longer run. You will no longer be able to create new workflows on the dashboard. Migrate existing workflows to **Assistants** or **Squads** before the retirement date to avoid disruption. </Warning> ## What's changing Workflows...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 13,
+        "title": "Settings and compatibility",
+        "url": "https://docs.vapi.ai/gpt-live/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 14,
+        "title": "OpenAI",
+        "url": "https://docs.vapi.ai/providers/model/openai",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: OpenAI subtitle: Use OpenAI GPT models with your Vapi voice agent description: >- Configure OpenAI as your Vapi assistant's language model and choose from the GPT models Vapi supports. slug: providers/model/openai --- OpenAI provides language models for Vapi voice agents. You can use OpenAI through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Language model | `openai` | ## Language model Set `model.provider` to `openai` and `model.model` to a GPT model....",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 15,
+        "title": "Settings and compatibility",
+        "url": "https://docs.vapi.ai/gpt-live/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Compatibility GPT-Live supports a different set of features from Vapi's other voice architectures. These limits describe Vapi's GPT-Live integration. A capability in OpenAI's API or in ChatGPT isn't necessarily available through Vapi. ### Calls and voice | Feature | Support | | --- | --- | | Browser WebRTC, native Twilio, and Vapi SIP | Supported | | Raw WebSocket | Supported with mono, signed 16-bit little-endian PCM at 24 kHz. Set the rate explicitly | | Native Telnyx or Vonage | Not supported | | 31 preset OpenAI voices | Supported. See [voices](#voices) | | Custom or cloned voices, or...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 16,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## What to do Sapien is in beta, so its behavior and recommended settings may change. If latency and intelligence matter for your assistant, consider Sapien, a model that Vapi builds and hosts. Sapien's median time to first token is ~250 ms, around 50% faster than GPT-4.1 (~535 ms). On our voice-agent test suite it also scored higher than GPT-4.1 on intelligence, and it costs less. <div > <img src=\"file:static/images/model-migration/sapien-ttft-light.svg\" alt=\"Median time to first token: Sapien about 250 ms, GPT-4.1 about 535 ms. Lower is faster.\" loading=\"lazy\" /> <img...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 17,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/observability/evals-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Step 1: Create your first evaluation Start with a booking assistant whose policy requires a timezone before booking. This example checks whether it asks for the missing timezone. Include prior messages establishing any other prerequisites, such as verified identity, so asking for the timezone is the appropriate next decision. Choose an equivalent decision from your own assistant's requirements if it doesn't handle bookings. <Tabs> <Tab title=\"Dashboard\"> <Steps> <Step title=\"Navigate to Evals\"> 1. Log in to [dashboard.vapi.ai](https://dashboard.vapi.ai) 2. Click on **Evals** in the left...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 18,
+        "title": "Settings and compatibility",
+        "url": "https://docs.vapi.ai/gpt-live/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 19,
+        "title": "Azure OpenAI",
+        "url": "https://docs.vapi.ai/providers/model/azure-openai",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Azure OpenAI subtitle: Use custom Azure OpenAI instances with your own rate limits and configurations description: >- Connect an Azure OpenAI resource to Vapi. Configure credentials, deployment names, supported models, regions, and endpoints. slug: providers/model/azure-openai --- **Video Tutorial:** <iframe src=\"https://www.loom.com/embed/951976f68e564ed39691fd150489afee\" title=\"Loom video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" width=\"100%\"...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 20,
+        "title": "GPT-4.1 to Terra",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to 5.6 Terra or 6.1 Terra subtitle: The prompt habits that help 5.6 and 6.1 Terra, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to gpt-5.6-terra or gpt-6.1-terra with recommended settings, behavior differences, and prompt changes that helped. slug: migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6.1...",
+        "score": 0.014084507042253521
+      }
+    ]
+  }
+}

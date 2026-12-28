@@ -1,0 +1,138 @@
+# MCP v3 overrides: the ONE hand-maintained file on top of the OpenAPI spec.
+#
+# Every operation in spec/openapi.json is in the catalog unless a rule here hides it,
+# or it cannot be expressed as JSON (binary download, multipart upload). A new API
+# operation therefore appears in search_api / read_vapi / write_vapi with no code change.
+#
+# operations: keyed by "METHOD /path" (exact) or with "*" wildcards in either part
+#   ("DELETE *", "GET /call/{id}/*"). Rules are applied in file order; later rules win.
+#   exposure:     public (default) | hidden
+#   access:       read | write   (default: GET = read, everything else = write)
+#   destructive:  true when the operation deletes or irreversibly changes data
+#   spendsMoney:  true when it places calls, buys numbers, or starts paid batch work
+#   confirm:      require a confirmation round-trip (default: destructive OR spendsMoney)
+#   detail:       overview (default) | full  -- how much a read returns before follow-ups
+#   keywords:     extra words for search_api
+#   note:         one line shown in search/describe results
+#
+# fields: keyed by resource (catalog id prefix, e.g. "assistant", "call",
+#   "eval.simulation.run") or "*" for every resource. Paths are dot paths relative to one
+#   resource object; "*" matches one segment, "**" any number; array indexes are ignored.
+#   detail:      heavy fields a read omits by default (listed with their size; fetch them
+#                with read_vapi({resultId, field})). Omitted only when larger than
+#                limits.detailMinBytes, so short values are always shown inline.
+#   keep:        never omitted, whatever their size.
+#   listFields:  the fields each item shows in a list result (default: small scalars).
+#   carryOnProviderSwitch: when a merge changes an object's `provider`, these sibling keys
+#                are kept even if the new provider's schema does not list them.
+
+limits:
+  detailMinBytes: 400       # detail-tagged values smaller than this are shown inline
+  autoDetailBytes: 3000     # untagged values larger than this are omitted too (new ops)
+  listPageBytes: 12000      # size budget for one page of a list
+  fieldBytes: 40000         # size budget for one explicit field follow-up
+  cacheTtlSeconds: 300
+
+operations:
+  "DELETE *": { destructive: true }
+
+  # Reads that the API models as POST.
+  "POST /analytics": { access: read, keywords: [count, metrics, report, aggregate, group by, cost, duration] }
+  "POST /reporting/insight/preview": { access: read }
+  "GET /call/{id}": { keywords: [transcript, recording, summary, ended reason, end reason, messages] }
+  "GET /call": { keywords: [transcript, history, phone number, customer, caller, calls by assistant, calls from] }
+
+  # Money and real-world side effects.
+  "POST /call": { spendsMoney: true, keywords: [dial, phone call, outbound, schedule call], note: "Places or schedules a real phone call. Confirm only when the user explicitly asked for a call to a known destination." }
+  "POST /phone-number": { spendsMoney: true, keywords: [buy number, provision number, import number] }
+  "POST /campaign": { spendsMoney: true, keywords: [batch calls, outbound campaign] }
+  "POST /v2/campaign": { spendsMoney: true, keywords: [batch calls, outbound campaign] }
+  "POST /session": { keywords: [chat session] }
+  "POST /eval/simulation/run": { spendsMoney: true, confirm: false, keywords: [test assistant, run test, run suite, run simulation, suite, evaluate, simulate], note: "Runs simulated test conversations against an assistant or squad. Places no real phone call." }
+  "POST /eval/run": { spendsMoney: true, confirm: false }
+  "POST /structured-output/run": { spendsMoney: true, confirm: false }
+  "PATCH /call/{id}": { note: "Changes call metadata (for example its name). It does not start, stop or redial a call." }
+  "DELETE /call/{id}": { note: "Deletes the call's stored data (recording, transcript). Irreversible." }
+  "PATCH /eval/simulation/run/{id}": { note: "Cancels a simulation run." }
+  "PATCH /eval/simulation/run/{id}/item/{itemId}": { note: "Cancels one simulation run item." }
+
+  # Search hints for resources whose names users do not say.
+  "* /squad*": { keywords: [team, multi-assistant, handoff, members, transfer between assistants] }
+  "* /structured-output*": { keywords: [extraction, data extraction, schema, post-call analysis, evaluation output] }
+  "* /tool*": { keywords: [function, api request, webhook, integration, transfer call, end call] }
+  "* /assistant*": { keywords: [agent, bot, voice agent, system prompt, prompt, model, voice, transcriber, first message] }
+  "PATCH /assistant/{id}": { keywords: [attach tool, tool ids, structured outputs, temperature, max tokens, end call message] }
+  "POST /assistant": { keywords: [duplicate assistant, copy assistant, clone] }
+  "* /phone-number*": { keywords: [number, did, inbound, twilio, telnyx] }
+  "* /eval/simulation*": { keywords: [test, testing, qa, test assistant, simulated conversation, no real call] }
+  "* /eval/simulation/personality*": { keywords: [tester, persona, simulated caller, test caller] }
+  "* /eval/simulation/scenario*": { keywords: [test case, test script, scenario] }
+  "* /eval/simulation/suite*": { keywords: [test suite, regression] }
+  "* /file*": { keywords: [document, upload, knowledge] }
+
+  # Not representable as JSON tool calls in this prototype.
+  "POST /file": { exposure: hidden, reason: "multipart/form-data upload" }
+  "GET /call/{id}/*-recording": { exposure: hidden, reason: "binary download (302 to a signed URL); recording URLs are on the call object" }
+  "GET /call/{id}/pcap": { exposure: hidden, reason: "binary download" }
+  "GET /call/{id}/call-logs": { exposure: hidden, reason: "binary download" }
+
+fields:
+  "*":
+    detail:
+      - "**.messages"
+      - "**.messagesOpenAIFormatted"
+      - "**.transcript"
+      - "**.artifact"
+      - "**.analysis"
+      - "**.analysisPlan"
+      - "**.artifactPlan"
+      - "**.monitorPlan"
+      - "**.costs"
+      - "**.costBreakdown"
+      - "**.schema"
+      - "**.parameters"
+      - "**.body"
+      - "**.tools"
+      - "**.hooks"
+      - "**.credentials"
+      - "**.transportConfigurations"
+      - "**.modelDeprecations"
+      - "**.serverMessages"
+      - "**.clientMessages"
+    keep:
+      - "**.temperature"
+      - "**.maxTokens"
+      - "**.reasoningEffort"
+      - "**.provider"
+      - "**.model.model"
+      - "**.voiceId"
+      - "**.toolIds"
+      - "**.structuredOutputIds"
+      - "**.firstMessage"
+      - "**.endCallMessage"
+      - "**.name"
+      - "**.id"
+  assistant:
+    detail: [model.messages, model.tools, voice.chunkPlan, startSpeakingPlan, stopSpeakingPlan, backgroundSpeechDenoisingPlan, keypadInputPlan]
+    listFields: [id, name, model.provider, model.model, voice.provider, voice.voiceId, firstMessage, updatedAt]
+    carryOnProviderSwitch: [messages, tools, toolIds, toolRefs, knowledgeBase, temperature, maxTokens]
+  squad:
+    detail: [members.assistant, members.assistantOverrides.model.messages]
+    listFields: [id, name, members.assistantId, updatedAt]
+  call:
+    detail: [artifact, messages, analysis, costs, costBreakdown, monitor, assistant, squad, workflow, transport, phoneCallProviderDetails, assistantOverrides, squadOverrides]
+    keep: [endedReason, endedMessage, status, customer, assistantId, squadId, phoneNumberId, cost, analysis.summary]
+    listFields: [id, type, status, endedReason, assistantId, squadId, phoneNumberId, customer.number, createdAt, endedAt, cost]
+  tool:
+    keep: ["function.name", messages, url, method, "server.url"]
+    listFields: [id, type, name, "function.name", url, method, updatedAt]
+  structured-output:
+    listFields: [id, name, type, description, assistantIds, updatedAt]
+  phone-number:
+    listFields: [id, name, number, provider, status, assistantId, squadId]
+  v2.phone-number:
+    listFields: [id, name, number, provider, status, assistantId, squadId]
+  eval.simulation.run:
+    listFields: [id, status, endedReason, itemCounts, createdAt, endedAt]
+  chat:
+    detail: [input, output]

@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"When to use API Request or Function tools\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request-vs-function\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: When to use API Request or Function tools subtitle: >- Choose API Request for direct HTTPS APIs and Function for Vapi tool-calls webhooks description: >- Compare Vapi's API Request and Function tools, choosing API Request for direct HTTPS APIs and Function for tool-calls webhooks or async and client-side execution. slug: tools/api-request-vs-function --- Use an **[API Request tool](/tools/api-request)** when your assistant needs to call an ordinary HTTPS API. Use a **[Function tool](/tools/custom-tools)** when your server implements Vapi's `tool-calls` webhook protocol, when the...\",\n      \"score\": 0.02919863597612958\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"API request logs\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/api-request-logs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...\",\n      \"score\": 0.02832415420928403\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Generate with the API\",\n      \"url\": \"https://docs.vapi.ai/observability/simulations-generate-api\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Step title=\\\"Edit the suite (optional)\\\"> Edit the suite with a new `patchKey` for each edit. In one request, you can: - Remove simulations with `removeSimulationIds`. They are unlinked from the suite, not deleted. - Rewrite up to 10 simulations with `edits`, each an instruction in your own words. Put every change for a simulation in one instruction. - Set `retryFailed: true` to regenerate scenarios that failed or didn't fit. The `coverage.retryable` field is the number of scenarios a retry would regenerate. ```bash curl --fail-with-body -sS -X PATCH...\",\n      \"score\": 0.027046783625730993\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"API request logs\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/api-request-logs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...\",\n      \"score\": 0.026702720973466286\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"API request logs\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/api-request-logs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...\",\n      \"score\": 0.02628900949796472\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"API Request tool\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API Request tool subtitle: >- Call an HTTP endpoint from an assistant with a structured request and use its response description: >- Learn when to use an API Request Tool, how requests move between an assistant and an HTTP endpoint, and how to build your first working integration with Vapi. slug: tools/api-request --- An API Request Tool lets an assistant call an HTTP endpoint during a conversation. The assistant collects values defined by a request schema, Vapi sends the request, and the assistant can use the response when it speaks to the caller. ## When to use an API Request...\",\n      \"score\": 0.024955436720142603\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"API Request tool\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API Request tool subtitle: >- Call an HTTP endpoint from an assistant with a structured request and use its response description: >- Learn when to use an API Request Tool, how requests move between an assistant and an HTTP endpoint, and how to build your first working integration with Vapi. slug: tools/api-request --- An API Request Tool lets an assistant call an HTTP endpoint during a conversation. The assistant collects values defined by a request schema, Vapi sends the request, and the assistant can use the response when it speaks to the caller. ## When to use an API Request...\",\n      \"score\": 0.02488425925925926\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Make\",\n      \"url\": \"https://docs.vapi.ai/tools/integrations/make\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Choose a Make integration pattern subtitle: Compare Vapi tool patterns for connecting an assistant to Make description: >- Choose a Make integration pattern for an assistant: API Request for webhooks, Model Context Protocol (MCP) for discovered tools, or Function for call context. slug: tools/integrations/make --- Connect a Vapi assistant to Make to invoke scenarios that coordinate actions and data across apps configured in Make. Use this guide to choose among Vapi's general-purpose API Request, Model Context Protocol (MCP), and Function tools. Start with an **API Request tool**...\",\n      \"score\": 0.024185517143263623\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Built-in tools\",\n      \"url\": \"https://docs.vapi.ai/tools/default-tools\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Built-in tools subtitle: >- Adding Transfer Call, Hang Up, Dial Keypad, and API Request capabilities to your assistants slug: tools/default-tools description: >- Add Vapi's built-in default tools to assistants, including transfer call, hang up, SMS, DTMF keypad, and API request, through the API or dashboard. --- Vapi voice assistants are given additional functions: `transferCall`, `endCall`, `sms`, `dtmf` (to dial a keypad with [DTMF](https://en.wikipedia.org/wiki/DTMF)), and `apiRequest`. These functions can be used to transfer calls, hang up calls, send SMS messages, press keys...\",\n      \"score\": 0.0222522744037374\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Call concurrency\",\n      \"url\": \"https://docs.vapi.ai/calls/call-concurrency\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Understanding Call Concurrency subtitle: Plan, monitor, and scale simultaneous Vapi calls slug: calls/call-concurrency description: >- Learn how concurrency slots work, how to stay within the default limit, and how to raise capacity for larger campaigns. --- ## Overview Call concurrency represents how many Vapi calls can be active at the same time. Each call occupies one slot, similar to using a finite set of phone lines. **In this guide, you'll learn to:** - Understand the default concurrency allocation and when it is usually sufficient - Keep outbound and inbound workloads within...\",\n      \"score\": 0.01919191919191919\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Use response data\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/response-data\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Use API Request tool response data subtitle: >- Let the model answer from the current result or extract values for later tool calls description: >- Use API Request Tool JSON responses immediately, extract response fields with schemas or aliases, and pass extracted variables to subsequent tools. slug: tools/api-request/response-data --- A successful API Request Tool response is available to the model as a tool result. The model can use it immediately without additional response configuration. Configure variable extraction only when later tools or assistants need to reference...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/assistants/quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Assistants quickstart subtitle: Build your first assistant and make a phone call in minutes slug: assistants/quickstart description: >- Build your first Vapi assistant, connect it to a phone number, and make a call, working through the steps in the Dashboard or with the Vapi API. --- ## Overview Create a voice assistant, connect it to a free phone number, and call it. You can complete this quickstart in the Dashboard or with the Vapi API. **In this quickstart, you'll:** - Create and test an assistant - Connect the assistant to a phone number - Call your assistant on its new phone...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Customize requests\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Customize API Request tool requests subtitle: >- Add headers, static fields, Liquid values, and authentication while keeping model-generated and server-resolved data separate description: >- Configure an API Request Tool's URL, method, model-generated body, request headers, static body fields, and Liquid values with Dashboard and cURL examples. slug: tools/api-request/configuration --- Now that your coffee-order assistant can submit a basic order, you can add the information your API needs to process the customer's order. In this guide, you'll add HTTP headers, fixed application...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"API request logs\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/api-request-logs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Handle latency and retries\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/assistants/structured-outputs-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Prerequisites <Card title=\\\"Vapi account\\\" > Sign up at [dashboard.vapi.ai](https://dashboard.vapi.ai) </Card> <Card title=\\\"API key\\\" > Get a [Vapi API key](/security-and-privacy/api-keys) </Card> ## Step 1: Create your structured output Define what information you want to extract using a [JSON Schema](https://json-schema.org/learn/getting-started-step-by-step). JSON Schema is a standard for describing data structures - [learn more about JSON Schema here](https://json-schema.org/understanding-json-schema/). <Tabs> <Tab title=\\\"Dashboard\\\"> <Steps> <Step title=\\\"Navigate to Structured Outputs\\\">...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"API request logs\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/api-request-logs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Zadarma\",\n      \"url\": \"https://docs.vapi.ai/advanced/sip/zadarma\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Zadarma SIP Integration subtitle: How to integrate SIP Zadarma to Vapi slug: advanced/sip/zadarma description: >- Connect a Zadarma SIP trunk to Vapi for inbound and outbound calls, walking through the setup so your AI voice assistants can handle Zadarma calls. --- Integrate your Zadarma SIP trunk with Vapi.ai to enable your AI voice assistants to handle calls efficiently. Follow the steps below to set up this integration: ## 1. Get your Vapi private API key Get a [Vapi private API key](/security-and-privacy/api-keys) to authenticate the API requests in this guide. ## 2. Add Your...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Coffee-order quickstart\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API Request tool quickstart subtitle: >- Create a coffee-order assistant that calls an HTTP API during an inbound phone call description: >- Build a coffee-order assistant that sends confirmed orders to a public endpoint and reads the server-calculated total and order number back to the caller. slug: tools/api-request/quickstart --- In this quickstart, you'll create a coffee-order assistant and place a test order in about 10 minutes. The assistant collects order details, calls a public endpoint, and reads the server-calculated result to the caller. ## What you'll build - An API...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"List Sessions\",\n      \"url\": \"https://docs.vapi.ai/api-reference/sessions/list\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## OpenAPI Specification ````yaml openapi: 3.1.0 info: title: api version: '1.0' paths: /session: get: operationId: sessions_list summary: List Sessions tags: - Sessions parameters: - name: id in: query description: This is the unique identifier for the session to filter by. required: false schema: type: string - name: name in: query description: This is the name of the session to filter by. required: false schema: type: string - name: assistantId in: query description: This is the ID of the assistant to filter sessions by. required: false schema: type: string - name: assistantIdAny in: query...\",\n      \"score\": 0.014705882352941176\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "When to use API Request or Function tools",
+        "url": "https://docs.vapi.ai/tools/api-request-vs-function",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: When to use API Request or Function tools subtitle: >- Choose API Request for direct HTTPS APIs and Function for Vapi tool-calls webhooks description: >- Compare Vapi's API Request and Function tools, choosing API Request for direct HTTPS APIs and Function for tool-calls webhooks or async and client-side execution. slug: tools/api-request-vs-function --- Use an **[API Request tool](/tools/api-request)** when your assistant needs to call an ordinary HTTPS API. Use a **[Function tool](/tools/custom-tools)** when your server implements Vapi's `tool-calls` webhook protocol, when the...",
+        "score": 0.02919863597612958
+      },
+      {
+        "rank": 2,
+        "title": "API request logs",
+        "url": "https://docs.vapi.ai/observability/logs/api-request-logs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...",
+        "score": 0.02832415420928403
+      },
+      {
+        "rank": 3,
+        "title": "Generate with the API",
+        "url": "https://docs.vapi.ai/observability/simulations-generate-api",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Step title=\"Edit the suite (optional)\"> Edit the suite with a new `patchKey` for each edit. In one request, you can: - Remove simulations with `removeSimulationIds`. They are unlinked from the suite, not deleted. - Rewrite up to 10 simulations with `edits`, each an instruction in your own words. Put every change for a simulation in one instruction. - Set `retryFailed: true` to regenerate scenarios that failed or didn't fit. The `coverage.retryable` field is the number of scenarios a retry would regenerate. ```bash curl --fail-with-body -sS -X PATCH...",
+        "score": 0.027046783625730993
+      },
+      {
+        "rank": 4,
+        "title": "API request logs",
+        "url": "https://docs.vapi.ai/observability/logs/api-request-logs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...",
+        "score": 0.026702720973466286
+      },
+      {
+        "rank": 5,
+        "title": "API request logs",
+        "url": "https://docs.vapi.ai/observability/logs/api-request-logs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...",
+        "score": 0.02628900949796472
+      },
+      {
+        "rank": 6,
+        "title": "API Request tool",
+        "url": "https://docs.vapi.ai/tools/api-request",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API Request tool subtitle: >- Call an HTTP endpoint from an assistant with a structured request and use its response description: >- Learn when to use an API Request Tool, how requests move between an assistant and an HTTP endpoint, and how to build your first working integration with Vapi. slug: tools/api-request --- An API Request Tool lets an assistant call an HTTP endpoint during a conversation. The assistant collects values defined by a request schema, Vapi sends the request, and the assistant can use the response when it speaks to the caller. ## When to use an API Request...",
+        "score": 0.024955436720142603
+      },
+      {
+        "rank": 7,
+        "title": "API Request tool",
+        "url": "https://docs.vapi.ai/tools/api-request",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API Request tool subtitle: >- Call an HTTP endpoint from an assistant with a structured request and use its response description: >- Learn when to use an API Request Tool, how requests move between an assistant and an HTTP endpoint, and how to build your first working integration with Vapi. slug: tools/api-request --- An API Request Tool lets an assistant call an HTTP endpoint during a conversation. The assistant collects values defined by a request schema, Vapi sends the request, and the assistant can use the response when it speaks to the caller. ## When to use an API Request...",
+        "score": 0.02488425925925926
+      },
+      {
+        "rank": 8,
+        "title": "Make",
+        "url": "https://docs.vapi.ai/tools/integrations/make",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Choose a Make integration pattern subtitle: Compare Vapi tool patterns for connecting an assistant to Make description: >- Choose a Make integration pattern for an assistant: API Request for webhooks, Model Context Protocol (MCP) for discovered tools, or Function for call context. slug: tools/integrations/make --- Connect a Vapi assistant to Make to invoke scenarios that coordinate actions and data across apps configured in Make. Use this guide to choose among Vapi's general-purpose API Request, Model Context Protocol (MCP), and Function tools. Start with an **API Request tool**...",
+        "score": 0.024185517143263623
+      },
+      {
+        "rank": 9,
+        "title": "Built-in tools",
+        "url": "https://docs.vapi.ai/tools/default-tools",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Built-in tools subtitle: >- Adding Transfer Call, Hang Up, Dial Keypad, and API Request capabilities to your assistants slug: tools/default-tools description: >- Add Vapi's built-in default tools to assistants, including transfer call, hang up, SMS, DTMF keypad, and API request, through the API or dashboard. --- Vapi voice assistants are given additional functions: `transferCall`, `endCall`, `sms`, `dtmf` (to dial a keypad with [DTMF](https://en.wikipedia.org/wiki/DTMF)), and `apiRequest`. These functions can be used to transfer calls, hang up calls, send SMS messages, press keys...",
+        "score": 0.0222522744037374
+      },
+      {
+        "rank": 10,
+        "title": "Call concurrency",
+        "url": "https://docs.vapi.ai/calls/call-concurrency",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Understanding Call Concurrency subtitle: Plan, monitor, and scale simultaneous Vapi calls slug: calls/call-concurrency description: >- Learn how concurrency slots work, how to stay within the default limit, and how to raise capacity for larger campaigns. --- ## Overview Call concurrency represents how many Vapi calls can be active at the same time. Each call occupies one slot, similar to using a finite set of phone lines. **In this guide, you'll learn to:** - Understand the default concurrency allocation and when it is usually sufficient - Keep outbound and inbound workloads within...",
+        "score": 0.01919191919191919
+      },
+      {
+        "rank": 11,
+        "title": "Use response data",
+        "url": "https://docs.vapi.ai/tools/api-request/response-data",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Use API Request tool response data subtitle: >- Let the model answer from the current result or extract values for later tool calls description: >- Use API Request Tool JSON responses immediately, extract response fields with schemas or aliases, and pass extracted variables to subsequent tools. slug: tools/api-request/response-data --- A successful API Request Tool response is available to the model as a tool result. The model can use it immediately without additional response configuration. Configure variable extraction only when later tools or assistants need to reference...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 12,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/assistants/quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Assistants quickstart subtitle: Build your first assistant and make a phone call in minutes slug: assistants/quickstart description: >- Build your first Vapi assistant, connect it to a phone number, and make a call, working through the steps in the Dashboard or with the Vapi API. --- ## Overview Create a voice assistant, connect it to a free phone number, and call it. You can complete this quickstart in the Dashboard or with the Vapi API. **In this quickstart, you'll:** - Create and test an assistant - Connect the assistant to a phone number - Call your assistant on its new phone...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 13,
+        "title": "Customize requests",
+        "url": "https://docs.vapi.ai/tools/api-request/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Customize API Request tool requests subtitle: >- Add headers, static fields, Liquid values, and authentication while keeping model-generated and server-resolved data separate description: >- Configure an API Request Tool's URL, method, model-generated body, request headers, static body fields, and Liquid values with Dashboard and cURL examples. slug: tools/api-request/configuration --- Now that your coffee-order assistant can submit a basic order, you can add the information your API needs to process the customer's order. In this guide, you'll add HTTP headers, fixed application...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 14,
+        "title": "API request logs",
+        "url": "https://docs.vapi.ai/observability/logs/api-request-logs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 15,
+        "title": "Handle latency and retries",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...",
+        "score": 0.015625
+      },
+      {
+        "rank": 16,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/assistants/structured-outputs-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Prerequisites <Card title=\"Vapi account\" > Sign up at [dashboard.vapi.ai](https://dashboard.vapi.ai) </Card> <Card title=\"API key\" > Get a [Vapi API key](/security-and-privacy/api-keys) </Card> ## Step 1: Create your structured output Define what information you want to extract using a [JSON Schema](https://json-schema.org/learn/getting-started-step-by-step). JSON Schema is a standard for describing data structures - [learn more about JSON Schema here](https://json-schema.org/understanding-json-schema/). <Tabs> <Tab title=\"Dashboard\"> <Steps> <Step title=\"Navigate to Structured Outputs\">...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 17,
+        "title": "API request logs",
+        "url": "https://docs.vapi.ai/observability/logs/api-request-logs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 18,
+        "title": "Zadarma",
+        "url": "https://docs.vapi.ai/advanced/sip/zadarma",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Zadarma SIP Integration subtitle: How to integrate SIP Zadarma to Vapi slug: advanced/sip/zadarma description: >- Connect a Zadarma SIP trunk to Vapi for inbound and outbound calls, walking through the setup so your AI voice assistants can handle Zadarma calls. --- Integrate your Zadarma SIP trunk with Vapi.ai to enable your AI voice assistants to handle calls efficiently. Follow the steps below to set up this integration: ## 1. Get your Vapi private API key Get a [Vapi private API key](/security-and-privacy/api-keys) to authenticate the API requests in this guide. ## 2. Add Your...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 19,
+        "title": "Coffee-order quickstart",
+        "url": "https://docs.vapi.ai/tools/api-request/quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API Request tool quickstart subtitle: >- Create a coffee-order assistant that calls an HTTP API during an inbound phone call description: >- Build a coffee-order assistant that sends confirmed orders to a public endpoint and reads the server-calculated total and order number back to the caller. slug: tools/api-request/quickstart --- In this quickstart, you'll create a coffee-order assistant and place a test order in about 10 minutes. The assistant collects order details, calls a public endpoint, and reads the server-calculated result to the caller. ## What you'll build - An API...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 20,
+        "title": "List Sessions",
+        "url": "https://docs.vapi.ai/api-reference/sessions/list",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## OpenAPI Specification ````yaml openapi: 3.1.0 info: title: api version: '1.0' paths: /session: get: operationId: sessions_list summary: List Sessions tags: - Sessions parameters: - name: id in: query description: This is the unique identifier for the session to filter by. required: false schema: type: string - name: name in: query description: This is the name of the session to filter by. required: false schema: type: string - name: assistantId in: query description: This is the ID of the assistant to filter sessions by. required: false schema: type: string - name: assistantIdAny in: query...",
+        "score": 0.014705882352941176
+      }
+    ]
+  }
+}

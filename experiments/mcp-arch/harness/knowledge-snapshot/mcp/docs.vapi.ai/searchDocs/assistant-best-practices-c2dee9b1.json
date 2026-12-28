@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Flush syntax\",\n      \"url\": \"https://docs.vapi.ai/assistants/flush-syntax\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Flush syntax subtitle: Control voice transmission timing for responsive conversations slug: assistants/flush-syntax description: >- Force immediate voice transmission with VAPI's flush syntax for real-time interactions --- ## Overview The flush syntax is a VAPI audio control token that forces immediate transmission of LLM output to voice providers, eliminating buffering delays for real-time voice interactions. **When to use flush syntax:** - Acknowledge user requests immediately during processing - Provide feedback during long-running tool executions - Create natural conversation...\",\n      \"score\": 0.03125763125763126\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...\",\n      \"score\": 0.03057889822595705\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"OpenAI realtime speech-to-speech\",\n      \"url\": \"https://docs.vapi.ai/openai-realtime\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Available models The model picker offers three OpenAI realtime options: | Dashboard option | Model ID | Guidance | |------------------|----------|----------| | GPT Realtime Cluster | `gpt-realtime-2025-08-28` | Existing assistants | | GPT Realtime Mini | `gpt-realtime-mini-2025-12-15` | Cost-sensitive assistants | | GPT Realtime 2 | `gpt-realtime-2` | Recommended for new assistants | ## Voice options Realtime models support a specific set of OpenAI voices optimized for speech-to-speech: <Card title=\\\"Standard Voices\\\" > Available across all realtime models: - `alloy` - Neutral and balanced -...\",\n      \"score\": 0.030117753623188408\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Boards\",\n      \"url\": \"https://docs.vapi.ai/observability/boards-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Boards quickstart subtitle: Create custom analytics dashboards in minutes slug: observability/boards-quickstart description: >- Build a custom analytics dashboard with Vapi Boards, adding charts, time-range filters, and calculated metrics in the Dashboard to track call performance. --- ## Overview Boards is Vapi's custom analytics dashboard system that enables you to create visual dashboards with real-time insights. Build drag-and-drop dashboards tailored to your teams, use cases, and reporting needs—all through the Vapi Dashboard interface. <div allowfullscreen...\",\n      \"score\": 0.030090497737556562\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.02964426877470356\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/squads\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Introduction to Squads (Multi-Assistant Conversations) subtitle: Use Squads to handle complex workflows and tasks slug: squads description: >- Break complex workflows into multiple specialized Vapi assistants that hand off during a call, reducing hallucination, cost, and latency versus one assistant. --- Squads let you break complex workflows into multiple specialized assistants that hand off to each other during a conversation. Each assistant in a Squad handles a specific part of your workflow; for example, one assistant for lead qualification that transfers to another for...\",\n      \"score\": 0.02878726010616578\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Recording consent plan\",\n      \"url\": \"https://docs.vapi.ai/security-and-privacy/recording-consent-plan\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Recording consent plan subtitle: Configure consent management for call recording compliance slug: security-and-privacy/recording-consent-plan description: >- Learn how to configure recording consent plans to ensure compliance with privacy laws and regulations --- <Warning> **Enterprise Feature**: Recording consent plans are only available for Enterprise customers. Contact your account manager or [sales team](https://form.typeform.com/to/iOcCsqVP?typeform-source=vapi.ai) to enable this feature. </Warning> ## Overview The recording consent plan feature automatically creates a consent...\",\n      \"score\": 0.02815814850530376\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Advanced\",\n      \"url\": \"https://docs.vapi.ai/observability/evals-advanced\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Best practices ### Evaluation design principles <Card title=\\\"Single responsibility\\\" > Each evaluation should test one specific behavior or feature. ✅ **Good:** \\\"Test greeting acknowledgment\\\" ❌ **Bad:** \\\"Test greeting, booking, and error handling\\\" </Card> {\\\" \\\"} <Card title=\\\"Clear naming\\\" > Use descriptive names that explain what's being tested. ✅ **Good:** \\\"Booking - Validates Date Format\\\" ❌ **Bad:** \\\"Test 1\\\" or \\\"Eval ABC\\\" </Card> {\\\" \\\"} <Card title=\\\"Comprehensive descriptions\\\" > Document why the test exists and what it validates. Include context: business requirement, bug ticket, or feature...\",\n      \"score\": 0.027799227799227798\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Authentication\",\n      \"url\": \"https://docs.vapi.ai/cli/auth\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Authentication management description: Manage multiple Vapi accounts and environments with the CLI slug: cli/auth --- ## Overview The Vapi CLI supports sophisticated authentication management, allowing you to work with multiple accounts, organizations, and environments seamlessly. This is perfect for developers who work across different teams, manage client accounts, or need to switch between production and staging environments. **In this guide, you'll learn to:** - Authenticate with your Vapi account - Manage multiple accounts simultaneously - Switch between organizations and...\",\n      \"score\": 0.027673192771084338\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Variable substitution\",\n      \"url\": \"https://docs.vapi.ai/chat/variable-substitution\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Variable substitution in sessions subtitle: Learn how template variables behave with sessions and chats description: >- Use variable substitution in Vapi chat sessions, understand when values are resolved, and choose safe patterns for updating personalized conversation context. slug: chat/variable-substitution --- ## Overview When using sessions with the Chat API, understanding how variable substitution works is essential for building dynamic, personalized conversations. **Key concept:** Variables are substituted at session creation time and \\\"baked into\\\" the stored assistant...\",\n      \"score\": 0.02712049508554787\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Voicemail tool\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Voicemail tool subtitle: >- Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling slug: tools/voicemail-tool description: >- Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. --- ## Overview The Voicemail tool gives your assistant direct control over what happens when it reaches a voicemail system. Unlike [automatic voicemail detection](/calls/voicemail-detection), which operates independently of your assistant, this tool lets your assistant decide...\",\n      \"score\": 0.02690501986276634\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Authentication\",\n      \"url\": \"https://docs.vapi.ai/cli/auth\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Authentication management description: Manage multiple Vapi accounts and environments with the CLI slug: cli/auth --- ## Overview The Vapi CLI supports sophisticated authentication management, allowing you to work with multiple accounts, organizations, and environments seamlessly. This is perfect for developers who work across different teams, manage client accounts, or need to switch between production and staging environments. **In this guide, you'll learn to:** - Authenticate with your Vapi account - Manage multiple accounts simultaneously - Switch between organizations and...\",\n      \"score\": 0.02439384979302188\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Build a personalized appointment campaign\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/build-personalized-appointment-campaign\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Build a personalized appointment campaign subtitle: Combine contact variables, voicemail handling, scheduling, and webhooks description: >- Build a personalized appointment campaign with contact variables, voicemail handling, scheduling, concurrency, and campaign webhooks. slug: outbound-campaigns/build-personalized-appointment-campaign --- Use this guide after completing the [Campaigns quickstart](/outbound-campaigns/quickstart). It combines several campaign features in one appointment-reminder workflow. This example pairs an assistant-controlled voicemail tool with contact...\",\n      \"score\": 0.023952954675846242\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Implement the custom endpoint\",\n      \"url\": \"https://docs.vapi.ai/knowledge-base/implement-custom-endpoint\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Implement the custom endpoint subtitle: >- Handle Vapi's retrieval request and return documents or a direct response from your own server description: >- Handle the Vapi knowledge base request on your own server, return documents or a direct answer, integrate a vector database, and harden the endpoint. slug: knowledge-base/implement-custom-endpoint --- Vapi sends your server a request whenever the assistant needs information from the knowledge base. Your endpoint decides what comes back: a set of documents for the model to read, or a finished answer to speak. ## Implementing the...\",\n      \"score\": 0.023306233062330622\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Troubleshoot handoffs\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/troubleshooting\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Troubleshoot handoffs subtitle: Diagnose handoffs that never fire, starting with the system prompt description: >- Fix handoffs that never fire or route to the wrong assistant, starting with the system prompt instructions that tell the model when to call the handoff tool. slug: squads/handoff/troubleshooting --- A handoff that never fires is almost always a prompting problem rather than a configuration one. The model has to be told when to call the tool. Start with the system prompt guidance below, then work through the remaining checks. ## System prompt best practices When using...\",\n      \"score\": 0.023132592401137242\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Voicemail detection\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"const vapi = new VapiClient({ token: process.env.VAPI_API_KEY }); const salesAssistant = await vapi.assistants.create({ name: \\\"Sales Outreach Assistant\\\", voice: { speed: 0.9, provider: \\\"vapi\\\", version: 2, voiceId: \\\"Elliot\\\" }, model: { model: \\\"gpt-4o\\\", messages: [{ role: \\\"system\\\", content: \\\"You are a professional sales representative calling prospects about our software solutions. Be friendly, concise, and respect their time. If you reach voicemail, keep your message under 30 seconds.\\\" }], provider: \\\"openai\\\", temperature: 0.3 }, firstMessage: \\\"Hi! This is Sarah from TechSolutions. I hope I'm...\",\n      \"score\": 0.023088023088023088\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Google Calendar\",\n      \"url\": \"https://docs.vapi.ai/tools/google-calendar\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Google Calendar subtitle: >- Connect your assistant to Google Calendar for seamless appointment scheduling and availability checking slug: tools/google-calendar description: >- Connect a Vapi assistant to Google Calendar to create events by voice and check availability, letting it schedule appointments during a call. --- The Google Calendar integration allows your Vapi assistant to interact with Google Calendar in two ways: 1. Create calendar events through voice commands 2. Check calendar availability for scheduling This enables your assistant to schedule appointments, meetings,...\",\n      \"score\": 0.022948717948717952\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"HIPAA compliance\",\n      \"url\": \"https://docs.vapi.ai/security-and-privacy/hipaa\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Best Practices <Accordion title=\\\"What are best practices for ensuring HIPAA compliance with Vapi?\\\"> - Enable HIPAA mode at the organization level, from the Dashboard - Ensure that PHI only passes through the call pipeline and is not stored in configuration - Use HIPAA-compliant accounts with all third-party providers (STT, LLM, TTS) - Never use real PHI in an organization that has not enabled HIPAA mode, including for testing or demos - Remember that call recordings, transcripts, and logs are still stored, in Vapi's private HIPAA-compliant storage, unless you configure your own storage...\",\n      \"score\": 0.02291666666666667\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"GoHighLevel\",\n      \"url\": \"https://docs.vapi.ai/tools/go-high-level\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: GoHighLevel subtitle: >- Connect your assistant to GoHighLevel for seamless appointment scheduling, contact creation, and availability checking slug: tools/go-high-level description: >- Connect a Vapi assistant to GoHighLevel to manage appointments, checking contacts, creating leads, querying calendar availability, and booking events. --- The GoHighLevel integration empowers your Vapi voice agents to directly interact with your clients\\\\' GoHighLevel calendars. Your agents can use a suite of tools to manage the appointment lifecycle: check if a contact already exists using the **Get...\",\n      \"score\": 0.02180353122407868\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Transcriber fallback configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/transcriber-fallback-plan\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"Without any fallback plan configured, your call will end with an error if your chosen transcription provider fails. ## How it works When a transcriber failure occurs, Vapi follows this priority order: 1. **Manual fallbacks first** — If you've configured explicit fallback transcribers, Vapi tries each one sequentially in the order you specified. 2. **Auto fallback as safety net** — If all manual fallbacks fail (or none are configured), and auto fallback is enabled, Vapi intelligently selects an alternative provider and routes your transcription audio to it. 3. **Call termination** — The call...\",\n      \"score\": 0.01639344262295082\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Flush syntax",
+        "url": "https://docs.vapi.ai/assistants/flush-syntax",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Flush syntax subtitle: Control voice transmission timing for responsive conversations slug: assistants/flush-syntax description: >- Force immediate voice transmission with VAPI's flush syntax for real-time interactions --- ## Overview The flush syntax is a VAPI audio control token that forces immediate transmission of LLM output to voice providers, eliminating buffering delays for real-time voice interactions. **When to use flush syntax:** - Acknowledge user requests immediately during processing - Provide feedback during long-running tool executions - Create natural conversation...",
+        "score": 0.03125763125763126
+      },
+      {
+        "rank": 2,
+        "title": "Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Hang Up tool subtitle: >- Let an assistant decide when to end a call and say a goodbye before it disconnects description: >- Learn what the Hang Up tool (endCall in the API) does, when to use it instead of end call phrases, and how an assistant ends a call with a configured goodbye message. slug: tools/hang-up --- The Hang Up tool is a built-in [tool](/tools) that lets an assistant end a call. The model decides when the conversation is complete and calls the tool. If a goodbye is configured, the assistant says it before the call ends. In the API, the Hang Up tool uses the...",
+        "score": 0.03057889822595705
+      },
+      {
+        "rank": 3,
+        "title": "OpenAI realtime speech-to-speech",
+        "url": "https://docs.vapi.ai/openai-realtime",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Available models The model picker offers three OpenAI realtime options: | Dashboard option | Model ID | Guidance | |------------------|----------|----------| | GPT Realtime Cluster | `gpt-realtime-2025-08-28` | Existing assistants | | GPT Realtime Mini | `gpt-realtime-mini-2025-12-15` | Cost-sensitive assistants | | GPT Realtime 2 | `gpt-realtime-2` | Recommended for new assistants | ## Voice options Realtime models support a specific set of OpenAI voices optimized for speech-to-speech: <Card title=\"Standard Voices\" > Available across all realtime models: - `alloy` - Neutral and balanced -...",
+        "score": 0.030117753623188408
+      },
+      {
+        "rank": 4,
+        "title": "Boards",
+        "url": "https://docs.vapi.ai/observability/boards-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Boards quickstart subtitle: Create custom analytics dashboards in minutes slug: observability/boards-quickstart description: >- Build a custom analytics dashboard with Vapi Boards, adding charts, time-range filters, and calculated metrics in the Dashboard to track call performance. --- ## Overview Boards is Vapi's custom analytics dashboard system that enables you to create visual dashboards with real-time insights. Build drag-and-drop dashboards tailored to your teams, use cases, and reporting needs—all through the Vapi Dashboard interface. <div allowfullscreen...",
+        "score": 0.030090497737556562
+      },
+      {
+        "rank": 5,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.02964426877470356
+      },
+      {
+        "rank": 6,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/squads",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Introduction to Squads (Multi-Assistant Conversations) subtitle: Use Squads to handle complex workflows and tasks slug: squads description: >- Break complex workflows into multiple specialized Vapi assistants that hand off during a call, reducing hallucination, cost, and latency versus one assistant. --- Squads let you break complex workflows into multiple specialized assistants that hand off to each other during a conversation. Each assistant in a Squad handles a specific part of your workflow; for example, one assistant for lead qualification that transfers to another for...",
+        "score": 0.02878726010616578
+      },
+      {
+        "rank": 7,
+        "title": "Recording consent plan",
+        "url": "https://docs.vapi.ai/security-and-privacy/recording-consent-plan",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Recording consent plan subtitle: Configure consent management for call recording compliance slug: security-and-privacy/recording-consent-plan description: >- Learn how to configure recording consent plans to ensure compliance with privacy laws and regulations --- <Warning> **Enterprise Feature**: Recording consent plans are only available for Enterprise customers. Contact your account manager or [sales team](https://form.typeform.com/to/iOcCsqVP?typeform-source=vapi.ai) to enable this feature. </Warning> ## Overview The recording consent plan feature automatically creates a consent...",
+        "score": 0.02815814850530376
+      },
+      {
+        "rank": 8,
+        "title": "Advanced",
+        "url": "https://docs.vapi.ai/observability/evals-advanced",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Best practices ### Evaluation design principles <Card title=\"Single responsibility\" > Each evaluation should test one specific behavior or feature. ✅ **Good:** \"Test greeting acknowledgment\" ❌ **Bad:** \"Test greeting, booking, and error handling\" </Card> {\" \"} <Card title=\"Clear naming\" > Use descriptive names that explain what's being tested. ✅ **Good:** \"Booking - Validates Date Format\" ❌ **Bad:** \"Test 1\" or \"Eval ABC\" </Card> {\" \"} <Card title=\"Comprehensive descriptions\" > Document why the test exists and what it validates. Include context: business requirement, bug ticket, or feature...",
+        "score": 0.027799227799227798
+      },
+      {
+        "rank": 9,
+        "title": "Authentication",
+        "url": "https://docs.vapi.ai/cli/auth",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Authentication management description: Manage multiple Vapi accounts and environments with the CLI slug: cli/auth --- ## Overview The Vapi CLI supports sophisticated authentication management, allowing you to work with multiple accounts, organizations, and environments seamlessly. This is perfect for developers who work across different teams, manage client accounts, or need to switch between production and staging environments. **In this guide, you'll learn to:** - Authenticate with your Vapi account - Manage multiple accounts simultaneously - Switch between organizations and...",
+        "score": 0.027673192771084338
+      },
+      {
+        "rank": 10,
+        "title": "Variable substitution",
+        "url": "https://docs.vapi.ai/chat/variable-substitution",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Variable substitution in sessions subtitle: Learn how template variables behave with sessions and chats description: >- Use variable substitution in Vapi chat sessions, understand when values are resolved, and choose safe patterns for updating personalized conversation context. slug: chat/variable-substitution --- ## Overview When using sessions with the Chat API, understanding how variable substitution works is essential for building dynamic, personalized conversations. **Key concept:** Variables are substituted at session creation time and \"baked into\" the stored assistant...",
+        "score": 0.02712049508554787
+      },
+      {
+        "rank": 11,
+        "title": "Voicemail tool",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Voicemail tool subtitle: >- Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling slug: tools/voicemail-tool description: >- Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. --- ## Overview The Voicemail tool gives your assistant direct control over what happens when it reaches a voicemail system. Unlike [automatic voicemail detection](/calls/voicemail-detection), which operates independently of your assistant, this tool lets your assistant decide...",
+        "score": 0.02690501986276634
+      },
+      {
+        "rank": 12,
+        "title": "Authentication",
+        "url": "https://docs.vapi.ai/cli/auth",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Authentication management description: Manage multiple Vapi accounts and environments with the CLI slug: cli/auth --- ## Overview The Vapi CLI supports sophisticated authentication management, allowing you to work with multiple accounts, organizations, and environments seamlessly. This is perfect for developers who work across different teams, manage client accounts, or need to switch between production and staging environments. **In this guide, you'll learn to:** - Authenticate with your Vapi account - Manage multiple accounts simultaneously - Switch between organizations and...",
+        "score": 0.02439384979302188
+      },
+      {
+        "rank": 13,
+        "title": "Build a personalized appointment campaign",
+        "url": "https://docs.vapi.ai/outbound-campaigns/build-personalized-appointment-campaign",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Build a personalized appointment campaign subtitle: Combine contact variables, voicemail handling, scheduling, and webhooks description: >- Build a personalized appointment campaign with contact variables, voicemail handling, scheduling, concurrency, and campaign webhooks. slug: outbound-campaigns/build-personalized-appointment-campaign --- Use this guide after completing the [Campaigns quickstart](/outbound-campaigns/quickstart). It combines several campaign features in one appointment-reminder workflow. This example pairs an assistant-controlled voicemail tool with contact...",
+        "score": 0.023952954675846242
+      },
+      {
+        "rank": 14,
+        "title": "Implement the custom endpoint",
+        "url": "https://docs.vapi.ai/knowledge-base/implement-custom-endpoint",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Implement the custom endpoint subtitle: >- Handle Vapi's retrieval request and return documents or a direct response from your own server description: >- Handle the Vapi knowledge base request on your own server, return documents or a direct answer, integrate a vector database, and harden the endpoint. slug: knowledge-base/implement-custom-endpoint --- Vapi sends your server a request whenever the assistant needs information from the knowledge base. Your endpoint decides what comes back: a set of documents for the model to read, or a finished answer to speak. ## Implementing the...",
+        "score": 0.023306233062330622
+      },
+      {
+        "rank": 15,
+        "title": "Troubleshoot handoffs",
+        "url": "https://docs.vapi.ai/squads/handoff/troubleshooting",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Troubleshoot handoffs subtitle: Diagnose handoffs that never fire, starting with the system prompt description: >- Fix handoffs that never fire or route to the wrong assistant, starting with the system prompt instructions that tell the model when to call the handoff tool. slug: squads/handoff/troubleshooting --- A handoff that never fires is almost always a prompting problem rather than a configuration one. The model has to be told when to call the tool. Start with the system prompt guidance below, then work through the remaining checks. ## System prompt best practices When using...",
+        "score": 0.023132592401137242
+      },
+      {
+        "rank": 16,
+        "title": "Voicemail detection",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "const vapi = new VapiClient({ token: process.env.VAPI_API_KEY }); const salesAssistant = await vapi.assistants.create({ name: \"Sales Outreach Assistant\", voice: { speed: 0.9, provider: \"vapi\", version: 2, voiceId: \"Elliot\" }, model: { model: \"gpt-4o\", messages: [{ role: \"system\", content: \"You are a professional sales representative calling prospects about our software solutions. Be friendly, concise, and respect their time. If you reach voicemail, keep your message under 30 seconds.\" }], provider: \"openai\", temperature: 0.3 }, firstMessage: \"Hi! This is Sarah from TechSolutions. I hope I'm...",
+        "score": 0.023088023088023088
+      },
+      {
+        "rank": 17,
+        "title": "Google Calendar",
+        "url": "https://docs.vapi.ai/tools/google-calendar",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Google Calendar subtitle: >- Connect your assistant to Google Calendar for seamless appointment scheduling and availability checking slug: tools/google-calendar description: >- Connect a Vapi assistant to Google Calendar to create events by voice and check availability, letting it schedule appointments during a call. --- The Google Calendar integration allows your Vapi assistant to interact with Google Calendar in two ways: 1. Create calendar events through voice commands 2. Check calendar availability for scheduling This enables your assistant to schedule appointments, meetings,...",
+        "score": 0.022948717948717952
+      },
+      {
+        "rank": 18,
+        "title": "HIPAA compliance",
+        "url": "https://docs.vapi.ai/security-and-privacy/hipaa",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Best Practices <Accordion title=\"What are best practices for ensuring HIPAA compliance with Vapi?\"> - Enable HIPAA mode at the organization level, from the Dashboard - Ensure that PHI only passes through the call pipeline and is not stored in configuration - Use HIPAA-compliant accounts with all third-party providers (STT, LLM, TTS) - Never use real PHI in an organization that has not enabled HIPAA mode, including for testing or demos - Remember that call recordings, transcripts, and logs are still stored, in Vapi's private HIPAA-compliant storage, unless you configure your own storage...",
+        "score": 0.02291666666666667
+      },
+      {
+        "rank": 19,
+        "title": "GoHighLevel",
+        "url": "https://docs.vapi.ai/tools/go-high-level",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: GoHighLevel subtitle: >- Connect your assistant to GoHighLevel for seamless appointment scheduling, contact creation, and availability checking slug: tools/go-high-level description: >- Connect a Vapi assistant to GoHighLevel to manage appointments, checking contacts, creating leads, querying calendar availability, and booking events. --- The GoHighLevel integration empowers your Vapi voice agents to directly interact with your clients\\' GoHighLevel calendars. Your agents can use a suite of tools to manage the appointment lifecycle: check if a contact already exists using the **Get...",
+        "score": 0.02180353122407868
+      },
+      {
+        "rank": 20,
+        "title": "Transcriber fallback configuration",
+        "url": "https://docs.vapi.ai/customization/transcriber-fallback-plan",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "Without any fallback plan configured, your call will end with an error if your chosen transcription provider fails. ## How it works When a transcriber failure occurs, Vapi follows this priority order: 1. **Manual fallbacks first** — If you've configured explicit fallback transcribers, Vapi tries each one sequentially in the order you specified. 2. **Auto fallback as safety net** — If all manual fallbacks fail (or none are configured), and auto fallback is enabled, Vapi intelligently selects an alternative provider and routes your transcription audio to it. 3. **Call termination** — The call...",
+        "score": 0.01639344262295082
+      }
+    ]
+  }
+}

@@ -1,0 +1,196 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"How squad versioning works with assistant versions\",\n      \"url\": \"https://docs.vapi.ai/assistants/versioning/versioning-with-squads\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Create and review squad versions, pin members to specific published assistant versions or use Latest, and choose a squad version for outbound calls. Pin squad members to assistant versions or follow the latest, and view squad version history as you …\",\n      \"score\": 1,\n      \"excerpt\": \"Create and review squad versions, pin members to specific published assistant versions or use Latest, and choose a squad version for outbound calls.\\nPin squad members to assistant versions or follow the latest, and view squad version history as you …\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Using assistant name (for squad members)\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations#using-assistant-name-for-squad-members\",\n      \"anchor\": \"using-assistant-name-for-squad-members\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Each assistant destination also supports assistantOverrides to override settings on the destination assistant, and an inline assistant property to create a transient assistant without saving it first. See the API reference for all available properties. For how overrides combine with the destination assistant's settings, see Assistant overrides.\",\n      \"score\": 0.5,\n      \"excerpt\": \"Each assistant destination also supports assistantOverrides to override settings on the destination assistant, and an inline assistant property to create a transient assistant without saving it first. See the API reference for all available properties. For how overrides combine with the destination assistant's settings, see Assistant overrides.\",\n      \"codeExample\": \"{\\n  \\\"tools\\\": [\\n    {\\n      \\\"type\\\": \\\"handoff\\\",\\n      \\\"destinations\\\": [\\n        {\\n          \\\"type\\\": \\\"assistant\\\",\\n          \\\"assistantName\\\": \\\"TechnicalSupportAgent\\\",\\n          \\\"description\\\": \\\"customer needs technical assistance\\\",\\n          \\\"contextEngineeringPlan\\\": {\\n            \\\"type\\\": \\\"all\\\"\\n          }\\n        }\\n      ]\\n    }\\n  ]\\n}\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Using a transient squad\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations#using-a-transient-squad\",\n      \"anchor\": \"using-a-transient-squad\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Define the squad inline without saving it first:\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"Define the squad inline without saving it first:\",\n      \"codeExample\": \"{\\n  \\\"tools\\\": [\\n    {\\n      \\\"type\\\": \\\"handoff\\\",\\n      \\\"destinations\\\": [\\n        {\\n          \\\"type\\\": \\\"squad\\\",\\n          \\\"squad\\\": {\\n            \\\"members\\\": [\\n              {\\n                \\\"assistantId\\\": \\\"greeter-assistant-id\\\",\\n                \\\"assistantDestinations\\\": [\\n                  {\\n                    \\\"type\\\": \\\"assistant\\\",\\n                    \\\"assistantName\\\": \\\"SalesSpecialist\\\",\\n                    \\\"description\\\": \\\"customer is interested in purchasing\\\"\\n                  }\\n                ]\\n              },\\n              {\\n                \\\"assistantId\\\": \\\"sales-assistant-id\\\"\\n              }\\n            ]\\n          },\\n          \\\"entryAssistantName\\\": \\\"GreeterAssistant\\\",\\n          \\\"description\\\": \\\"route customer to the sales squad\\\"\\n        }\\n      ]\\n    }\\n  ]\\n}\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Squad destination properties\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations#squad-destination-properties\",\n      \"anchor\": \"squad-destination-properties\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Property Type Description type \\\"squad\\\" Required. Identifies this as a squad destination. squadId string The ID of a saved squad. Provide either squadId or squad. squad object A transient squad definition. Provide either squadId or squad. entryAssistantName string The name of the assistant to start with. If not provided, the first squad member is used. description string Describes when the AI shou…\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Override every squad member\",\n      \"url\": \"https://docs.vapi.ai/squads#override-every-squad-member\",\n      \"anchor\": \"override-every-squad-member\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"To override all assistants in a squad without modifying the saved assistants, use membersOverrides. To override every member for one call, set squadOverrides in the create call request or the assistant-request response. For override precedence, see Assistant overrides.\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Test squad handoffs\",\n      \"url\": \"https://docs.vapi.ai/observability/evals-quickstart#test-squad-handoffs\",\n      \"anchor\": \"test-squad-handoffs\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Validate smooth transitions between squad members:\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Hand off to an assistant or squad\",\n      \"url\": \"https://docs.vapi.ai/calls/call-features#hand-off-to-an-assistant-or-squad\",\n      \"anchor\": \"hand-off-to-an-assistant-or-squad\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Send a handoff command to move the call to another assistant or to a squad. The optional content field is spoken to the caller before the handoff. To hand off to a saved assistant, set assistantId: To hand off to an assistant defined inline, set assistant. This example also sets contextEngineeringPlan so the new assistant starts without the earlier conversation: To hand off to a squad, set the de…\",\n      \"score\": 0.14285714285714285\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"How squad versioning works\",\n      \"url\": \"https://docs.vapi.ai/assistants/versioning/versioning-with-squads#how-squad-versioning-works\",\n      \"anchor\": \"how-squad-versioning-works\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"… you save a changed squad configuration, Vapi creates the next numbered version and marks it Current. Saving without a configuration change does not create another version. Versions are numbered v1, v2, and so on. Calls use the current version by default. An outbound call can specify an earlier version without changing which version is current. A squad version saves the squad's configuration: Th…\",\n      \"score\": 0.125\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Override squad members\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-overrides#override-squad-members\",\n      \"anchor\": \"override-squad-members\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Squads have three override levels. When two levels set the same field, the higher level wins: Member assistantOverrides: Applies to one member. Squad membersOverrides: Applies to every member. Wins over member overrides. Call squadOverrides: Applies to every member for one call. Wins over both. The winning level replaces the whole field. Lower levels aren't merged into it. Two fields are the exce…\",\n      \"score\": 0.1111111111111111\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"create-squad\",\n      \"url\": \"https://docs.vapi.ai/agent-skills#create-squad\",\n      \"anchor\": \"create-squad\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Use the create-squad agent skill (ZIP) to design Squad members and handoffs, then create or verify the Squad configuration. See Squads.\",\n      \"score\": 0.1\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Create Squad - members\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/create#request.body.members\",\n      \"anchor\": \"request.body.members\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the list of assistants that make up the squad. The call will start with the first assistant in the list.\",\n      \"score\": 0.09090909090909091\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Update Squad - members\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/update#request.body.members\",\n      \"anchor\": \"request.body.members\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the list of assistants that make up the squad. The call will start with the first assistant in the list.\",\n      \"score\": 0.08333333333333333\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Create Squad - membersOverrides\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/create#request.body.membersOverrides\",\n      \"anchor\": \"request.body.membersOverrides\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This can be used to override all the assistants' settings and provide values for their template variables. Both membersOverrides and members[n].assistantOverrides can be used together. First, members[n].assistantOverrides is applied. Then, membersOverrides is applied as a global …\",\n      \"score\": 0.07692307692307693\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Update Squad - membersOverrides\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/update#request.body.membersOverrides\",\n      \"anchor\": \"request.body.membersOverrides\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This can be used to override all the assistants' settings and provide values for their template variables. Both membersOverrides and members[n].assistantOverrides can be used together. First, members[n].assistantOverrides is applied. Then, membersOverrides is applied as a global …\",\n      \"score\": 0.07142857142857142\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Get Squad - members\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/get#response.200.members\",\n      \"anchor\": \"response.200.members\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the list of assistants that make up the squad. The call will start with the first assistant in the list.\",\n      \"score\": 0.06666666666666667\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Delete Squad - members\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/delete#response.200.members\",\n      \"anchor\": \"response.200.members\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the list of assistants that make up the squad. The call will start with the first assistant in the list.\",\n      \"score\": 0.0625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Get Squad - membersOverrides\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/get#response.200.membersOverrides\",\n      \"anchor\": \"response.200.membersOverrides\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This can be used to override all the assistants' settings and provide values for their template variables. Both membersOverrides and members[n].assistantOverrides can be used together. First, members[n].assistantOverrides is applied. Then, membersOverrides is applied as a global …\",\n      \"score\": 0.058823529411764705\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Delete Squad - membersOverrides\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/delete#response.200.membersOverrides\",\n      \"anchor\": \"response.200.membersOverrides\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This can be used to override all the assistants' settings and provide values for their template variables. Both membersOverrides and members[n].assistantOverrides can be used together. First, members[n].assistantOverrides is applied. Then, membersOverrides is applied as a global …\",\n      \"score\": 0.05555555555555555\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Create Squad - members\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/create#response.201.members\",\n      \"anchor\": \"response.201.members\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the list of assistants that make up the squad. The call will start with the first assistant in the list.\",\n      \"score\": 0.05263157894736842\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Update Squad - members\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/update#response.200.members\",\n      \"anchor\": \"response.200.members\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the list of assistants that make up the squad. The call will start with the first assistant in the list.\",\n      \"score\": 0.05\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "How squad versioning works with assistant versions",
+        "url": "https://docs.vapi.ai/assistants/versioning/versioning-with-squads",
+        "kind": "markdown",
+        "snippet": "Create and review squad versions, pin members to specific published assistant versions or use Latest, and choose a squad version for outbound calls. Pin squad members to assistant versions or follow the latest, and view squad version history as you …",
+        "score": 1,
+        "excerpt": "Create and review squad versions, pin members to specific published assistant versions or use Latest, and choose a squad version for outbound calls.\nPin squad members to assistant versions or follow the latest, and view squad version history as you …"
+      },
+      {
+        "rank": 2,
+        "title": "Using assistant name (for squad members)",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations#using-assistant-name-for-squad-members",
+        "anchor": "using-assistant-name-for-squad-members",
+        "kind": "markdown",
+        "snippet": "Each assistant destination also supports assistantOverrides to override settings on the destination assistant, and an inline assistant property to create a transient assistant without saving it first. See the API reference for all available properties. For how overrides combine with the destination assistant's settings, see Assistant overrides.",
+        "score": 0.5,
+        "excerpt": "Each assistant destination also supports assistantOverrides to override settings on the destination assistant, and an inline assistant property to create a transient assistant without saving it first. See the API reference for all available properties. For how overrides combine with the destination assistant's settings, see Assistant overrides.",
+        "codeExample": "{\n  \"tools\": [\n    {\n      \"type\": \"handoff\",\n      \"destinations\": [\n        {\n          \"type\": \"assistant\",\n          \"assistantName\": \"TechnicalSupportAgent\",\n          \"description\": \"customer needs technical assistance\",\n          \"contextEngineeringPlan\": {\n            \"type\": \"all\"\n          }\n        }\n      ]\n    }\n  ]\n}"
+      },
+      {
+        "rank": 3,
+        "title": "Using a transient squad",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations#using-a-transient-squad",
+        "anchor": "using-a-transient-squad",
+        "kind": "markdown",
+        "snippet": "Define the squad inline without saving it first:",
+        "score": 0.3333333333333333,
+        "excerpt": "Define the squad inline without saving it first:",
+        "codeExample": "{\n  \"tools\": [\n    {\n      \"type\": \"handoff\",\n      \"destinations\": [\n        {\n          \"type\": \"squad\",\n          \"squad\": {\n            \"members\": [\n              {\n                \"assistantId\": \"greeter-assistant-id\",\n                \"assistantDestinations\": [\n                  {\n                    \"type\": \"assistant\",\n                    \"assistantName\": \"SalesSpecialist\",\n                    \"description\": \"customer is interested in purchasing\"\n                  }\n                ]\n              },\n              {\n                \"assistantId\": \"sales-assistant-id\"\n              }\n            ]\n          },\n          \"entryAssistantName\": \"GreeterAssistant\",\n          \"description\": \"route customer to the sales squad\"\n        }\n      ]\n    }\n  ]\n}"
+      },
+      {
+        "rank": 4,
+        "title": "Squad destination properties",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations#squad-destination-properties",
+        "anchor": "squad-destination-properties",
+        "kind": "markdown",
+        "snippet": "Property Type Description type \"squad\" Required. Identifies this as a squad destination. squadId string The ID of a saved squad. Provide either squadId or squad. squad object A transient squad definition. Provide either squadId or squad. entryAssistantName string The name of the assistant to start with. If not provided, the first squad member is used. description string Describes when the AI shou…",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "Override every squad member",
+        "url": "https://docs.vapi.ai/squads#override-every-squad-member",
+        "anchor": "override-every-squad-member",
+        "kind": "markdown",
+        "snippet": "To override all assistants in a squad without modifying the saved assistants, use membersOverrides. To override every member for one call, set squadOverrides in the create call request or the assistant-request response. For override precedence, see Assistant overrides.",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "Test squad handoffs",
+        "url": "https://docs.vapi.ai/observability/evals-quickstart#test-squad-handoffs",
+        "anchor": "test-squad-handoffs",
+        "kind": "markdown",
+        "snippet": "Validate smooth transitions between squad members:",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "Hand off to an assistant or squad",
+        "url": "https://docs.vapi.ai/calls/call-features#hand-off-to-an-assistant-or-squad",
+        "anchor": "hand-off-to-an-assistant-or-squad",
+        "kind": "markdown",
+        "snippet": "Send a handoff command to move the call to another assistant or to a squad. The optional content field is spoken to the caller before the handoff. To hand off to a saved assistant, set assistantId: To hand off to an assistant defined inline, set assistant. This example also sets contextEngineeringPlan so the new assistant starts without the earlier conversation: To hand off to a squad, set the de…",
+        "score": 0.14285714285714285
+      },
+      {
+        "rank": 8,
+        "title": "How squad versioning works",
+        "url": "https://docs.vapi.ai/assistants/versioning/versioning-with-squads#how-squad-versioning-works",
+        "anchor": "how-squad-versioning-works",
+        "kind": "markdown",
+        "snippet": "… you save a changed squad configuration, Vapi creates the next numbered version and marks it Current. Saving without a configuration change does not create another version. Versions are numbered v1, v2, and so on. Calls use the current version by default. An outbound call can specify an earlier version without changing which version is current. A squad version saves the squad's configuration: Th…",
+        "score": 0.125
+      },
+      {
+        "rank": 9,
+        "title": "Override squad members",
+        "url": "https://docs.vapi.ai/assistants/assistant-overrides#override-squad-members",
+        "anchor": "override-squad-members",
+        "kind": "markdown",
+        "snippet": "Squads have three override levels. When two levels set the same field, the higher level wins: Member assistantOverrides: Applies to one member. Squad membersOverrides: Applies to every member. Wins over member overrides. Call squadOverrides: Applies to every member for one call. Wins over both. The winning level replaces the whole field. Lower levels aren't merged into it. Two fields are the exce…",
+        "score": 0.1111111111111111
+      },
+      {
+        "rank": 10,
+        "title": "create-squad",
+        "url": "https://docs.vapi.ai/agent-skills#create-squad",
+        "anchor": "create-squad",
+        "kind": "markdown",
+        "snippet": "Use the create-squad agent skill (ZIP) to design Squad members and handoffs, then create or verify the Squad configuration. See Squads.",
+        "score": 0.1
+      },
+      {
+        "rank": 11,
+        "title": "Create Squad - members",
+        "url": "https://docs.vapi.ai/api-reference/squads/create#request.body.members",
+        "anchor": "request.body.members",
+        "kind": "parameter",
+        "snippet": "This is the list of assistants that make up the squad. The call will start with the first assistant in the list.",
+        "score": 0.09090909090909091
+      },
+      {
+        "rank": 12,
+        "title": "Update Squad - members",
+        "url": "https://docs.vapi.ai/api-reference/squads/update#request.body.members",
+        "anchor": "request.body.members",
+        "kind": "parameter",
+        "snippet": "This is the list of assistants that make up the squad. The call will start with the first assistant in the list.",
+        "score": 0.08333333333333333
+      },
+      {
+        "rank": 13,
+        "title": "Create Squad - membersOverrides",
+        "url": "https://docs.vapi.ai/api-reference/squads/create#request.body.membersOverrides",
+        "anchor": "request.body.membersOverrides",
+        "kind": "parameter",
+        "snippet": "This can be used to override all the assistants' settings and provide values for their template variables. Both membersOverrides and members[n].assistantOverrides can be used together. First, members[n].assistantOverrides is applied. Then, membersOverrides is applied as a global …",
+        "score": 0.07692307692307693
+      },
+      {
+        "rank": 14,
+        "title": "Update Squad - membersOverrides",
+        "url": "https://docs.vapi.ai/api-reference/squads/update#request.body.membersOverrides",
+        "anchor": "request.body.membersOverrides",
+        "kind": "parameter",
+        "snippet": "This can be used to override all the assistants' settings and provide values for their template variables. Both membersOverrides and members[n].assistantOverrides can be used together. First, members[n].assistantOverrides is applied. Then, membersOverrides is applied as a global …",
+        "score": 0.07142857142857142
+      },
+      {
+        "rank": 15,
+        "title": "Get Squad - members",
+        "url": "https://docs.vapi.ai/api-reference/squads/get#response.200.members",
+        "anchor": "response.200.members",
+        "kind": "parameter",
+        "snippet": "This is the list of assistants that make up the squad. The call will start with the first assistant in the list.",
+        "score": 0.06666666666666667
+      },
+      {
+        "rank": 16,
+        "title": "Delete Squad - members",
+        "url": "https://docs.vapi.ai/api-reference/squads/delete#response.200.members",
+        "anchor": "response.200.members",
+        "kind": "parameter",
+        "snippet": "This is the list of assistants that make up the squad. The call will start with the first assistant in the list.",
+        "score": 0.0625
+      },
+      {
+        "rank": 17,
+        "title": "Get Squad - membersOverrides",
+        "url": "https://docs.vapi.ai/api-reference/squads/get#response.200.membersOverrides",
+        "anchor": "response.200.membersOverrides",
+        "kind": "parameter",
+        "snippet": "This can be used to override all the assistants' settings and provide values for their template variables. Both membersOverrides and members[n].assistantOverrides can be used together. First, members[n].assistantOverrides is applied. Then, membersOverrides is applied as a global …",
+        "score": 0.058823529411764705
+      },
+      {
+        "rank": 18,
+        "title": "Delete Squad - membersOverrides",
+        "url": "https://docs.vapi.ai/api-reference/squads/delete#response.200.membersOverrides",
+        "anchor": "response.200.membersOverrides",
+        "kind": "parameter",
+        "snippet": "This can be used to override all the assistants' settings and provide values for their template variables. Both membersOverrides and members[n].assistantOverrides can be used together. First, members[n].assistantOverrides is applied. Then, membersOverrides is applied as a global …",
+        "score": 0.05555555555555555
+      },
+      {
+        "rank": 19,
+        "title": "Create Squad - members",
+        "url": "https://docs.vapi.ai/api-reference/squads/create#response.201.members",
+        "anchor": "response.201.members",
+        "kind": "parameter",
+        "snippet": "This is the list of assistants that make up the squad. The call will start with the first assistant in the list.",
+        "score": 0.05263157894736842
+      },
+      {
+        "rank": 20,
+        "title": "Update Squad - members",
+        "url": "https://docs.vapi.ai/api-reference/squads/update#response.200.members",
+        "anchor": "response.200.members",
+        "kind": "parameter",
+        "snippet": "This is the list of assistants that make up the squad. The call will start with the first assistant in the list.",
+        "score": 0.05
+      }
+    ]
+  }
+}

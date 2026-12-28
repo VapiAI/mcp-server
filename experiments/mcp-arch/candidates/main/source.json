@@ -1,0 +1,11 @@
+{
+  "description": "Source tree for main: origin/main, unmodified, on a detached worktree. build.mjs checks the tree is at `sha` with a clean src/.",
+  "sha": "049de8c090efe153441b2301c34bef166b764656",
+  "defaultTreeDir": "../mcpjam-tree-main",
+  "base": {
+    "ref": "origin/main",
+    "sha": "049de8c090efe153441b2301c34bef166b764656",
+    "title": "AX-104 typed tool write schemas (#109)"
+  },
+  "merged": []
+}

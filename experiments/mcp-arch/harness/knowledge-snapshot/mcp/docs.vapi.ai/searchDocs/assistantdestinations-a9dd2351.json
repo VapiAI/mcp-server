@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"List Squads\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/list\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"@default false transportConfigurations: type: array items: $ref: >- #/components/schemas/TransientAssistantDtoTransportConfigurationsItems description: >- These are the configurations to be passed to the transport providers of assistant's calls, like Twilio. You can store multiple configurations for different transport providers. For a call, only the configuration matching the call transport provider is used. observabilityPlan: $ref: '#/components/schemas/LangfuseObservabilityPlan' description: |- This is the plan for observability of assistant's calls. Currently, only Langfuse is supported....\",\n      \"score\": 0.026881720430107527\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Server Message\",\n      \"url\": \"https://docs.vapi.ai/api-reference/webhooks/server-message\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"HandoffDestinationAssistant: type: object properties: type: $ref: '#/components/schemas/HandoffDestinationAssistantType' contextEngineeringPlan: $ref: >- #/components/schemas/HandoffDestinationAssistantContextEngineeringPlan description: >- This is the plan for manipulating the message context before handing off the call to the next assistant. assistantName: type: string description: >- This is the assistant to transfer the call to. You must provide either assistantName or assistantId. assistantId: type: string description: >- This is the assistant id to transfer the call to. You must provide...\",\n      \"score\": 0.025910931174089068\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Client Message\",\n      \"url\": \"https://docs.vapi.ai/api-reference/webhooks/client-message\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"HandoffDestinationAssistant: type: object properties: type: $ref: '#/components/schemas/HandoffDestinationAssistantType' contextEngineeringPlan: $ref: >- #/components/schemas/HandoffDestinationAssistantContextEngineeringPlan description: >- This is the plan for manipulating the message context before handing off the call to the next assistant. assistantName: type: string description: >- This is the assistant to transfer the call to. You must provide either assistantName or assistantId. assistantId: type: string description: >- This is the assistant id to transfer the call to. You must provide...\",\n      \"score\": 0.025568181818181816\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Delete Squad\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/delete\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"@default false transportConfigurations: type: array items: $ref: >- #/components/schemas/TransientAssistantDtoTransportConfigurationsItems description: >- These are the configurations to be passed to the transport providers of assistant's calls, like Twilio. You can store multiple configurations for different transport providers. For a call, only the configuration matching the call transport provider is used. observabilityPlan: $ref: '#/components/schemas/LangfuseObservabilityPlan' description: |- This is the plan for observability of assistant's calls. Currently, only Langfuse is supported....\",\n      \"score\": 0.024322344322344324\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Get Squad\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/get\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"@default false transportConfigurations: type: array items: $ref: >- #/components/schemas/TransientAssistantDtoTransportConfigurationsItems description: >- These are the configurations to be passed to the transport providers of assistant's calls, like Twilio. You can store multiple configurations for different transport providers. For a call, only the configuration matching the call transport provider is used. observabilityPlan: $ref: '#/components/schemas/LangfuseObservabilityPlan' description: |- This is the plan for observability of assistant's calls. Currently, only Langfuse is supported....\",\n      \"score\": 0.023856578204404292\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/squads-example\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configuring Inbound and Outbound Calls for Squads subtitle: Configuring assistants for inbound/outbound calls slug: squads-example description: >- Configure inbound and outbound calls for Vapi Squads, handling assistant-request payloads with transient assistants or assistant IDs for each call type. --- This guide details how to set up and manage inbound and outbound call functionality within Squads, leveraging AI assistants. ### Key Concepts * **Transient Assistant:** A temporary assistant configuration passed directly in the request payload. * **Assistant ID:** A unique identifier...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Assistant overrides\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-overrides\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Assistant overrides subtitle: >- Change an assistant's settings for one call, customer, squad, or handoff without editing the assistant slug: assistants/assistant-overrides description: >- Use assistantOverrides to change a saved assistant's settings per call, batch customer, inbound request, squad member, or handoff, and learn how overrides merge and which level wins. --- Assistant overrides are a set of assistant settings that change an assistant for one call, customer, squad, or handoff. The saved assistant stays unchanged, and the next call without overrides uses its saved...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Update Assistant\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/update\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"SquadMemberDTO: type: object properties: assistantVersion: type: - string - 'null' description: >- This is the assistant version (e.g. `v3`) to pin for this squad member. When set, the call uses the snapshot from `assistant_version` (by `(assistantId, version)`) instead of the latest. Valid only with `assistantId`; rejected with inline `assistant`. Omit to follow the latest version. assistantDestinations: type: array items: $ref: '#/components/schemas/SquadMemberDtoAssistantDestinationsItems' description: >- Assistants this squad member can route the conversation to through a transfer or...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Delete Campaign\",\n      \"url\": \"https://docs.vapi.ai/api-reference/campaigns/campaign-controller-remove-v-2\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"SquadMemberDTO: type: object properties: assistantVersion: type: - string - 'null' description: >- This is the assistant version (e.g. `v3`) to pin for this squad member. When set, the call uses the snapshot from `assistant_version` (by `(assistantId, version)`) instead of the latest. Valid only with `assistantId`; rejected with inline `assistant`. Omit to follow the latest version. assistantDestinations: type: array items: $ref: '#/components/schemas/SquadMemberDtoAssistantDestinationsItems' description: >- Assistants this squad member can route the conversation to through a transfer or...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Create Tool\",\n      \"url\": \"https://docs.vapi.ai/api-reference/tools/create\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"\\\"destinations\\\": [ { \\\"type\\\": \\\"assistant\\\", \\\"assistantId\\\": \\\"assistant-123\\\", // or \\\"assistantName\\\": \\\"Assistant123\\\" \\\"description\\\": \\\"customer wants to be handed off to assistant-123\\\", \\\"contextEngineeringPlan\\\": { \\\"type\\\": \\\"all\\\" } } ], } ] } ``` 2. Multiple destinations 2.1. Multiple Tools, Each With One Destination (OpenAI recommended) ```json { \\\"tools\\\": [ { \\\"type\\\": \\\"handoff\\\", \\\"destinations\\\": [ { \\\"type\\\": \\\"assistant\\\", \\\"assistantId\\\": \\\"assistant-123\\\", \\\"description\\\": \\\"customer wants to be handed off to assistant-123\\\", \\\"contextEngineeringPlan\\\": { \\\"type\\\": \\\"all\\\" } }, ], }, { \\\"type\\\": \\\"handoff\\\",...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Set up the Transfer Call tool\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/setup\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Set up the Transfer Call tool subtitle: >- Create a transfer call tool, add destinations and messages, and assign it to an assistant description: >- Create a Vapi transfer call tool in the Dashboard or API, add phone-number and SIP destinations, configure transfer and refusal messages, and assign it to an assistant. slug: tools/transfer-call/setup --- Create a transfer call tool, give it destinations and messages, and add it to an assistant. For how transfers behave, which mode to choose, and what happens when a transfer fails, see the [Transfer Call tool...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Create Squad\",\n      \"url\": \"https://docs.vapi.ai/api-reference/squads/create\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"- Smart denoising using Krisp - Fourier denoising Smart denoising can be combined with or used independently of Fourier denoising. Order of precedence: - Smart denoising - Fourier denoising analysisPlan: $ref: '#/components/schemas/AnalysisPlan' description: >- This is the plan for analysis of assistant's calls. Stored in `call.analysis`. deprecated: true artifactPlan: $ref: '#/components/schemas/ArtifactPlan' description: >- This is the plan for artifacts generated during assistant's calls. Stored in `call.artifact`. startSpeakingPlan: $ref: '#/components/schemas/StartSpeakingPlan'...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Set up the Transfer Call tool\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/setup\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Set up the Transfer Call tool subtitle: >- Create a transfer call tool, add destinations and messages, and assign it to an assistant description: >- Create a Vapi transfer call tool in the Dashboard or API, add phone-number and SIP destinations, configure transfer and refusal messages, and assign it to an assistant. slug: tools/transfer-call/setup --- Create a transfer call tool, give it destinations and messages, and add it to an assistant. For how transfers behave, which mode to choose, and what happens when a transfer fails, see the [Transfer Call tool...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Create Chat\",\n      \"url\": \"https://docs.vapi.ai/api-reference/chats/create\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"SquadMemberDTO: type: object properties: assistantVersion: type: - string - 'null' description: >- This is the assistant version (e.g. `v3`) to pin for this squad member. When set, the call uses the snapshot from `assistant_version` (by `(assistantId, version)`) instead of the latest. Valid only with `assistantId`; rejected with inline `assistant`. Omit to follow the latest version. assistantDestinations: type: array items: $ref: '#/components/schemas/SquadMemberDtoAssistantDestinationsItems' description: >- Assistants this squad member can route the conversation to through a transfer or...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Create Call\",\n      \"url\": \"https://docs.vapi.ai/api-reference/calls/create\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"SquadMemberDTO: type: object properties: assistantVersion: type: - string - 'null' description: >- This is the assistant version (e.g. `v3`) to pin for this squad member. When set, the call uses the snapshot from `assistant_version` (by `(assistantId, version)`) instead of the latest. Valid only with `assistantId`; rejected with inline `assistant`. Omit to follow the latest version. assistantDestinations: type: array items: $ref: '#/components/schemas/SquadMemberDtoAssistantDestinationsItems' description: >- Assistants this squad member can route the conversation to through a transfer or...\",\n      \"score\": 0.014492753623188406\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "List Squads",
+        "url": "https://docs.vapi.ai/api-reference/squads/list",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "@default false transportConfigurations: type: array items: $ref: >- #/components/schemas/TransientAssistantDtoTransportConfigurationsItems description: >- These are the configurations to be passed to the transport providers of assistant's calls, like Twilio. You can store multiple configurations for different transport providers. For a call, only the configuration matching the call transport provider is used. observabilityPlan: $ref: '#/components/schemas/LangfuseObservabilityPlan' description: |- This is the plan for observability of assistant's calls. Currently, only Langfuse is supported....",
+        "score": 0.026881720430107527
+      },
+      {
+        "rank": 2,
+        "title": "Server Message",
+        "url": "https://docs.vapi.ai/api-reference/webhooks/server-message",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "HandoffDestinationAssistant: type: object properties: type: $ref: '#/components/schemas/HandoffDestinationAssistantType' contextEngineeringPlan: $ref: >- #/components/schemas/HandoffDestinationAssistantContextEngineeringPlan description: >- This is the plan for manipulating the message context before handing off the call to the next assistant. assistantName: type: string description: >- This is the assistant to transfer the call to. You must provide either assistantName or assistantId. assistantId: type: string description: >- This is the assistant id to transfer the call to. You must provide...",
+        "score": 0.025910931174089068
+      },
+      {
+        "rank": 3,
+        "title": "Client Message",
+        "url": "https://docs.vapi.ai/api-reference/webhooks/client-message",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "HandoffDestinationAssistant: type: object properties: type: $ref: '#/components/schemas/HandoffDestinationAssistantType' contextEngineeringPlan: $ref: >- #/components/schemas/HandoffDestinationAssistantContextEngineeringPlan description: >- This is the plan for manipulating the message context before handing off the call to the next assistant. assistantName: type: string description: >- This is the assistant to transfer the call to. You must provide either assistantName or assistantId. assistantId: type: string description: >- This is the assistant id to transfer the call to. You must provide...",
+        "score": 0.025568181818181816
+      },
+      {
+        "rank": 4,
+        "title": "Delete Squad",
+        "url": "https://docs.vapi.ai/api-reference/squads/delete",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "@default false transportConfigurations: type: array items: $ref: >- #/components/schemas/TransientAssistantDtoTransportConfigurationsItems description: >- These are the configurations to be passed to the transport providers of assistant's calls, like Twilio. You can store multiple configurations for different transport providers. For a call, only the configuration matching the call transport provider is used. observabilityPlan: $ref: '#/components/schemas/LangfuseObservabilityPlan' description: |- This is the plan for observability of assistant's calls. Currently, only Langfuse is supported....",
+        "score": 0.024322344322344324
+      },
+      {
+        "rank": 5,
+        "title": "Get Squad",
+        "url": "https://docs.vapi.ai/api-reference/squads/get",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "@default false transportConfigurations: type: array items: $ref: >- #/components/schemas/TransientAssistantDtoTransportConfigurationsItems description: >- These are the configurations to be passed to the transport providers of assistant's calls, like Twilio. You can store multiple configurations for different transport providers. For a call, only the configuration matching the call transport provider is used. observabilityPlan: $ref: '#/components/schemas/LangfuseObservabilityPlan' description: |- This is the plan for observability of assistant's calls. Currently, only Langfuse is supported....",
+        "score": 0.023856578204404292
+      },
+      {
+        "rank": 6,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 7,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/squads-example",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configuring Inbound and Outbound Calls for Squads subtitle: Configuring assistants for inbound/outbound calls slug: squads-example description: >- Configure inbound and outbound calls for Vapi Squads, handling assistant-request payloads with transient assistants or assistant IDs for each call type. --- This guide details how to set up and manage inbound and outbound call functionality within Squads, leveraging AI assistants. ### Key Concepts * **Transient Assistant:** A temporary assistant configuration passed directly in the request payload. * **Assistant ID:** A unique identifier...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 8,
+        "title": "Assistant overrides",
+        "url": "https://docs.vapi.ai/assistants/assistant-overrides",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Assistant overrides subtitle: >- Change an assistant's settings for one call, customer, squad, or handoff without editing the assistant slug: assistants/assistant-overrides description: >- Use assistantOverrides to change a saved assistant's settings per call, batch customer, inbound request, squad member, or handoff, and learn how overrides merge and which level wins. --- Assistant overrides are a set of assistant settings that change an assistant for one call, customer, squad, or handoff. The saved assistant stays unchanged, and the next call without overrides uses its saved...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 9,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 10,
+        "title": "Update Assistant",
+        "url": "https://docs.vapi.ai/api-reference/assistants/update",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "SquadMemberDTO: type: object properties: assistantVersion: type: - string - 'null' description: >- This is the assistant version (e.g. `v3`) to pin for this squad member. When set, the call uses the snapshot from `assistant_version` (by `(assistantId, version)`) instead of the latest. Valid only with `assistantId`; rejected with inline `assistant`. Omit to follow the latest version. assistantDestinations: type: array items: $ref: '#/components/schemas/SquadMemberDtoAssistantDestinationsItems' description: >- Assistants this squad member can route the conversation to through a transfer or...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 11,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.015625
+      },
+      {
+        "rank": 12,
+        "title": "Delete Campaign",
+        "url": "https://docs.vapi.ai/api-reference/campaigns/campaign-controller-remove-v-2",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "SquadMemberDTO: type: object properties: assistantVersion: type: - string - 'null' description: >- This is the assistant version (e.g. `v3`) to pin for this squad member. When set, the call uses the snapshot from `assistant_version` (by `(assistantId, version)`) instead of the latest. Valid only with `assistantId`; rejected with inline `assistant`. Omit to follow the latest version. assistantDestinations: type: array items: $ref: '#/components/schemas/SquadMemberDtoAssistantDestinationsItems' description: >- Assistants this squad member can route the conversation to through a transfer or...",
+        "score": 0.015625
+      },
+      {
+        "rank": 13,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 14,
+        "title": "Create Tool",
+        "url": "https://docs.vapi.ai/api-reference/tools/create",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "\"destinations\": [ { \"type\": \"assistant\", \"assistantId\": \"assistant-123\", // or \"assistantName\": \"Assistant123\" \"description\": \"customer wants to be handed off to assistant-123\", \"contextEngineeringPlan\": { \"type\": \"all\" } } ], } ] } ``` 2. Multiple destinations 2.1. Multiple Tools, Each With One Destination (OpenAI recommended) ```json { \"tools\": [ { \"type\": \"handoff\", \"destinations\": [ { \"type\": \"assistant\", \"assistantId\": \"assistant-123\", \"description\": \"customer wants to be handed off to assistant-123\", \"contextEngineeringPlan\": { \"type\": \"all\" } }, ], }, { \"type\": \"handoff\",...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 15,
+        "title": "Set up the Transfer Call tool",
+        "url": "https://docs.vapi.ai/tools/transfer-call/setup",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Set up the Transfer Call tool subtitle: >- Create a transfer call tool, add destinations and messages, and assign it to an assistant description: >- Create a Vapi transfer call tool in the Dashboard or API, add phone-number and SIP destinations, configure transfer and refusal messages, and assign it to an assistant. slug: tools/transfer-call/setup --- Create a transfer call tool, give it destinations and messages, and add it to an assistant. For how transfers behave, which mode to choose, and what happens when a transfer fails, see the [Transfer Call tool...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 16,
+        "title": "Create Squad",
+        "url": "https://docs.vapi.ai/api-reference/squads/create",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "- Smart denoising using Krisp - Fourier denoising Smart denoising can be combined with or used independently of Fourier denoising. Order of precedence: - Smart denoising - Fourier denoising analysisPlan: $ref: '#/components/schemas/AnalysisPlan' description: >- This is the plan for analysis of assistant's calls. Stored in `call.analysis`. deprecated: true artifactPlan: $ref: '#/components/schemas/ArtifactPlan' description: >- This is the plan for artifacts generated during assistant's calls. Stored in `call.artifact`. startSpeakingPlan: $ref: '#/components/schemas/StartSpeakingPlan'...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 17,
+        "title": "Set up the Transfer Call tool",
+        "url": "https://docs.vapi.ai/tools/transfer-call/setup",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Set up the Transfer Call tool subtitle: >- Create a transfer call tool, add destinations and messages, and assign it to an assistant description: >- Create a Vapi transfer call tool in the Dashboard or API, add phone-number and SIP destinations, configure transfer and refusal messages, and assign it to an assistant. slug: tools/transfer-call/setup --- Create a transfer call tool, give it destinations and messages, and add it to an assistant. For how transfers behave, which mode to choose, and what happens when a transfer fails, see the [Transfer Call tool...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 18,
+        "title": "Create Chat",
+        "url": "https://docs.vapi.ai/api-reference/chats/create",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "SquadMemberDTO: type: object properties: assistantVersion: type: - string - 'null' description: >- This is the assistant version (e.g. `v3`) to pin for this squad member. When set, the call uses the snapshot from `assistant_version` (by `(assistantId, version)`) instead of the latest. Valid only with `assistantId`; rejected with inline `assistant`. Omit to follow the latest version. assistantDestinations: type: array items: $ref: '#/components/schemas/SquadMemberDtoAssistantDestinationsItems' description: >- Assistants this squad member can route the conversation to through a transfer or...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 19,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 20,
+        "title": "Create Call",
+        "url": "https://docs.vapi.ai/api-reference/calls/create",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "SquadMemberDTO: type: object properties: assistantVersion: type: - string - 'null' description: >- This is the assistant version (e.g. `v3`) to pin for this squad member. When set, the call uses the snapshot from `assistant_version` (by `(assistantId, version)`) instead of the latest. Valid only with `assistantId`; rejected with inline `assistant`. Omit to follow the latest version. assistantDestinations: type: array items: $ref: '#/components/schemas/SquadMemberDtoAssistantDestinationsItems' description: >- Assistants this squad member can route the conversation to through a transfer or...",
+        "score": 0.014492753623188406
+      }
+    ]
+  }
+}

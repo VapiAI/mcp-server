@@ -1,0 +1,24 @@
+[
+  {
+    "name": "fern",
+    "variant": "plain",
+    "transport": "stdio",
+    "command": "node",
+    "args": ["launch.mjs", "plain"],
+    "env": {},
+    "build": { "command": "sh", "args": ["build.sh", "plain"] },
+    "readyTimeoutMs": 30000,
+    "notes": "Real Fern MCP Generator output (fern-api 5.242.0, fernapi/fern-mcp-server, zip delivery), generator defaults over the full docs-repo spec + overrides + overlay + docs api.specs settings. Needs two spec overlays to build at all (spec/mcp-build-fixes-overlay.yml, generated spec/mcp-shrink-overlay.yml; see README). Stdio TypeScript project from the zip; launch.mjs maps VAPI_BASE_URL->BASE_URL, VAPI_TOKEN->BEARER and refuses non-loopback. 144 tools (1 skipped: multipart file upload)."
+  },
+  {
+    "name": "fern",
+    "variant": "tuned",
+    "transport": "stdio",
+    "command": "node",
+    "args": ["launch.mjs", "tuned"],
+    "env": {},
+    "build": { "command": "sh", "args": ["build.sh", "tuned"] },
+    "readyTimeoutMs": 30000,
+    "notes": "Real Fern MCP Generator output, Fern-native tuning only: tools.exclude (binary downloads, OpenAI-compat duplicate, raw PATCH), 17 mergedTools (dispatchOn action), appendInstructions, hooks (loopback guard + trimming of call logs/transcripts/prompts in lists), 4 customTools (update_resource merge-safe read-modify-write, copy_resource, read_fields, search_calls). 22 tools. Same build overlays and launcher as plain."
+  }
+]

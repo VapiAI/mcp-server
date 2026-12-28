@@ -1,0 +1,15 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Billing
+
+## Docs
+
+- [Pricing and Success Packages](https://docs.vapi.ai/billing/pricing-and-success-packages.md): Learn how Usage only, optional Success Packages, and add-ons determine usage charges, support, service commitments, and capacity.
+- [Manage Success Packages and add-ons](https://docs.vapi.ai/billing/manage-packages-and-add-ons.md): Learn how to upgrade, downgrade, or remove a Success Package, and buy concurrent call line, organization, and HIPAA add-ons in the Vapi Dashboard.
+- [Manage billing and credits](https://docs.vapi.ai/billing/manage-billing-and-credits.md): Manage billing in the Vapi Dashboard: add a payment method, buy Vapi credits, configure auto-reload, and download statements and invoices.
+- [Manage organizations and capacity](https://docs.vapi.ai/billing/manage-organizations-and-capacity.md): Learn how subscriptions provide organization capacity, how to create and delete organizations, and what to resolve before reducing capacity.
+- [Manage pay-as-you-go billing and credits](https://docs.vapi.ai/billing/manage-pay-as-you-go-billing.md): Manage pay-as-you-go billing in the Vapi Dashboard: add a payment method, buy credits, configure auto reload, and download PDF statements and invoices.
+- [Purchase call concurrency](https://docs.vapi.ai/billing/purchase-call-concurrency.md): Purchase call concurrency from Billing & Add-Ons to increase the number of simultaneous calls available to your Vapi organization. See Vapi pricing for rates.

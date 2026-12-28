@@ -1,0 +1,195 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Create Assistant - endCallMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/create#request.body.endCallMessage\",\n      \"anchor\": \"request.body.endCallMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\",\n      \"score\": 1,\n      \"excerpt\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Update Assistant - endCallMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/update#request.body.endCallMessage\",\n      \"anchor\": \"request.body.endCallMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\",\n      \"score\": 0.5,\n      \"excerpt\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Get Assistant - endCallMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/get#response.200.endCallMessage\",\n      \"anchor\": \"response.200.endCallMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Delete Assistant - endCallMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/delete#response.200.endCallMessage\",\n      \"anchor\": \"response.200.endCallMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"List Assistants - endCallMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/list#response.200.endCallMessage\",\n      \"anchor\": \"response.200.endCallMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"How the modes map to the underlying fields\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool#how-the-modes-map-to-the-underlying-fields\",\n      \"anchor\": \"how-the-modes-map-to-the-underlying-fields\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Two fields work together to drive these modes: the tool's messages array (which can hold a request-start message with optional template variables) and the assistant-level voicemailMessage property. The dashboard radio buttons orchestrate these for you, but if you're configuring via the API, set the fields directly: Mode Tool's messages Assistant's voicemailMessage Use assistant voicemail message …\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"How it works\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up#how-it-works\",\n      \"anchor\": \"how-it-works\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The model decides the call should end and calls the Hang Up tool. Vapi checks the tool's rejection plan, if one is configured. If a condition matches, Vapi rejects the tool call and the conversation continues. The assistant says the tool's request-start message. If the tool has no messages, the assistant says its endCallMessage, or \\\"Goodbye\\\" in the transcriber's language. Vapi ends the call and r…\",\n      \"score\": 0.14285714285714285\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up#hang-up-tool\",\n      \"anchor\": \"hang-up-tool\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Describe when to use the tool. Set the tool's Description to the conditions for ending the call. The model reads it when it decides whether to call the tool. Write \\\"end when\\\" and \\\"don't end when\\\" rules. In the system prompt, say when to end the call, and list the situations where the call must continue, such as a follow-up question or a request to wait. Confirm before ending. Have the assistant a…\",\n      \"score\": 0.125\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Compare the Hang Up tool and end call phrases\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up#compare-the-hang-up-tool-and-end-call-phrases\",\n      \"anchor\": \"compare-the-hang-up-tool-and-end-call-phrases\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Vapi offers two ways for an assistant to end a call. The Hang Up tool is a tool the model calls. End call phrases are an assistant setting that ends the call when the assistant says a configured phrase. Use the Hang Up tool as the main way to end calls when the assistant must judge when the conversation is over. You can also add a few specific end call phrases as a fallback for calls where the as…\",\n      \"score\": 0.1111111111111111\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Configure transfer messages\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/setup#configure-transfer-messages\",\n      \"anchor\": \"configure-transfer-messages\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The assistant says one message before the transfer starts. By default, the message is Transferring the call now, spoken in the transcriber's language. Setting the tool's messages array to any value, including an array with only a request-failed message, removes this default. Vapi picks the message in this order: Message When it plays The destination's message The model selected that destination. …\",\n      \"score\": 0.1\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Tool messages\",\n      \"url\": \"https://docs.vapi.ai/tools/sip-request/configure#tool-messages\",\n      \"anchor\": \"tool-messages\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"If you don't configure messages, the assistant says \\\"The request was successful\\\" out loud after the request is sent, and \\\"Sorry, an unexpected error occurred\\\" if it fails. This tool's messages all play after the request is sent, not before it. Vapi uses the first one that applies: Request Failed (request-failed), if the request returned an error. Request Start (request-start), if you set one. It …\",\n      \"score\": 0.09090909090909091\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Fields\",\n      \"url\": \"https://docs.vapi.ai/tools/sip-request/configure#fields\",\n      \"anchor\": \"fields\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Field Required Description type Yes Set to sipRequest. verb Yes The SIP method: INFO, MESSAGE, or NOTIFY. headers No A JSON schema describing the headers the assistant fills in. body No A fixed string (up to 5,000 characters), or a JSON schema describing a structured body the assistant fills in. messages No What the assistant says when the request starts, completes, or fails. See Tool messages. r…\",\n      \"score\": 0.08333333333333333\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Tool messages\",\n      \"url\": \"https://docs.vapi.ai/tools/send-text/configure#tool-messages\",\n      \"anchor\": \"tool-messages\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The Send Text tool has no default messages. If you don't set any, the assistant says nothing after the text is sent and waits for the caller to speak. This tool's messages all play after the text is sent, not before. The first message that applies is the one that plays: Request Failed (request-failed), if the text wasn't sent. Request Start (request-start), if you set one. It plays instead of Req…\",\n      \"score\": 0.07692307692307693\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Common problems\",\n      \"url\": \"https://docs.vapi.ai/tools/mcp/troubleshooting#common-problems\",\n      \"anchor\": \"common-problems\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"… the system prompt. Confirm the tool appears in Available Tools. A tool call fails with a connection error. Wrong URL or protocol, or the server took longer than the timeout. Check the URL and metadata.protocol. Raise server.timeoutSeconds if the server is slow. The model ignores data in structuredContent. Only content reaches the model. Put the data in content. See How results reach the model. …\",\n      \"score\": 0.07142857142857142\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Spoken messages during tool calls\",\n      \"url\": \"https://docs.vapi.ai/tools/mcp/messages-and-results#spoken-messages-during-tool-calls\",\n      \"anchor\": \"spoken-messages-during-tool-calls\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"While a tool runs, Vapi can speak short messages to the caller. If you don't configure any, Vapi says a short default phrase, such as \\\"Give me a moment,\\\" before each tool call. To set your own messages: messages applies to every tool from the server. In the Dashboard, set these under Messages on the MCP tool. toolMessages sets messages for individual tools by the tool's name on the server, withou…\",\n      \"score\": 0.06666666666666667\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Create the Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/quickstart#1-create-the-hang-up-tool\",\n      \"anchor\": \"1-create-the-hang-up-tool\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Open the Dashboard, select Tools, select Create Tool, then choose Hang Up. Under Tool Settings, enter the following values: Field Value Tool Name endCall Description Ends the call. Use only after the caller confirms they have nothing else to ask. Replace the default name, end_call_tool, with endCall. The system prompt refers to the tool by this name. Expand Messages. Under Request Start, set Mess…\",\n      \"score\": 0.0625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Troubleshoot unexpected call endings\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/configuration#troubleshoot-unexpected-call-endings\",\n      \"anchor\": \"troubleshoot-unexpected-call-endings\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Symptom Likely cause What to check The assistant says goodbye but the call stays open The model said goodbye in its own words and did not call the tool. Tell the model to call the tool instead of saying goodbye, or add a specific end call phrase as a fallback. The call ends too early The model called the tool while the caller still needed help. Add \\\"do not end the call when...\\\" rules to the promp…\",\n      \"score\": 0.058823529411764705\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Set the goodbye message\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/configuration#set-the-goodbye-message\",\n      \"anchor\": \"set-the-goodbye-message\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The tool's request-start message, set in the tool's messages array, is what the assistant says before Vapi ends the call. If the tool has a request-start message, the assistant says that message and ignores its End Call Message (endCallMessage). If the tool has no messages, the assistant says its end call message. If no end call message is set, the assistant says \\\"Goodbye\\\" in the transcriber's la…\",\n      \"score\": 0.05555555555555555\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Configure bot_say\",\n      \"url\": \"https://docs.vapi.ai/tools/dynamic-tool-messages#configure-bot_say\",\n      \"anchor\": \"configure-bot_say\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Add a bot_say property with type set to string inside function.parameters.properties. Include bot_say in function.parameters.required so the schema requires the model to provide it. Add the property to the existing schema without removing other properties or required entries. Use the property's description to specify the message's purpose, tone, length, language, and script rules. Ask for a non-e…\",\n      \"score\": 0.05263157894736842\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Troubleshoot the DTMF tool\",\n      \"url\": \"https://docs.vapi.ai/tools/dtmf/configure#troubleshoot-the-dtmf-tool\",\n      \"anchor\": \"troubleshoot-the-dtmf-tool\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"What you see What to check The tool returns Success. but the phone menu doesn't respond The menu may not have been ready. Wait for the full menu before pressing keys, and see IVR navigation. If you turned on SIP INFO, turn it off. Keys arrive with no pauses between them Pause characters aren't supported on the call's provider. See Write the key string. The assistant talks over the menu or presses…\",\n      \"score\": 0.05\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Create Assistant - endCallMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/create#request.body.endCallMessage",
+        "anchor": "request.body.endCallMessage",
+        "kind": "parameter",
+        "snippet": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …",
+        "score": 1,
+        "excerpt": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …"
+      },
+      {
+        "rank": 2,
+        "title": "Update Assistant - endCallMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/update#request.body.endCallMessage",
+        "anchor": "request.body.endCallMessage",
+        "kind": "parameter",
+        "snippet": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …",
+        "score": 0.5,
+        "excerpt": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …"
+      },
+      {
+        "rank": 3,
+        "title": "Get Assistant - endCallMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/get#response.200.endCallMessage",
+        "anchor": "response.200.endCallMessage",
+        "kind": "parameter",
+        "snippet": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …",
+        "score": 0.3333333333333333,
+        "excerpt": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …"
+      },
+      {
+        "rank": 4,
+        "title": "Delete Assistant - endCallMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/delete#response.200.endCallMessage",
+        "anchor": "response.200.endCallMessage",
+        "kind": "parameter",
+        "snippet": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "List Assistants - endCallMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/list#response.200.endCallMessage",
+        "anchor": "response.200.endCallMessage",
+        "kind": "parameter",
+        "snippet": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "How the modes map to the underlying fields",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool#how-the-modes-map-to-the-underlying-fields",
+        "anchor": "how-the-modes-map-to-the-underlying-fields",
+        "kind": "markdown",
+        "snippet": "Two fields work together to drive these modes: the tool's messages array (which can hold a request-start message with optional template variables) and the assistant-level voicemailMessage property. The dashboard radio buttons orchestrate these for you, but if you're configuring via the API, set the fields directly: Mode Tool's messages Assistant's voicemailMessage Use assistant voicemail message …",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "How it works",
+        "url": "https://docs.vapi.ai/tools/hang-up#how-it-works",
+        "anchor": "how-it-works",
+        "kind": "markdown",
+        "snippet": "The model decides the call should end and calls the Hang Up tool. Vapi checks the tool's rejection plan, if one is configured. If a condition matches, Vapi rejects the tool call and the conversation continues. The assistant says the tool's request-start message. If the tool has no messages, the assistant says its endCallMessage, or \"Goodbye\" in the transcriber's language. Vapi ends the call and r…",
+        "score": 0.14285714285714285
+      },
+      {
+        "rank": 8,
+        "title": "Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up#hang-up-tool",
+        "anchor": "hang-up-tool",
+        "kind": "markdown",
+        "snippet": "Describe when to use the tool. Set the tool's Description to the conditions for ending the call. The model reads it when it decides whether to call the tool. Write \"end when\" and \"don't end when\" rules. In the system prompt, say when to end the call, and list the situations where the call must continue, such as a follow-up question or a request to wait. Confirm before ending. Have the assistant a…",
+        "score": 0.125
+      },
+      {
+        "rank": 9,
+        "title": "Compare the Hang Up tool and end call phrases",
+        "url": "https://docs.vapi.ai/tools/hang-up#compare-the-hang-up-tool-and-end-call-phrases",
+        "anchor": "compare-the-hang-up-tool-and-end-call-phrases",
+        "kind": "markdown",
+        "snippet": "Vapi offers two ways for an assistant to end a call. The Hang Up tool is a tool the model calls. End call phrases are an assistant setting that ends the call when the assistant says a configured phrase. Use the Hang Up tool as the main way to end calls when the assistant must judge when the conversation is over. You can also add a few specific end call phrases as a fallback for calls where the as…",
+        "score": 0.1111111111111111
+      },
+      {
+        "rank": 10,
+        "title": "Configure transfer messages",
+        "url": "https://docs.vapi.ai/tools/transfer-call/setup#configure-transfer-messages",
+        "anchor": "configure-transfer-messages",
+        "kind": "markdown",
+        "snippet": "The assistant says one message before the transfer starts. By default, the message is Transferring the call now, spoken in the transcriber's language. Setting the tool's messages array to any value, including an array with only a request-failed message, removes this default. Vapi picks the message in this order: Message When it plays The destination's message The model selected that destination. …",
+        "score": 0.1
+      },
+      {
+        "rank": 11,
+        "title": "Tool messages",
+        "url": "https://docs.vapi.ai/tools/sip-request/configure#tool-messages",
+        "anchor": "tool-messages",
+        "kind": "markdown",
+        "snippet": "If you don't configure messages, the assistant says \"The request was successful\" out loud after the request is sent, and \"Sorry, an unexpected error occurred\" if it fails. This tool's messages all play after the request is sent, not before it. Vapi uses the first one that applies: Request Failed (request-failed), if the request returned an error. Request Start (request-start), if you set one. It …",
+        "score": 0.09090909090909091
+      },
+      {
+        "rank": 12,
+        "title": "Fields",
+        "url": "https://docs.vapi.ai/tools/sip-request/configure#fields",
+        "anchor": "fields",
+        "kind": "markdown",
+        "snippet": "Field Required Description type Yes Set to sipRequest. verb Yes The SIP method: INFO, MESSAGE, or NOTIFY. headers No A JSON schema describing the headers the assistant fills in. body No A fixed string (up to 5,000 characters), or a JSON schema describing a structured body the assistant fills in. messages No What the assistant says when the request starts, completes, or fails. See Tool messages. r…",
+        "score": 0.08333333333333333
+      },
+      {
+        "rank": 13,
+        "title": "Tool messages",
+        "url": "https://docs.vapi.ai/tools/send-text/configure#tool-messages",
+        "anchor": "tool-messages",
+        "kind": "markdown",
+        "snippet": "The Send Text tool has no default messages. If you don't set any, the assistant says nothing after the text is sent and waits for the caller to speak. This tool's messages all play after the text is sent, not before. The first message that applies is the one that plays: Request Failed (request-failed), if the text wasn't sent. Request Start (request-start), if you set one. It plays instead of Req…",
+        "score": 0.07692307692307693
+      },
+      {
+        "rank": 14,
+        "title": "Common problems",
+        "url": "https://docs.vapi.ai/tools/mcp/troubleshooting#common-problems",
+        "anchor": "common-problems",
+        "kind": "markdown",
+        "snippet": "… the system prompt. Confirm the tool appears in Available Tools. A tool call fails with a connection error. Wrong URL or protocol, or the server took longer than the timeout. Check the URL and metadata.protocol. Raise server.timeoutSeconds if the server is slow. The model ignores data in structuredContent. Only content reaches the model. Put the data in content. See How results reach the model. …",
+        "score": 0.07142857142857142
+      },
+      {
+        "rank": 15,
+        "title": "Spoken messages during tool calls",
+        "url": "https://docs.vapi.ai/tools/mcp/messages-and-results#spoken-messages-during-tool-calls",
+        "anchor": "spoken-messages-during-tool-calls",
+        "kind": "markdown",
+        "snippet": "While a tool runs, Vapi can speak short messages to the caller. If you don't configure any, Vapi says a short default phrase, such as \"Give me a moment,\" before each tool call. To set your own messages: messages applies to every tool from the server. In the Dashboard, set these under Messages on the MCP tool. toolMessages sets messages for individual tools by the tool's name on the server, withou…",
+        "score": 0.06666666666666667
+      },
+      {
+        "rank": 16,
+        "title": "Create the Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up/quickstart#1-create-the-hang-up-tool",
+        "anchor": "1-create-the-hang-up-tool",
+        "kind": "markdown",
+        "snippet": "Open the Dashboard, select Tools, select Create Tool, then choose Hang Up. Under Tool Settings, enter the following values: Field Value Tool Name endCall Description Ends the call. Use only after the caller confirms they have nothing else to ask. Replace the default name, end_call_tool, with endCall. The system prompt refers to the tool by this name. Expand Messages. Under Request Start, set Mess…",
+        "score": 0.0625
+      },
+      {
+        "rank": 17,
+        "title": "Troubleshoot unexpected call endings",
+        "url": "https://docs.vapi.ai/tools/hang-up/configuration#troubleshoot-unexpected-call-endings",
+        "anchor": "troubleshoot-unexpected-call-endings",
+        "kind": "markdown",
+        "snippet": "Symptom Likely cause What to check The assistant says goodbye but the call stays open The model said goodbye in its own words and did not call the tool. Tell the model to call the tool instead of saying goodbye, or add a specific end call phrase as a fallback. The call ends too early The model called the tool while the caller still needed help. Add \"do not end the call when...\" rules to the promp…",
+        "score": 0.058823529411764705
+      },
+      {
+        "rank": 18,
+        "title": "Set the goodbye message",
+        "url": "https://docs.vapi.ai/tools/hang-up/configuration#set-the-goodbye-message",
+        "anchor": "set-the-goodbye-message",
+        "kind": "markdown",
+        "snippet": "The tool's request-start message, set in the tool's messages array, is what the assistant says before Vapi ends the call. If the tool has a request-start message, the assistant says that message and ignores its End Call Message (endCallMessage). If the tool has no messages, the assistant says its end call message. If no end call message is set, the assistant says \"Goodbye\" in the transcriber's la…",
+        "score": 0.05555555555555555
+      },
+      {
+        "rank": 19,
+        "title": "Configure bot_say",
+        "url": "https://docs.vapi.ai/tools/dynamic-tool-messages#configure-bot_say",
+        "anchor": "configure-bot_say",
+        "kind": "markdown",
+        "snippet": "Add a bot_say property with type set to string inside function.parameters.properties. Include bot_say in function.parameters.required so the schema requires the model to provide it. Add the property to the existing schema without removing other properties or required entries. Use the property's description to specify the message's purpose, tone, length, language, and script rules. Ask for a non-e…",
+        "score": 0.05263157894736842
+      },
+      {
+        "rank": 20,
+        "title": "Troubleshoot the DTMF tool",
+        "url": "https://docs.vapi.ai/tools/dtmf/configure#troubleshoot-the-dtmf-tool",
+        "anchor": "troubleshoot-the-dtmf-tool",
+        "kind": "markdown",
+        "snippet": "What you see What to check The tool returns Success. but the phone menu doesn't respond The menu may not have been ready. Wait for the full menu before pressing keys, and see IVR navigation. If you turned on SIP INFO, turn it off. Keys arrive with no pauses between them Pause characters aren't supported on the call's provider. See Write the key string. The assistant talks over the menu or presses…",
+        "score": 0.05
+      }
+    ]
+  }
+}

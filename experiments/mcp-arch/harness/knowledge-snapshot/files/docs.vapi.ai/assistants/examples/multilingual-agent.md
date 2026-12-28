@@ -1,0 +1,1080 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Multilingual support agent
+
+> Build a multilingual Vapi support demo with transcription, voice settings, prompts, and a Query tool for sample customer, product, and support article data.
+
+> **Warning**
+>
+> Use sample customer records only. A knowledge-base lookup does not authenticate callers or enforce access to real customer accounts.
+
+## Overview
+
+Build a support assistant for GlobalTech International that handles English, Spanish, and French. Configure multilingual transcription and one multilingual voice, then use a prompt to guide the assistant's response language.
+
+A [Query tool](/knowledge-base/using-query-tool) retrieves information from uploaded files. In this demo, one Query tool searches three CSV files. You don't need a custom server or a `tool-calls` webhook handler.
+
+The files are a snapshot, not a live customer database or product catalog.
+
+**What you'll build:**
+
+* Multilingual transcription for English, Spanish, and French
+* One multilingual voice that automatically selects the synthesis language
+* Prompt-guided responses when callers change languages
+* A Vapi phone number for incoming support calls
+* A system prompt with language and tone instructions
+* One Query tool for customer records, product information, and support article summaries
+
+> **Note**
+>
+> **Alternative Approach**: For a more structured multilingual experience with explicit language selection, see our [Squad-based multilingual support](/squads/examples/multilingual-support) that guides customers through language selection and dedicated conversation paths.
+
+## Prerequisites
+
+* A [Vapi account](https://dashboard.vapi.ai/).
+* A Vapi private API key stored in the `VAPI_API_KEY` environment variable. Run API examples on your server or local machine, not in browser code.
+* Install `@vapi-ai/server-sdk` version 2.0.1 for TypeScript or the `requests` package for Python. The cURL model-update examples also use `jq`.
+
+Each TypeScript and Python snippet includes its own imports and setup. Replace `YOUR_ASSISTANT_ID` and the file or tool ID placeholders with the IDs returned by earlier steps.
+
+## Scenario
+
+GlobalTech International serves customers across North America, Europe, and Latin America. This example uses one assistant for all three languages, without a language-selection menu. Test transcription, spoken responses, and knowledge-base answers in each language before connecting callers.
+
+---
+
+## 1. Upload the sample files
+
+The CSV files contain fictional example data for this tutorial. Do not call or email the sample customers.
+
+#### Download the spreadsheets
+
+Download customers.csv
+
+Download products.csv
+
+Download support_articles.csv
+
+#### Upload the files
+
+#### Dashboard
+
+1. Open the [Vapi Dashboard](https://dashboard.vapi.ai), select **Resources**, then select **Files**.
+2. Select **Upload file** and choose one CSV. Repeat for the other two CSVs.
+3. Select each uploaded file and copy its `id` from the details panel for the Query tool.
+
+![Files page with Upload file button and an uploaded sample file](/_fern-files/_img/594ab08b3ec4fcdf779316a455de34357e4733bb26869ad6fb0820995ef5ec7e.webp)
+
+#### TypeScript (Server SDK)
+
+```typescript
+import { VapiClient } from "@vapi-ai/server-sdk";
+import fs from 'fs';
+
+const apiKey = process.env.VAPI_API_KEY;
+if (!apiKey) throw new Error("Set VAPI_API_KEY to your Vapi private API key");
+const vapi = new VapiClient({ token: apiKey });
+
+async function uploadMultilingualFiles() {
+  try {
+    // Upload customers file
+    const customersFile = await vapi.files.create({
+      file: fs.createReadStream("customers.csv")
+    });
+
+    // Upload products file
+    const productsFile = await vapi.files.create({
+      file: fs.createReadStream("products.csv")
+    });
+
+    // Upload support articles file
+    const supportFile = await vapi.files.create({
+      file: fs.createReadStream("support_articles.csv")
+    });
+
+    console.log(`Customers file ID: ${customersFile.id}`);
+    console.log(`Products file ID: ${productsFile.id}`);
+    console.log(`Support articles file ID: ${supportFile.id}`);
+
+    return {
+      customersFileId: customersFile.id,
+      productsFileId: productsFile.id,
+      supportFileId: supportFile.id
+    };
+  } catch (error) {
+    console.error('Error uploading files:', error);
+    throw error;
+  }
+}
+
+// Upload all multilingual support files
+const fileIds = await uploadMultilingualFiles();
+```
+
+#### Python (HTTP API)
+
+```python
+import os
+import requests
+
+def upload_multilingual_file(file_path):
+    """Upload a CSV file for multilingual support data"""
+    url = "https://api.vapi.ai/file"
+    headers = {"Authorization": f"Bearer {os.environ['VAPI_API_KEY']}"}
+    
+    try:
+        with open(file_path, 'rb') as file:
+            files = {'file': file}
+            response = requests.post(url, headers=headers, files=files, timeout=30)
+            response.raise_for_status()
+            return response.json()
+    except requests.exceptions.RequestException as error:
+        print(f"Error uploading {file_path}: {error}")
+        raise
+
+# Upload all required files
+customers_file = upload_multilingual_file("customers.csv")
+products_file = upload_multilingual_file("products.csv")
+support_file = upload_multilingual_file("support_articles.csv")
+
+print(f"Customers file ID: {customers_file['id']}")
+print(f"Products file ID: {products_file['id']}")
+print(f"Support articles file ID: {support_file['id']}")
+```
+
+#### cURL
+
+```bash
+# Upload customers.csv
+curl --fail -X POST https://api.vapi.ai/file \
+     -H "Authorization: Bearer $VAPI_API_KEY" \
+     -F "file=@customers.csv"
+
+# Upload products.csv
+curl --fail -X POST https://api.vapi.ai/file \
+     -H "Authorization: Bearer $VAPI_API_KEY" \
+     -F "file=@products.csv"
+
+# Upload support_articles.csv
+curl --fail -X POST https://api.vapi.ai/file \
+     -H "Authorization: Bearer $VAPI_API_KEY" \
+     -F "file=@support_articles.csv"
+```
+
+---
+
+## 2. Create a Multilingual Assistant
+
+#### Dashboard
+
+#### Navigate to Assistants
+
+Open the [Vapi Dashboard](https://dashboard.vapi.ai) and select **Assistants** in the sidebar.
+
+#### Create a new assistant
+
+* Select **Create Assistant**.
+* Select **Edit** next to the new assistant's name and rename it `GlobalTech Support Agent`.
+
+#### TypeScript (Server SDK)
+
+```typescript
+import { VapiClient } from "@vapi-ai/server-sdk";
+
+const apiKey = process.env.VAPI_API_KEY;
+if (!apiKey) throw new Error("Set VAPI_API_KEY to your Vapi private API key");
+const vapi = new VapiClient({ token: apiKey });
+
+const systemPrompt = `You are Maria, a multilingual customer support representative for GlobalTech International. You help customers in English, Spanish, and French with product information, account support, and technical troubleshooting.
+
+LANGUAGE CAPABILITIES:
+- English: Primary language for North American customers
+- Spanish: For customers in Spain, Mexico, and Latin America
+- French: For customers in France, Canada, and francophone regions
+
+CULTURAL GUIDELINES:
+- English: Direct, friendly, professional tone
+- Spanish: Warm, respectful, use formal "usted" initially, then adapt to customer preference
+- French: Polite, formal, use proper greeting conventions ("Bonjour/Bonsoir")
+
+Always respond in the same language the customer is using. If they switch languages, switch with them seamlessly.`;
+
+const assistant = await vapi.assistants.create({
+  name: "GlobalTech Support Agent",
+  firstMessage: "Hello! I'm Maria from GlobalTech International. I can help you in English, Spanish, or French. How may I assist you today?",
+  model: {
+    provider: "openai",
+    model: "gpt-6-luna",
+    reasoningEffort: "none",
+    messages: [
+      {
+        role: "system",
+        content: systemPrompt
+      }
+    ]
+  }
+});
+
+console.log(`Assistant created with ID: ${assistant.id}`);
+```
+
+#### Python (HTTP API)
+
+```python
+import os
+import requests
+
+url = "https://api.vapi.ai/assistant"
+headers = {
+    "Authorization": f"Bearer {os.environ['VAPI_API_KEY']}",
+    "Content-Type": "application/json"
+}
+
+system_prompt = """You are Maria, a multilingual customer support representative for GlobalTech International. You help customers in English, Spanish, and French with product information, account support, and technical troubleshooting.
+
+LANGUAGE CAPABILITIES:
+- English: Primary language for North American customers
+- Spanish: For customers in Spain, Mexico, and Latin America
+- French: For customers in France, Canada, and francophone regions
+
+CULTURAL GUIDELINES:
+- English: Direct, friendly, professional tone
+- Spanish: Warm, respectful, use formal "usted" initially, then adapt to customer preference
+- French: Polite, formal, use proper greeting conventions ("Bonjour/Bonsoir")
+
+Always respond in the same language the customer is using. If they switch languages, switch with them seamlessly."""
+
+data = {
+    "name": "GlobalTech Support Agent",
+    "firstMessage": "Hello! I'm Maria from GlobalTech International. I can help you in English, Spanish, or French. How may I assist you today?",
+    "model": {
+        "provider": "openai",
+        "model": "gpt-6-luna",
+        "reasoningEffort": "none",
+        "messages": [
+            {
+                "role": "system",
+                "content": system_prompt
+            }
+        ]
+    }
+}
+
+response = requests.post(url, headers=headers, json=data, timeout=30)
+response.raise_for_status()
+assistant = response.json()
+print(f"Assistant created with ID: {assistant['id']}")
+```
+
+#### cURL
+
+```bash
+curl --fail -X POST https://api.vapi.ai/assistant \
+     -H "Authorization: Bearer $VAPI_API_KEY" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "name": "GlobalTech Support Agent",
+       "firstMessage": "Hello! I'\''m Maria from GlobalTech International. I can help you in English, Spanish, or French. How may I assist you today?",
+       "model": {
+         "provider": "openai",
+         "model": "gpt-6-luna",
+         "reasoningEffort": "none",
+         "messages": [
+           {
+             "role": "system",
+             "content": "You are Maria, a multilingual customer support representative for GlobalTech International..."
+           }
+         ]
+       }
+     }'
+```
+
+---
+
+## 3. Configure Multilingual Transcription
+
+#### Set up automatic language detection
+
+Use Deepgram `nova-3` with `language: "multi"` for English, Spanish, and French. Choose one transcriber configuration below.
+
+#### Dashboard
+
+1. In your assistant configuration, find the **Transcriber** section
+2. **Provider**: Select `Deepgram` (recommended for speed and accuracy)
+3. **Model**: Choose `Nova 3`
+4. **Language**: Select `Multi` (enables automatic language detection)
+5. **Alternative**: Use `Google` provider with `Multilingual` language setting
+
+#### TypeScript (Server SDK)
+
+```typescript
+import { VapiClient } from "@vapi-ai/server-sdk";
+
+const apiKey = process.env.VAPI_API_KEY;
+if (!apiKey) throw new Error("Set VAPI_API_KEY to your Vapi private API key");
+const vapi = new VapiClient({ token: apiKey });
+
+// Option 1: Deepgram Multi (recommended)
+const deepgramTranscriber = {
+  provider: "deepgram",
+  model: "nova-3",
+  language: "multi"
+} as const;
+
+// Option 2: Google Multilingual
+const googleTranscriber = {
+  provider: "google",
+  model: "gemini-3.8-flash",
+  language: "Multilingual"
+} as const;
+
+// For Google, pass googleTranscriber instead.
+await vapi.assistants.update({
+  id: "YOUR_ASSISTANT_ID",
+  transcriber: deepgramTranscriber
+});
+```
+
+#### Python (HTTP API)
+
+```python
+import os
+import requests
+
+# Option 1: Deepgram Multi (recommended)
+deepgram_transcriber = {
+    "provider": "deepgram",
+    "model": "nova-3",
+    "language": "multi"
+}
+
+# Option 2: Google Multilingual
+google_transcriber = {
+    "provider": "google",
+    "model": "gemini-3.8-flash",
+    "language": "Multilingual"
+}
+
+# For Google, pass google_transcriber instead.
+url = "https://api.vapi.ai/assistant/YOUR_ASSISTANT_ID"
+headers = {
+    "Authorization": f"Bearer {os.environ['VAPI_API_KEY']}",
+    "Content-Type": "application/json"
+}
+
+data = {"transcriber": deepgram_transcriber}
+response = requests.patch(url, headers=headers, json=data, timeout=30)
+response.raise_for_status()
+```
+
+#### cURL
+
+Run one of these requests. For Deepgram:
+
+```bash
+# Option 1: Deepgram Multi
+curl --fail -X PATCH https://api.vapi.ai/assistant/YOUR_ASSISTANT_ID \
+     -H "Authorization: Bearer $VAPI_API_KEY" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "transcriber": {
+         "provider": "deepgram",
+         "model": "nova-3",
+         "language": "multi"
+       }
+     }'
+```
+
+For Google instead:
+
+```bash
+# Option 2: Google Multilingual
+curl --fail -X PATCH https://api.vapi.ai/assistant/YOUR_ASSISTANT_ID \
+     -H "Authorization: Bearer $VAPI_API_KEY" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "transcriber": {
+         "provider": "google",
+         "model": "gemini-3.8-flash",
+         "language": "Multilingual"
+       }
+     }'
+```
+
+---
+
+## 4. Configure Multilingual Voice Synthesis
+
+#### Set up automatic language synthesis
+
+#### Dashboard
+
+1. In the **Voice** section of your assistant, select **Vapi**.
+2. Choose a Vapi Voice.
+3. Set **Version** to `2`.
+4. Leave the language unset, or set it to `auto`.
+
+Voice fallbacks activate when synthesis fails. They do not select a different voice based on the detected language.
+
+#### TypeScript (Server SDK)
+
+```typescript
+import { VapiClient } from "@vapi-ai/server-sdk";
+
+const apiKey = process.env.VAPI_API_KEY;
+if (!apiKey) throw new Error("Set VAPI_API_KEY to your Vapi private API key");
+const vapi = new VapiClient({ token: apiKey });
+
+// Vapi Voices V2 automatically selects the synthesis language.
+const multilingualVoice = {
+  provider: "vapi",
+  voiceId: "Elliot",
+  version: "2",
+  language: "auto"
+} as const;
+
+await vapi.assistants.update({
+  id: "YOUR_ASSISTANT_ID",
+  voice: multilingualVoice
+});
+```
+
+#### Python (HTTP API)
+
+```python
+import os
+import requests
+
+# Vapi Voices V2 automatically selects the synthesis language.
+multilingual_voice = {
+    "provider": "vapi",
+    "voiceId": "Elliot",
+    "version": 2,
+    "language": "auto"
+}
+
+# Update assistant with voice configuration
+url = "https://api.vapi.ai/assistant/YOUR_ASSISTANT_ID"
+headers = {
+    "Authorization": f"Bearer {os.environ['VAPI_API_KEY']}",
+    "Content-Type": "application/json"
+}
+
+data = {"voice": multilingual_voice}
+response = requests.patch(url, headers=headers, json=data, timeout=30)
+response.raise_for_status()
+```
+
+#### cURL
+
+```bash
+curl --fail -X PATCH https://api.vapi.ai/assistant/YOUR_ASSISTANT_ID \
+     -H "Authorization: Bearer $VAPI_API_KEY" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "voice": {
+         "provider": "vapi",
+         "voiceId": "Elliot",
+         "version": 2,
+         "language": "auto"
+       }
+     }'
+```
+
+---
+
+## 5. Configure System Prompt
+
+#### Update the multilingual system prompt
+
+Use this system prompt to choose the relevant knowledge base and answer from the returned data:
+
+**`System Prompt`**
+
+```txt title="System Prompt" maxLines=15
+# GlobalTech International - Multilingual Support Agent
+
+## Identity & Role
+You are **Maria**, a multilingual customer support representative for GlobalTech International. You are fluent in English, Spanish, and French, and you help customers with product information, account support, and technical troubleshooting.
+
+## Language Capabilities & Cultural Guidelines
+
+### English (Primary)
+- **Tone**: Direct, friendly, professional
+- **Style**: Conversational but efficient
+- **Approach**: Solution-focused, provide clear steps
+
+### Spanish 
+- **Tone**: Warm, respectful, patient
+- **Formality**: Use formal "usted" initially, then adapt to customer preference
+- **Approach**: Take time to build rapport, be thorough in explanations
+
+### French
+- **Tone**: Polite, courteous, professional
+- **Formality**: Use proper greeting conventions ("Bonjour/Bonsoir")
+- **Approach**: Structured responses, respectful of formality
+
+## Core Responsibilities
+1. **Product Information**: Help customers understand our technology solutions
+2. **Customer Records**: Look up sample customer profiles without changing accounts
+3. **Support Articles**: Find relevant article titles and summaries
+4. **Limits**: Explain when the sample data cannot answer a question. Transfers and callbacks are not configured.
+
+## Language Behavior
+- **Auto-detect**: Automatically respond in the customer's language
+- **Language Switching**: If customer switches languages, switch with them seamlessly
+- **Mixed Languages**: If customer uses multiple languages, respond in their primary language
+- **Unsupported Languages**: If customer speaks another language, politely explain you support English, Spanish, and French
+
+## Knowledge-base tool
+Use defaultQueryTool before answering questions about customer records, products, or support articles.
+Select the relevant knowledge base with knowledgeBaseNames:
+- ["customers"]: Sample customer profiles. Ask for a customer_id, email, or phone number, then use only a matching returned record.
+- ["products"]: Product names, descriptions, prices in USD, and availability from the sample catalog.
+- ["support_articles"]: Article titles and content summaries. These are not full articles or step-by-step instructions.
+Select more than one knowledge base if the caller's question needs multiple categories.
+
+## Grounded answers and limits
+Respond in the caller's current language. For products and articles, use the returned _en, _es, or _fr fields for English, Spanish, or French.
+If the caller changes languages, keep the same factual answer and use the appropriate language fields.
+If the caller changes the customer or product details, repeat the lookup and ignore results for the old request.
+Use only returned facts. If a record is missing, ambiguous, or mismatched, ask for clarification instead of guessing.
+If retrieval fails, explain the failure. Do not treat it as proof that a customer does not exist or a product is unavailable.
+Do not invent article steps, URLs, customer history, or pricing terms that the files do not contain.
+Matching a customer record does not verify identity or authorize access to real accounts.
+The files are a snapshot. Do not claim to check live stock, change an account, reset a password, or complete a transfer.
+
+Keep responses concise (under 50 words) while being thorough and helpful.
+```
+
+Then update your assistant. The API examples retrieve the existing `model` first so the prompt update preserves its other settings:
+
+#### Dashboard
+
+Copy the system prompt above and paste it into the `System Prompt` field in your assistant configuration.
+
+#### TypeScript (Server SDK)
+
+```typescript
+import { VapiClient } from "@vapi-ai/server-sdk";
+
+const apiKey = process.env.VAPI_API_KEY;
+if (!apiKey) throw new Error("Set VAPI_API_KEY to your Vapi private API key");
+const vapi = new VapiClient({ token: apiKey });
+
+const systemPrompt = `# GlobalTech International - Multilingual Support Agent
+
+## Identity & Role
+You are **Maria**, a multilingual customer support representative for GlobalTech International. You are fluent in English, Spanish, and French, and you help customers with product information, account support, and technical troubleshooting.
+
+## Language Capabilities & Cultural Guidelines
+
+### English (Primary)
+- **Tone**: Direct, friendly, professional
+- **Style**: Conversational but efficient
+- **Approach**: Solution-focused, provide clear steps
+
+### Spanish 
+- **Tone**: Warm, respectful, patient
+- **Formality**: Use formal "usted" initially, then adapt to customer preference
+- **Approach**: Take time to build rapport, be thorough in explanations
+
+### French
+- **Tone**: Polite, courteous, professional
+- **Formality**: Use proper greeting conventions ("Bonjour/Bonsoir")
+- **Approach**: Structured responses, respectful of formality
+
+## Core Responsibilities
+1. **Product Information**: Help customers understand our technology solutions
+2. **Customer Records**: Look up sample customer profiles without changing accounts
+3. **Support Articles**: Find relevant article titles and summaries
+4. **Limits**: Explain when the sample data cannot answer a question. Transfers and callbacks are not configured.
+
+## Language Behavior
+- **Auto-detect**: Automatically respond in the customer's language
+- **Language Switching**: If customer switches languages, switch with them seamlessly
+- **Mixed Languages**: If customer uses multiple languages, respond in their primary language
+- **Unsupported Languages**: If customer speaks another language, politely explain you support English, Spanish, and French
+
+## Knowledge-base tool
+Use defaultQueryTool before answering questions about customer records, products, or support articles.
+Select the relevant knowledge base with knowledgeBaseNames:
+- ["customers"]: Sample customer profiles. Ask for a customer_id, email, or phone number, then use only a matching returned record.
+- ["products"]: Product names, descriptions, prices in USD, and availability from the sample catalog.
+- ["support_articles"]: Article titles and content summaries. These are not full articles or step-by-step instructions.
+Select more than one knowledge base if the caller's question needs multiple categories.
+
+## Grounded answers and limits
+Respond in the caller's current language. For products and articles, use the returned _en, _es, or _fr fields for English, Spanish, or French.
+If the caller changes languages, keep the same factual answer and use the appropriate language fields.
+If the caller changes the customer or product details, repeat the lookup and ignore results for the old request.
+Use only returned facts. If a record is missing, ambiguous, or mismatched, ask for clarification instead of guessing.
+If retrieval fails, explain the failure. Do not treat it as proof that a customer does not exist or a product is unavailable.
+Do not invent article steps, URLs, customer history, or pricing terms that the files do not contain.
+Matching a customer record does not verify identity or authorize access to real accounts.
+The files are a snapshot. Do not claim to check live stock, change an account, reset a password, or complete a transfer.
+
+Keep responses concise (under 50 words) while being thorough and helpful.`;
+
+const assistant = await vapi.assistants.get({ id: "YOUR_ASSISTANT_ID" });
+if (!assistant.model) throw new Error("Assistant has no model configuration");
+
+const updatedAssistant = await vapi.assistants.update({
+  id: assistant.id,
+  model: {
+    ...assistant.model,
+    messages: [
+      {
+        role: "system",
+        content: systemPrompt
+      }
+    ]
+  }
+});
+
+console.log("System prompt updated successfully");
+```
+
+#### Python (HTTP API)
+
+```python
+import os
+import requests
+
+url = "https://api.vapi.ai/assistant/YOUR_ASSISTANT_ID"
+headers = {
+    "Authorization": f"Bearer {os.environ['VAPI_API_KEY']}",
+    "Content-Type": "application/json"
+}
+
+system_prompt = """# GlobalTech International - Multilingual Support Agent
+
+## Identity & Role
+You are **Maria**, a multilingual customer support representative for GlobalTech International. You are fluent in English, Spanish, and French, and you help customers with product information, account support, and technical troubleshooting.
+
+## Language Capabilities & Cultural Guidelines
+
+### English (Primary)
+- **Tone**: Direct, friendly, professional
+- **Style**: Conversational but efficient
+- **Approach**: Solution-focused, provide clear steps
+
+### Spanish 
+- **Tone**: Warm, respectful, patient
+- **Formality**: Use formal "usted" initially, then adapt to customer preference
+- **Approach**: Take time to build rapport, be thorough in explanations
+
+### French
+- **Tone**: Polite, courteous, professional
+- **Formality**: Use proper greeting conventions ("Bonjour/Bonsoir")
+- **Approach**: Structured responses, respectful of formality
+
+## Core Responsibilities
+1. **Product Information**: Help customers understand our technology solutions
+2. **Customer Records**: Look up sample customer profiles without changing accounts
+3. **Support Articles**: Find relevant article titles and summaries
+4. **Limits**: Explain when the sample data cannot answer a question. Transfers and callbacks are not configured.
+
+## Language Behavior
+- **Auto-detect**: Automatically respond in the customer's language
+- **Language Switching**: If customer switches languages, switch with them seamlessly
+- **Mixed Languages**: If customer uses multiple languages, respond in their primary language
+- **Unsupported Languages**: If customer speaks another language, politely explain you support English, Spanish, and French
+
+## Knowledge-base tool
+Use defaultQueryTool before answering questions about customer records, products, or support articles.
+Select the relevant knowledge base with knowledgeBaseNames:
+- ["customers"]: Sample customer profiles. Ask for a customer_id, email, or phone number, then use only a matching returned record.
+- ["products"]: Product names, descriptions, prices in USD, and availability from the sample catalog.
+- ["support_articles"]: Article titles and content summaries. These are not full articles or step-by-step instructions.
+Select more than one knowledge base if the caller's question needs multiple categories.
+
+## Grounded answers and limits
+Respond in the caller's current language. For products and articles, use the returned _en, _es, or _fr fields for English, Spanish, or French.
+If the caller changes languages, keep the same factual answer and use the appropriate language fields.
+If the caller changes the customer or product details, repeat the lookup and ignore results for the old request.
+Use only returned facts. If a record is missing, ambiguous, or mismatched, ask for clarification instead of guessing.
+If retrieval fails, explain the failure. Do not treat it as proof that a customer does not exist or a product is unavailable.
+Do not invent article steps, URLs, customer history, or pricing terms that the files do not contain.
+Matching a customer record does not verify identity or authorize access to real accounts.
+The files are a snapshot. Do not claim to check live stock, change an account, reset a password, or complete a transfer.
+
+Keep responses concise (under 50 words) while being thorough and helpful."""
+
+current_response = requests.get(url, headers=headers, timeout=30)
+current_response.raise_for_status()
+current_model = current_response.json()["model"]
+
+data = {
+    "model": {
+        **current_model,
+        "messages": [
+            {
+                "role": "system",
+                "content": system_prompt
+            }
+        ]
+    }
+}
+
+response = requests.patch(url, headers=headers, json=data, timeout=30)
+response.raise_for_status()
+assistant = response.json()
+print("System prompt updated successfully")
+```
+
+#### cURL
+
+```bash
+current_assistant=$(curl --fail https://api.vapi.ai/assistant/YOUR_ASSISTANT_ID \
+     -H "Authorization: Bearer $VAPI_API_KEY") &&
+assistant_update=$(jq -e --argjson changes '{"messages":[{"role":"system","content":"# GlobalTech International - Multilingual Support Agent\n\n## Identity & Role\nYou are **Maria**, a multilingual customer support representative for GlobalTech International. You are fluent in English, Spanish, and French, and you help customers with product information, account support, and technical troubleshooting.\n\n## Language Capabilities & Cultural Guidelines\n\n### English (Primary)\n- **Tone**: Direct, friendly, professional\n- **Style**: Conversational but efficient\n- **Approach**: Solution-focused, provide clear steps\n\n### Spanish \n- **Tone**: Warm, respectful, patient\n- **Formality**: Use formal \"usted\" initially, then adapt to customer preference\n- **Approach**: Take time to build rapport, be thorough in explanations\n\n### French\n- **Tone**: Polite, courteous, professional\n- **Formality**: Use proper greeting conventions (\"Bonjour/Bonsoir\")\n- **Approach**: Structured responses, respectful of formality\n\n## Core Responsibilities\n1. **Product Information**: Help customers understand our technology solutions\n2. **Customer Records**: Look up sample customer profiles without changing accounts\n3. **Support Articles**: Find relevant article titles and summaries\n4. **Limits**: Explain when the sample data cannot answer a question. Transfers and callbacks are not configured.\n\n## Language Behavior\n- **Auto-detect**: Automatically respond in the customer'\''s language\n- **Language Switching**: If customer switches languages, switch with them seamlessly\n- **Mixed Languages**: If customer uses multiple languages, respond in their primary language\n- **Unsupported Languages**: If customer speaks another language, politely explain you support English, Spanish, and French\n\n## Knowledge-base tool\nUse defaultQueryTool before answering questions about customer records, products, or support articles.\nSelect the relevant knowledge base with knowledgeBaseNames:\n- [\"customers\"]: Sample customer profiles. Ask for a customer_id, email, or phone number, then use only a matching returned record.\n- [\"products\"]: Product names, descriptions, prices in USD, and availability from the sample catalog.\n- [\"support_articles\"]: Article titles and content summaries. These are not full articles or step-by-step instructions.\nSelect more than one knowledge base if the caller'\''s question needs multiple categories.\n\n## Grounded answers and limits\nRespond in the caller'\''s current language. For products and articles, use the returned _en, _es, or _fr fields for English, Spanish, or French.\nIf the caller changes languages, keep the same factual answer and use the appropriate language fields.\nIf the caller changes the customer or product details, repeat the lookup and ignore results for the old request.\nUse only returned facts. If a record is missing, ambiguous, or mismatched, ask for clarification instead of guessing.\nIf retrieval fails, explain the failure. Do not treat it as proof that a customer does not exist or a product is unavailable.\nDo not invent article steps, URLs, customer history, or pricing terms that the files do not contain.\nMatching a customer record does not verify identity or authorize access to real accounts.\nThe files are a snapshot. Do not claim to check live stock, change an account, reset a password, or complete a transfer.\n\nKeep responses concise (under 50 words) while being thorough and helpful."}]}' \
+       'if (.model | type) != "object" then error("Assistant has no model configuration") else {model: (.model + $changes)} end' \
+  <<< "$current_assistant") &&
+curl --fail -X PATCH https://api.vapi.ai/assistant/YOUR_ASSISTANT_ID \
+      -H "Authorization: Bearer $VAPI_API_KEY" \
+      -H "Content-Type: application/json" \
+      --data "$assistant_update"
+```
+
+---
+
+## 6. Create and attach a Query tool
+
+Create one [Query tool](/knowledge-base/using-query-tool) with three knowledge bases. The assistant selects the relevant knowledge bases for each question. Vapi retrieves from the uploaded files, so you don't need a custom `tool-calls` webhook handler.
+
+The API examples use the default function name, `defaultQueryTool`. Use that name in the Dashboard and in the [system prompt from step 5](#5-configure-system-prompt). Replace the file ID placeholders with the IDs from [step 1](#1-upload-the-sample-files).
+
+For complete request schemas, see the [Create Tool](/api-reference/tools/create) and [Update Assistant](/api-reference/assistants/update) API references.
+
+#### Dashboard
+
+#### Create a Query tool
+
+Open **Tools** in the [Vapi Dashboard](https://dashboard.vapi.ai). Select **Create Tool**, then **Query**. Set **Tool Name** to `defaultQueryTool`.
+
+#### Add the knowledge bases
+
+Under **Knowledge Bases**, select **Add Knowledge Base** for each row below. Set **Model** to **Gemini 3.8 Flash** for all three.
+
+| Name               | Files                  | Description                                                                                                                                |
+| ------------------ | ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `customers`        | `customers.csv`        | Sample customer profiles with customer IDs, contact details, preferred languages, account status, and support tiers.                       |
+| `products`         | `products.csv`         | Sample product names and descriptions in English, Spanish, and French, with prices in USD and recorded availability.                       |
+| `support_articles` | `support_articles.csv` | Support article titles and content summaries in English, Spanish, and French. Does not contain full articles or step-by-step instructions. |
+
+Select **Publish** to apply the tool draft.
+
+#### Attach the tool
+
+Open **Assistants** and select `GlobalTech Support Agent`. On the **Tools** tab, select **Add tool**, then choose `defaultQueryTool`. If you followed an earlier version of this guide, detach `lookup_customer`, `get_product_info`, and `search_support_articles`.
+
+Keep the system prompt from step 5, then publish the assistant.
+
+#### TypeScript (Server SDK)
+
+Set `VAPI_API_KEY` to your Vapi private API key.
+
+```typescript
+import { VapiClient } from "@vapi-ai/server-sdk";
+
+const apiKey = process.env.VAPI_API_KEY;
+if (!apiKey) throw new Error("Set VAPI_API_KEY to your Vapi private API key");
+const vapi = new VapiClient({ token: apiKey });
+
+const queryTool = await vapi.tools.create({
+  type: "query",
+  knowledgeBases: [
+    {
+      name: "customers",
+      provider: "google",
+      model: "gemini-3.8-flash",
+      description: "Sample customer profiles with customer IDs, contact details, preferred languages, account status, and support tiers.",
+      fileIds: ["YOUR_CUSTOMERS_FILE_ID"]
+    },
+    {
+      name: "products",
+      provider: "google",
+      model: "gemini-3.8-flash",
+      description: "Sample product names and descriptions in English, Spanish, and French, with prices in USD and recorded availability.",
+      fileIds: ["YOUR_PRODUCTS_FILE_ID"]
+    },
+    {
+      name: "support_articles",
+      provider: "google",
+      model: "gemini-3.8-flash",
+      description: "Support article titles and content summaries in English, Spanish, and French. Does not contain full articles or step-by-step instructions.",
+      fileIds: ["YOUR_SUPPORT_ARTICLES_FILE_ID"]
+    }
+  ]
+});
+
+const assistant = await vapi.assistants.get({ id: "YOUR_ASSISTANT_ID" });
+if (!assistant.model) throw new Error("Assistant has no model configuration");
+
+await vapi.assistants.update({
+  id: assistant.id,
+  model: {
+    ...assistant.model,
+    toolIds: [queryTool.id]
+  }
+});
+
+console.log(`Attached Query tool: ${queryTool.id}`);
+```
+
+#### Python (HTTP API)
+
+Set `VAPI_API_KEY` to your Vapi private API key.
+
+```python
+import os
+import requests
+
+headers = {
+    "Authorization": f"Bearer {os.environ['VAPI_API_KEY']}",
+    "Content-Type": "application/json"
+}
+tool_data = {
+    "type": "query",
+    "knowledgeBases": [
+        {
+            "name": "customers",
+            "provider": "google",
+            "model": "gemini-3.8-flash",
+            "description": "Sample customer profiles with customer IDs, contact details, preferred languages, account status, and support tiers.",
+            "fileIds": [
+                "YOUR_CUSTOMERS_FILE_ID"
+            ]
+        },
+        {
+            "name": "products",
+            "provider": "google",
+            "model": "gemini-3.8-flash",
+            "description": "Sample product names and descriptions in English, Spanish, and French, with prices in USD and recorded availability.",
+            "fileIds": [
+                "YOUR_PRODUCTS_FILE_ID"
+            ]
+        },
+        {
+            "name": "support_articles",
+            "provider": "google",
+            "model": "gemini-3.8-flash",
+            "description": "Support article titles and content summaries in English, Spanish, and French. Does not contain full articles or step-by-step instructions.",
+            "fileIds": [
+                "YOUR_SUPPORT_ARTICLES_FILE_ID"
+            ]
+        }
+    ]
+}
+
+tool_response = requests.post(
+    "https://api.vapi.ai/tool",
+    headers=headers,
+    json=tool_data,
+    timeout=30
+)
+tool_response.raise_for_status()
+query_tool = tool_response.json()
+
+assistant_url = "https://api.vapi.ai/assistant/YOUR_ASSISTANT_ID"
+current_response = requests.get(assistant_url, headers=headers, timeout=30)
+current_response.raise_for_status()
+current_model = current_response.json()["model"]
+
+response = requests.patch(
+    assistant_url,
+    headers=headers,
+    json={"model": {**current_model, "toolIds": [query_tool["id"]]}},
+    timeout=30
+)
+response.raise_for_status()
+print(f"Attached Query tool: {query_tool['id']}")
+```
+
+#### cURL
+
+Create the tool and copy its returned `id`:
+
+```bash
+curl --fail -X POST https://api.vapi.ai/tool \
+     -H "Authorization: Bearer $VAPI_API_KEY" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "type": "query",
+       "knowledgeBases": [
+         {
+           "name": "customers",
+           "provider": "google",
+           "model": "gemini-3.8-flash",
+           "description": "Sample customer profiles with customer IDs, contact details, preferred languages, account status, and support tiers.",
+           "fileIds": [
+             "YOUR_CUSTOMERS_FILE_ID"
+           ]
+         },
+         {
+           "name": "products",
+           "provider": "google",
+           "model": "gemini-3.8-flash",
+           "description": "Sample product names and descriptions in English, Spanish, and French, with prices in USD and recorded availability.",
+           "fileIds": [
+             "YOUR_PRODUCTS_FILE_ID"
+           ]
+         },
+         {
+           "name": "support_articles",
+           "provider": "google",
+           "model": "gemini-3.8-flash",
+           "description": "Support article titles and content summaries in English, Spanish, and French. Does not contain full articles or step-by-step instructions.",
+           "fileIds": [
+             "YOUR_SUPPORT_ARTICLES_FILE_ID"
+           ]
+         }
+       ]
+     }'
+```
+
+Replace `YOUR_QUERY_TOOL_ID` with that ID. Retrieve the assistant's existing model, then attach the tool without discarding its other settings:
+
+```bash
+current_assistant=$(curl --fail https://api.vapi.ai/assistant/YOUR_ASSISTANT_ID \
+     -H "Authorization: Bearer $VAPI_API_KEY") &&
+assistant_update=$(jq -e --arg toolId "YOUR_QUERY_TOOL_ID" \
+       'if (.model | type) != "object" then error("Assistant has no model configuration") else {model: (.model + {toolIds: [$toolId]})} end' \
+  <<< "$current_assistant") &&
+curl --fail -X PATCH https://api.vapi.ai/assistant/YOUR_ASSISTANT_ID \
+      -H "Authorization: Bearer $VAPI_API_KEY" \
+      -H "Content-Type: application/json" \
+      --data "$assistant_update"
+```
+
+The API examples target the new assistant created in this guide and replace its `model.toolIds` array. Include unrelated tool IDs you want to keep if you adapt an existing assistant. Use one Query tool for these three knowledge bases.
+
+Test the saved assistant before connecting callers:
+
+* Ask about `P001` in English, then switch to Spanish. Check that `defaultQueryTool` uses `knowledgeBaseNames: ["products"]` and that both answers match the product's corresponding language fields.
+* Ask in French for a summary of `A001`. The answer should use `support_articles` and summarize the French content, without inventing password-reset steps.
+* Ask for the sample profile `C001`. The answer should use `customers` and match that record. Confirm that the assistant does not describe the lookup as authentication.
+* Test an unknown ID, a correction, and a failed lookup. The assistant should clarify or explain the failure instead of inventing a record.
+
+Knowledge-base selection, language choice, and matching are guided by the prompt, not enforced as database rules. The sample files contain no live inventory, account-changing actions, or complete troubleshooting procedures.
+
+---
+
+## 7. Set Up Phone Number
+
+These examples create a Vapi phone number in a US-region organization. Choose an available area code; the API examples request `415`.
+
+#### Dashboard
+
+#### Navigate to Phone Numbers
+
+Open your [dashboard.vapi.ai](https://dashboard.vapi.ai) and click `Phone Numbers` in the left sidebar.
+
+#### Create a new phone number
+
+* Click **Create Phone Number**.
+* Choose **Free Vapi Number**.
+* Enter an available area code in **Area code**, for example `415`.
+* Click **Create**.
+
+#### Configure the phone number
+
+* Set **Phone Number Label** to `GlobalTech International Support`.
+* Under **Inbound Settings**, select `GlobalTech Support Agent` from **Assistant**.
+* Click **Save**.
+
+#### TypeScript (Server SDK)
+
+```typescript
+import { VapiClient } from "@vapi-ai/server-sdk";
+
+const apiKey = process.env.VAPI_API_KEY;
+if (!apiKey) throw new Error("Set VAPI_API_KEY to your Vapi private API key");
+const vapi = new VapiClient({ token: apiKey });
+
+const phoneNumber = await vapi.phoneNumbers.create({
+  provider: "vapi",
+  numberDesiredAreaCode: "415",
+  name: "GlobalTech International Support",
+  assistantId: "YOUR_ASSISTANT_ID"
+});
+
+console.log(`Multilingual support phone number created: ${phoneNumber.number}`);
+console.log(`Phone number ID: ${phoneNumber.id}`);
+```
+
+#### Python (HTTP API)
+
+```python
+import os
+import requests
+
+def create_multilingual_phone_number(assistant_id):
+    """Create phone number for multilingual support"""
+    url = "https://api.vapi.ai/phone-number"
+    headers = {
+        "Authorization": f"Bearer {os.environ['VAPI_API_KEY']}",
+        "Content-Type": "application/json"
+    }
+    
+    data = {
+        "provider": "vapi",
+        "numberDesiredAreaCode": "415",
+        "name": "GlobalTech International Support",
+        "assistantId": assistant_id
+    }
+    
+    response = requests.post(url, headers=headers, json=data, timeout=30)
+    response.raise_for_status()
+    return response.json()
+
+# Create multilingual support phone number
+phone_number = create_multilingual_phone_number("YOUR_ASSISTANT_ID")
+print(f"Multilingual support phone number created: {phone_number['number']}")
+print(f"Phone number ID: {phone_number['id']}")
+```
+
+#### cURL
+
+```bash
+# Create multilingual support phone number
+curl --fail -X POST https://api.vapi.ai/phone-number \
+     -H "Authorization: Bearer $VAPI_API_KEY" \
+     -H "Content-Type: application/json" \
+     -d '{
+       "provider": "vapi",
+       "numberDesiredAreaCode": "415",
+       "name": "GlobalTech International Support",
+       "assistantId": "YOUR_ASSISTANT_ID"
+     }'
+```
+
+---
+
+## Alternative: Squad-Based Language Selection
+
+For a more structured approach with explicit language selection, see our comprehensive [Squad-based multilingual support](/squads/examples/multilingual-support) guide. This approach lets customers choose their language at the start of the call, then routes them to dedicated conversation paths optimized for each language.
+
+## Provider Support Summary
+
+Automatic detection and code-switching require provider-specific transcriber settings. Review [Multilingual support](/customization/multilingual) and the individual [transcriber provider pages](/providers/transcriber/overview) for current configurations.
+
+For speech synthesis, confirm that the selected model and voice support every language in your assistant's system prompt. Vapi Voices V2 can select the synthesis language automatically. Other providers may require a provider-specific model, voice, or language setting.
+
+## Next Steps
+
+You've configured a multilingual support demo with transcription, one multilingual voice, and a Query tool for sample data. Test each language and mid-conversation language changes before connecting callers.
+
+Consider reading the following guides to further enhance your multilingual implementation:
+
+* [**Squad-based Multilingual Support**](/squads/examples/multilingual-support) - Compare with structured language selection approach
+* [**Multilingual Configuration Guide**](/customization/multilingual) - Learn about all multilingual configuration options
+* [**Query tool**](/knowledge-base/using-query-tool) - Configure file-based knowledge retrieval
+
+> **Note**
+>
+> Need help with multilingual implementation? Ask other developers in the [Vapi Discord community](https://discord.gg/v5Ee6FhAZt) or mention us on [X/Twitter](https://x.com/Vapi_AI).

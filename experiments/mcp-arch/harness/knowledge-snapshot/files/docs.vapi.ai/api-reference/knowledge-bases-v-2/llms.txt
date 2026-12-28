@@ -1,0 +1,24 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Knowledge Bases V2
+
+
+## API Docs
+
+- [List Knowledge Bases V2](https://docs.vapi.ai/api-reference/knowledge-bases-v-2/knowledge-base-v-2-controller-find-all.md): Knowledge Bases V2
+- [Create a Knowledge Base V2](https://docs.vapi.ai/api-reference/knowledge-bases-v-2/knowledge-base-v-2-controller-create.md): Knowledge Bases V2
+- [List files in a Knowledge Base V2](https://docs.vapi.ai/api-reference/knowledge-bases-v-2/knowledge-base-v-2-controller-files-get.md): Knowledge Bases V2
+- [Attach and ingest a file](https://docs.vapi.ai/api-reference/knowledge-bases-v-2/knowledge-base-v-2-controller-file-attach.md): Knowledge Bases V2
+- [Detach a file](https://docs.vapi.ai/api-reference/knowledge-bases-v-2/knowledge-base-v-2-controller-file-detach.md): Knowledge Bases V2
+- [Retry indexing a failed file](https://docs.vapi.ai/api-reference/knowledge-bases-v-2/knowledge-base-v-2-controller-file-retry.md): Knowledge Bases V2
+- [Get a Knowledge Base V2](https://docs.vapi.ai/api-reference/knowledge-bases-v-2/knowledge-base-v-2-controller-find-one.md): Knowledge Bases V2
+- [Delete a Knowledge Base V2](https://docs.vapi.ai/api-reference/knowledge-bases-v-2/knowledge-base-v-2-controller-remove.md): Knowledge Bases V2
+- [Update a Knowledge Base V2](https://docs.vapi.ai/api-reference/knowledge-bases-v-2/knowledge-base-v-2-controller-update.md): Knowledge Bases V2
+
+## OpenAPI Specification
+
+- [OpenAPI JSON](https://docs.vapi.ai/openapi.json): whole OpenAPI 3.1 definition, JSON format (large, covers every endpoint. For one endpoint, open its page from API Docs or a section index instead)
+- [OpenAPI YAML](https://docs.vapi.ai/openapi.yaml): whole OpenAPI 3.1 definition, YAML format (large, covers every endpoint. For one endpoint, open its page from API Docs or a section index instead)

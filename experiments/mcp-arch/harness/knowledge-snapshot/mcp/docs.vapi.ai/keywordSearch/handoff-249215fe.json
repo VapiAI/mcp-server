@@ -1,0 +1,191 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Handoff tool\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The Handoff tool transfers a live call from one assistant to another. This section covers where a handoff can go, what conversation context and variables travel with it, what the caller hears while it happens, and what to check when a handoff never fires.\",\n      \"score\": 1,\n      \"excerpt\": \"The Handoff tool transfers a live call from one assistant to another. This section covers where a handoff can go, what conversation context and variables travel with it, what the caller hears while it happens, and what to check when a handoff never fires.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Silent Handoffs\",\n      \"url\": \"https://docs.vapi.ai/squads/silent-handoffs\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The Problem: In traditional AI call flows, when handing off from one agent to another, announcing the handoff verbally can confuse or annoy callers and disrupt the conversation's flow. The Solution: Silent handoffs keep the call experience uninterrupted, so the user doesn’t know multiple assistants are involved. The conversation flows more naturally, boosting customer satisfaction. If you want to…\",\n      \"score\": 0.5,\n      \"excerpt\": \"The Problem: In traditional AI call flows, when handing off from one agent to another, announcing the handoff verbally can confuse or annoy callers and disrupt the conversation's flow.\\n\\nThe Solution: Silent handoffs keep the call experience uninterrupted, so the user doesn’t know multiple assistants are involved. The conversation flows more naturally, boosting customer satisfaction.\\n\\n\\nIf you want to allow your call flow to move seamlessly from one assistant to another without the caller hearing Please hold while we transfer you here’s what to do:\\nUpdate the Destination Assistant’s First Message\\nSet the assistant's firstMessage to an empty string.\\n\\nSet the assistant's firstMessageMode to assistant-speaks-first-with-model-generated-message.\\n\\n\\n\\nUpdate the Squad's handoff messages\\nFor every members[*].model.tools/toolIds, unset the messages property.\\n\\n\\n\\nTrigger the Transfer from the Source Assistant\\nIn that assistant’s prompt, include a line instructing it to hand off to the desired assistant:\\n\\n\\nReplace 'assistantName' with the exact name of the next assistant.\\n\\n\\n\\nDirect the Destination Assistant’s Behavior\\nIn that assistant’s prompt, include a …\",\n      \"codeExample\": \"trigger the 'handoff' tool with 'assistantName' Assistant.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Troubleshoot handoffs\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/troubleshooting\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"A handoff that never fires is almost always a prompting problem rather than a configuration one. The model has to be told when to call the tool. Start with the system prompt guidance below, then work through the remaining checks.\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"A handoff that never fires is almost always a prompting problem rather than a configuration one. The model has to be told when to call the tool. Start with the system prompt guidance below, then work through the remaining checks.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad.\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Clinic triage with handoff tools\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/clinic-triage-scheduling-handoff-tool\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Build a multi-assistant clinic experience with specialized assistants for triage, emergency handling, and scheduling using handoff tools. Route patients between triage, emergency, and scheduler assistants using handoff tools for seamless transfers\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"SIP handoffs when the agent has a Twilio number\",\n      \"url\": \"https://docs.vapi.ai/phone-systems#sip-handoffs-when-the-agent-has-a-twilio-number\",\n      \"anchor\": \"sip-handoffs-when-the-agent-has-a-twilio-number\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"A SIP handoff from a Twilio number is always dialed by Vapi, with no written summary or details. One handoff serves all of the agent's lines. When the agent also answers on a Twilio number, its SIP handoffs are dialed this way on every line.\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Handoff types\",\n      \"url\": \"https://docs.vapi.ai/phone-systems#handoff-types\",\n      \"anchor\": \"handoff-types\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Which types a line allows depends on the line the call arrives on. Transfer to a phone number: The agent passes the caller to a number of yours, such as a queue, a team, or a person. Transfer to a SIP address: The agent passes the caller to an address on your phone system. Where the line allows it, a summary and named details travel with the call. Return the call to their system: The agent says i…\",\n      \"score\": 0.14285714285714285\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Check a handoff\",\n      \"url\": \"https://docs.vapi.ai/phone-systems#check-a-handoff\",\n      \"anchor\": \"check-a-handoff\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Once the change with the handoff is live, call the line from your own phone and ask for a person. Vapi for CX shows Handoff sent, then asks whoever answered to confirm that it arrived.\",\n      \"score\": 0.125\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"After the handoff\",\n      \"url\": \"https://docs.vapi.ai/phone-systems#after-the-handoff\",\n      \"anchor\": \"after-the-handoff\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Once the caller is handed off, the agent leaves the call and doesn't come back. The agent waits until a person picks up isn't offered on any line. The caller goes to whatever answers the number you hand off to: a person, voicemail, or a queue. On a Telnyx or Vonage number, if nobody answers, the call ends.\",\n      \"score\": 0.1111111111111111\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Forwarding trusted data across handoffs\",\n      \"url\": \"https://docs.vapi.ai/tools/static-variables-and-aliases/extract-and-chain#forwarding-trusted-data-across-handoffs\",\n      \"anchor\": \"forwarding-trusted-data-across-handoffs\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Static parameters is not a field on the Handoff tool itself -- handoff doesn't have an outbound HTTP body to inject into. But you do not need a static-parameters field on handoff to keep trusted data flowing across assistants in a squad. Three existing mechanisms cover the legitimate use cases: Call-level Liquid variables persist automatically. {{ customer.number }}, {{ phoneNumber.number }}, {{ …\",\n      \"score\": 0.1\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Approach 1: Handoff arguments\",\n      \"url\": \"https://docs.vapi.ai/squads/passing-data-between-assistants#approach-1-handoff-arguments\",\n      \"anchor\": \"approach-1-handoff-arguments\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Define custom function.parameters on the handoff tool when the outgoing assistant should supply a value as it routes the caller. The model fills these arguments in the same tool call that initiates the handoff. For example, a customerIntent argument becomes {{customerIntent}} for the destination; destination only selects where the handoff goes. Configure custom parameters on a saved or inline han…\",\n      \"score\": 0.09090909090909091\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Single destination handoff\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations#single-destination-handoff\",\n      \"anchor\": \"single-destination-handoff\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"\",\n      \"score\": 0.08333333333333333\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Dynamic handoffs\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations#dynamic-handoffs\",\n      \"anchor\": \"dynamic-handoffs\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"\",\n      \"score\": 0.07692307692307693\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Dynamic handoff with custom parameters\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations#dynamic-handoff-with-custom-parameters\",\n      \"anchor\": \"dynamic-handoff-with-custom-parameters\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Pass additional context to your webhook for intelligent routing:\",\n      \"score\": 0.07142857142857142\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Basic dynamic handoff\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations#basic-dynamic-handoff\",\n      \"anchor\": \"basic-dynamic-handoff\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The destination is determined at runtime via the handoff-destination-request webhook: Your server must respond with a single destination. You can return an assistantId, assistantName (if using squads), or a transient assistant. For example: If the handoff should not execute, either respond with an empty destination, or provide a custom error. For voice, the custom error is added to the message hi…\",\n      \"score\": 0.06666666666666667\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Reuse values after another handoff\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/context-and-variables#reuse-values-after-another-handoff\",\n      \"anchor\": \"reuse-values-after-another-handoff\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Suppose assistant A passes customerIntent as a handoff argument to B. B extracts customerName, then hands off to C with contextEngineeringPlan.type set to none. C receives no earlier conversation messages, but can still use {{customerIntent}} and {{customerName}} from the shared variable bag. If B sets customerIntent again, its later value replaces A's value.\",\n      \"score\": 0.0625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Handoff arguments\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/context-and-variables#handoff-arguments\",\n      \"anchor\": \"handoff-arguments\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Use function.parameters when the outgoing assistant can provide a value as it decides to hand off. This tool passes customerIntent to Specialist: The destination can use {{customerIntent}} in its prompt. destination selects the target and is not saved as a variable. For fixed destinations, Vapi derives the allowed destination values from the configured destinations. Dynamic routing can leave dest…\",\n      \"score\": 0.058823529411764705\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Configure handoff tools\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/clinic-triage-scheduling-handoff-tool#2-configure-handoff-tools\",\n      \"anchor\": \"2-configure-handoff-tools\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The Triage assistant uses handoff tools to route patients to the appropriate specialist: Handoff Configuration: handoff_to_Emergency: Triggered when patient indicates emergency or urgent symptoms handoff_to_Scheduler: Used for routine appointment scheduling needs Context preservation: Full conversation history transfers with \\\"type\\\": \\\"all\\\" Key Features: Seamless background transfers (users don't s…\",\n      \"score\": 0.05555555555555555\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Handoff Context Configuration\",\n      \"url\": \"https://docs.vapi.ai/security-and-privacy/pci#handoff-context-configuration\",\n      \"anchor\": \"handoff-context-configuration\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"When using squads or the handoff tool, you can control what conversation context is forwarded to the next assistant using contextEngineeringPlan. This is particularly important for PCI-compliant flows where an assistant handles sensitive data such as payment card numbers. By default, handoffs use contextEngineeringPlan type all, which transfers the entire conversation history -- including tool ca…\",\n      \"score\": 0.05263157894736842\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Check the handoff\",\n      \"url\": \"https://docs.vapi.ai/phone-systems/zoom#check-the-handoff\",\n      \"anchor\": \"check-the-handoff\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Once the handoff is live, choose Check on its row, call the agent from your phone, and ask for a person. The check shows Handoff sent when the agent hands you over.\",\n      \"score\": 0.05\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Handoff tool",
+        "url": "https://docs.vapi.ai/squads/handoff",
+        "kind": "markdown",
+        "snippet": "The Handoff tool transfers a live call from one assistant to another. This section covers where a handoff can go, what conversation context and variables travel with it, what the caller hears while it happens, and what to check when a handoff never fires.",
+        "score": 1,
+        "excerpt": "The Handoff tool transfers a live call from one assistant to another. This section covers where a handoff can go, what conversation context and variables travel with it, what the caller hears while it happens, and what to check when a handoff never fires."
+      },
+      {
+        "rank": 2,
+        "title": "Silent Handoffs",
+        "url": "https://docs.vapi.ai/squads/silent-handoffs",
+        "kind": "markdown",
+        "snippet": "The Problem: In traditional AI call flows, when handing off from one agent to another, announcing the handoff verbally can confuse or annoy callers and disrupt the conversation's flow. The Solution: Silent handoffs keep the call experience uninterrupted, so the user doesn’t know multiple assistants are involved. The conversation flows more naturally, boosting customer satisfaction. If you want to…",
+        "score": 0.5,
+        "excerpt": "The Problem: In traditional AI call flows, when handing off from one agent to another, announcing the handoff verbally can confuse or annoy callers and disrupt the conversation's flow.\n\nThe Solution: Silent handoffs keep the call experience uninterrupted, so the user doesn’t know multiple assistants are involved. The conversation flows more naturally, boosting customer satisfaction.\n\n\nIf you want to allow your call flow to move seamlessly from one assistant to another without the caller hearing Please hold while we transfer you here’s what to do:\nUpdate the Destination Assistant’s First Message\nSet the assistant's firstMessage to an empty string.\n\nSet the assistant's firstMessageMode to assistant-speaks-first-with-model-generated-message.\n\n\n\nUpdate the Squad's handoff messages\nFor every members[*].model.tools/toolIds, unset the messages property.\n\n\n\nTrigger the Transfer from the Source Assistant\nIn that assistant’s prompt, include a line instructing it to hand off to the desired assistant:\n\n\nReplace 'assistantName' with the exact name of the next assistant.\n\n\n\nDirect the Destination Assistant’s Behavior\nIn that assistant’s prompt, include a …",
+        "codeExample": "trigger the 'handoff' tool with 'assistantName' Assistant."
+      },
+      {
+        "rank": 3,
+        "title": "Troubleshoot handoffs",
+        "url": "https://docs.vapi.ai/squads/handoff/troubleshooting",
+        "kind": "markdown",
+        "snippet": "A handoff that never fires is almost always a prompting problem rather than a configuration one. The model has to be told when to call the tool. Start with the system prompt guidance below, then work through the remaining checks.",
+        "score": 0.3333333333333333,
+        "excerpt": "A handoff that never fires is almost always a prompting problem rather than a configuration one. The model has to be told when to call the tool. Start with the system prompt guidance below, then work through the remaining checks."
+      },
+      {
+        "rank": 4,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "kind": "markdown",
+        "snippet": "Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad.",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "Clinic triage with handoff tools",
+        "url": "https://docs.vapi.ai/squads/examples/clinic-triage-scheduling-handoff-tool",
+        "kind": "markdown",
+        "snippet": "Build a multi-assistant clinic experience with specialized assistants for triage, emergency handling, and scheduling using handoff tools. Route patients between triage, emergency, and scheduler assistants using handoff tools for seamless transfers",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "SIP handoffs when the agent has a Twilio number",
+        "url": "https://docs.vapi.ai/phone-systems#sip-handoffs-when-the-agent-has-a-twilio-number",
+        "anchor": "sip-handoffs-when-the-agent-has-a-twilio-number",
+        "kind": "markdown",
+        "snippet": "A SIP handoff from a Twilio number is always dialed by Vapi, with no written summary or details. One handoff serves all of the agent's lines. When the agent also answers on a Twilio number, its SIP handoffs are dialed this way on every line.",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "Handoff types",
+        "url": "https://docs.vapi.ai/phone-systems#handoff-types",
+        "anchor": "handoff-types",
+        "kind": "markdown",
+        "snippet": "Which types a line allows depends on the line the call arrives on. Transfer to a phone number: The agent passes the caller to a number of yours, such as a queue, a team, or a person. Transfer to a SIP address: The agent passes the caller to an address on your phone system. Where the line allows it, a summary and named details travel with the call. Return the call to their system: The agent says i…",
+        "score": 0.14285714285714285
+      },
+      {
+        "rank": 8,
+        "title": "Check a handoff",
+        "url": "https://docs.vapi.ai/phone-systems#check-a-handoff",
+        "anchor": "check-a-handoff",
+        "kind": "markdown",
+        "snippet": "Once the change with the handoff is live, call the line from your own phone and ask for a person. Vapi for CX shows Handoff sent, then asks whoever answered to confirm that it arrived.",
+        "score": 0.125
+      },
+      {
+        "rank": 9,
+        "title": "After the handoff",
+        "url": "https://docs.vapi.ai/phone-systems#after-the-handoff",
+        "anchor": "after-the-handoff",
+        "kind": "markdown",
+        "snippet": "Once the caller is handed off, the agent leaves the call and doesn't come back. The agent waits until a person picks up isn't offered on any line. The caller goes to whatever answers the number you hand off to: a person, voicemail, or a queue. On a Telnyx or Vonage number, if nobody answers, the call ends.",
+        "score": 0.1111111111111111
+      },
+      {
+        "rank": 10,
+        "title": "Forwarding trusted data across handoffs",
+        "url": "https://docs.vapi.ai/tools/static-variables-and-aliases/extract-and-chain#forwarding-trusted-data-across-handoffs",
+        "anchor": "forwarding-trusted-data-across-handoffs",
+        "kind": "markdown",
+        "snippet": "Static parameters is not a field on the Handoff tool itself -- handoff doesn't have an outbound HTTP body to inject into. But you do not need a static-parameters field on handoff to keep trusted data flowing across assistants in a squad. Three existing mechanisms cover the legitimate use cases: Call-level Liquid variables persist automatically. {{ customer.number }}, {{ phoneNumber.number }}, {{ …",
+        "score": 0.1
+      },
+      {
+        "rank": 11,
+        "title": "Approach 1: Handoff arguments",
+        "url": "https://docs.vapi.ai/squads/passing-data-between-assistants#approach-1-handoff-arguments",
+        "anchor": "approach-1-handoff-arguments",
+        "kind": "markdown",
+        "snippet": "Define custom function.parameters on the handoff tool when the outgoing assistant should supply a value as it routes the caller. The model fills these arguments in the same tool call that initiates the handoff. For example, a customerIntent argument becomes {{customerIntent}} for the destination; destination only selects where the handoff goes. Configure custom parameters on a saved or inline han…",
+        "score": 0.09090909090909091
+      },
+      {
+        "rank": 12,
+        "title": "Single destination handoff",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations#single-destination-handoff",
+        "anchor": "single-destination-handoff",
+        "kind": "markdown",
+        "snippet": "",
+        "score": 0.08333333333333333
+      },
+      {
+        "rank": 13,
+        "title": "Dynamic handoffs",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations#dynamic-handoffs",
+        "anchor": "dynamic-handoffs",
+        "kind": "markdown",
+        "snippet": "",
+        "score": 0.07692307692307693
+      },
+      {
+        "rank": 14,
+        "title": "Dynamic handoff with custom parameters",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations#dynamic-handoff-with-custom-parameters",
+        "anchor": "dynamic-handoff-with-custom-parameters",
+        "kind": "markdown",
+        "snippet": "Pass additional context to your webhook for intelligent routing:",
+        "score": 0.07142857142857142
+      },
+      {
+        "rank": 15,
+        "title": "Basic dynamic handoff",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations#basic-dynamic-handoff",
+        "anchor": "basic-dynamic-handoff",
+        "kind": "markdown",
+        "snippet": "The destination is determined at runtime via the handoff-destination-request webhook: Your server must respond with a single destination. You can return an assistantId, assistantName (if using squads), or a transient assistant. For example: If the handoff should not execute, either respond with an empty destination, or provide a custom error. For voice, the custom error is added to the message hi…",
+        "score": 0.06666666666666667
+      },
+      {
+        "rank": 16,
+        "title": "Reuse values after another handoff",
+        "url": "https://docs.vapi.ai/squads/handoff/context-and-variables#reuse-values-after-another-handoff",
+        "anchor": "reuse-values-after-another-handoff",
+        "kind": "markdown",
+        "snippet": "Suppose assistant A passes customerIntent as a handoff argument to B. B extracts customerName, then hands off to C with contextEngineeringPlan.type set to none. C receives no earlier conversation messages, but can still use {{customerIntent}} and {{customerName}} from the shared variable bag. If B sets customerIntent again, its later value replaces A's value.",
+        "score": 0.0625
+      },
+      {
+        "rank": 17,
+        "title": "Handoff arguments",
+        "url": "https://docs.vapi.ai/squads/handoff/context-and-variables#handoff-arguments",
+        "anchor": "handoff-arguments",
+        "kind": "markdown",
+        "snippet": "Use function.parameters when the outgoing assistant can provide a value as it decides to hand off. This tool passes customerIntent to Specialist: The destination can use {{customerIntent}} in its prompt. destination selects the target and is not saved as a variable. For fixed destinations, Vapi derives the allowed destination values from the configured destinations. Dynamic routing can leave dest…",
+        "score": 0.058823529411764705
+      },
+      {
+        "rank": 18,
+        "title": "Configure handoff tools",
+        "url": "https://docs.vapi.ai/squads/examples/clinic-triage-scheduling-handoff-tool#2-configure-handoff-tools",
+        "anchor": "2-configure-handoff-tools",
+        "kind": "markdown",
+        "snippet": "The Triage assistant uses handoff tools to route patients to the appropriate specialist: Handoff Configuration: handoff_to_Emergency: Triggered when patient indicates emergency or urgent symptoms handoff_to_Scheduler: Used for routine appointment scheduling needs Context preservation: Full conversation history transfers with \"type\": \"all\" Key Features: Seamless background transfers (users don't s…",
+        "score": 0.05555555555555555
+      },
+      {
+        "rank": 19,
+        "title": "Handoff Context Configuration",
+        "url": "https://docs.vapi.ai/security-and-privacy/pci#handoff-context-configuration",
+        "anchor": "handoff-context-configuration",
+        "kind": "markdown",
+        "snippet": "When using squads or the handoff tool, you can control what conversation context is forwarded to the next assistant using contextEngineeringPlan. This is particularly important for PCI-compliant flows where an assistant handles sensitive data such as payment card numbers. By default, handoffs use contextEngineeringPlan type all, which transfers the entire conversation history -- including tool ca…",
+        "score": 0.05263157894736842
+      },
+      {
+        "rank": 20,
+        "title": "Check the handoff",
+        "url": "https://docs.vapi.ai/phone-systems/zoom#check-the-handoff",
+        "anchor": "check-the-handoff",
+        "kind": "markdown",
+        "snippet": "Once the handoff is live, choose Check on its row, call the agent from your phone, and ask for a person. The check shows Handoff sent when the agent hands you over.",
+        "score": 0.05
+      }
+    ]
+  }
+}

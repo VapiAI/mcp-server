@@ -1,0 +1,154 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Keypad input settings
+
+> Keypad input settings let assistants collect keys callers press. Configure timeouts and delimiters for menus, codes, and account information during calls.
+
+Keypad input settings let an assistant receive dual-tone multi-frequency (DTMF) input from a caller. Use them to collect account numbers, menu selections, confirmation codes, and other keypad entries.
+
+## How keypad input works
+
+Vapi collects the keys the caller presses and processes them when one of these happens first:
+
+* **The timeout passes after the last key.** The timer restarts each time the caller presses a key, so a caller who pauses longer than the timeout between keys produces two separate entries.
+* **The caller presses a delimiter.** Vapi processes the keys collected so far. The delimiter itself isn't included in the entry.
+
+Set the timeout to 0 when input should only be processed after the caller enters a delimiter. With a timeout of 0, always configure at least one delimiter, or the input is never processed.
+
+When Vapi processes the collected keys, it adds them to the conversation as a user message, for example, `User's Keypad Entry: 1234`. If the assistant is speaking at that moment, it stops and responds to the entry, unless [`triggerResponseEnabled`](#add-entries-without-a-reply) is `false`. The entry is available to the model and is saved in the call's messages and transcript when transcript artifacts are enabled. See [Handle sensitive input](#handle-sensitive-input) before collecting confidential values.
+
+Keypad input works on phone calls on Twilio, Telnyx, Vonage, Vapi numbers, and BYO SIP trunks. It doesn't work on web calls or WebSocket calls.
+
+Keypad input receives tones from the caller. The [DTMF tool](/tools/dtmf) does the opposite: it lets the assistant send keypad tones to another phone system, for example, when navigating an interactive voice response (IVR) menu. To compare both directions, see [Keypad tones (DTMF)](/calls/dtmf).
+
+## Configure via Dashboard
+
+#### Select an assistant
+
+Open the [Dashboard](https://dashboard.vapi.ai/assistants). Select **Assistants**, then select the assistant you want to configure.
+
+#### Open Keypad Input Settings
+
+Select the **Advanced** tab, then locate **Keypad Input Settings**.
+
+#### Enable keypad input
+
+Select **Enable Keypad Input**.
+
+#### Set the input timeout
+
+Set **Timeout** from 0 to 10 seconds. Set it to 0 to wait for a delimiter.
+
+#### Choose a delimiter
+
+Under **Delimiter**, choose **#** or **\***.
+
+#### Publish the assistant
+
+Select **publish** in the unsaved-changes message to apply the update.
+
+## API fields
+
+Configure caller keypad input with `keypadInputPlan` when you create or update an assistant:
+
+| Field                    | Type             | Behavior                                                                                                                                                                                                                                                                                                                                  |
+| ------------------------ | ---------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `enabled`                | boolean          | Enables caller keypad input. Default is `false`.                                                                                                                                                                                                                                                                                          |
+| `timeoutSeconds`         | number           | Processes the collected input after 1–10 seconds pass with no new key. Default is 2 seconds. Set it to `0` to wait for a delimiter.                                                                                                                                                                                                       |
+| `delimiters`             | array of strings | Processes input when the caller enters one of these keys. Each item must be `#`, `*`, or `""`. Default is `["#", "*"]`. Use an empty array to process input on the timeout only; `#` and `*` are then included in the entry like any other key. Don't combine an empty array with a timeout of `0`, because the input is never processed. |
+| `triggerResponseEnabled` | boolean          | Controls whether a finished entry makes the assistant reply. Default is `true`. Set it to `false` to add the entry to the conversation without a reply.                                                                                                                                                                                   |
+| `variableName`           | string           | Stores each finished entry in a call variable with this name. The value keeps leading zeros, and a later entry replaces the earlier one. The name must start with a letter, contain only letters, numbers, and underscores, and be 1–40 characters. Not supported on GPT-Live assistants.                                                 |
+
+This example processes input after 2 seconds or when the caller enters `#`:
+
+```json
+{
+  "keypadInputPlan": {
+    "enabled": true,
+    "timeoutSeconds": 2,
+    "delimiters": ["#"]
+  }
+}
+```
+
+## Add entries without a reply
+
+By default, a finished entry interrupts the assistant and makes it reply. Set `triggerResponseEnabled` to `false` to add the entry to the conversation without a reply, so the assistant keeps talking. The model reads the entry on the caller's next turn, including when the entry arrives while Vapi is still detecting the end of that turn.
+
+Only entries collected with `triggerResponseEnabled: false` have `metadata.keypadEntry: true`. Tagged entries stay separate from caller speech in the call's messages and transcript, and remain separate user messages in OpenAI-format model history, including Custom LLM requests. Anthropic, Google, Mistral, and Perplexity use a newline boundary when combining an entry with adjacent speech in one user turn.
+
+The metadata appears in `artifact.messages` and in a `conversation-update` webhook's `message.messages` array. This excerpt shows the field in a `conversation-update` webhook:
+
+```json
+{
+  "message": {
+    "type": "conversation-update",
+    "messages": [
+      {
+        "role": "user",
+        "message": "User's Keypad Entry: 1234",
+        "metadata": {"keypadEntry": true}
+      }
+    ]
+  }
+}
+```
+
+Entries that trigger a reply, the default, do not receive this metadata or the same separation guarantees.
+
+## Use an entry in a transfer
+
+Set `variableName` to store each finished entry as a call variable. Reference it as `{{variableName}}` in a transfer destination, for example in `sipHeaders`, so the model doesn't have to repeat the digits. The value also appears in the call's `artifact.variableValues`.
+
+This plan adds entries without a reply and stores them in `account_id`:
+
+```json
+{
+  "keypadInputPlan": {
+    "enabled": true,
+    "timeoutSeconds": 0,
+    "delimiters": ["#"],
+    "triggerResponseEnabled": false,
+    "variableName": "account_id"
+  }
+}
+```
+
+This SIP transfer destination sends the stored entry in a header:
+
+```json
+{
+  "type": "sip",
+  "sipUri": "sip:support@example.com",
+  "sipHeaders": {
+    "x-account-id": "{{account_id}}"
+  }
+}
+```
+
+## Handle sensitive input
+
+Keypad input can collect general caller data, but sensitive values need additional controls. For payment information, follow the [PCI compliance guide](/security-and-privacy/pci) to isolate collection and prevent sensitive artifacts from being recorded or logged.
+
+## Troubleshoot keypad input
+
+| Symptom                                             | Likely cause                                                                                             | What to check                                                                                                |
+| --------------------------------------------------- | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| Input is processed before the delimiter             | The timeout expires first.                                                                               | Increase **Timeout**, or set it to 0 to require a delimiter.                                                 |
+| Input is never processed                            | The timeout is 0 and the caller did not enter the configured delimiter, or no delimiters are configured. | Confirm the caller enters the selected **Delimiter**. With a timeout of 0, configure at least one delimiter. |
+| One number arrives as two entries                   | The caller paused longer than the timeout between keys.                                                  | Increase **Timeout**, or ask the caller to finish with a delimiter.                                          |
+| The entry includes `#` or `*`                       | No delimiters are configured, so every key counts as input.                                              | Add `#` or `*` as a delimiter.                                                                               |
+| The assistant ignores the keys                      | Keypad input isn't enabled, or the call is a web or WebSocket call.                                      | Enable keypad input. Keypad input works on phone calls only.                                                 |
+| The assistant does not send tones to another system | Keypad input only receives tones from callers.                                                           | Add the [DTMF tool](/tools/dtmf) when the assistant must send tones.                                         |
+
+Keypad input does not have a dedicated call-ended reason. To see which keys the caller pressed, check the call's [logs](/observability/logs/call-logs#logs) for `call.dtmfReceived` events. Each event records one key, including delimiters. Then check the transcript for the `User's Keypad Entry` message to confirm the assistant received the entry.
+
+## Related
+
+* [Keypad tones (DTMF)](/calls/dtmf)
+* [DTMF tool](/tools/dtmf)
+* [PCI compliance](/security-and-privacy/pci)
+* [IVR navigation](/ivr-navigation)

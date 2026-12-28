@@ -1,0 +1,195 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Example: End call if user hasn't spoken for 30s\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-hooks#example-end-call-if-user-hasnt-spoken-for-30s\",\n      \"anchor\": \"example-end-call-if-user-hasnt-spoken-for-30s\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Assistant checks with the user at the 10 and 20s mark from when the user is silent, and ends the call after 30s of silence.\",\n      \"score\": 1,\n      \"excerpt\": \"Assistant checks with the user at the 10 and 20s mark from when the user is silent, and ends the call after 30s of silence.\",\n      \"codeExample\": \"{\\n  \\\"hooks\\\": [\\n    {\\n      \\\"hooks\\\": [\\n        {\\n          \\\"on\\\": \\\"customer.speech.timeout\\\",\\n          \\\"options\\\": {\\n            \\\"timeoutSeconds\\\": 10,\\n            \\\"triggerMaxCount\\\": 3,\\n            \\\"triggerResetMode\\\": \\\"onUserSpeech\\\"\\n          },\\n          \\\"do\\\": [\\n            {\\n              \\\"type\\\": \\\"say\\\",\\n              \\\"exact\\\": \\\"Are you still there? Please let me know how I can help you.\\\"\\n            }\\n          ]\\n        },\\n        {\\n          \\\"on\\\": \\\"customer.speech.timeout\\\",\\n          \\\"options\\\": {\\n            \\\"timeoutSeconds\\\": 20,\\n            \\\"triggerMaxCount\\\": 3,\\n            \\\"triggerResetMode\\\": \\\"onUserSpeech\\\"\\n          },\\n          \\\"do\\\": [\\n            {\\n              \\\"type\\\": \\\"say\\\",\\n              \\\"prompt\\\": \\\"The user has not responded in 20s. Based on the above conversation in {{transcript}} ask the user if they need help or if not you will be ending the call\\\"\\n            }\\n          ]\\n        }\\n      ]\\n    },\\n    {\\n      \\\"hooks\\\": [\\n        {\\n          \\\"on\\\": \\\"customer.speech.timeout\\\",\\n          \\\"options\\\": {\\n            \\\"timeoutSeconds\\\": 30,\\n            \\\"triggerMaxCount\\\": 3,\\n            \\\"triggerResetMode\\\": \\\"onUserSpeech\\\"\\n          },\\n          \\\"do\\\": [\\n            {\\n              \\\"type…\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Create Assistant - endCallMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/create#request.body.endCallMessage\",\n      \"anchor\": \"request.body.endCallMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\",\n      \"score\": 0.5,\n      \"excerpt\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Update Assistant - endCallMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/update#request.body.endCallMessage\",\n      \"anchor\": \"request.body.endCallMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Get Assistant - endCallMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/get#response.200.endCallMessage\",\n      \"anchor\": \"response.200.endCallMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Delete Assistant - endCallMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/delete#response.200.endCallMessage\",\n      \"anchor\": \"response.200.endCallMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"List Assistants - endCallMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/list#response.200.endCallMessage\",\n      \"anchor\": \"response.200.endCallMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"End call phrases\",\n      \"url\": \"https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"End call phrases are configured phrases that end a call after the assistant says them. A customer can initiate the closing exchange by saying goodbye, but the customer's words do not trigger the match directly. The assistant must respond with a configured phrase, such as \\\"have a good day.\\\" To let the model decide when to end the call instead, use the Hang Up tool. For the differences between end …\",\n      \"score\": 0.14285714285714285\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"End call phrases\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up#end-call-phrases\",\n      \"anchor\": \"end-call-phrases\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Use complete closing sentences. A phrase such as Thanks for calling. Goodbye. is less likely to match ordinary speech than bye or thanks. Keep the list short. Each phrase is another chance to match unintended speech. Test phrases against normal speech. Check that greetings, acknowledgments, and empathy statements don't contain a configured phrase.\",\n      \"score\": 0.125\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Compare the Hang Up tool and end call phrases\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up#compare-the-hang-up-tool-and-end-call-phrases\",\n      \"anchor\": \"compare-the-hang-up-tool-and-end-call-phrases\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"… add a few specific end call phrases as a fallback for calls where the assistant says goodbye without calling the tool. Test any phrase you add against the assistant's normal speech so it does not end calls early. Hang Up tool End call phrases How the call ends The model calls the tool. Vapi finds a configured phrase in the assistant's transcript. Best for Endings that depend on conversation con…\",\n      \"score\": 0.1111111111111111\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Skip mode (silent end-call)\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool/configure#skip-mode-silent-end-call\",\n      \"anchor\": \"skip-mode-silent-end-call\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"To silently terminate the call on voicemail, leave the tool's messages array empty and clear voicemailMessage on the assistant: Use this mode for outbound outreach where the value is a live conversation and a missed voicemail is fine — silent termination keeps the call short and avoids the cost of running it to the max-duration cap.\",\n      \"score\": 0.1\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Add end call phrases as a fallback\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/configuration#add-end-call-phrases-as-a-fallback\",\n      \"anchor\": \"add-end-call-phrases-as-a-fallback\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"If the assistant sometimes says goodbye without calling the tool, add a few specific end call phrases to the assistant with End Call Phrases under Advanced in the Dashboard, or the endCallPhrases field in the API. Use complete closing sentences, such as Thanks for calling. Goodbye., so the phrase does not match ordinary speech.\",\n      \"score\": 0.09090909090909091\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Compare end call phrases and the Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases#compare-end-call-phrases-and-the-hang-up-tool\",\n      \"anchor\": \"compare-end-call-phrases-and-the-hang-up-tool\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Both options let an assistant end a call, but they support different decision patterns. Option Use when End call phrases The assistant uses simple, predictable spoken conclusions. Hang Up tool The model must decide when to end the call using conversation context or more complex conditions.\",\n      \"score\": 0.08333333333333333\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Create Assistant - endCallPhrases\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/create#request.body.endCallPhrases\",\n      \"anchor\": \"request.body.endCallPhrases\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.\",\n      \"score\": 0.07692307692307693\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Update Assistant - endCallPhrases\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/update#request.body.endCallPhrases\",\n      \"anchor\": \"request.body.endCallPhrases\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.\",\n      \"score\": 0.07142857142857142\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Get Assistant - endCallPhrases\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/get#response.200.endCallPhrases\",\n      \"anchor\": \"response.200.endCallPhrases\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.\",\n      \"score\": 0.06666666666666667\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Delete Assistant - endCallPhrases\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/delete#response.200.endCallPhrases\",\n      \"anchor\": \"response.200.endCallPhrases\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.\",\n      \"score\": 0.0625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"List Assistants - endCallPhrases\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/list#response.200.endCallPhrases\",\n      \"anchor\": \"response.200.endCallPhrases\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.\",\n      \"score\": 0.058823529411764705\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Create Assistant - endCallMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/create#response.201.endCallMessage\",\n      \"anchor\": \"response.201.endCallMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the message that the assistant will say if it ends the call. If unspecified, it will hang up without saying anything.\",\n      \"score\": 0.05555555555555555\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Update Assistant - endCallMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/update#response.200.endCallMessage\",\n      \"anchor\": \"response.200.endCallMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the message that the assistant will say if it ends the call. If unspecified, it will hang up without saying anything.\",\n      \"score\": 0.05263157894736842\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Create Assistant - endCallPhrases\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/create#response.201.endCallPhrases\",\n      \"anchor\": \"response.201.endCallPhrases\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.\",\n      \"score\": 0.05\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Example: End call if user hasn't spoken for 30s",
+        "url": "https://docs.vapi.ai/assistants/assistant-hooks#example-end-call-if-user-hasnt-spoken-for-30s",
+        "anchor": "example-end-call-if-user-hasnt-spoken-for-30s",
+        "kind": "markdown",
+        "snippet": "Assistant checks with the user at the 10 and 20s mark from when the user is silent, and ends the call after 30s of silence.",
+        "score": 1,
+        "excerpt": "Assistant checks with the user at the 10 and 20s mark from when the user is silent, and ends the call after 30s of silence.",
+        "codeExample": "{\n  \"hooks\": [\n    {\n      \"hooks\": [\n        {\n          \"on\": \"customer.speech.timeout\",\n          \"options\": {\n            \"timeoutSeconds\": 10,\n            \"triggerMaxCount\": 3,\n            \"triggerResetMode\": \"onUserSpeech\"\n          },\n          \"do\": [\n            {\n              \"type\": \"say\",\n              \"exact\": \"Are you still there? Please let me know how I can help you.\"\n            }\n          ]\n        },\n        {\n          \"on\": \"customer.speech.timeout\",\n          \"options\": {\n            \"timeoutSeconds\": 20,\n            \"triggerMaxCount\": 3,\n            \"triggerResetMode\": \"onUserSpeech\"\n          },\n          \"do\": [\n            {\n              \"type\": \"say\",\n              \"prompt\": \"The user has not responded in 20s. Based on the above conversation in {{transcript}} ask the user if they need help or if not you will be ending the call\"\n            }\n          ]\n        }\n      ]\n    },\n    {\n      \"hooks\": [\n        {\n          \"on\": \"customer.speech.timeout\",\n          \"options\": {\n            \"timeoutSeconds\": 30,\n            \"triggerMaxCount\": 3,\n            \"triggerResetMode\": \"onUserSpeech\"\n          },\n          \"do\": [\n            {\n              \"type…"
+      },
+      {
+        "rank": 2,
+        "title": "Create Assistant - endCallMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/create#request.body.endCallMessage",
+        "anchor": "request.body.endCallMessage",
+        "kind": "parameter",
+        "snippet": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …",
+        "score": 0.5,
+        "excerpt": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …"
+      },
+      {
+        "rank": 3,
+        "title": "Update Assistant - endCallMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/update#request.body.endCallMessage",
+        "anchor": "request.body.endCallMessage",
+        "kind": "parameter",
+        "snippet": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …",
+        "score": 0.3333333333333333,
+        "excerpt": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …"
+      },
+      {
+        "rank": 4,
+        "title": "Get Assistant - endCallMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/get#response.200.endCallMessage",
+        "anchor": "response.200.endCallMessage",
+        "kind": "parameter",
+        "snippet": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "Delete Assistant - endCallMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/delete#response.200.endCallMessage",
+        "anchor": "response.200.endCallMessage",
+        "kind": "parameter",
+        "snippet": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "List Assistants - endCallMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/list#response.200.endCallMessage",
+        "anchor": "response.200.endCallMessage",
+        "kind": "parameter",
+        "snippet": "The message the assistant says when it ends the call with the Hang Up tool (endCall) and that tool has no messages. If the tool has a request-start message, the assistant says that message instead. If this field is …",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "End call phrases",
+        "url": "https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases",
+        "kind": "markdown",
+        "snippet": "End call phrases are configured phrases that end a call after the assistant says them. A customer can initiate the closing exchange by saying goodbye, but the customer's words do not trigger the match directly. The assistant must respond with a configured phrase, such as \"have a good day.\" To let the model decide when to end the call instead, use the Hang Up tool. For the differences between end …",
+        "score": 0.14285714285714285
+      },
+      {
+        "rank": 8,
+        "title": "End call phrases",
+        "url": "https://docs.vapi.ai/tools/hang-up#end-call-phrases",
+        "anchor": "end-call-phrases",
+        "kind": "markdown",
+        "snippet": "Use complete closing sentences. A phrase such as Thanks for calling. Goodbye. is less likely to match ordinary speech than bye or thanks. Keep the list short. Each phrase is another chance to match unintended speech. Test phrases against normal speech. Check that greetings, acknowledgments, and empathy statements don't contain a configured phrase.",
+        "score": 0.125
+      },
+      {
+        "rank": 9,
+        "title": "Compare the Hang Up tool and end call phrases",
+        "url": "https://docs.vapi.ai/tools/hang-up#compare-the-hang-up-tool-and-end-call-phrases",
+        "anchor": "compare-the-hang-up-tool-and-end-call-phrases",
+        "kind": "markdown",
+        "snippet": "… add a few specific end call phrases as a fallback for calls where the assistant says goodbye without calling the tool. Test any phrase you add against the assistant's normal speech so it does not end calls early. Hang Up tool End call phrases How the call ends The model calls the tool. Vapi finds a configured phrase in the assistant's transcript. Best for Endings that depend on conversation con…",
+        "score": 0.1111111111111111
+      },
+      {
+        "rank": 10,
+        "title": "Skip mode (silent end-call)",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool/configure#skip-mode-silent-end-call",
+        "anchor": "skip-mode-silent-end-call",
+        "kind": "markdown",
+        "snippet": "To silently terminate the call on voicemail, leave the tool's messages array empty and clear voicemailMessage on the assistant: Use this mode for outbound outreach where the value is a live conversation and a missed voicemail is fine — silent termination keeps the call short and avoids the cost of running it to the max-duration cap.",
+        "score": 0.1
+      },
+      {
+        "rank": 11,
+        "title": "Add end call phrases as a fallback",
+        "url": "https://docs.vapi.ai/tools/hang-up/configuration#add-end-call-phrases-as-a-fallback",
+        "anchor": "add-end-call-phrases-as-a-fallback",
+        "kind": "markdown",
+        "snippet": "If the assistant sometimes says goodbye without calling the tool, add a few specific end call phrases to the assistant with End Call Phrases under Advanced in the Dashboard, or the endCallPhrases field in the API. Use complete closing sentences, such as Thanks for calling. Goodbye., so the phrase does not match ordinary speech.",
+        "score": 0.09090909090909091
+      },
+      {
+        "rank": 12,
+        "title": "Compare end call phrases and the Hang Up tool",
+        "url": "https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases#compare-end-call-phrases-and-the-hang-up-tool",
+        "anchor": "compare-end-call-phrases-and-the-hang-up-tool",
+        "kind": "markdown",
+        "snippet": "Both options let an assistant end a call, but they support different decision patterns. Option Use when End call phrases The assistant uses simple, predictable spoken conclusions. Hang Up tool The model must decide when to end the call using conversation context or more complex conditions.",
+        "score": 0.08333333333333333
+      },
+      {
+        "rank": 13,
+        "title": "Create Assistant - endCallPhrases",
+        "url": "https://docs.vapi.ai/api-reference/assistants/create#request.body.endCallPhrases",
+        "anchor": "request.body.endCallPhrases",
+        "kind": "parameter",
+        "snippet": "This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.",
+        "score": 0.07692307692307693
+      },
+      {
+        "rank": 14,
+        "title": "Update Assistant - endCallPhrases",
+        "url": "https://docs.vapi.ai/api-reference/assistants/update#request.body.endCallPhrases",
+        "anchor": "request.body.endCallPhrases",
+        "kind": "parameter",
+        "snippet": "This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.",
+        "score": 0.07142857142857142
+      },
+      {
+        "rank": 15,
+        "title": "Get Assistant - endCallPhrases",
+        "url": "https://docs.vapi.ai/api-reference/assistants/get#response.200.endCallPhrases",
+        "anchor": "response.200.endCallPhrases",
+        "kind": "parameter",
+        "snippet": "This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.",
+        "score": 0.06666666666666667
+      },
+      {
+        "rank": 16,
+        "title": "Delete Assistant - endCallPhrases",
+        "url": "https://docs.vapi.ai/api-reference/assistants/delete#response.200.endCallPhrases",
+        "anchor": "response.200.endCallPhrases",
+        "kind": "parameter",
+        "snippet": "This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.",
+        "score": 0.0625
+      },
+      {
+        "rank": 17,
+        "title": "List Assistants - endCallPhrases",
+        "url": "https://docs.vapi.ai/api-reference/assistants/list#response.200.endCallPhrases",
+        "anchor": "response.200.endCallPhrases",
+        "kind": "parameter",
+        "snippet": "This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.",
+        "score": 0.058823529411764705
+      },
+      {
+        "rank": 18,
+        "title": "Create Assistant - endCallMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/create#response.201.endCallMessage",
+        "anchor": "response.201.endCallMessage",
+        "kind": "parameter",
+        "snippet": "This is the message that the assistant will say if it ends the call. If unspecified, it will hang up without saying anything.",
+        "score": 0.05555555555555555
+      },
+      {
+        "rank": 19,
+        "title": "Update Assistant - endCallMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/update#response.200.endCallMessage",
+        "anchor": "response.200.endCallMessage",
+        "kind": "parameter",
+        "snippet": "This is the message that the assistant will say if it ends the call. If unspecified, it will hang up without saying anything.",
+        "score": 0.05263157894736842
+      },
+      {
+        "rank": 20,
+        "title": "Create Assistant - endCallPhrases",
+        "url": "https://docs.vapi.ai/api-reference/assistants/create#response.201.endCallPhrases",
+        "anchor": "response.201.endCallPhrases",
+        "kind": "parameter",
+        "snippet": "This list contains phrases that, if spoken by the assistant, will trigger the call to be hung up. Case insensitive.",
+        "score": 0.05
+      }
+    ]
+  }
+}

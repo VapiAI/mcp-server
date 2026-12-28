@@ -1,0 +1,7 @@
+# Rebuilt by build.sh / scripts/prepare-spec.sh; keep the Fern zips and spec/ sources.
+*/generated/
+*/fern/openapi.json
+*/fern/openapi-overrides.yml
+*/fern/overlay.yml
+tooling/node_modules/
+gen-*.log

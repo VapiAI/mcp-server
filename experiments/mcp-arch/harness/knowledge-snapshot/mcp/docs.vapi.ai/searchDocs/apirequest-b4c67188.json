@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Use response data\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/response-data\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Use API Request tool response data subtitle: >- Let the model answer from the current result or extract values for later tool calls description: >- Use API Request Tool JSON responses immediately, extract response fields with schemas or aliases, and pass extracted variables to subsequent tools. slug: tools/api-request/response-data --- A successful API Request Tool response is available to the model as a tool result. The model can use it immediately without additional response configuration. Configure variable extraction only when later tools or assistants need to reference...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"February 10, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/2/10\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# API Enhancements, Call Features, and Workflow Improvements 1. **`POST` requests to `/analytics` (migrate from `GET`)**: You should now make `POST` requests (instead of `GET`) to the [`/analytics`](https://api.vapi.ai/api#/Analytics/AnalyticsController_query) endpoint. Structure your analytics query as a JSON payload using [`AnalyticsQuery`](https://api.vapi.ai/api#/Analytics/AnalyticsQuery) in the request body. 2. **Use `SayHook` to Intercept and Modify Text for Assistant Speech**: You can use [`SayHook`](https://api.vapi.ai/api#/Hooks/SayHook) to intercept and modify text before it's...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Customize requests\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Customize API Request tool requests subtitle: >- Add headers, static fields, Liquid values, and authentication while keeping model-generated and server-resolved data separate description: >- Configure an API Request Tool's URL, method, model-generated body, request headers, static body fields, and Liquid values with Dashboard and cURL examples. slug: tools/api-request/configuration --- Now that your coffee-order assistant can submit a basic order, you can add the information your API needs to process the customer's order. In this guide, you'll add HTTP headers, fixed application...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Built-in tools\",\n      \"url\": \"https://docs.vapi.ai/tools/default-tools\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Built-in tools subtitle: >- Adding Transfer Call, Hang Up, Dial Keypad, and API Request capabilities to your assistants slug: tools/default-tools description: >- Add Vapi's built-in default tools to assistants, including transfer call, hang up, SMS, DTMF keypad, and API request, through the API or dashboard. --- Vapi voice assistants are given additional functions: `transferCall`, `endCall`, `sms`, `dtmf` (to dial a keypad with [DTMF](https://en.wikipedia.org/wiki/DTMF)), and `apiRequest`. These functions can be used to transfer calls, hang up calls, send SMS messages, press keys...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/assistants/quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Assistants quickstart subtitle: Build your first assistant and make a phone call in minutes slug: assistants/quickstart description: >- Build your first Vapi assistant, connect it to a phone number, and make a call, working through the steps in the Dashboard or with the Vapi API. --- ## Overview Create a voice assistant, connect it to a free phone number, and call it. You can complete this quickstart in the Dashboard or with the Vapi API. **In this quickstart, you'll:** - Create and test an assistant - Connect the assistant to a phone number - Call your assistant on its new phone...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Extract and chain values\",\n      \"url\": \"https://docs.vapi.ai/tools/static-variables-and-aliases/extract-and-chain\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Extract and chain values subtitle: Pull fields out of a tool response with aliases and pass them to the next tool description: >- Define a variableExtractionPlan with aliases, chain tools so one tool's output feeds the next deterministically, and forward trusted values across handoffs. slug: tools/static-variables-and-aliases/extract-and-chain --- A variable extraction plan pulls named values out of a tool's JSON response and stores them for the rest of the call. Those stored values are what let one tool's output become the next tool's input without the model repeating anything...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Handle latency and retries\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Extract and chain values\",\n      \"url\": \"https://docs.vapi.ai/tools/static-variables-and-aliases/extract-and-chain\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Extract and chain values subtitle: Pull fields out of a tool response with aliases and pass them to the next tool description: >- Define a variableExtractionPlan with aliases, chain tools so one tool's output feeds the next deterministically, and forward trusted values across handoffs. slug: tools/static-variables-and-aliases/extract-and-chain --- A variable extraction plan pulls named values out of a tool's JSON response and stores them for the rest of the call. Those stored values are what let one tool's output become the next tool's input without the model repeating anything...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Make\",\n      \"url\": \"https://docs.vapi.ai/tools/integrations/make\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Choose a Make integration pattern subtitle: Compare Vapi tool patterns for connecting an assistant to Make description: >- Choose a Make integration pattern for an assistant: API Request for webhooks, Model Context Protocol (MCP) for discovered tools, or Function for call context. slug: tools/integrations/make --- Connect a Vapi assistant to Make to invoke scenarios that coordinate actions and data across apps configured in Make. Use this guide to choose among Vapi's general-purpose API Request, Model Context Protocol (MCP), and Function tools. Start with an **API Request tool**...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"February 4, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/2/4\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# Hooks, PCI Compliance, and Blocking Messages 1. **Introduction of `Hook`s in Workflows**: You can now use [`Hooks`](https://api.vapi.ai/api#:~:text=Hook) in your workflows to automatically execute actions when specific events occur, like task start or confirmation. Hooks are now available in [`ApiRequest`](https://api.vapi.ai/api#:~:text=ApiRequest) and [`Gather`](https://api.vapi.ai/api#:~:text=Gather) workflow nodes. 2. **Make your Assistant PCI Compliant**: You can now configure [`Assistant.pciEnabled`](https://api.vapi.ai/api#:~:text=UpdateCallDTO-,Assistant,-UpdateAssistantDTO) to...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Web widget\",\n      \"url\": \"https://docs.vapi.ai/chat/web-widget\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Web widget subtitle: >- Add AI chat and voice capabilities to any website with a simple embeddable widget description: >- Add Vapi's web widget to a website for voice and text conversations, configure its appearance and behavior, and meet usage-based chat access requirements. slug: chat/web-widget --- ## Overview Add a complete AI chat and voice interface to your website with a single line of code. The Vapi Web Widget provides a customizable, floating chat interface that supports both text chat and voice conversations. **What You'll Build:** * Embeddable chat widget with voice and...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"February 1, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/2/1\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# API Request Node, Improved Retries, and Enhanced Message Controls 1. **HttpRequest Node Renamed to ApiRequest**: The `HttpRequest` workflow node has been renamed to [`ApiRequest`](https://api.vapi.ai/api#:~:text=ApiRequest), and can be accessed through `Assistant.model.workflow.nodes[type=\\\"api-request\\\"]`. Key changes: - New support for POST requests with customizable headers and body - New async request support with `isAsync` flag - Task status messages for waiting, starting, failure and success states <Warning>The `HttpRequest` node is now deprecated and will be removed in a future...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"When to use API Request or Function tools\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request-vs-function\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: When to use API Request or Function tools subtitle: >- Choose API Request for direct HTTPS APIs and Function for Vapi tool-calls webhooks description: >- Compare Vapi's API Request and Function tools, choosing API Request for direct HTTPS APIs and Function for tool-calls webhooks or async and client-side execution. slug: tools/api-request-vs-function --- Use an **[API Request tool](/tools/api-request)** when your assistant needs to call an ordinary HTTPS API. Use a **[Function tool](/tools/custom-tools)** when your server implements Vapi's `tool-calls` webhook protocol, when the...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"June 4, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/6/4\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Assistant Configuration Updates 1. **Set Minimum Messages for Analysis**: Skip analysis for very short conversations by setting `Assistant.analysisPlan.minMessagesThreshold` (default: 2). 2. **Configure Transfer Timeout**: You can now set the timeout for warm transfer modes with `Assistant.hooks.do[type=transfer].destination.transferPlan.timeout` (default: 60). Warm transfer modes allow for a smooth handoff between agents by maintaining context and conversation history during the transfer process. <Tip> This timeout setting determines how long the system will wait for the transfer to...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Coffee-order quickstart\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API Request tool quickstart subtitle: >- Create a coffee-order assistant that calls an HTTP API during an inbound phone call description: >- Build a coffee-order assistant that sends confirmed orders to a public endpoint and reads the server-calculated total and order number back to the caller. slug: tools/api-request/quickstart --- In this quickstart, you'll create a coffee-order assistant and place a test order in about 10 minutes. The assistant collects order details, calls a public endpoint, and reads the server-calculated result to the caller. ## What you'll build - An API...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Settings and compatibility\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Tools | Tool type | Support | | --- | --- | | `function`, `apiRequest`, `mcp` | Supported. Called by the reasoner | | `endCall` | Supported | | `transferCall`, `dtmf` | Supported on the connections listed above | | Google Calendar, Google Sheets, and Slack tools | Supported. Run on the reasoner. GoHighLevel and other integration tools are not supported | | Other tool types, including the Query tool, handoff, SMS, and voicemail | Not supported. Use a function, API request, or MCP tool instead | Give tools unique names. Classic tool messages, such as request-start messages, aren't spoken....\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/assistants/structured-outputs-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Prerequisites <Card title=\\\"Vapi account\\\" > Sign up at [dashboard.vapi.ai](https://dashboard.vapi.ai) </Card> <Card title=\\\"API key\\\" > Get a [Vapi API key](/security-and-privacy/api-keys) </Card> ## Step 1: Create your structured output Define what information you want to extract using a [JSON Schema](https://json-schema.org/learn/getting-started-step-by-step). JSON Schema is a standard for describing data structures - [learn more about JSON Schema here](https://json-schema.org/understanding-json-schema/). <Tabs> <Tab title=\\\"Dashboard\\\"> <Steps> <Step title=\\\"Navigate to Structured Outputs\\\">...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"May 20, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/5/20\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"1. **New API Request Tool (`apiRequest`):** Developers can now create custom API request tools using the `apiRequest` tool type, allowing assistants to make HTTP requests to specified URLs. 2. **'TextEditor' Tool Type Renamed:** The `type` value for the Text Editor tool has changed from `text-editor` to `textEditor`. Update your code to use `textEditor` when specifying this tool type. 3. **Enhanced Call Entry Points Descriptions:** The properties related to starting calls with assistants, squads, or workflows have updated descriptions, providing clearer guidance on how to use `assistant`,...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Glossary\",\n      \"url\": \"https://docs.vapi.ai/glossary\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Definitions subtitle: Useful terms and definitions for Vapi & voice AI applications slug: glossary description: >- Definitions of key voice AI and Vapi terms, from transcription, LLM, and TTS to backchanneling, endpointing, and other concepts used across the docs. --- ## A ### At-cost \\\"At-cost\\\" is often use when discussing pricing. It means \\\"without profit to the seller\\\". Vapi charges at-cost for requests made to [STT](/glossary#stt), [LLM](/glossary#large-language-model), & [TTS](/glossary#tts) providers. ## B ### Backchanneling A...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Build with tools\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/tools\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Build with tools subtitle: >- Connect your service so the assistant can look things up, take actions, and answer questions description: >- How GPT-Live uses tools. Design tool inputs and results, handle actions that change state, return results correctly, handle slow and external work, and connect retrieval, transfers, and MCP tools. slug: gpt-live/tools --- In a GPT-Live assistant, the reasoner calls your tools. The speaker never calls them directly: it delegates, the reasoner decides which tool to use, and it returns what it found for the speaker to use in the conversation. Your...\",\n      \"score\": 0.014285714285714285\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Use response data",
+        "url": "https://docs.vapi.ai/tools/api-request/response-data",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Use API Request tool response data subtitle: >- Let the model answer from the current result or extract values for later tool calls description: >- Use API Request Tool JSON responses immediately, extract response fields with schemas or aliases, and pass extracted variables to subsequent tools. slug: tools/api-request/response-data --- A successful API Request Tool response is available to the model as a tool result. The model can use it immediately without additional response configuration. Configure variable extraction only when later tools or assistants need to reference...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 2,
+        "title": "February 10, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/2/10",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# API Enhancements, Call Features, and Workflow Improvements 1. **`POST` requests to `/analytics` (migrate from `GET`)**: You should now make `POST` requests (instead of `GET`) to the [`/analytics`](https://api.vapi.ai/api#/Analytics/AnalyticsController_query) endpoint. Structure your analytics query as a JSON payload using [`AnalyticsQuery`](https://api.vapi.ai/api#/Analytics/AnalyticsQuery) in the request body. 2. **Use `SayHook` to Intercept and Modify Text for Assistant Speech**: You can use [`SayHook`](https://api.vapi.ai/api#/Hooks/SayHook) to intercept and modify text before it's...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 3,
+        "title": "Customize requests",
+        "url": "https://docs.vapi.ai/tools/api-request/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Customize API Request tool requests subtitle: >- Add headers, static fields, Liquid values, and authentication while keeping model-generated and server-resolved data separate description: >- Configure an API Request Tool's URL, method, model-generated body, request headers, static body fields, and Liquid values with Dashboard and cURL examples. slug: tools/api-request/configuration --- Now that your coffee-order assistant can submit a basic order, you can add the information your API needs to process the customer's order. In this guide, you'll add HTTP headers, fixed application...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 4,
+        "title": "Built-in tools",
+        "url": "https://docs.vapi.ai/tools/default-tools",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Built-in tools subtitle: >- Adding Transfer Call, Hang Up, Dial Keypad, and API Request capabilities to your assistants slug: tools/default-tools description: >- Add Vapi's built-in default tools to assistants, including transfer call, hang up, SMS, DTMF keypad, and API request, through the API or dashboard. --- Vapi voice assistants are given additional functions: `transferCall`, `endCall`, `sms`, `dtmf` (to dial a keypad with [DTMF](https://en.wikipedia.org/wiki/DTMF)), and `apiRequest`. These functions can be used to transfer calls, hang up calls, send SMS messages, press keys...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 5,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/assistants/quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Assistants quickstart subtitle: Build your first assistant and make a phone call in minutes slug: assistants/quickstart description: >- Build your first Vapi assistant, connect it to a phone number, and make a call, working through the steps in the Dashboard or with the Vapi API. --- ## Overview Create a voice assistant, connect it to a free phone number, and call it. You can complete this quickstart in the Dashboard or with the Vapi API. **In this quickstart, you'll:** - Create and test an assistant - Connect the assistant to a phone number - Call your assistant on its new phone...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 6,
+        "title": "Extract and chain values",
+        "url": "https://docs.vapi.ai/tools/static-variables-and-aliases/extract-and-chain",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Extract and chain values subtitle: Pull fields out of a tool response with aliases and pass them to the next tool description: >- Define a variableExtractionPlan with aliases, chain tools so one tool's output feeds the next deterministically, and forward trusted values across handoffs. slug: tools/static-variables-and-aliases/extract-and-chain --- A variable extraction plan pulls named values out of a tool's JSON response and stores them for the rest of the call. Those stored values are what let one tool's output become the next tool's input without the model repeating anything...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 7,
+        "title": "Handle latency and retries",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...",
+        "score": 0.015625
+      },
+      {
+        "rank": 8,
+        "title": "Extract and chain values",
+        "url": "https://docs.vapi.ai/tools/static-variables-and-aliases/extract-and-chain",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Extract and chain values subtitle: Pull fields out of a tool response with aliases and pass them to the next tool description: >- Define a variableExtractionPlan with aliases, chain tools so one tool's output feeds the next deterministically, and forward trusted values across handoffs. slug: tools/static-variables-and-aliases/extract-and-chain --- A variable extraction plan pulls named values out of a tool's JSON response and stores them for the rest of the call. Those stored values are what let one tool's output become the next tool's input without the model repeating anything...",
+        "score": 0.015625
+      },
+      {
+        "rank": 9,
+        "title": "Make",
+        "url": "https://docs.vapi.ai/tools/integrations/make",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Choose a Make integration pattern subtitle: Compare Vapi tool patterns for connecting an assistant to Make description: >- Choose a Make integration pattern for an assistant: API Request for webhooks, Model Context Protocol (MCP) for discovered tools, or Function for call context. slug: tools/integrations/make --- Connect a Vapi assistant to Make to invoke scenarios that coordinate actions and data across apps configured in Make. Use this guide to choose among Vapi's general-purpose API Request, Model Context Protocol (MCP), and Function tools. Start with an **API Request tool**...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 10,
+        "title": "February 4, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/2/4",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# Hooks, PCI Compliance, and Blocking Messages 1. **Introduction of `Hook`s in Workflows**: You can now use [`Hooks`](https://api.vapi.ai/api#:~:text=Hook) in your workflows to automatically execute actions when specific events occur, like task start or confirmation. Hooks are now available in [`ApiRequest`](https://api.vapi.ai/api#:~:text=ApiRequest) and [`Gather`](https://api.vapi.ai/api#:~:text=Gather) workflow nodes. 2. **Make your Assistant PCI Compliant**: You can now configure [`Assistant.pciEnabled`](https://api.vapi.ai/api#:~:text=UpdateCallDTO-,Assistant,-UpdateAssistantDTO) to...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 11,
+        "title": "Web widget",
+        "url": "https://docs.vapi.ai/chat/web-widget",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Web widget subtitle: >- Add AI chat and voice capabilities to any website with a simple embeddable widget description: >- Add Vapi's web widget to a website for voice and text conversations, configure its appearance and behavior, and meet usage-based chat access requirements. slug: chat/web-widget --- ## Overview Add a complete AI chat and voice interface to your website with a single line of code. The Vapi Web Widget provides a customizable, floating chat interface that supports both text chat and voice conversations. **What You'll Build:** * Embeddable chat widget with voice and...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 12,
+        "title": "February 1, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/2/1",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# API Request Node, Improved Retries, and Enhanced Message Controls 1. **HttpRequest Node Renamed to ApiRequest**: The `HttpRequest` workflow node has been renamed to [`ApiRequest`](https://api.vapi.ai/api#:~:text=ApiRequest), and can be accessed through `Assistant.model.workflow.nodes[type=\"api-request\"]`. Key changes: - New support for POST requests with customizable headers and body - New async request support with `isAsync` flag - Task status messages for waiting, starting, failure and success states <Warning>The `HttpRequest` node is now deprecated and will be removed in a future...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 13,
+        "title": "When to use API Request or Function tools",
+        "url": "https://docs.vapi.ai/tools/api-request-vs-function",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: When to use API Request or Function tools subtitle: >- Choose API Request for direct HTTPS APIs and Function for Vapi tool-calls webhooks description: >- Compare Vapi's API Request and Function tools, choosing API Request for direct HTTPS APIs and Function for tool-calls webhooks or async and client-side execution. slug: tools/api-request-vs-function --- Use an **[API Request tool](/tools/api-request)** when your assistant needs to call an ordinary HTTPS API. Use a **[Function tool](/tools/custom-tools)** when your server implements Vapi's `tool-calls` webhook protocol, when the...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 14,
+        "title": "June 4, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/6/4",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Assistant Configuration Updates 1. **Set Minimum Messages for Analysis**: Skip analysis for very short conversations by setting `Assistant.analysisPlan.minMessagesThreshold` (default: 2). 2. **Configure Transfer Timeout**: You can now set the timeout for warm transfer modes with `Assistant.hooks.do[type=transfer].destination.transferPlan.timeout` (default: 60). Warm transfer modes allow for a smooth handoff between agents by maintaining context and conversation history during the transfer process. <Tip> This timeout setting determines how long the system will wait for the transfer to...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 15,
+        "title": "Coffee-order quickstart",
+        "url": "https://docs.vapi.ai/tools/api-request/quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API Request tool quickstart subtitle: >- Create a coffee-order assistant that calls an HTTP API during an inbound phone call description: >- Build a coffee-order assistant that sends confirmed orders to a public endpoint and reads the server-calculated total and order number back to the caller. slug: tools/api-request/quickstart --- In this quickstart, you'll create a coffee-order assistant and place a test order in about 10 minutes. The assistant collects order details, calls a public endpoint, and reads the server-calculated result to the caller. ## What you'll build - An API...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 16,
+        "title": "Settings and compatibility",
+        "url": "https://docs.vapi.ai/gpt-live/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Tools | Tool type | Support | | --- | --- | | `function`, `apiRequest`, `mcp` | Supported. Called by the reasoner | | `endCall` | Supported | | `transferCall`, `dtmf` | Supported on the connections listed above | | Google Calendar, Google Sheets, and Slack tools | Supported. Run on the reasoner. GoHighLevel and other integration tools are not supported | | Other tool types, including the Query tool, handoff, SMS, and voicemail | Not supported. Use a function, API request, or MCP tool instead | Give tools unique names. Classic tool messages, such as request-start messages, aren't spoken....",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 17,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/assistants/structured-outputs-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Prerequisites <Card title=\"Vapi account\" > Sign up at [dashboard.vapi.ai](https://dashboard.vapi.ai) </Card> <Card title=\"API key\" > Get a [Vapi API key](/security-and-privacy/api-keys) </Card> ## Step 1: Create your structured output Define what information you want to extract using a [JSON Schema](https://json-schema.org/learn/getting-started-step-by-step). JSON Schema is a standard for describing data structures - [learn more about JSON Schema here](https://json-schema.org/understanding-json-schema/). <Tabs> <Tab title=\"Dashboard\"> <Steps> <Step title=\"Navigate to Structured Outputs\">...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 18,
+        "title": "May 20, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/5/20",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "1. **New API Request Tool (`apiRequest`):** Developers can now create custom API request tools using the `apiRequest` tool type, allowing assistants to make HTTP requests to specified URLs. 2. **'TextEditor' Tool Type Renamed:** The `type` value for the Text Editor tool has changed from `text-editor` to `textEditor`. Update your code to use `textEditor` when specifying this tool type. 3. **Enhanced Call Entry Points Descriptions:** The properties related to starting calls with assistants, squads, or workflows have updated descriptions, providing clearer guidance on how to use `assistant`,...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 19,
+        "title": "Glossary",
+        "url": "https://docs.vapi.ai/glossary",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Definitions subtitle: Useful terms and definitions for Vapi & voice AI applications slug: glossary description: >- Definitions of key voice AI and Vapi terms, from transcription, LLM, and TTS to backchanneling, endpointing, and other concepts used across the docs. --- ## A ### At-cost \"At-cost\" is often use when discussing pricing. It means \"without profit to the seller\". Vapi charges at-cost for requests made to [STT](/glossary#stt), [LLM](/glossary#large-language-model), & [TTS](/glossary#tts) providers. ## B ### Backchanneling A...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 20,
+        "title": "Build with tools",
+        "url": "https://docs.vapi.ai/gpt-live/tools",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Build with tools subtitle: >- Connect your service so the assistant can look things up, take actions, and answer questions description: >- How GPT-Live uses tools. Design tool inputs and results, handle actions that change state, return results correctly, handle slow and external work, and connect retrieval, transfers, and MCP tools. slug: gpt-live/tools --- In a GPT-Live assistant, the reasoner calls your tools. The speaker never calls them directly: it delegates, the reasoner decides which tool to use, and it returns what it found for the speaker to use in the conversation. Your...",
+        "score": 0.014285714285714285
+      }
+    ]
+  }
+}

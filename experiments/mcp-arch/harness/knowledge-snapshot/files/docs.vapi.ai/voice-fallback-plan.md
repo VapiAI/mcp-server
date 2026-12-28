@@ -1,0 +1,229 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Voice fallback configuration
+
+> Configure an ordered voice fallback plan in the Dashboard or API, test backup voices, and troubleshoot calls that end before fallback activates.
+
+## Overview
+
+Voice fallback lets you configure an ordered list of backup voices. When the current voice fails or goes silent, the assistant tries the next voice in your plan so the call can continue.
+
+Built-in fallback behavior without a configured plan depends on the selected voice. Configure `voice.fallbackPlan.voices` to choose the backup voices and their order.
+
+> **Note**
+>
+> A fallback plan does not guarantee recovery from every voice error or provider outage. Some failures can end a call before a backup voice starts.
+
+## How it works
+
+Fallback starts when the current voice:
+
+* Returns an error. This includes an error that happens before the call starts listening, for example before an outbound call is answered. The fallback voice takes over when the call starts.
+* Fails partway through a message. The fallback voice takes over for the next turn.
+* Sends no audio within 3 seconds after the model finishes a reply.
+* Sends no audio within 3 seconds after a message, such as a first message, tool message, hook message, transfer message, or the end call message, reaches the voice provider.
+* Stops sending audio for 3 seconds partway through a reply.
+* Can't connect to the provider. Deepgram and ElevenLabs voices fail after three failed connection attempts in a row with no open connection. Inworld voices fail when they run out of connection retries.
+* Finishes an ElevenLabs reply with no audio. Vapi retries that reply once before it switches voices.
+* Is a [custom voice](/customization/custom-voices/custom-tts#your-response-requirements) and your server returns an HTTP error or doesn't respond.
+
+When fallback starts, the assistant:
+
+1. Tries the first voice in `voice.fallbackPlan.voices`.
+2. Tries the next voice if a backup also fails or goes silent.
+3. If no voice succeeds, can end the call after an error. Any `call.ending` [hooks](/assistants/assistant-hooks#example-combine-actions-on-pipeline-error) run before the call ends. After silence, or when an ElevenLabs voice can't connect, the call continues with the current voice. The call can stay silent until the caller hangs up or a silence or duration limit ends it.
+
+After the switch:
+
+* A message that failed before any of it played, including the end call message, is spoken again on the fallback voice.
+* A first message that already started playing isn't repeated or cut off. The fallback voice speaks from the caller's next turn.
+* A squad handoff or transfer keeps the fallback voice. The call doesn't return to the provider that already failed, even when the next assistant's voice uses that provider. An assistant whose voice is on a different provider starts on its own voice.
+* If `modelOutputInMessagesEnabled` is on and the fallback voice isn't from ElevenLabs, Vapi transcribes the assistant's speech instead, so the assistant's turns are still recorded in the transcript and conversation history.
+
+## Configure via Dashboard
+
+#### Open the assistant
+
+Open the [Dashboard](https://dashboard.vapi.ai/). Select **Assistants**, then select an assistant.
+
+#### Open the fallback settings
+
+Select the **Voice** card. Expand **Advanced**, then locate **Fallback Voices**.
+
+#### Add a fallback voice
+
+Select **Add**, then choose a **Provider** and **Voice**. To enter a voice ID instead, select **Add Voice ID Manually**.
+
+#### Review the model
+
+Review the selected **Model**, and choose another model if needed.
+
+#### Configure provider-specific settings (optional)
+
+Expand **Additional Configuration**, then configure the available settings. Review the [provider-specific settings](#provider-specific-settings) for details about each option.
+
+#### Add more fallbacks
+
+Select **Add** to configure another fallback voice. Vapi attempts fallback voices in the order they are listed.
+
+## Configure via API
+
+Add the `fallbackPlan` property to your assistant's voice configuration, and specify the fallback voices within the `voices` property.
+
+> **Note**
+>
+> Fallback voices must be valid JSON configurations, not strings. The order matters—Vapi will choose fallback voices starting from the beginning of the list.
+
+```json
+{
+  "voice": {
+    "provider": "openai",
+    "voiceId": "shimmer",
+    "fallbackPlan": {
+      "voices": [
+        {
+          "provider": "cartesia",
+          "voiceId": "248be419-c632-4f23-adf1-5324ed7dbf1d"
+        },
+        {
+          "provider": "11labs",
+          "voiceId": "cgSgspJ2msm6clMCkdW9",
+          "stability": 0.5,
+          "similarityBoost": 0.75
+        }
+      ]
+    }
+  }
+}
+```
+
+## Troubleshoot voice fallback
+
+If a call ends instead of switching to a backup voice:
+
+#### Inspect the call logs
+
+Open [call logs](/observability/logs/call-logs) and check the `endedReason` and voice errors. If detailed pipeline logs are available, look for a fallback attempt. Some provider connection failures can end the call before fallback starts.
+
+#### Check the fallback plan
+
+Confirm that the assistant or call configuration used for the call includes `voice.fallbackPlan.voices`. Check the order of the backup voices and verify each voice ID, model, and required provider credentials.
+
+#### Test the backup as the primary voice
+
+Make a test call with a known working backup voice as the primary voice. If it produces audio, use that provider as the primary voice for new calls. Then investigate why the original provider did not switch.
+
+#### Share a failing call with support
+
+If the test call still fails or fallback does not start, share the call ID, `endedReason`, and primary and backup providers with [Vapi support](/support).
+
+A test call with an invalid primary voice ID can check whether the plan handles that configuration error. It does not verify fallback during a provider outage.
+
+## Provider-specific settings
+
+Each voice provider supports different configuration options. Expand the accordion below to see available settings for each provider.
+
+#### Azure
+
+* **speed** (0.5-2): Speech rate multiplier. Default is 1.0.
+
+#### Cartesia
+
+* **model**: Select from `sonic-3.5`, `sonic-3.5-2026-05-04`, `sonic-3`, or `sonic-3-2026-01-12`.
+* **language**: Language code for the voice.
+* **experimentalControls.speed**: Speech speed adjustment (-1 to 1). Negative values slow down; positive values speed up.
+* **experimentalControls.emotion**: Array of emotion configurations (e.g., `["happiness:high", "curiosity:medium"]`).
+* **generationConfig** (sonic-3 only):
+  * **speed** (0.6-1.5): Fine-grained speed control.
+  * **volume** (0.5-2.0): Volume adjustment.
+  * **experimental.accentLocalization** (0 or 1): Toggle accent localization.
+
+#### Deepgram
+
+* **model**: Select from `aura` or `aura-2`. Defaults to `aura-2`.
+* **mipOptOut** (boolean): Opt out of the Deepgram Model Improvement Partnership program.
+
+#### ElevenLabs
+
+* **stability** (0-1): Controls voice consistency. Lower values allow more emotional range; higher values produce more stable output.
+* **similarityBoost** (0-1): Enhances similarity to the original voice. Higher values make the voice more similar to the reference.
+* **style** (0-1): Voice style intensity. Higher values amplify the speaker's style.
+* **useSpeakerBoost** (boolean): Enable to boost similarity to the original speaker.
+* **speed** (0.7-1.2): Speech speed multiplier. Default is 1.0.
+* **optimizeStreamingLatency** (0-4): Controls streaming latency optimization. Default is 3.
+* **enableSsmlParsing** (boolean): Enable SSML pronunciation support.
+* **model**: Select from `eleven_flash_v2`, `eleven_flash_v2_5`, `eleven_multilingual_v2`, or `eleven_v3`.
+
+#### Hume
+
+* **model**: Model selection (e.g., `octave2`).
+* **description**: Natural language instructions describing how the speech should sound (tone, intonation, pacing, accent).
+* **isCustomHumeVoice** (boolean): Indicates whether using a custom Hume voice.
+
+#### LMNT
+
+* **speed** (0.25-2): Speech rate multiplier. Default is 1.0.
+* **language**: Two-letter ISO 639-1 language code, or `auto` for auto-detection.
+
+#### Minimax
+
+* **model**: Select from `speech-02-hd`, `speech-02-turbo`, or `speech-2.5-turbo-preview`. Defaults to `speech-02-turbo`.
+* **emotion**: Emotion preset (`happy`, `sad`, `angry`, `fearful`, `surprised`, `disgusted`, `neutral`).
+* **pitch** (-12 to 12): Voice pitch adjustment in semitones.
+* **speed** (0.5-2): Speech speed adjustment.
+* **volume** (0.5-2): Volume adjustment.
+
+#### Neuphonic
+
+* **model**: Model selection (e.g., `neu_fast`).
+* **language**: Language code (required).
+* **speed** (0.25-2): Speech speed multiplier.
+
+#### OpenAI
+
+* **speed** (0.25-4): Speech speed multiplier. Default is 1.0.
+* **model**: Select from `tts-1`, `tts-1-hd`, or `gpt-4o-mini-tts`.
+* **instructions**: Voice prompt to control the generated audio style. Does not work with `tts-1` or `tts-1-hd` models.
+
+#### Rime AI
+
+* **model**: Select from `arcana`, `mistv2`, or `mist`. Defaults to `arcana`.
+* **speed** (0.1+): Speech speed multiplier.
+* **pauseBetweenBrackets** (boolean): Enable pause control using angle brackets (e.g., `<200>` for 200ms pause).
+* **phonemizeBetweenBrackets** (boolean): Enable phonemization using curly brackets (e.g., `{h'El.o}`).
+* **reduceLatency** (boolean): Optimize for reduced streaming latency.
+* **inlineSpeedAlpha**: Inline speed control using alpha notation.
+
+#### SmallestAI
+
+* **model**: Model selection (e.g., `lightning`).
+* **speed**: Speech speed multiplier.
+
+#### WellSaid
+
+* **model**: Model selection.
+* **enableSsml** (boolean): Enable limited SSML translation for input text.
+* **libraryIds**: Array of library IDs to use for voice synthesis.
+
+## Best practices
+
+* Use **different providers** for your fallback voices to reduce the impact of a provider outage.
+* Select voices with **similar characteristics** (tone, accent, gender) to maintain consistency in the user experience.
+* Test the providers in your fallback configuration together to ensure smooth transitions between voices.
+
+## FAQ
+
+#### How will pricing work?
+
+There is no change to the pricing of the voices. Your call will not incur any extra fees while using fallback voices, and you will be able to see the cost for each voice in your end-of-call report. To review a call's costs, see [Call Cost](/observability/logs/call-logs#call-cost) in call logs.
+
+#### How many fallback voices can I configure?
+
+You can configure as many fallback voices as you need. However, we recommend 2-3 fallbacks from different providers for optimal reliability.
+
+#### Will users notice when a fallback is activated?
+
+Users may notice a brief pause and a change in voice characteristics when switching to a fallback voice. Selecting voices with similar properties helps minimize this disruption.

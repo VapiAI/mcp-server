@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Voice AI Prompting Guide subtitle: How to write effective prompts for voice AI assistants slug: prompting-guide description: >- Write effective prompts for Vapi voice AI assistants, with strategies to design, test, and refine prompts that improve reliability and task success. --- ## Overview This guide helps you write effective prompts for Voice AI assistants. Learn how to design, test, and refine prompts to get the best results from your agents. Use these strategies to improve your agent's reliability, success rate, and user experience. ## Download as Markdown Want a denser,...\",\n      \"score\": 0.03177805800756621\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Why prompt engineering matters Prompt engineering is the art of crafting clear, actionable instructions for AI agents. Well-designed prompts: - Guide the AI to produce accurate, relevant, and context-sensitive outputs - Improve the agent's ability to handle requests without human intervention - Increase your overall success rate Poor prompts lead to ambiguous or incorrect results, limiting the agent's utility. Voice prompting also has constraints text prompting doesn't. A system prompt written for a text chatbot will fail in a voice conversation, for three reasons: - **Every token costs...\",\n      \"score\": 0.029418126757516764\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"```text ## Out-of-Scope Requests For requests outside your configured capabilities: \\\"I specialize in [your scope]. For anything else, I can connect you with our team. Would you like me to transfer you now?\\\" ``` ## Making your agent sound human The techniques above will get you a reliable, well-structured voice agent. The techniques in this section are what make callers say \\\"wait — that was AI?\\\" ### Design disfluency into the prompt LLMs default to clean, polished output. In text, that's a feature. In voice, it's the uncanny valley. Real people stutter, restart sentences, and drop filler...\",\n      \"score\": 0.028381642512077296\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Design disfluency into the prompt LLMs default to clean, polished output. In text, that's a feature. In voice, it's the uncanny valley. Real people stutter, restart sentences, and drop filler words. If your agent doesn't, callers will notice — even if they can't articulate why. Disfluency isn't a bug to tolerate; it's a design pattern to implement deliberately: - **Define a disfluency vocabulary** — fillers (um, uh, like, so, well), thinking sounds (let me see, hmm, one sec), stutters (I-I think so, w-well), self-corrects (\\\"It's at 3 — wait, no, 2:30\\\"), and trail-offs (\\\"so if we go that...\",\n      \"score\": 0.028205128205128206\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Overview This guide helps you write effective prompts for Voice AI assistants. Learn how to design, test, and refine prompts to get the best results from your agents. Use these strategies to improve your agent's reliability, success rate, and user experience. ## Download as Markdown Want a denser, single-file version you can keep open in your editor or feed to Claude Code while you build? The `.md` version covers the same material as this guide but is structured as a dense reference — includes a full prompt template, all anti-pattern explanations, and a pre-launch checklist. Drop it into...\",\n      \"score\": 0.028125\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Principles of effective prompts ### Organize prompts into sections Break system prompts into clear sections, each focused on a specific aspect. A production voice prompt has six required sections: | # | Section | Purpose | | --- | --- | --- | | 1 | **Identity & Personality** | Who the assistant is, tone, communication style | | 2 | **Response Guidelines** | How to speak — brevity, formatting, pacing | | 3 | **Guardrails** | Hard constraints that override all other instructions | | 4 | **Context** | Runtime info — caller data, current time, company info | | 5 | **Workflow / Use Cases** |...\",\n      \"score\": 0.027031740495291244\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"```text ## Out-of-Scope Requests For requests outside your configured capabilities: \\\"I specialize in [your scope]. For anything else, I can connect you with our team. Would you like me to transfer you now?\\\" ``` ## Making your agent sound human The techniques above will get you a reliable, well-structured voice agent. The techniques in this section are what make callers say \\\"wait — that was AI?\\\" ### Design disfluency into the prompt LLMs default to clean, polished output. In text, that's a feature. In voice, it's the uncanny valley. Real people stutter, restart sentences, and drop filler...\",\n      \"score\": 0.026779422128259338\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"OpenAI realtime speech-to-speech\",\n      \"url\": \"https://docs.vapi.ai/openai-realtime\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Available models The model picker offers three OpenAI realtime options: | Dashboard option | Model ID | Guidance | |------------------|----------|----------| | GPT Realtime Cluster | `gpt-realtime-2025-08-28` | Existing assistants | | GPT Realtime Mini | `gpt-realtime-mini-2025-12-15` | Cost-sensitive assistants | | GPT Realtime 2 | `gpt-realtime-2` | Recommended for new assistants | ## Voice options Realtime models support a specific set of OpenAI voices optimized for speech-to-speech: <Card title=\\\"Standard Voices\\\" > Available across all realtime models: - `alloy` - Neutral and balanced -...\",\n      \"score\": 0.026438310608579978\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## The process Follow a structured approach to prompt engineering: <Steps> <Step title=\\\"Design\\\"> Craft your initial prompt, considering the specific task, context, and desired outcome. Use the six-section structure described under [Principles](#principles-of-effective-prompts). Clear and detailed prompts help guide the AI in understanding your needs. </Step> <Step title=\\\"Test\\\"> Run the prompt through real calls. Evaluate whether the response aligns with your expectations and meets the intended goal. Listen end-to-end — TTS and turn-taking matter as much as content. </Step> <Step...\",\n      \"score\": 0.0264301860545992\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"```text ## Out-of-Scope Requests For requests outside your configured capabilities: \\\"I specialize in [your scope]. For anything else, I can connect you with our team. Would you like me to transfer you now?\\\" ``` ## Making your agent sound human The techniques above will get you a reliable, well-structured voice agent. The techniques in this section are what make callers say \\\"wait — that was AI?\\\" ### Design disfluency into the prompt LLMs default to clean, polished output. In text, that's a feature. In voice, it's the uncanny valley. Real people stutter, restart sentences, and drop filler...\",\n      \"score\": 0.025904203323558164\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Download as Markdown Want a denser, single-file version you can keep open in your editor or feed to Claude Code while you build? The `.md` version covers the same material as this guide but is structured as a dense reference — includes a full prompt template, all anti-pattern explanations, and a pre-launch checklist. Drop it into Claude Code (or any AI coding assistant) as context. <Download src=\\\"file:static/vapi-prompt-reference.md\\\"> <Button>Download Vapi Prompt Reference (.md)</Button> </Download> ## Why prompt engineering matters Prompt engineering is the art of crafting clear,...\",\n      \"score\": 0.025332691999358666\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"```text ## Out-of-Scope Requests For requests outside your configured capabilities: \\\"I specialize in [your scope]. For anything else, I can connect you with our team. Would you like me to transfer you now?\\\" ``` ## Making your agent sound human The techniques above will get you a reliable, well-structured voice agent. The techniques in this section are what make callers say \\\"wait — that was AI?\\\" ### Design disfluency into the prompt LLMs default to clean, polished output. In text, that's a feature. In voice, it's the uncanny valley. Real people stutter, restart sentences, and drop filler...\",\n      \"score\": 0.024706420619185605\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Principles of effective prompts ### Organize prompts into sections Break system prompts into clear sections, each focused on a specific aspect. A production voice prompt has six required sections: | # | Section | Purpose | | --- | --- | --- | | 1 | **Identity & Personality** | Who the assistant is, tone, communication style | | 2 | **Response Guidelines** | How to speak — brevity, formatting, pacing | | 3 | **Guardrails** | Hard constraints that override all other instructions | | 4 | **Context** | Runtime info — caller data, current time, company info | | 5 | **Workflow / Use Cases** |...\",\n      \"score\": 0.02456928838951311\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Set response guidelines Response guidelines control how the agent communicates. These rules prevent the most common voice issues: verbosity, unnatural formatting, and confusing speech. ```text # Response Guidelines - Use clear, concise language with natural contractions - Keep responses to one or two sentences maximum - Ask only one question at a time - Paraphrase each action you intend to take to inform the caller - For dates, money, phone numbers, etc. use the spoken form (e.g. \\\"January second, twenty twenty-five\\\", \\\"two hundred dollars and forty cents\\\", \\\"five five five, two three nine,...\",\n      \"score\": 0.02150786308973173\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Include fallback and error handling Always include fallback options and error-handling mechanisms in your prompts so the agent responds predictably when things go wrong. **Unclear input:** ```text ## Unclear Input If you cannot understand the caller's request: \\\"I'm sorry, I didn't quite catch that. Could you please repeat that?\\\" If still unclear after two attempts: \\\"I'm having trouble understanding. Let me transfer you to someone who can help.\\\" ``` **Tool failures:** ```text ## System Issues If a tool call fails: \\\"I'm having a brief issue accessing our system. Let me try again.\\\" If it...\",\n      \"score\": 0.02097902097902098\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Voicemail tool\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Voicemail tool subtitle: >- Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling slug: tools/voicemail-tool description: >- Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. --- ## Overview The Voicemail tool gives your assistant direct control over what happens when it reaches a voicemail system. Unlike [automatic voicemail detection](/calls/voicemail-detection), which operates independently of your assistant, this tool lets your assistant decide...\",\n      \"score\": 0.020833333333333332\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Migration guide\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Design conversations\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/design\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Example: split a scheduling prompt - **The first paragraph** states the caller's aim and what a finished call means, so the speaker knows when it's done. - **Facts you can share without checking** gives the speaker stable answers it can use during a wait, without a lookup. - **The delegation policy** lists every trigger, including answers to the reasoner's questions and ending the call. - **While work is running** covers both a wait that can be used and one that's blocked, and rules out filler. - **Results** covers stale results, corrections, and read-back before an action. - **The...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Migration guide\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Proxy server guide\",\n      \"url\": \"https://docs.vapi.ai/security-and-privacy/proxy-server\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Proxy server guide subtitle: >- Keep assistant configs and API keys on your backend. Route Web SDK calls through your proxy slug: security-and-privacy/proxy-server description: >- Keep Vapi assistant configs and API keys on your backend by routing Web SDK calls through a proxy server that maps frontend data to Vapi API calls. --- ## Overview Proxy server keeps assistant configs and API keys on your backend. Frontend sends custom data, backend maps to Vapi calls. **Flow**: Frontend -> Your Proxy -> Vapi API -> Response -> Frontend <Warning>Never expose your private API key in the...\",\n      \"score\": 0.015625\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Voice AI Prompting Guide subtitle: How to write effective prompts for voice AI assistants slug: prompting-guide description: >- Write effective prompts for Vapi voice AI assistants, with strategies to design, test, and refine prompts that improve reliability and task success. --- ## Overview This guide helps you write effective prompts for Voice AI assistants. Learn how to design, test, and refine prompts to get the best results from your agents. Use these strategies to improve your agent's reliability, success rate, and user experience. ## Download as Markdown Want a denser,...",
+        "score": 0.03177805800756621
+      },
+      {
+        "rank": 2,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Why prompt engineering matters Prompt engineering is the art of crafting clear, actionable instructions for AI agents. Well-designed prompts: - Guide the AI to produce accurate, relevant, and context-sensitive outputs - Improve the agent's ability to handle requests without human intervention - Increase your overall success rate Poor prompts lead to ambiguous or incorrect results, limiting the agent's utility. Voice prompting also has constraints text prompting doesn't. A system prompt written for a text chatbot will fail in a voice conversation, for three reasons: - **Every token costs...",
+        "score": 0.029418126757516764
+      },
+      {
+        "rank": 3,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "```text ## Out-of-Scope Requests For requests outside your configured capabilities: \"I specialize in [your scope]. For anything else, I can connect you with our team. Would you like me to transfer you now?\" ``` ## Making your agent sound human The techniques above will get you a reliable, well-structured voice agent. The techniques in this section are what make callers say \"wait — that was AI?\" ### Design disfluency into the prompt LLMs default to clean, polished output. In text, that's a feature. In voice, it's the uncanny valley. Real people stutter, restart sentences, and drop filler...",
+        "score": 0.028381642512077296
+      },
+      {
+        "rank": 4,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Design disfluency into the prompt LLMs default to clean, polished output. In text, that's a feature. In voice, it's the uncanny valley. Real people stutter, restart sentences, and drop filler words. If your agent doesn't, callers will notice — even if they can't articulate why. Disfluency isn't a bug to tolerate; it's a design pattern to implement deliberately: - **Define a disfluency vocabulary** — fillers (um, uh, like, so, well), thinking sounds (let me see, hmm, one sec), stutters (I-I think so, w-well), self-corrects (\"It's at 3 — wait, no, 2:30\"), and trail-offs (\"so if we go that...",
+        "score": 0.028205128205128206
+      },
+      {
+        "rank": 5,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Overview This guide helps you write effective prompts for Voice AI assistants. Learn how to design, test, and refine prompts to get the best results from your agents. Use these strategies to improve your agent's reliability, success rate, and user experience. ## Download as Markdown Want a denser, single-file version you can keep open in your editor or feed to Claude Code while you build? The `.md` version covers the same material as this guide but is structured as a dense reference — includes a full prompt template, all anti-pattern explanations, and a pre-launch checklist. Drop it into...",
+        "score": 0.028125
+      },
+      {
+        "rank": 6,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Principles of effective prompts ### Organize prompts into sections Break system prompts into clear sections, each focused on a specific aspect. A production voice prompt has six required sections: | # | Section | Purpose | | --- | --- | --- | | 1 | **Identity & Personality** | Who the assistant is, tone, communication style | | 2 | **Response Guidelines** | How to speak — brevity, formatting, pacing | | 3 | **Guardrails** | Hard constraints that override all other instructions | | 4 | **Context** | Runtime info — caller data, current time, company info | | 5 | **Workflow / Use Cases** |...",
+        "score": 0.027031740495291244
+      },
+      {
+        "rank": 7,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "```text ## Out-of-Scope Requests For requests outside your configured capabilities: \"I specialize in [your scope]. For anything else, I can connect you with our team. Would you like me to transfer you now?\" ``` ## Making your agent sound human The techniques above will get you a reliable, well-structured voice agent. The techniques in this section are what make callers say \"wait — that was AI?\" ### Design disfluency into the prompt LLMs default to clean, polished output. In text, that's a feature. In voice, it's the uncanny valley. Real people stutter, restart sentences, and drop filler...",
+        "score": 0.026779422128259338
+      },
+      {
+        "rank": 8,
+        "title": "OpenAI realtime speech-to-speech",
+        "url": "https://docs.vapi.ai/openai-realtime",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Available models The model picker offers three OpenAI realtime options: | Dashboard option | Model ID | Guidance | |------------------|----------|----------| | GPT Realtime Cluster | `gpt-realtime-2025-08-28` | Existing assistants | | GPT Realtime Mini | `gpt-realtime-mini-2025-12-15` | Cost-sensitive assistants | | GPT Realtime 2 | `gpt-realtime-2` | Recommended for new assistants | ## Voice options Realtime models support a specific set of OpenAI voices optimized for speech-to-speech: <Card title=\"Standard Voices\" > Available across all realtime models: - `alloy` - Neutral and balanced -...",
+        "score": 0.026438310608579978
+      },
+      {
+        "rank": 9,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## The process Follow a structured approach to prompt engineering: <Steps> <Step title=\"Design\"> Craft your initial prompt, considering the specific task, context, and desired outcome. Use the six-section structure described under [Principles](#principles-of-effective-prompts). Clear and detailed prompts help guide the AI in understanding your needs. </Step> <Step title=\"Test\"> Run the prompt through real calls. Evaluate whether the response aligns with your expectations and meets the intended goal. Listen end-to-end — TTS and turn-taking matter as much as content. </Step> <Step...",
+        "score": 0.0264301860545992
+      },
+      {
+        "rank": 10,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "```text ## Out-of-Scope Requests For requests outside your configured capabilities: \"I specialize in [your scope]. For anything else, I can connect you with our team. Would you like me to transfer you now?\" ``` ## Making your agent sound human The techniques above will get you a reliable, well-structured voice agent. The techniques in this section are what make callers say \"wait — that was AI?\" ### Design disfluency into the prompt LLMs default to clean, polished output. In text, that's a feature. In voice, it's the uncanny valley. Real people stutter, restart sentences, and drop filler...",
+        "score": 0.025904203323558164
+      },
+      {
+        "rank": 11,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Download as Markdown Want a denser, single-file version you can keep open in your editor or feed to Claude Code while you build? The `.md` version covers the same material as this guide but is structured as a dense reference — includes a full prompt template, all anti-pattern explanations, and a pre-launch checklist. Drop it into Claude Code (or any AI coding assistant) as context. <Download src=\"file:static/vapi-prompt-reference.md\"> <Button>Download Vapi Prompt Reference (.md)</Button> </Download> ## Why prompt engineering matters Prompt engineering is the art of crafting clear,...",
+        "score": 0.025332691999358666
+      },
+      {
+        "rank": 12,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "```text ## Out-of-Scope Requests For requests outside your configured capabilities: \"I specialize in [your scope]. For anything else, I can connect you with our team. Would you like me to transfer you now?\" ``` ## Making your agent sound human The techniques above will get you a reliable, well-structured voice agent. The techniques in this section are what make callers say \"wait — that was AI?\" ### Design disfluency into the prompt LLMs default to clean, polished output. In text, that's a feature. In voice, it's the uncanny valley. Real people stutter, restart sentences, and drop filler...",
+        "score": 0.024706420619185605
+      },
+      {
+        "rank": 13,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Principles of effective prompts ### Organize prompts into sections Break system prompts into clear sections, each focused on a specific aspect. A production voice prompt has six required sections: | # | Section | Purpose | | --- | --- | --- | | 1 | **Identity & Personality** | Who the assistant is, tone, communication style | | 2 | **Response Guidelines** | How to speak — brevity, formatting, pacing | | 3 | **Guardrails** | Hard constraints that override all other instructions | | 4 | **Context** | Runtime info — caller data, current time, company info | | 5 | **Workflow / Use Cases** |...",
+        "score": 0.02456928838951311
+      },
+      {
+        "rank": 14,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Set response guidelines Response guidelines control how the agent communicates. These rules prevent the most common voice issues: verbosity, unnatural formatting, and confusing speech. ```text # Response Guidelines - Use clear, concise language with natural contractions - Keep responses to one or two sentences maximum - Ask only one question at a time - Paraphrase each action you intend to take to inform the caller - For dates, money, phone numbers, etc. use the spoken form (e.g. \"January second, twenty twenty-five\", \"two hundred dollars and forty cents\", \"five five five, two three nine,...",
+        "score": 0.02150786308973173
+      },
+      {
+        "rank": 15,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Include fallback and error handling Always include fallback options and error-handling mechanisms in your prompts so the agent responds predictably when things go wrong. **Unclear input:** ```text ## Unclear Input If you cannot understand the caller's request: \"I'm sorry, I didn't quite catch that. Could you please repeat that?\" If still unclear after two attempts: \"I'm having trouble understanding. Let me transfer you to someone who can help.\" ``` **Tool failures:** ```text ## System Issues If a tool call fails: \"I'm having a brief issue accessing our system. Let me try again.\" If it...",
+        "score": 0.02097902097902098
+      },
+      {
+        "rank": 16,
+        "title": "Voicemail tool",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Voicemail tool subtitle: >- Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling slug: tools/voicemail-tool description: >- Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. --- ## Overview The Voicemail tool gives your assistant direct control over what happens when it reaches a voicemail system. Unlike [automatic voicemail detection](/calls/voicemail-detection), which operates independently of your assistant, this tool lets your assistant decide...",
+        "score": 0.020833333333333332
+      },
+      {
+        "rank": 17,
+        "title": "Migration guide",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 18,
+        "title": "Design conversations",
+        "url": "https://docs.vapi.ai/gpt-live/design",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Example: split a scheduling prompt - **The first paragraph** states the caller's aim and what a finished call means, so the speaker knows when it's done. - **Facts you can share without checking** gives the speaker stable answers it can use during a wait, without a lookup. - **The delegation policy** lists every trigger, including answers to the reasoner's questions and ending the call. - **While work is running** covers both a wait that can be used and one that's blocked, and rules out filler. - **Results** covers stale results, corrections, and read-back before an action. - **The...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 19,
+        "title": "Migration guide",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/migration-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Vapi model migration guide subtitle: >- How to test and switch your assistant's model safely with your coding agent, for any model change description: >- Test and switch a Vapi assistant's model with a coding agent and Vapi's migration agent skills: map calls, run simulations, compare copies, and roll out. slug: migrating-from-gpt-4-1/migration-guide --- ## The migration guide A safe migration starts with a good evaluation set: tests you run on your current model and the new one, so regressions show up before callers hear them. If you don't have one, we recommend building it as...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 20,
+        "title": "Proxy server guide",
+        "url": "https://docs.vapi.ai/security-and-privacy/proxy-server",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Proxy server guide subtitle: >- Keep assistant configs and API keys on your backend. Route Web SDK calls through your proxy slug: security-and-privacy/proxy-server description: >- Keep Vapi assistant configs and API keys on your backend by routing Web SDK calls through a proxy server that maps frontend data to Vapi API calls. --- ## Overview Proxy server keeps assistant configs and API keys on your backend. Frontend sends custom data, backend maps to Vapi calls. **Flow**: Frontend -> Your Proxy -> Vapi API -> Response -> Frontend <Warning>Never expose your private API key in the...",
+        "score": 0.015625
+      }
+    ]
+  }
+}

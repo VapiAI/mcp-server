@@ -1,0 +1,27 @@
+{
+  "sha": "e84e51dc41af2d729c1273e91e72e6320e66b3cb",
+  "node_id": "C_kwDORH4tndoAKGU4NGU1MWRjNDFhZjJkNzI5YzEyNzNlOTFlNzJlNjMyMGU2NmIzY2I",
+  "url": "https://api.github.com/repos/VapiAI/skills/commits/e84e51dc41af2d729c1273e91e72e6320e66b3cb",
+  "html_url": "https://github.com/VapiAI/skills/commit/e84e51dc41af2d729c1273e91e72e6320e66b3cb",
+  "commit": {
+    "message": "Merge pull request #30 from VapiAI/shuaib/restore-sapien-card\n\nRestore the Sapien model card",
+    "tree": {
+      "sha": "9176da8fcfda6d339b7b5df5cee260cbe6f0a626",
+      "url": "https://api.github.com/repos/VapiAI/skills/git/trees/9176da8fcfda6d339b7b5df5cee260cbe6f0a626"
+    },
+    "author": {
+      "date": "2026-12-02T18:11:24Z"
+    },
+    "committer": {
+      "date": "2026-12-02T18:11:24Z"
+    }
+  },
+  "parents": [
+    {
+      "sha": "8e350fdcac5ffc2f62889614ab21cd4d74cfb2af"
+    },
+    {
+      "sha": "9b9e26845befb666bc161a4bafe1022a8019b8e2"
+    }
+  ]
+}

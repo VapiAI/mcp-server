@@ -1,0 +1,68 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Migrate from GPT-4.1 to 5.6 Terra or 6.1 Terra\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6.1 Terra against GPT-4.1 on several real assistants. Your assistant may behave differently in ways our tests didn't show, so test your own key scenarios before you switch. For our recom…\",\n      \"score\": 1,\n      \"excerpt\": \"Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration.\\nThis page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6.1 Terra against GPT-4.1 on several real assistants. Your assistant may behave differently in ways our tests didn't show, so test your own key scenarios before you switch.\\nFor our recommendation, see Migrating from GPT-4.1.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Recommended settings\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra#recommended-settings\",\n      \"anchor\": \"recommended-settings\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Set these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are. For 5.6 Terra, set model to gpt-5.6-terra and keep the other settings the same.\",\n      \"score\": 0.5,\n      \"excerpt\": \"Set these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are.\\nFor 5.6 Terra, set model to gpt-5.6-terra and keep the other settings the same.\",\n      \"codeExample\": \"{\\n  \\\"model\\\": {\\n    \\\"provider\\\": \\\"openai\\\",\\n    \\\"model\\\": \\\"gpt-6.1-terra\\\",\\n    \\\"reasoningEffort\\\": \\\"low\\\",\\n    \\\"serviceTier\\\": \\\"fast\\\"\\n  }\\n}\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"November 23, 2026\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2026/11/23\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"What's New: Week of November 23, 2026 New models and transcribers GPT-6.1 Terra: OpenAI's GPT-6.1 Terra model (gpt-6.1-terra) is now available, with tool calls, parallel tool calls, and structured outputs. Its default reasoning effort is low, and minimal isn't supported. ElevenLabs Scribe v3 Live: ElevenLabs transcribers now support Scribe v3 Live (scribe_v3_live), shown as Beta in the Dashboard.…\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"What's New: Week of November 23, 2026\\nNew models and transcribers\\nGPT-6.1 Terra: OpenAI's GPT-6.1 Terra model (gpt-6.1-terra) is now available, with tool calls, parallel tool calls, and structured outputs. Its default reasoning effort is low, and minimal isn't supported.\\n\\nElevenLabs Scribe v3 Live: ElevenLabs transcribers now support Scribe v3 Live (scribe_v3_live), shown as Beta in the Dashboard. Set language to multi to transcribe callers who switch languages during a call, and use the new languages list to hint which languages to expect. Scribe v3 Live accepts keyterms, up to 50 terms of 20 characters each.\\n\\n\\nFeatures\\nKeypad entries without a reply: Keypad input has two new settings in keypadInputPlan, both off by default. Set triggerResponseEnabled to false to add the caller's keypad entry to the conversation without the assistant replying right away; the assistant sees it on the caller's next turn. Set variableName to save each entry as a call variable, with leading zeros kept, so you can use it in a transfer destination such …\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Service tier\",\n      \"url\": \"https://docs.vapi.ai/providers/model/openai#service-tier\",\n      \"anchor\": \"service-tier\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"For latency-sensitive assistants, you can run supported OpenAI models in OpenAI's faster processing tier. In the assistant's model settings, turn on Priority processing. Through the API, set model.serviceTier on a supported model. Value Behavior fast Requests OpenAI's fast processing tier for lower latency, billed at OpenAI's fast-tier rates. If OpenAI downgrades the request under load, the call …\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Reasoning effort\",\n      \"url\": \"https://docs.vapi.ai/providers/model/openai#reasoning-effort\",\n      \"anchor\": \"reasoning-effort\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Reasoning models think before they answer. Set model.reasoningEffort to control how much. A lower effort reduces latency and cost, which suits most voice calls. A higher effort can help with harder tasks. Each model accepts only the efforts OpenAI supports for it: Model Accepted values GPT 6.1 Terra, GPT 6 Luna none, low, medium, high, xhigh GPT 5.6 Sol, GPT 5.6 Terra, GPT 5.6 Luna none, low, med…\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Language model\",\n      \"url\": \"https://docs.vapi.ai/providers/model/openai#language-model\",\n      \"anchor\": \"language-model\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Set model.provider to openai and model.model to a GPT model. For additional API configuration options, review the OpenAIModel fields in the Create Assistant API reference. Model Model ID GPT 6.1 Terra gpt-6.1-terra GPT 6 Luna gpt-6-luna GPT 5.6 Sol gpt-5.6-sol GPT 5.6 Terra gpt-5.6-terra GPT 5.6 Luna gpt-5.6-luna GPT 5.5 gpt-5.5 GPT Instant (latest) chat-latest GPT 5.4 gpt-5.4 GPT 5.4 Mini gpt-5.…\",\n      \"score\": 0.16666666666666666\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Migrate from GPT-4.1 to 5.6 Terra or 6.1 Terra",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra",
+        "kind": "markdown",
+        "snippet": "Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6.1 Terra against GPT-4.1 on several real assistants. Your assistant may behave differently in ways our tests didn't show, so test your own key scenarios before you switch. For our recom…",
+        "score": 1,
+        "excerpt": "Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration.\nThis page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6.1 Terra against GPT-4.1 on several real assistants. Your assistant may behave differently in ways our tests didn't show, so test your own key scenarios before you switch.\nFor our recommendation, see Migrating from GPT-4.1."
+      },
+      {
+        "rank": 2,
+        "title": "Recommended settings",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra#recommended-settings",
+        "anchor": "recommended-settings",
+        "kind": "markdown",
+        "snippet": "Set these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are. For 5.6 Terra, set model to gpt-5.6-terra and keep the other settings the same.",
+        "score": 0.5,
+        "excerpt": "Set these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are.\nFor 5.6 Terra, set model to gpt-5.6-terra and keep the other settings the same.",
+        "codeExample": "{\n  \"model\": {\n    \"provider\": \"openai\",\n    \"model\": \"gpt-6.1-terra\",\n    \"reasoningEffort\": \"low\",\n    \"serviceTier\": \"fast\"\n  }\n}"
+      },
+      {
+        "rank": 3,
+        "title": "November 23, 2026",
+        "url": "https://docs.vapi.ai/whats-new/2026/11/23",
+        "kind": "changelog",
+        "snippet": "What's New: Week of November 23, 2026 New models and transcribers GPT-6.1 Terra: OpenAI's GPT-6.1 Terra model (gpt-6.1-terra) is now available, with tool calls, parallel tool calls, and structured outputs. Its default reasoning effort is low, and minimal isn't supported. ElevenLabs Scribe v3 Live: ElevenLabs transcribers now support Scribe v3 Live (scribe_v3_live), shown as Beta in the Dashboard.…",
+        "score": 0.3333333333333333,
+        "excerpt": "What's New: Week of November 23, 2026\nNew models and transcribers\nGPT-6.1 Terra: OpenAI's GPT-6.1 Terra model (gpt-6.1-terra) is now available, with tool calls, parallel tool calls, and structured outputs. Its default reasoning effort is low, and minimal isn't supported.\n\nElevenLabs Scribe v3 Live: ElevenLabs transcribers now support Scribe v3 Live (scribe_v3_live), shown as Beta in the Dashboard. Set language to multi to transcribe callers who switch languages during a call, and use the new languages list to hint which languages to expect. Scribe v3 Live accepts keyterms, up to 50 terms of 20 characters each.\n\n\nFeatures\nKeypad entries without a reply: Keypad input has two new settings in keypadInputPlan, both off by default. Set triggerResponseEnabled to false to add the caller's keypad entry to the conversation without the assistant replying right away; the assistant sees it on the caller's next turn. Set variableName to save each entry as a call variable, with leading zeros kept, so you can use it in a transfer destination such …"
+      },
+      {
+        "rank": 4,
+        "title": "Service tier",
+        "url": "https://docs.vapi.ai/providers/model/openai#service-tier",
+        "anchor": "service-tier",
+        "kind": "markdown",
+        "snippet": "For latency-sensitive assistants, you can run supported OpenAI models in OpenAI's faster processing tier. In the assistant's model settings, turn on Priority processing. Through the API, set model.serviceTier on a supported model. Value Behavior fast Requests OpenAI's fast processing tier for lower latency, billed at OpenAI's fast-tier rates. If OpenAI downgrades the request under load, the call …",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "Reasoning effort",
+        "url": "https://docs.vapi.ai/providers/model/openai#reasoning-effort",
+        "anchor": "reasoning-effort",
+        "kind": "markdown",
+        "snippet": "Reasoning models think before they answer. Set model.reasoningEffort to control how much. A lower effort reduces latency and cost, which suits most voice calls. A higher effort can help with harder tasks. Each model accepts only the efforts OpenAI supports for it: Model Accepted values GPT 6.1 Terra, GPT 6 Luna none, low, medium, high, xhigh GPT 5.6 Sol, GPT 5.6 Terra, GPT 5.6 Luna none, low, med…",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "Language model",
+        "url": "https://docs.vapi.ai/providers/model/openai#language-model",
+        "anchor": "language-model",
+        "kind": "markdown",
+        "snippet": "Set model.provider to openai and model.model to a GPT model. For additional API configuration options, review the OpenAIModel fields in the Create Assistant API reference. Model Model ID GPT 6.1 Terra gpt-6.1-terra GPT 6 Luna gpt-6-luna GPT 5.6 Sol gpt-5.6-sol GPT 5.6 Terra gpt-5.6-terra GPT 5.6 Luna gpt-5.6-luna GPT 5.5 gpt-5.5 GPT Instant (latest) chat-latest GPT 5.4 gpt-5.4 GPT 5.4 Mini gpt-5.…",
+        "score": 0.16666666666666666
+      }
+    ]
+  }
+}

@@ -1,0 +1,296 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Outbound Calling
+
+> Send outbound calls from Vapi programmatically, placing single or batch calls and scheduling them for reminders, surveys, and automated call campaigns.
+
+## Introduction to Outbound Calling
+
+Vapi's outbound calling API lets you programmatically initiate single or batch calls to any phone number. You can schedule calls for specific dates and times, ideal for time-sensitive communications. Easily integrate outbound calling into your app for appointment reminders, automated surveys, and call campaigns.
+
+If you're using an AI coding assistant to place or test a call through the API, the [create-call skill](/agent-skills#create-call) covers one-off, scheduled, web, and simple batch calls.
+
+## Prerequisites
+
+* **Vapi Account**: Access to the Vapi Dashboard for configuration.
+* **Configured Assistant**: Either a saved assistant or a transient assistant.
+* **Phone Number**: Either an imported phone number from one of the supported providers. (Note: You cannot make outbound or international calls with a free Vapi number).
+* **Customer's Phone Number**: The phone number that you want to call.
+
+## Outbound Calls
+
+You can place an outbound call from one of your phone numbers using the [`/call`](/api-reference/calls/create) endpoint.
+
+1. **Specify an Assistant:** you must specify either a transient assistant in the `assistant` field or reuse a saved assistant in the `assistantId` field.
+2. **Get a Phone Number:** provide the `phoneNumberId` of the imported number you wish to call from.
+3. **Provide a Destination:** Finally, pass the customer's phone number or SIP URI in [`customer`](/api-reference/calls/create#request.body.customer).
+
+Provide your authorization token and now we're ready to issue the API call!
+
+```json
+{
+    "assistantId": "assistant-id",
+    "phoneNumberId": "phone-number-id",
+    "customer": {
+        "number": "+11231231234"
+    }
+}
+```
+
+## Outbound calls with versioning
+
+By default, an outbound call placed with a saved `assistantId` uses the assistant's **current published version**.
+
+To pin the call to a specific published version instead, add `assistantVersion` (a version label like `v3`) alongside the `assistantId`. Version pinning works only with a saved `assistantId`; it is rejected with a transient `assistant`.
+
+```json
+{
+    "assistantId": "assistant-id",
+    "assistantVersion": "v3",
+    "phoneNumberId": "phone-number-id",
+    "customer": {
+        "number": "+11231231234"
+    }
+}
+```
+
+For the full versioning model, including publishing, restoring, and pinning tool versions, see [Versioning](/assistants/versioning).
+
+## Scheduling Outbound Calls
+
+To schedule a call for the future, use the [`schedulePlan`](/api-reference/calls/create#request.body.schedulePlan) parameter and pass a future ISO date-time string to `earliestAt`. This will be the earliest time Vapi will attempt to trigger the outbound call. You may also provider `latestAt`, which will be the latest time Vapi will attempt to trigger the call.
+
+When you schedule a call, we will save the Assistant, Phone Number, and Customer Number resources and refetch them at the time of the call. If you choose to provide a saved assistant through `assistantId`, we will pick up the most up-to-date version of your assistant at the call time. Likewise, if you delete your saved assistant, the call will fail! To ensure the call is issued with a static version of an assistant, pass it as a transient assistant through the `assistant` parameter.
+
+```json
+{
+    "assistantId": "assistant-id",
+    "phoneNumberId": "phone-number-id",
+    "customer": {
+        "number": "+11231231234"
+    },
+    "schedulePlan": {
+        "earliestAt": "2025-05-30T00:00:00Z"
+    }
+}
+```
+
+## Batch Calling \[#batch-calling]
+
+To call more than one number at a time, use the [`customers`](/api-reference/calls/create#request.body.customers) parameter to pass an array of `customer`. To provide customer specific assistant overrides, please call the endpoint separately for each destination number.
+
+Use both `customers` and `schedulePlan` together to schedule batched calls.
+
+```json
+{
+    "assistantId": "assistant-id",
+    "phoneNumberId": "phone-number-id",
+    "customers": [
+        {
+            "number": "+11231231234"
+        },
+        {
+            "number": "+12342342345"
+        }
+    ],
+    "schedulePlan": {
+        "earliestAt": "2025-05-30T00:00:00Z"
+    }
+}
+```
+
+## Creating Outboud Calls from the Dashboard
+
+Learn more about how to launch [Outbound Calling Campaigns via Dashboard](/outbound-campaigns/quickstart)
+
+## Trusted Calling and Caller ID
+
+To maximize call answer rates and establish trust with recipients, you should implement proper caller identification and trusted calling standards. This involves several key components that work together to verify your identity and build caller reputation.
+
+### STIR/SHAKEN Implementation
+
+**STIR/SHAKEN** (Secure Telephone Identity Revisited / Signature-based Handling of Asserted Information using toKENs) is a framework designed to combat robocalls and caller ID spoofing by digitally signing calls to verify the caller's identity.
+
+When you make outbound calls, STIR/SHAKEN provides three levels of attestation:
+
+* **Level A (Full Attestation)**: The service provider has verified both the caller's identity and their right to use the calling number
+* **Level B (Partial Attestation)**: The service provider has verified the caller's identity but not their right to use the number
+* **Level C (Gateway Attestation)**: The service provider has authenticated the call source but cannot verify the caller's identity
+
+To enable STIR/SHAKEN on your Twilio numbers:
+
+1. **Complete Trust Hub verification** in your Twilio Console
+2. **Submit business information** including legal business name, address, and authorized representative details
+3. **Provide supporting documentation** such as business registration and tax identification
+4. **Wait for approval** - the verification process typically takes 5-7 business days
+
+> **Note**
+>
+> STIR/SHAKEN is currently required for US and Canadian calling. Implementation helps ensure your calls are properly authenticated and less likely to be flagged as spam.
+
+Learn more: [Twilio STIR/SHAKEN Documentation](https://www.twilio.com/docs/voice/trusted-calling-with-shakenstir)
+
+### CNAM Registry Registration
+
+**CNAM** (Caller Name) displays your business name instead of just your phone number when you call someone. This significantly improves answer rates and establishes professional credibility.
+
+To register your business name with the CNAM database through your phone number provider:
+
+#### Access CNAM registration
+
+Navigate to your phone number provider's CNAM registration portal (e.g., Twilio Console → Phone Numbers → Manage → Caller ID)
+
+#### Complete business profile
+
+Provide your complete business information:
+
+* **Legal business name** (exactly as registered with your EIN)
+* **Business address** and contact information
+* **Business type** and industry classification
+* **Tax identification number** or business registration details
+
+#### Designate authorized representative
+
+Assign a point of contact with authority to make changes:
+
+* Full name and business title
+* Direct phone number and email address
+* Verification that they're authorized to represent the business
+
+#### Submit for verification
+
+Submit your application for review. Processing typically takes 3-5 business days, and you'll receive confirmation once approved.
+
+> **Tip**
+>
+> Use an email address associated with your business domain rather than personal email addresses to expedite the approval process.
+
+Learn more: [Twilio CNAM Branding Guide](https://www.twilio.com/docs/voice/brand-your-calls-using-cnam)
+
+### Caller Reputation Databases
+
+Beyond CNAM registration, registering with major caller reputation databases helps establish trust and reduces the likelihood of your calls being flagged as spam or blocked.
+
+#### First Orion Registration
+
+[First Orion](https://firstorion.com/) provides caller identification and spam protection services used by major carriers and call-blocking apps.
+
+**Registration benefits:**
+
+* Displays your business name and logo on supported devices
+* Reduces spam flagging and call blocking
+* Provides branded calling experience
+
+**Registration process:**
+
+1. Visit the First Orion business portal
+2. Verify your business ownership of the phone numbers
+3. Submit branding assets (logo, business description)
+4. Complete the verification process
+
+#### Hiya (Free Caller Registry)
+
+[Hiya](https://www.hiya.com/) operates one of the largest caller ID and spam protection networks, powering caller identification for millions of users.
+
+**Benefits of Hiya registration:**
+
+* Enhanced caller ID display across multiple platforms
+* Protection against false spam reporting
+* Access to call analytics and reputation monitoring
+
+**Registration steps:**
+
+1. Create a business account on Hiya's platform
+2. Verify ownership of your phone numbers
+3. Submit business profile and branding information
+4. Monitor your caller reputation through their dashboard
+
+### Spam Monitoring and Phone Number Health
+
+Proactive monitoring of your phone number reputation is essential to maintain high answer rates and prevent spam labeling. Several tools and services can help you track and remediate spam labels before they impact your campaigns.
+
+#### Twilio Voice Integrity
+
+[Twilio Voice Integrity](https://www.twilio.com/docs/voice/spam-monitoring-with-voiceintegrity) helps remediate spam labels on your phone numbers and monitor their reputation across major carrier networks.
+
+**What Voice Integrity provides:**
+
+* **Spam label remediation** for T-Mobile, Sprint, and AT\&T networks
+* **Reputation monitoring** across carrier analytic engines
+* **Automatic registration** of your Twilio phone numbers with carrier databases
+* **Integration with Trust Hub** for streamlined verification
+
+**Getting started with Voice Integrity:**
+
+#### Meet prerequisites
+
+* Ensure you have an approved Primary Customer Profile in Trust Hub
+* For ISVs: obtain approved secondary customer profiles for tenants
+
+#### Register through Trust Hub
+
+* Access Voice Integrity through your Twilio Console
+* Complete the registration process via Trust Hub REST API or console
+* Your numbers will be automatically registered with carrier analytic engines
+
+#### Monitor and maintain
+
+* Voice Integrity will automatically work to remediate spam labels
+* Future updates will include reputation monitoring and degradation alerts
+* Verizon Wireless integration coming soon (automatic for existing users)
+
+> **Note**
+>
+> Voice Integrity works best when combined with STIR/SHAKEN attestation, as the highest level of attestation signals to analytic engines that you're a legitimate caller.
+
+#### External Phone Number Health Monitoring
+
+In addition to carrier-provided services, external monitoring APIs can help you proactively check your phone number reputation across different networks and spam databases.
+
+**Recommended monitoring services:**
+
+**IPQualityScore Phone Number Validation**
+
+* **Service**: [IPQualityScore](https://www.ipqualityscore.com/) provides comprehensive phone number reputation scoring
+* **Features**: Real-time spam risk assessment, carrier identification, line type detection
+* **Use case**: Check numbers before campaigns and monitor reputation changes
+* **Integration**: REST API for batch checking or real-time validation
+
+**Nomorobo Spam Database**
+
+* **Service**: [Nomorobo](https://www.nomorobo.com/) maintains one of the largest spam phone number databases
+* **Features**: Spam reputation lookup, robocall identification, carrier reporting
+* **Use case**: Verify if your numbers are flagged in spam databases
+* **Integration**: API access for reputation checking
+
+### Best Practices for Trusted Calling
+
+#### Maintain consistency
+
+Use the same business name across all registrations (CNAM, First Orion, Hiya) to avoid confusion
+
+#### Monitor reputation
+
+Regularly check your caller reputation scores and address any spam reports promptly
+
+#### Follow compliance
+
+Ensure all outbound calls comply with TCPA regulations and obtain proper consent before calling
+
+#### Update information
+
+Keep your business information current across all platforms when details change
+
+> **Warning**
+>
+> Proper caller identification setup can take 2-4 weeks to fully propagate across all networks and databases. Plan accordingly when launching new outbound calling campaigns.
+
+Note: You cannot make outbound calls with a free Vapi number. Import a number from Twilio, Vonage, or Telnyx for outbound calling.
+
+> **Warning**
+>
+> It is a violation of FCC law to dial phone numbers without consent in an
+> automated manner. See our [TCPA Consent Guide](/tcpa-consent) and the [Telemarketing Sales Rule](/glossary#telemarketing-sales-rule) to learn more.

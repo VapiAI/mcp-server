@@ -1,0 +1,12 @@
+{
+  "description": "Source tree for v2-next: origin/main plus three open PRs, merged in order on a detached HEAD (no branch, nothing pushed). build.mjs checks the tree is at `sha` with a clean src/.",
+  "sha": "986316d7cc85ad54b7c3ab64d6e02395610c869a",
+  "tree": "7c290619c180bdd29dd825f5f67d0aa5806efee6",
+  "defaultTreeDir": "../v2-next-candidate",
+  "base": { "ref": "origin/main", "sha": "f4754cf90f86307ea29851b851c3395b59c8e56b", "title": "AX-24: Expose API tool configuration and progressive schema discovery through MCP (#72)" },
+  "merged": [
+    { "pr": 71, "branch": "codex/pal-1321-selected-resource-details", "sha": "b2f33ba8d48449504b92c6ca0683fc88b26e49ee", "mergeCommit": "ba6285b", "title": "AX-25: selected call, tool and phone-number details" },
+    { "pr": 95, "branch": "codex/assistant-settings-readback", "sha": "fdec582c71f75be34a5a0de97f12e2291cf87b1f", "mergeCommit": "0388a3a", "title": "Read saved assistant settings with get_assistant" },
+    { "pr": 84, "branch": "codex/ax-85-read-vapi", "sha": "01f4c216dbdc689d42e3e9faa780d531a619f131", "mergeCommit": "986316d", "title": "AX-85: read_vapi for docs, skills and API reference (conflicts resolved by hand; see the merge commit message)" }
+  ]
+}

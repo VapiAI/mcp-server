@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Settings and compatibility\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...\",\n      \"score\": 0.029906956136464335\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Test and improve\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/testing\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"To test failures and slow tools on demand, point your tools at a test version of your service that can return errors or delay its responses. [Actions that change state](/gpt-live/tools#actions-that-change-state) covers what your service should check in each case. ## Repeat scenarios with Voice Simulations [Voice Simulations](/observability/simulations-quickstart) run scripted scenarios against your assistant with an AI tester, so you can repeat the set above without calling in yourself. GPT-Live can be the assistant under test, the tester, or both. | Setup | Support | | --- | --- | | GPT-Live...\",\n      \"score\": 0.02976190476190476\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Design conversations\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/design\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## While work is running While a result is pending, the conversation doesn't have to stop, and what it does instead is a design choice. The aim is to make the time useful to the caller. Sometimes that means asking something, sometimes it means answering something, and sometimes it means a short acknowledgment and a pause. ### Talking while tools run When the next step doesn't depend on the pending result, the conversation can move ahead. Compare a serial version with one that uses the wait: > **Serial** > > **Caller:** A consultation downtown on Friday. > > **Assistant:** Let me check....\",\n      \"score\": 0.02844551282051282\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Troubleshoot SIP response codes\",\n      \"url\": \"https://docs.vapi.ai/advanced/sip/troubleshoot-sip-response-codes\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Troubleshoot SIP response codes subtitle: >- Identify where a SIP request failed and what to check in Vapi, your provider, and your SIP infrastructure description: >- Diagnose SIP response codes by response class, failure point, and call direction, then check the relevant Vapi, provider, network, or destination configuration. slug: advanced/sip/troubleshoot-sip-response-codes --- Session Initiation Protocol (SIP) response codes describe the result of a SIP request. They are standard protocol responses, not Vapi-specific error codes. A response can originate from Vapi, your SIP...\",\n      \"score\": 0.027984344422700584\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Build with tools\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/tools\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Build with tools subtitle: >- Connect your service so the assistant can look things up, take actions, and answer questions description: >- How GPT-Live uses tools. Design tool inputs and results, handle actions that change state, return results correctly, handle slow and external work, and connect retrieval, transfers, and MCP tools. slug: gpt-live/tools --- In a GPT-Live assistant, the reasoner calls your tools. The speaker never calls them directly: it delegates, the reasoner decides which tool to use, and it returns what it found for the speaker to use in the conversation. Your...\",\n      \"score\": 0.02786377708978328\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Configure messages and rejection rules\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/messages-and-rejection\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure messages and rejection rules subtitle: >- Set what the caller hears during a handoff and when a handoff attempt is blocked description: >- Set the messages an assistant speaks at each phase of a handoff, and block handoff attempts using regex, Liquid, or grouped conditions on conversation state. slug: squads/handoff/messages-and-rejection --- Two settings shape how a handoff feels to the caller: the tool messages the assistant speaks while the transfer happens, and the rejection conditions that decide whether the handoff proceeds at all. ## Tool messages Configure what...\",\n      \"score\": 0.027629397679130595\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Generate with the API\",\n      \"url\": \"https://docs.vapi.ai/observability/simulations-generate-api\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Step title=\\\"Edit the suite (optional)\\\"> Edit the suite with a new `patchKey` for each edit. In one request, you can: - Remove simulations with `removeSimulationIds`. They are unlinked from the suite, not deleted. - Rewrite up to 10 simulations with `edits`, each an instruction in your own words. Put every change for a simulation in one instruction. - Set `retryFailed: true` to regenerate scenarios that failed or didn't fit. The `coverage.retryable` field is the number of scenarios a retry would regenerate. ```bash curl --fail-with-body -sS -X PATCH...\",\n      \"score\": 0.025932953826691967\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Voicemail detection\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"const vapi = new VapiClient({ token: process.env.VAPI_API_KEY }); const salesAssistant = await vapi.assistants.create({ name: \\\"Sales Outreach Assistant\\\", voice: { speed: 0.9, provider: \\\"vapi\\\", version: 2, voiceId: \\\"Elliot\\\" }, model: { model: \\\"gpt-4o\\\", messages: [{ role: \\\"system\\\", content: \\\"You are a professional sales representative calling prospects about our software solutions. Be friendly, concise, and respect their time. If you reach voicemail, keep your message under 30 seconds.\\\" }], provider: \\\"openai\\\", temperature: 0.3 }, firstMessage: \\\"Hi! This is Sarah from TechSolutions. I hope I'm...\",\n      \"score\": 0.023647238837112255\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Call concurrency\",\n      \"url\": \"https://docs.vapi.ai/calls/call-concurrency\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Understanding Call Concurrency subtitle: Plan, monitor, and scale simultaneous Vapi calls slug: calls/call-concurrency description: >- Learn how concurrency slots work, how to stay within the default limit, and how to raise capacity for larger campaigns. --- ## Overview Call concurrency represents how many Vapi calls can be active at the same time. Each call occupies one slot, similar to using a finite set of phone lines. **In this guide, you'll learn to:** - Understand the default concurrency allocation and when it is usually sufficient - Keep outbound and inbound workloads within...\",\n      \"score\": 0.023608316566063048\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Spam call rejection\",\n      \"url\": \"https://docs.vapi.ai/server-url/spam-call-rejection\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Spam call rejection subtitle: Screen inbound calls and reject known spam using your Server URL slug: server-url/spam-call-rejection description: >- Screen inbound Vapi calls with your Server URL, checking the caller number on an assistant-request to reject known spam or return an assistant to proceed. --- Use your Server URL to filter inbound calls before they reach your assistant. When an inbound call arrives, Vapi can ask your server which assistant to use via an `assistant-request`. In that moment, you can check the caller's phone number against your spam list: - If the number...\",\n      \"score\": 0.019615384615384618\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Implement the custom endpoint\",\n      \"url\": \"https://docs.vapi.ai/knowledge-base/implement-custom-endpoint\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Implement the custom endpoint subtitle: >- Handle Vapi's retrieval request and return documents or a direct response from your own server description: >- Handle the Vapi knowledge base request on your own server, return documents or a direct answer, integrate a vector database, and harden the endpoint. slug: knowledge-base/implement-custom-endpoint --- Vapi sends your server a request whenever the assistant needs information from the knowledge base. Your endpoint decides what comes back: a set of documents for the model to read, or a finished answer to speak. ## Implementing the...\",\n      \"score\": 0.019534972365161045\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Test and improve\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/testing\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"To test failures and slow tools on demand, point your tools at a test version of your service that can return errors or delay its responses. [Actions that change state](/gpt-live/tools#actions-that-change-state) covers what your service should check in each case. ## Repeat scenarios with Voice Simulations [Voice Simulations](/observability/simulations-quickstart) run scripted scenarios against your assistant with an AI tester, so you can repeat the set above without calling in yourself. GPT-Live can be the assistant under test, the tester, or both. | Setup | Support | | --- | --- | | GPT-Live...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Use response data\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/response-data\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Use API Request tool response data subtitle: >- Let the model answer from the current result or extract values for later tool calls description: >- Use API Request Tool JSON responses immediately, extract response fields with schemas or aliases, and pass extracted variables to subsequent tools. slug: tools/api-request/response-data --- A successful API Request Tool response is available to the model as a tool result. The model can use it immediately without additional response configuration. Configure variable extraction only when later tools or assistants need to reference...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Design conversations\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/design\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"| Moment | Delivery to aim for | | --- | --- | | The caller knows what they want | Short questions and concise answers | | The caller is choosing between options | Two or three options at a time, with room to respond | | Reading a date, time, or unfamiliar name | Slower, clear delivery | | \\\"Can you walk me through it?\\\" | One step at a time | | \\\"Just the short version\\\" | A brief summary, with an offer to explain more | These are prompted behaviors. GPT-Live doesn't have fixed speed or pause settings, so listen to calls to check the result. Test \\\"slow down\\\", \\\"a bit faster\\\", and \\\"say that...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Flush syntax\",\n      \"url\": \"https://docs.vapi.ai/assistants/flush-syntax\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Flush syntax subtitle: Control voice transmission timing for responsive conversations slug: assistants/flush-syntax description: >- Force immediate voice transmission with VAPI's flush syntax for real-time interactions --- ## Overview The flush syntax is a VAPI audio control token that forces immediate transmission of LLM output to voice providers, eliminating buffering delays for real-time voice interactions. **When to use flush syntax:** - Acknowledge user requests immediately during processing - Provide feedback during long-running tool executions - Create natural conversation...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Use response data\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/response-data\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Use API Request tool response data subtitle: >- Let the model answer from the current result or extract values for later tool calls description: >- Use API Request Tool JSON responses immediately, extract response fields with schemas or aliases, and pass extracted variables to subsequent tools. slug: tools/api-request/response-data --- A successful API Request Tool response is available to the model as a tool result. The model can use it immediately without additional response configuration. Configure variable extraction only when later tools or assistants need to reference...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Implement the custom endpoint\",\n      \"url\": \"https://docs.vapi.ai/knowledge-base/implement-custom-endpoint\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Implement the custom endpoint subtitle: >- Handle Vapi's retrieval request and return documents or a direct response from your own server description: >- Handle the Vapi knowledge base request on your own server, return documents or a direct answer, integrate a vector database, and harden the endpoint. slug: knowledge-base/implement-custom-endpoint --- Vapi sends your server a request whenever the assistant needs information from the knowledge base. Your endpoint decides what comes back: a set of documents for the model to read, or a finished answer to speak. ## Implementing the...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"When to use API Request or Function tools\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request-vs-function\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: When to use API Request or Function tools subtitle: >- Choose API Request for direct HTTPS APIs and Function for Vapi tool-calls webhooks description: >- Compare Vapi's API Request and Function tools, choosing API Request for direct HTTPS APIs and Function for tool-calls webhooks or async and client-side execution. slug: tools/api-request-vs-function --- Use an **[API Request tool](/tools/api-request)** when your assistant needs to call an ordinary HTTPS API. Use a **[Function tool](/tools/custom-tools)** when your server implements Vapi's `tool-calls` webhook protocol, when the...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Test and improve\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/testing\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"To test failures and slow tools on demand, point your tools at a test version of your service that can return errors or delay its responses. [Actions that change state](/gpt-live/tools#actions-that-change-state) covers what your service should check in each case. ## Repeat scenarios with Voice Simulations [Voice Simulations](/observability/simulations-quickstart) run scripted scenarios against your assistant with an AI tester, so you can repeat the set above without calling in yourself. GPT-Live can be the assistant under test, the tester, or both. | Setup | Support | | --- | --- | | GPT-Live...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Troubleshoot SIP response codes\",\n      \"url\": \"https://docs.vapi.ai/advanced/sip/troubleshoot-sip-response-codes\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Troubleshoot SIP response codes subtitle: >- Identify where a SIP request failed and what to check in Vapi, your provider, and your SIP infrastructure description: >- Diagnose SIP response codes by response class, failure point, and call direction, then check the relevant Vapi, provider, network, or destination configuration. slug: advanced/sip/troubleshoot-sip-response-codes --- Session Initiation Protocol (SIP) response codes describe the result of a SIP request. They are standard protocol responses, not Vapi-specific error codes. A response can originate from Vapi, your SIP...\",\n      \"score\": 0.014925373134328358\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Settings and compatibility",
+        "url": "https://docs.vapi.ai/gpt-live/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...",
+        "score": 0.029906956136464335
+      },
+      {
+        "rank": 2,
+        "title": "Test and improve",
+        "url": "https://docs.vapi.ai/gpt-live/testing",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "To test failures and slow tools on demand, point your tools at a test version of your service that can return errors or delay its responses. [Actions that change state](/gpt-live/tools#actions-that-change-state) covers what your service should check in each case. ## Repeat scenarios with Voice Simulations [Voice Simulations](/observability/simulations-quickstart) run scripted scenarios against your assistant with an AI tester, so you can repeat the set above without calling in yourself. GPT-Live can be the assistant under test, the tester, or both. | Setup | Support | | --- | --- | | GPT-Live...",
+        "score": 0.02976190476190476
+      },
+      {
+        "rank": 3,
+        "title": "Design conversations",
+        "url": "https://docs.vapi.ai/gpt-live/design",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## While work is running While a result is pending, the conversation doesn't have to stop, and what it does instead is a design choice. The aim is to make the time useful to the caller. Sometimes that means asking something, sometimes it means answering something, and sometimes it means a short acknowledgment and a pause. ### Talking while tools run When the next step doesn't depend on the pending result, the conversation can move ahead. Compare a serial version with one that uses the wait: > **Serial** > > **Caller:** A consultation downtown on Friday. > > **Assistant:** Let me check....",
+        "score": 0.02844551282051282
+      },
+      {
+        "rank": 4,
+        "title": "Troubleshoot SIP response codes",
+        "url": "https://docs.vapi.ai/advanced/sip/troubleshoot-sip-response-codes",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Troubleshoot SIP response codes subtitle: >- Identify where a SIP request failed and what to check in Vapi, your provider, and your SIP infrastructure description: >- Diagnose SIP response codes by response class, failure point, and call direction, then check the relevant Vapi, provider, network, or destination configuration. slug: advanced/sip/troubleshoot-sip-response-codes --- Session Initiation Protocol (SIP) response codes describe the result of a SIP request. They are standard protocol responses, not Vapi-specific error codes. A response can originate from Vapi, your SIP...",
+        "score": 0.027984344422700584
+      },
+      {
+        "rank": 5,
+        "title": "Build with tools",
+        "url": "https://docs.vapi.ai/gpt-live/tools",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Build with tools subtitle: >- Connect your service so the assistant can look things up, take actions, and answer questions description: >- How GPT-Live uses tools. Design tool inputs and results, handle actions that change state, return results correctly, handle slow and external work, and connect retrieval, transfers, and MCP tools. slug: gpt-live/tools --- In a GPT-Live assistant, the reasoner calls your tools. The speaker never calls them directly: it delegates, the reasoner decides which tool to use, and it returns what it found for the speaker to use in the conversation. Your...",
+        "score": 0.02786377708978328
+      },
+      {
+        "rank": 6,
+        "title": "Configure messages and rejection rules",
+        "url": "https://docs.vapi.ai/squads/handoff/messages-and-rejection",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure messages and rejection rules subtitle: >- Set what the caller hears during a handoff and when a handoff attempt is blocked description: >- Set the messages an assistant speaks at each phase of a handoff, and block handoff attempts using regex, Liquid, or grouped conditions on conversation state. slug: squads/handoff/messages-and-rejection --- Two settings shape how a handoff feels to the caller: the tool messages the assistant speaks while the transfer happens, and the rejection conditions that decide whether the handoff proceeds at all. ## Tool messages Configure what...",
+        "score": 0.027629397679130595
+      },
+      {
+        "rank": 7,
+        "title": "Generate with the API",
+        "url": "https://docs.vapi.ai/observability/simulations-generate-api",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Step title=\"Edit the suite (optional)\"> Edit the suite with a new `patchKey` for each edit. In one request, you can: - Remove simulations with `removeSimulationIds`. They are unlinked from the suite, not deleted. - Rewrite up to 10 simulations with `edits`, each an instruction in your own words. Put every change for a simulation in one instruction. - Set `retryFailed: true` to regenerate scenarios that failed or didn't fit. The `coverage.retryable` field is the number of scenarios a retry would regenerate. ```bash curl --fail-with-body -sS -X PATCH...",
+        "score": 0.025932953826691967
+      },
+      {
+        "rank": 8,
+        "title": "Voicemail detection",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "const vapi = new VapiClient({ token: process.env.VAPI_API_KEY }); const salesAssistant = await vapi.assistants.create({ name: \"Sales Outreach Assistant\", voice: { speed: 0.9, provider: \"vapi\", version: 2, voiceId: \"Elliot\" }, model: { model: \"gpt-4o\", messages: [{ role: \"system\", content: \"You are a professional sales representative calling prospects about our software solutions. Be friendly, concise, and respect their time. If you reach voicemail, keep your message under 30 seconds.\" }], provider: \"openai\", temperature: 0.3 }, firstMessage: \"Hi! This is Sarah from TechSolutions. I hope I'm...",
+        "score": 0.023647238837112255
+      },
+      {
+        "rank": 9,
+        "title": "Call concurrency",
+        "url": "https://docs.vapi.ai/calls/call-concurrency",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Understanding Call Concurrency subtitle: Plan, monitor, and scale simultaneous Vapi calls slug: calls/call-concurrency description: >- Learn how concurrency slots work, how to stay within the default limit, and how to raise capacity for larger campaigns. --- ## Overview Call concurrency represents how many Vapi calls can be active at the same time. Each call occupies one slot, similar to using a finite set of phone lines. **In this guide, you'll learn to:** - Understand the default concurrency allocation and when it is usually sufficient - Keep outbound and inbound workloads within...",
+        "score": 0.023608316566063048
+      },
+      {
+        "rank": 10,
+        "title": "Spam call rejection",
+        "url": "https://docs.vapi.ai/server-url/spam-call-rejection",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Spam call rejection subtitle: Screen inbound calls and reject known spam using your Server URL slug: server-url/spam-call-rejection description: >- Screen inbound Vapi calls with your Server URL, checking the caller number on an assistant-request to reject known spam or return an assistant to proceed. --- Use your Server URL to filter inbound calls before they reach your assistant. When an inbound call arrives, Vapi can ask your server which assistant to use via an `assistant-request`. In that moment, you can check the caller's phone number against your spam list: - If the number...",
+        "score": 0.019615384615384618
+      },
+      {
+        "rank": 11,
+        "title": "Implement the custom endpoint",
+        "url": "https://docs.vapi.ai/knowledge-base/implement-custom-endpoint",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Implement the custom endpoint subtitle: >- Handle Vapi's retrieval request and return documents or a direct response from your own server description: >- Handle the Vapi knowledge base request on your own server, return documents or a direct answer, integrate a vector database, and harden the endpoint. slug: knowledge-base/implement-custom-endpoint --- Vapi sends your server a request whenever the assistant needs information from the knowledge base. Your endpoint decides what comes back: a set of documents for the model to read, or a finished answer to speak. ## Implementing the...",
+        "score": 0.019534972365161045
+      },
+      {
+        "rank": 12,
+        "title": "Test and improve",
+        "url": "https://docs.vapi.ai/gpt-live/testing",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "To test failures and slow tools on demand, point your tools at a test version of your service that can return errors or delay its responses. [Actions that change state](/gpt-live/tools#actions-that-change-state) covers what your service should check in each case. ## Repeat scenarios with Voice Simulations [Voice Simulations](/observability/simulations-quickstart) run scripted scenarios against your assistant with an AI tester, so you can repeat the set above without calling in yourself. GPT-Live can be the assistant under test, the tester, or both. | Setup | Support | | --- | --- | | GPT-Live...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 13,
+        "title": "Use response data",
+        "url": "https://docs.vapi.ai/tools/api-request/response-data",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Use API Request tool response data subtitle: >- Let the model answer from the current result or extract values for later tool calls description: >- Use API Request Tool JSON responses immediately, extract response fields with schemas or aliases, and pass extracted variables to subsequent tools. slug: tools/api-request/response-data --- A successful API Request Tool response is available to the model as a tool result. The model can use it immediately without additional response configuration. Configure variable extraction only when later tools or assistants need to reference...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 14,
+        "title": "Design conversations",
+        "url": "https://docs.vapi.ai/gpt-live/design",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "| Moment | Delivery to aim for | | --- | --- | | The caller knows what they want | Short questions and concise answers | | The caller is choosing between options | Two or three options at a time, with room to respond | | Reading a date, time, or unfamiliar name | Slower, clear delivery | | \"Can you walk me through it?\" | One step at a time | | \"Just the short version\" | A brief summary, with an offer to explain more | These are prompted behaviors. GPT-Live doesn't have fixed speed or pause settings, so listen to calls to check the result. Test \"slow down\", \"a bit faster\", and \"say that...",
+        "score": 0.015625
+      },
+      {
+        "rank": 15,
+        "title": "Flush syntax",
+        "url": "https://docs.vapi.ai/assistants/flush-syntax",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Flush syntax subtitle: Control voice transmission timing for responsive conversations slug: assistants/flush-syntax description: >- Force immediate voice transmission with VAPI's flush syntax for real-time interactions --- ## Overview The flush syntax is a VAPI audio control token that forces immediate transmission of LLM output to voice providers, eliminating buffering delays for real-time voice interactions. **When to use flush syntax:** - Acknowledge user requests immediately during processing - Provide feedback during long-running tool executions - Create natural conversation...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 16,
+        "title": "Use response data",
+        "url": "https://docs.vapi.ai/tools/api-request/response-data",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Use API Request tool response data subtitle: >- Let the model answer from the current result or extract values for later tool calls description: >- Use API Request Tool JSON responses immediately, extract response fields with schemas or aliases, and pass extracted variables to subsequent tools. slug: tools/api-request/response-data --- A successful API Request Tool response is available to the model as a tool result. The model can use it immediately without additional response configuration. Configure variable extraction only when later tools or assistants need to reference...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 17,
+        "title": "Implement the custom endpoint",
+        "url": "https://docs.vapi.ai/knowledge-base/implement-custom-endpoint",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Implement the custom endpoint subtitle: >- Handle Vapi's retrieval request and return documents or a direct response from your own server description: >- Handle the Vapi knowledge base request on your own server, return documents or a direct answer, integrate a vector database, and harden the endpoint. slug: knowledge-base/implement-custom-endpoint --- Vapi sends your server a request whenever the assistant needs information from the knowledge base. Your endpoint decides what comes back: a set of documents for the model to read, or a finished answer to speak. ## Implementing the...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 18,
+        "title": "When to use API Request or Function tools",
+        "url": "https://docs.vapi.ai/tools/api-request-vs-function",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: When to use API Request or Function tools subtitle: >- Choose API Request for direct HTTPS APIs and Function for Vapi tool-calls webhooks description: >- Compare Vapi's API Request and Function tools, choosing API Request for direct HTTPS APIs and Function for tool-calls webhooks or async and client-side execution. slug: tools/api-request-vs-function --- Use an **[API Request tool](/tools/api-request)** when your assistant needs to call an ordinary HTTPS API. Use a **[Function tool](/tools/custom-tools)** when your server implements Vapi's `tool-calls` webhook protocol, when the...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 19,
+        "title": "Test and improve",
+        "url": "https://docs.vapi.ai/gpt-live/testing",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "To test failures and slow tools on demand, point your tools at a test version of your service that can return errors or delay its responses. [Actions that change state](/gpt-live/tools#actions-that-change-state) covers what your service should check in each case. ## Repeat scenarios with Voice Simulations [Voice Simulations](/observability/simulations-quickstart) run scripted scenarios against your assistant with an AI tester, so you can repeat the set above without calling in yourself. GPT-Live can be the assistant under test, the tester, or both. | Setup | Support | | --- | --- | | GPT-Live...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 20,
+        "title": "Troubleshoot SIP response codes",
+        "url": "https://docs.vapi.ai/advanced/sip/troubleshoot-sip-response-codes",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Troubleshoot SIP response codes subtitle: >- Identify where a SIP request failed and what to check in Vapi, your provider, and your SIP infrastructure description: >- Diagnose SIP response codes by response class, failure point, and call direction, then check the relevant Vapi, provider, network, or destination configuration. slug: advanced/sip/troubleshoot-sip-response-codes --- Session Initiation Protocol (SIP) response codes describe the result of a SIP request. They are standard protocol responses, not Vapi-specific error codes. A response can originate from Vapi, your SIP...",
+        "score": 0.014925373134328358
+      }
+    ]
+  }
+}

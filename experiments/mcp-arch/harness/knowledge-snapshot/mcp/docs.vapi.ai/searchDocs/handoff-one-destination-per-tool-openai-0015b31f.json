@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.032018442622950824\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.03200204813108039\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Generate with the API\",\n      \"url\": \"https://docs.vapi.ai/observability/simulations-generate-api\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Step title=\\\"Edit the suite (optional)\\\"> Edit the suite with a new `patchKey` for each edit. In one request, you can: - Remove simulations with `removeSimulationIds`. They are unlinked from the suite, not deleted. - Rewrite up to 10 simulations with `edits`, each an instruction in your own words. Put every change for a simulation in one instruction. - Set `retryFailed: true` to regenerate scenarios that failed or didn't fit. The `coverage.retryable` field is the number of scenarios a retry would regenerate. ```bash curl --fail-with-body -sS -X PATCH...\",\n      \"score\": 0.029877369007803793\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Handoff tool\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Handoff tool subtitle: >- Transfer the call to another assistant, squad, or dynamically determined destination slug: squads/handoff description: >- Transfer a Vapi call between assistants with the handoff tool, covering destination types, context management, and configuration for multi-agent squads. --- The Handoff tool transfers a live call from one assistant to another. This section covers where a handoff can go, what conversation context and variables travel with it, what the caller hears while it happens, and what to check when a handoff never fires. ## Overview The Handoff...\",\n      \"score\": 0.02928692699490662\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.02750455373406193\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.027364110201042444\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Passing data between assistants\",\n      \"url\": \"https://docs.vapi.ai/squads/passing-data-between-assistants\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Passing data between assistants subtitle: Choose how values reach the next assistant in a handoff slug: squads/passing-data-between-assistants description: >- Compare handoff arguments, destination extraction, tool-result aliases, and Liquid variables for passing data between assistants. --- Assistants in a call share variable values across completed handoffs. A destination can read those values even when its `contextEngineeringPlan` excludes earlier conversation messages. Start with the value's source: | If the value comes from... | Use... | What happens | | --- | --- | --- | |...\",\n      \"score\": 0.025974025974025976\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Pass context and variables\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/context-and-variables\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Pass context and variables subtitle: Control the history and values available after a handoff description: >- Choose the conversation history a destination receives and pass variables through handoff arguments, tool results, or extraction. slug: squads/handoff/context-and-variables --- A handoff carries **conversation messages** and **variable values** separately. Set `contextEngineeringPlan` on the destination to choose which earlier messages its model sees. The destination gets its own system prompt in every mode. Values already collected in the call remain available to later...\",\n      \"score\": 0.02574682290807064\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Assistant overrides\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-overrides\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Assistant overrides subtitle: >- Change an assistant's settings for one call, customer, squad, or handoff without editing the assistant slug: assistants/assistant-overrides description: >- Use assistantOverrides to change a saved assistant's settings per call, batch customer, inbound request, squad member, or handoff, and learn how overrides merge and which level wins. --- Assistant overrides are a set of assistant settings that change an assistant for one call, customer, squad, or handoff. The saved assistant stays unchanged, and the next call without overrides uses its saved...\",\n      \"score\": 0.025098039215686277\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Pass context and variables\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/context-and-variables\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Pass context and variables subtitle: Control the history and values available after a handoff description: >- Choose the conversation history a destination receives and pass variables through handoff arguments, tool results, or extraction. slug: squads/handoff/context-and-variables --- A handoff carries **conversation messages** and **variable values** separately. Set `contextEngineeringPlan` on the destination to choose which earlier messages its model sees. The destination gets its own system prompt in every mode. Values already collected in the call remain available to later...\",\n      \"score\": 0.024489795918367346\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Passing data between assistants\",\n      \"url\": \"https://docs.vapi.ai/squads/passing-data-between-assistants\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Passing data between assistants subtitle: Choose how values reach the next assistant in a handoff slug: squads/passing-data-between-assistants description: >- Compare handoff arguments, destination extraction, tool-result aliases, and Liquid variables for passing data between assistants. --- Assistants in a call share variable values across completed handoffs. A destination can read those values even when its `contextEngineeringPlan` excludes earlier conversation messages. Start with the value's source: | If the value comes from... | Use... | What happens | | --- | --- | --- | |...\",\n      \"score\": 0.024393785392768985\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.023863636363636365\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Create Tool\",\n      \"url\": \"https://docs.vapi.ai/api-reference/tools/create\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"\\\"destinations\\\": [ { \\\"type\\\": \\\"assistant\\\", \\\"assistantId\\\": \\\"assistant-123\\\", // or \\\"assistantName\\\": \\\"Assistant123\\\" \\\"description\\\": \\\"customer wants to be handed off to assistant-123\\\", \\\"contextEngineeringPlan\\\": { \\\"type\\\": \\\"all\\\" } } ], } ] } ``` 2. Multiple destinations 2.1. Multiple Tools, Each With One Destination (OpenAI recommended) ```json { \\\"tools\\\": [ { \\\"type\\\": \\\"handoff\\\", \\\"destinations\\\": [ { \\\"type\\\": \\\"assistant\\\", \\\"assistantId\\\": \\\"assistant-123\\\", \\\"description\\\": \\\"customer wants to be handed off to assistant-123\\\", \\\"contextEngineeringPlan\\\": { \\\"type\\\": \\\"all\\\" } }, ], }, { \\\"type\\\": \\\"handoff\\\",...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Server events\",\n      \"url\": \"https://docs.vapi.ai/server-url/events\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Delivery, timeouts, and retries Vapi sends each event as an HTTP `POST` to the [Server URL](/server-url/setting-server-urls) with the highest priority for that event. Your server's response depends on the message type: | Message type | What your server returns | Time limit | | --- | --- | --- | | `assistant-request` | An `assistantId`, a transient `assistant`, a `squadId`, a transient `squad`, a `destination`, or an `error` | 7.5 seconds end-to-end. This limit is fixed, and `timeoutSeconds` doesn't change it. | | `tool-calls` | A `200` response with a `results` array, one entry per...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Troubleshoot handoffs\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/troubleshooting\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Troubleshoot handoffs subtitle: Diagnose handoffs that never fire, starting with the system prompt description: >- Fix handoffs that never fire or route to the wrong assistant, starting with the system prompt instructions that tell the model when to call the handoff tool. slug: squads/handoff/troubleshooting --- A handoff that never fires is almost always a prompting problem rather than a configuration one. The model has to be told when to call the tool. Start with the system prompt guidance below, then work through the remaining checks. ## System prompt best practices When using...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Warm outbound numbers\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/number-warming\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Warm outbound numbers with campaigns subtitle: >- Build answered-call history on production numbers and measure which calls count description: >- Use recurring outbound campaigns to place small batches of real conversations from your production numbers, classify every call with a structured output, and aggregate the results per campaign and per number through the API. slug: outbound-campaigns/number-warming --- Carriers and call-analytics services judge a number partly by how people respond to its calls. You can build a healthier call history by using campaigns to place small,...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Configure messages and rejection rules\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/messages-and-rejection\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure messages and rejection rules subtitle: >- Set what the caller hears during a handoff and when a handoff attempt is blocked description: >- Set the messages an assistant speaks at each phase of a handoff, and block handoff attempts using regex, Liquid, or grouped conditions on conversation state. slug: squads/handoff/messages-and-rejection --- Two settings shape how a handoff feels to the caller: the tool messages the assistant speaks while the transfer happens, and the rejection conditions that decide whether the handoff proceeds at all. ## Tool messages Configure what...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Dynamic tool messages\",\n      \"url\": \"https://docs.vapi.ai/tools/dynamic-tool-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Dynamic tool messages subtitle: Generate a context-aware message before a tool runs with bot_say slug: tools/dynamic-tool-messages description: >- Configure bot_say for Function and Handoff tools so an assistant speaks a context-aware message before execution and handles multiple tool calls correctly. --- `bot_say` is a reserved tool-call argument that lets the model generate a context-aware message in the same response that calls a tool. Vapi speaks the message before the tool runs, without making an additional model request. When `bot_say` is a non-empty string, Vapi trims and...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Quickstart\",\n      \"url\": \"https://docs.vapi.ai/observability/monitoring-quickstart\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### One webhook per issue Vapi sends the webhook once, when the issue is first created. There are no `issue.updated` or `issue.resolved` webhooks. If the problem persists across evaluation windows, Vapi updates the same non-resolved issue with newly affected calls and does not send another webhook. After that issue is resolved, a later threshold breach creates a new issue and sends a new `issue.created` webhook. Acknowledging or resolving an issue happens in the Dashboard or via `PATCH /monitoring/issue/:id` and does not emit a webhook. By default, delivery is attempted once per notifier. If...\",\n      \"score\": 0.014705882352941176\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.032018442622950824
+      },
+      {
+        "rank": 2,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.03200204813108039
+      },
+      {
+        "rank": 3,
+        "title": "Generate with the API",
+        "url": "https://docs.vapi.ai/observability/simulations-generate-api",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Step title=\"Edit the suite (optional)\"> Edit the suite with a new `patchKey` for each edit. In one request, you can: - Remove simulations with `removeSimulationIds`. They are unlinked from the suite, not deleted. - Rewrite up to 10 simulations with `edits`, each an instruction in your own words. Put every change for a simulation in one instruction. - Set `retryFailed: true` to regenerate scenarios that failed or didn't fit. The `coverage.retryable` field is the number of scenarios a retry would regenerate. ```bash curl --fail-with-body -sS -X PATCH...",
+        "score": 0.029877369007803793
+      },
+      {
+        "rank": 4,
+        "title": "Handoff tool",
+        "url": "https://docs.vapi.ai/squads/handoff",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Handoff tool subtitle: >- Transfer the call to another assistant, squad, or dynamically determined destination slug: squads/handoff description: >- Transfer a Vapi call between assistants with the handoff tool, covering destination types, context management, and configuration for multi-agent squads. --- The Handoff tool transfers a live call from one assistant to another. This section covers where a handoff can go, what conversation context and variables travel with it, what the caller hears while it happens, and what to check when a handoff never fires. ## Overview The Handoff...",
+        "score": 0.02928692699490662
+      },
+      {
+        "rank": 5,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.02750455373406193
+      },
+      {
+        "rank": 6,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.027364110201042444
+      },
+      {
+        "rank": 7,
+        "title": "Passing data between assistants",
+        "url": "https://docs.vapi.ai/squads/passing-data-between-assistants",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Passing data between assistants subtitle: Choose how values reach the next assistant in a handoff slug: squads/passing-data-between-assistants description: >- Compare handoff arguments, destination extraction, tool-result aliases, and Liquid variables for passing data between assistants. --- Assistants in a call share variable values across completed handoffs. A destination can read those values even when its `contextEngineeringPlan` excludes earlier conversation messages. Start with the value's source: | If the value comes from... | Use... | What happens | | --- | --- | --- | |...",
+        "score": 0.025974025974025976
+      },
+      {
+        "rank": 8,
+        "title": "Pass context and variables",
+        "url": "https://docs.vapi.ai/squads/handoff/context-and-variables",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Pass context and variables subtitle: Control the history and values available after a handoff description: >- Choose the conversation history a destination receives and pass variables through handoff arguments, tool results, or extraction. slug: squads/handoff/context-and-variables --- A handoff carries **conversation messages** and **variable values** separately. Set `contextEngineeringPlan` on the destination to choose which earlier messages its model sees. The destination gets its own system prompt in every mode. Values already collected in the call remain available to later...",
+        "score": 0.02574682290807064
+      },
+      {
+        "rank": 9,
+        "title": "Assistant overrides",
+        "url": "https://docs.vapi.ai/assistants/assistant-overrides",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Assistant overrides subtitle: >- Change an assistant's settings for one call, customer, squad, or handoff without editing the assistant slug: assistants/assistant-overrides description: >- Use assistantOverrides to change a saved assistant's settings per call, batch customer, inbound request, squad member, or handoff, and learn how overrides merge and which level wins. --- Assistant overrides are a set of assistant settings that change an assistant for one call, customer, squad, or handoff. The saved assistant stays unchanged, and the next call without overrides uses its saved...",
+        "score": 0.025098039215686277
+      },
+      {
+        "rank": 10,
+        "title": "Pass context and variables",
+        "url": "https://docs.vapi.ai/squads/handoff/context-and-variables",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Pass context and variables subtitle: Control the history and values available after a handoff description: >- Choose the conversation history a destination receives and pass variables through handoff arguments, tool results, or extraction. slug: squads/handoff/context-and-variables --- A handoff carries **conversation messages** and **variable values** separately. Set `contextEngineeringPlan` on the destination to choose which earlier messages its model sees. The destination gets its own system prompt in every mode. Values already collected in the call remain available to later...",
+        "score": 0.024489795918367346
+      },
+      {
+        "rank": 11,
+        "title": "Passing data between assistants",
+        "url": "https://docs.vapi.ai/squads/passing-data-between-assistants",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Passing data between assistants subtitle: Choose how values reach the next assistant in a handoff slug: squads/passing-data-between-assistants description: >- Compare handoff arguments, destination extraction, tool-result aliases, and Liquid variables for passing data between assistants. --- Assistants in a call share variable values across completed handoffs. A destination can read those values even when its `contextEngineeringPlan` excludes earlier conversation messages. Start with the value's source: | If the value comes from... | Use... | What happens | | --- | --- | --- | |...",
+        "score": 0.024393785392768985
+      },
+      {
+        "rank": 12,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.023863636363636365
+      },
+      {
+        "rank": 13,
+        "title": "Create Tool",
+        "url": "https://docs.vapi.ai/api-reference/tools/create",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "\"destinations\": [ { \"type\": \"assistant\", \"assistantId\": \"assistant-123\", // or \"assistantName\": \"Assistant123\" \"description\": \"customer wants to be handed off to assistant-123\", \"contextEngineeringPlan\": { \"type\": \"all\" } } ], } ] } ``` 2. Multiple destinations 2.1. Multiple Tools, Each With One Destination (OpenAI recommended) ```json { \"tools\": [ { \"type\": \"handoff\", \"destinations\": [ { \"type\": \"assistant\", \"assistantId\": \"assistant-123\", \"description\": \"customer wants to be handed off to assistant-123\", \"contextEngineeringPlan\": { \"type\": \"all\" } }, ], }, { \"type\": \"handoff\",...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 14,
+        "title": "Server events",
+        "url": "https://docs.vapi.ai/server-url/events",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Delivery, timeouts, and retries Vapi sends each event as an HTTP `POST` to the [Server URL](/server-url/setting-server-urls) with the highest priority for that event. Your server's response depends on the message type: | Message type | What your server returns | Time limit | | --- | --- | --- | | `assistant-request` | An `assistantId`, a transient `assistant`, a `squadId`, a transient `squad`, a `destination`, or an `error` | 7.5 seconds end-to-end. This limit is fixed, and `timeoutSeconds` doesn't change it. | | `tool-calls` | A `200` response with a `results` array, one entry per...",
+        "score": 0.015625
+      },
+      {
+        "rank": 15,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 16,
+        "title": "Troubleshoot handoffs",
+        "url": "https://docs.vapi.ai/squads/handoff/troubleshooting",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Troubleshoot handoffs subtitle: Diagnose handoffs that never fire, starting with the system prompt description: >- Fix handoffs that never fire or route to the wrong assistant, starting with the system prompt instructions that tell the model when to call the handoff tool. slug: squads/handoff/troubleshooting --- A handoff that never fires is almost always a prompting problem rather than a configuration one. The model has to be told when to call the tool. Start with the system prompt guidance below, then work through the remaining checks. ## System prompt best practices When using...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 17,
+        "title": "Warm outbound numbers",
+        "url": "https://docs.vapi.ai/outbound-campaigns/number-warming",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Warm outbound numbers with campaigns subtitle: >- Build answered-call history on production numbers and measure which calls count description: >- Use recurring outbound campaigns to place small batches of real conversations from your production numbers, classify every call with a structured output, and aggregate the results per campaign and per number through the API. slug: outbound-campaigns/number-warming --- Carriers and call-analytics services judge a number partly by how people respond to its calls. You can build a healthier call history by using campaigns to place small,...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 18,
+        "title": "Configure messages and rejection rules",
+        "url": "https://docs.vapi.ai/squads/handoff/messages-and-rejection",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure messages and rejection rules subtitle: >- Set what the caller hears during a handoff and when a handoff attempt is blocked description: >- Set the messages an assistant speaks at each phase of a handoff, and block handoff attempts using regex, Liquid, or grouped conditions on conversation state. slug: squads/handoff/messages-and-rejection --- Two settings shape how a handoff feels to the caller: the tool messages the assistant speaks while the transfer happens, and the rejection conditions that decide whether the handoff proceeds at all. ## Tool messages Configure what...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 19,
+        "title": "Dynamic tool messages",
+        "url": "https://docs.vapi.ai/tools/dynamic-tool-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Dynamic tool messages subtitle: Generate a context-aware message before a tool runs with bot_say slug: tools/dynamic-tool-messages description: >- Configure bot_say for Function and Handoff tools so an assistant speaks a context-aware message before execution and handles multiple tool calls correctly. --- `bot_say` is a reserved tool-call argument that lets the model generate a context-aware message in the same response that calls a tool. Vapi speaks the message before the tool runs, without making an additional model request. When `bot_say` is a non-empty string, Vapi trims and...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 20,
+        "title": "Quickstart",
+        "url": "https://docs.vapi.ai/observability/monitoring-quickstart",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### One webhook per issue Vapi sends the webhook once, when the issue is first created. There are no `issue.updated` or `issue.resolved` webhooks. If the problem persists across evaluation windows, Vapi updates the same non-resolved issue with newly affected calls and does not send another webhook. After that issue is resolved, a later threshold breach creates a new issue and sends a new `issue.created` webhook. Acknowledging or resolving an issue happens in the Dashboard or via `PATCH /monitoring/issue/:id` and does not emit a webhook. By default, delivery is attempted once per notifier. If...",
+        "score": 0.014705882352941176
+      }
+    ]
+  }
+}

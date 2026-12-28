@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Configure the Voicemail tool\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool/configure\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the Voicemail tool subtitle: >- Create the tool, attach it to an assistant, and author what it speaks in each behavior mode description: >- Create a Vapi voicemail tool in the Dashboard or API, attach it to an assistant, prompt for voicemail detection, and set the message for each behavior mode. slug: tools/voicemail-tool/configure --- Configuring the Voicemail tool takes two parts: create the tool and attach it to an assistant, then decide what the assistant does once it knows it has reached voicemail. You can do both in the Dashboard or through the API. ## Configuration...\",\n      \"score\": 0.0304147465437788\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Voicemail and call screening\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Campaign voicemail and call screening subtitle: Keep outbound calls from stalling on automated systems description: >- Configure campaign assistants and squads to handle voicemail and automated phone-screening services without premature timeouts. slug: outbound-campaigns/voicemail-and-call-screening --- Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient. The system prompt and voicemail script...\",\n      \"score\": 0.03028233151183971\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Voicemail detection\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Voicemail Detection slug: calls/voicemail-detection description: >- Detect voicemail on outbound Vapi calls to handle it faster and more flexibly, keeping your voice agents efficient when a call reaches an answering machine. --- When you're running outbound voice agents, voicemails are a reality — but wasting time or missing opportunities because of them shouldn't be. **Vapi's voicemail detection** gives you faster, smarter, and more flexible handling of voicemail events, so you can keep your calls efficient, responsive, and professional. ## **Why Voicemail Detection Matters** -...\",\n      \"score\": 0.028782894736842105\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Troubleshoot call connection errors\",\n      \"url\": \"https://docs.vapi.ai/calls/troubleshoot-call-connection-errors\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Outbound calls ### The call request is rejected Vapi validates the request before it creates a call. When validation fails, `POST /call` returns a `400` error and no call is created, so the call doesn't appear in your call logs. The most common cause is a customer number that isn't in E.164 format: ```text wordWrap customer.number must be a valid phone number in the E.164 format. Hot tip, you may be missing the country code (Eg. US: +1). ``` E.164 format is a `+`, the country code, and the subscriber number with no spaces or separators. For example, `+14155550100`. Numbers that come from a...\",\n      \"score\": 0.028531243721117136\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Voicemail tool\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Voicemail tool subtitle: >- Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling slug: tools/voicemail-tool description: >- Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. --- ## Overview The Voicemail tool gives your assistant direct control over what happens when it reaches a voicemail system. Unlike [automatic voicemail detection](/calls/voicemail-detection), which operates independently of your assistant, this tool lets your assistant decide...\",\n      \"score\": 0.027417840375586856\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Voicemail and call screening\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Campaign voicemail and call screening subtitle: Keep outbound calls from stalling on automated systems description: >- Configure campaign assistants and squads to handle voicemail and automated phone-screening services without premature timeouts. slug: outbound-campaigns/voicemail-and-call-screening --- Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient. The system prompt and voicemail script...\",\n      \"score\": 0.02738245361196181\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Outbound calls\",\n      \"url\": \"https://docs.vapi.ai/calls/outbound-calling\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Outbound Calling subtitle: Learn how to send outbound calls from Vapi slug: calls/outbound-calling description: >- Send outbound calls from Vapi programmatically, placing single or batch calls and scheduling them for reminders, surveys, and automated call campaigns. --- ## Introduction to Outbound Calling Vapi's outbound calling API lets you programmatically initiate single or batch calls to any phone number. You can schedule calls for specific dates and times, ideal for time-sensitive communications. Easily integrate outbound calling into your app for appointment reminders,...\",\n      \"score\": 0.027149321266968326\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Voicemail and call screening\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Campaign voicemail and call screening subtitle: Keep outbound calls from stalling on automated systems description: >- Configure campaign assistants and squads to handle voicemail and automated phone-screening services without premature timeouts. slug: outbound-campaigns/voicemail-and-call-screening --- Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient. The system prompt and voicemail script...\",\n      \"score\": 0.026779422128259338\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Voicemail detection\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## **Why Voicemail Detection Matters** - **Save time** by avoiding long waits on unanswered calls. - **Optimize costs** by cutting down on wasted minutes. - **Improve UX** by ensuring your agent behaves naturally when encountering voicemail greetings. - **Boost response rates** by leaving cleaner, more intentional voicemail messages. --- ## **Detection Options** You can choose between several detection methods — but not all are created equal: | Detection Method | Strengths | Weaknesses | Recommendation | | :--------------- | :-------- | :--------- | :------------- | | **Vapi (Recommended)** |...\",\n      \"score\": 0.026631393298059962\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Voicemail tool\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Voicemail tool subtitle: >- Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling slug: tools/voicemail-tool description: >- Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. --- ## Overview The Voicemail tool gives your assistant direct control over what happens when it reaches a voicemail system. Unlike [automatic voicemail detection](/calls/voicemail-detection), which operates independently of your assistant, this tool lets your assistant decide...\",\n      \"score\": 0.02649122807017544\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Voicemail and call screening\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Campaign voicemail and call screening subtitle: Keep outbound calls from stalling on automated systems description: >- Configure campaign assistants and squads to handle voicemail and automated phone-screening services without premature timeouts. slug: outbound-campaigns/voicemail-and-call-screening --- Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient. The system prompt and voicemail script...\",\n      \"score\": 0.026013513513513515\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Calls\",\n      \"url\": \"https://docs.vapi.ai/phone-calling\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Phone Calling subtitle: Learn how to create and configure phone numbers with Vapi slug: phone-calling description: >- Create and configure phone numbers in Vapi. Use a free US number to receive inbound calls, or import a number from a provider to place outbound and international calls. --- ## Overview <Warning> Free Vapi phone numbers use US area codes, and only inbound calls are supported. To make outbound calls, import a number from [Twilio](/phone-numbers/import-twilio), [Telnyx](/telnyx), or [DIDWW](/phone-numbers/didww). You get one free Vapi number, which you can request...\",\n      \"score\": 0.025856389986824768\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Build a personalized appointment campaign\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/build-personalized-appointment-campaign\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Build a personalized appointment campaign subtitle: Combine contact variables, voicemail handling, scheduling, and webhooks description: >- Build a personalized appointment campaign with contact variables, voicemail handling, scheduling, concurrency, and campaign webhooks. slug: outbound-campaigns/build-personalized-appointment-campaign --- Use this guide after completing the [Campaigns quickstart](/outbound-campaigns/quickstart). It combines several campaign features in one appointment-reminder workflow. This example pairs an assistant-controlled voicemail tool with contact...\",\n      \"score\": 0.025563671006668783\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Voicemail and call screening\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Campaign voicemail and call screening subtitle: Keep outbound calls from stalling on automated systems description: >- Configure campaign assistants and squads to handle voicemail and automated phone-screening services without premature timeouts. slug: outbound-campaigns/voicemail-and-call-screening --- Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient. The system prompt and voicemail script...\",\n      \"score\": 0.025362318840579712\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Outbound calls\",\n      \"url\": \"https://docs.vapi.ai/calls/outbound-calling\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Outbound Calling subtitle: Learn how to send outbound calls from Vapi slug: calls/outbound-calling description: >- Send outbound calls from Vapi programmatically, placing single or batch calls and scheduling them for reminders, surveys, and automated call campaigns. --- ## Introduction to Outbound Calling Vapi's outbound calling API lets you programmatically initiate single or batch calls to any phone number. You can schedule calls for specific dates and times, ideal for time-sensitive communications. Easily integrate outbound calling into your app for appointment reminders,...\",\n      \"score\": 0.025252525252525256\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Twilio\",\n      \"url\": \"https://docs.vapi.ai/advanced/sip/twilio\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Twilio SIP Integration subtitle: How to integrate Twilio SIP with Vapi slug: advanced/sip/twilio description: >- Connect a Twilio SIP trunk to Vapi for inbound and outbound calls, walking through the setup so your AI voice assistants can handle Twilio calls. --- <Frame> <div class=\\\"video-embed-wrapper\\\"> <iframe src=\\\"https://www.youtube.com/embed/_wo5wokt3dI?si=72E1azM7tYv6TsBI\\\" title='An embedded YouTube video titled \\\"The Ultimate SIP Trunking Guide for AI Voice Agents | Twilio + Vapi\\\"' frameborder=\\\"0\\\" allow=\\\"fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media;...\",\n      \"score\": 0.024393871783430016\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Voicemail detection\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- ## **Vapi Voicemail Detection** With **Vapi Voicemail Detection**, your assistant will: - **Detect voicemail faster** (often within the first few seconds of the call). - **Handle real-time pickups** gracefully — if a human picks up mid-voicemail, the agent will switch back naturally. - **Interrupt the bot's first message** appropriately if voicemail is detected mid-sentence. - **Minimize false positives** by combining audio analysis (beeps) and transcription intelligence. All three providers — **Vapi, Google, and OpenAI** — support **interruption handling** and **false positive...\",\n      \"score\": 0.02361111111111111\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Outbound calls\",\n      \"url\": \"https://docs.vapi.ai/calls/outbound-calling\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Outbound Calling subtitle: Learn how to send outbound calls from Vapi slug: calls/outbound-calling description: >- Send outbound calls from Vapi programmatically, placing single or batch calls and scheduling them for reminders, surveys, and automated call campaigns. --- ## Introduction to Outbound Calling Vapi's outbound calling API lets you programmatically initiate single or batch calls to any phone number. You can schedule calls for specific dates and times, ideal for time-sensitive communications. Easily integrate outbound calling into your app for appointment reminders,...\",\n      \"score\": 0.023132592401137242\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Amazon Chime SDK\",\n      \"url\": \"https://docs.vapi.ai/advanced/sip/amazon-chime\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Amazon Chime SDK SIP Integration subtitle: How to integrate Amazon Chime SDK Voice Connector with Vapi slug: advanced/sip/amazon-chime description: >- Integrate Amazon Chime SDK Voice Connector with Vapi for inbound and outbound SIP trunking, connecting an AI assistant to a phone number without Lambda logic. --- This guide walks you through setting up both outbound and inbound SIP trunking between Amazon Chime SDK and Vapi using a Voice Connector. This is a **Voice Connector-only** integration — inbound and outbound calls work with no Lambda functions or custom logic required. Vapi...\",\n      \"score\": 0.02247191011235955\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Lead qualification\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/lead-qualification\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Lead qualification assistant subtitle: >- Build an outbound sales assistant that qualifies leads and books meetings using tools slug: assistants/examples/lead-qualification description: >- Build a voice AI outbound sales assistant with BANT data capture, CRM integration, objection handling, and automated follow-ups using Vapi Assistants. --- ## Overview Create an outbound sales assistant that calls prospects, qualifies them using BANT signals, and books meetings. The assistant uses tools to look up leads, score qualification, update CRM, and schedule on a calendar. **Assistant...\",\n      \"score\": 0.022214040255277366\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Configure the Voicemail tool",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool/configure",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the Voicemail tool subtitle: >- Create the tool, attach it to an assistant, and author what it speaks in each behavior mode description: >- Create a Vapi voicemail tool in the Dashboard or API, attach it to an assistant, prompt for voicemail detection, and set the message for each behavior mode. slug: tools/voicemail-tool/configure --- Configuring the Voicemail tool takes two parts: create the tool and attach it to an assistant, then decide what the assistant does once it knows it has reached voicemail. You can do both in the Dashboard or through the API. ## Configuration...",
+        "score": 0.0304147465437788
+      },
+      {
+        "rank": 2,
+        "title": "Voicemail and call screening",
+        "url": "https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Campaign voicemail and call screening subtitle: Keep outbound calls from stalling on automated systems description: >- Configure campaign assistants and squads to handle voicemail and automated phone-screening services without premature timeouts. slug: outbound-campaigns/voicemail-and-call-screening --- Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient. The system prompt and voicemail script...",
+        "score": 0.03028233151183971
+      },
+      {
+        "rank": 3,
+        "title": "Voicemail detection",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Voicemail Detection slug: calls/voicemail-detection description: >- Detect voicemail on outbound Vapi calls to handle it faster and more flexibly, keeping your voice agents efficient when a call reaches an answering machine. --- When you're running outbound voice agents, voicemails are a reality — but wasting time or missing opportunities because of them shouldn't be. **Vapi's voicemail detection** gives you faster, smarter, and more flexible handling of voicemail events, so you can keep your calls efficient, responsive, and professional. ## **Why Voicemail Detection Matters** -...",
+        "score": 0.028782894736842105
+      },
+      {
+        "rank": 4,
+        "title": "Troubleshoot call connection errors",
+        "url": "https://docs.vapi.ai/calls/troubleshoot-call-connection-errors",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Outbound calls ### The call request is rejected Vapi validates the request before it creates a call. When validation fails, `POST /call` returns a `400` error and no call is created, so the call doesn't appear in your call logs. The most common cause is a customer number that isn't in E.164 format: ```text wordWrap customer.number must be a valid phone number in the E.164 format. Hot tip, you may be missing the country code (Eg. US: +1). ``` E.164 format is a `+`, the country code, and the subscriber number with no spaces or separators. For example, `+14155550100`. Numbers that come from a...",
+        "score": 0.028531243721117136
+      },
+      {
+        "rank": 5,
+        "title": "Voicemail tool",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Voicemail tool subtitle: >- Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling slug: tools/voicemail-tool description: >- Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. --- ## Overview The Voicemail tool gives your assistant direct control over what happens when it reaches a voicemail system. Unlike [automatic voicemail detection](/calls/voicemail-detection), which operates independently of your assistant, this tool lets your assistant decide...",
+        "score": 0.027417840375586856
+      },
+      {
+        "rank": 6,
+        "title": "Voicemail and call screening",
+        "url": "https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Campaign voicemail and call screening subtitle: Keep outbound calls from stalling on automated systems description: >- Configure campaign assistants and squads to handle voicemail and automated phone-screening services without premature timeouts. slug: outbound-campaigns/voicemail-and-call-screening --- Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient. The system prompt and voicemail script...",
+        "score": 0.02738245361196181
+      },
+      {
+        "rank": 7,
+        "title": "Outbound calls",
+        "url": "https://docs.vapi.ai/calls/outbound-calling",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Outbound Calling subtitle: Learn how to send outbound calls from Vapi slug: calls/outbound-calling description: >- Send outbound calls from Vapi programmatically, placing single or batch calls and scheduling them for reminders, surveys, and automated call campaigns. --- ## Introduction to Outbound Calling Vapi's outbound calling API lets you programmatically initiate single or batch calls to any phone number. You can schedule calls for specific dates and times, ideal for time-sensitive communications. Easily integrate outbound calling into your app for appointment reminders,...",
+        "score": 0.027149321266968326
+      },
+      {
+        "rank": 8,
+        "title": "Voicemail and call screening",
+        "url": "https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Campaign voicemail and call screening subtitle: Keep outbound calls from stalling on automated systems description: >- Configure campaign assistants and squads to handle voicemail and automated phone-screening services without premature timeouts. slug: outbound-campaigns/voicemail-and-call-screening --- Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient. The system prompt and voicemail script...",
+        "score": 0.026779422128259338
+      },
+      {
+        "rank": 9,
+        "title": "Voicemail detection",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## **Why Voicemail Detection Matters** - **Save time** by avoiding long waits on unanswered calls. - **Optimize costs** by cutting down on wasted minutes. - **Improve UX** by ensuring your agent behaves naturally when encountering voicemail greetings. - **Boost response rates** by leaving cleaner, more intentional voicemail messages. --- ## **Detection Options** You can choose between several detection methods — but not all are created equal: | Detection Method | Strengths | Weaknesses | Recommendation | | :--------------- | :-------- | :--------- | :------------- | | **Vapi (Recommended)** |...",
+        "score": 0.026631393298059962
+      },
+      {
+        "rank": 10,
+        "title": "Voicemail tool",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Voicemail tool subtitle: >- Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling slug: tools/voicemail-tool description: >- Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. --- ## Overview The Voicemail tool gives your assistant direct control over what happens when it reaches a voicemail system. Unlike [automatic voicemail detection](/calls/voicemail-detection), which operates independently of your assistant, this tool lets your assistant decide...",
+        "score": 0.02649122807017544
+      },
+      {
+        "rank": 11,
+        "title": "Voicemail and call screening",
+        "url": "https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Campaign voicemail and call screening subtitle: Keep outbound calls from stalling on automated systems description: >- Configure campaign assistants and squads to handle voicemail and automated phone-screening services without premature timeouts. slug: outbound-campaigns/voicemail-and-call-screening --- Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient. The system prompt and voicemail script...",
+        "score": 0.026013513513513515
+      },
+      {
+        "rank": 12,
+        "title": "Calls",
+        "url": "https://docs.vapi.ai/phone-calling",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Phone Calling subtitle: Learn how to create and configure phone numbers with Vapi slug: phone-calling description: >- Create and configure phone numbers in Vapi. Use a free US number to receive inbound calls, or import a number from a provider to place outbound and international calls. --- ## Overview <Warning> Free Vapi phone numbers use US area codes, and only inbound calls are supported. To make outbound calls, import a number from [Twilio](/phone-numbers/import-twilio), [Telnyx](/telnyx), or [DIDWW](/phone-numbers/didww). You get one free Vapi number, which you can request...",
+        "score": 0.025856389986824768
+      },
+      {
+        "rank": 13,
+        "title": "Build a personalized appointment campaign",
+        "url": "https://docs.vapi.ai/outbound-campaigns/build-personalized-appointment-campaign",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Build a personalized appointment campaign subtitle: Combine contact variables, voicemail handling, scheduling, and webhooks description: >- Build a personalized appointment campaign with contact variables, voicemail handling, scheduling, concurrency, and campaign webhooks. slug: outbound-campaigns/build-personalized-appointment-campaign --- Use this guide after completing the [Campaigns quickstart](/outbound-campaigns/quickstart). It combines several campaign features in one appointment-reminder workflow. This example pairs an assistant-controlled voicemail tool with contact...",
+        "score": 0.025563671006668783
+      },
+      {
+        "rank": 14,
+        "title": "Voicemail and call screening",
+        "url": "https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Campaign voicemail and call screening subtitle: Keep outbound calls from stalling on automated systems description: >- Configure campaign assistants and squads to handle voicemail and automated phone-screening services without premature timeouts. slug: outbound-campaigns/voicemail-and-call-screening --- Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient. The system prompt and voicemail script...",
+        "score": 0.025362318840579712
+      },
+      {
+        "rank": 15,
+        "title": "Outbound calls",
+        "url": "https://docs.vapi.ai/calls/outbound-calling",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Outbound Calling subtitle: Learn how to send outbound calls from Vapi slug: calls/outbound-calling description: >- Send outbound calls from Vapi programmatically, placing single or batch calls and scheduling them for reminders, surveys, and automated call campaigns. --- ## Introduction to Outbound Calling Vapi's outbound calling API lets you programmatically initiate single or batch calls to any phone number. You can schedule calls for specific dates and times, ideal for time-sensitive communications. Easily integrate outbound calling into your app for appointment reminders,...",
+        "score": 0.025252525252525256
+      },
+      {
+        "rank": 16,
+        "title": "Twilio",
+        "url": "https://docs.vapi.ai/advanced/sip/twilio",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Twilio SIP Integration subtitle: How to integrate Twilio SIP with Vapi slug: advanced/sip/twilio description: >- Connect a Twilio SIP trunk to Vapi for inbound and outbound calls, walking through the setup so your AI voice assistants can handle Twilio calls. --- <Frame> <div class=\"video-embed-wrapper\"> <iframe src=\"https://www.youtube.com/embed/_wo5wokt3dI?si=72E1azM7tYv6TsBI\" title='An embedded YouTube video titled \"The Ultimate SIP Trunking Guide for AI Voice Agents | Twilio + Vapi\"' frameborder=\"0\" allow=\"fullscreen; accelerometer; autoplay; clipboard-write; encrypted-media;...",
+        "score": 0.024393871783430016
+      },
+      {
+        "rank": 17,
+        "title": "Voicemail detection",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- ## **Vapi Voicemail Detection** With **Vapi Voicemail Detection**, your assistant will: - **Detect voicemail faster** (often within the first few seconds of the call). - **Handle real-time pickups** gracefully — if a human picks up mid-voicemail, the agent will switch back naturally. - **Interrupt the bot's first message** appropriately if voicemail is detected mid-sentence. - **Minimize false positives** by combining audio analysis (beeps) and transcription intelligence. All three providers — **Vapi, Google, and OpenAI** — support **interruption handling** and **false positive...",
+        "score": 0.02361111111111111
+      },
+      {
+        "rank": 18,
+        "title": "Outbound calls",
+        "url": "https://docs.vapi.ai/calls/outbound-calling",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Outbound Calling subtitle: Learn how to send outbound calls from Vapi slug: calls/outbound-calling description: >- Send outbound calls from Vapi programmatically, placing single or batch calls and scheduling them for reminders, surveys, and automated call campaigns. --- ## Introduction to Outbound Calling Vapi's outbound calling API lets you programmatically initiate single or batch calls to any phone number. You can schedule calls for specific dates and times, ideal for time-sensitive communications. Easily integrate outbound calling into your app for appointment reminders,...",
+        "score": 0.023132592401137242
+      },
+      {
+        "rank": 19,
+        "title": "Amazon Chime SDK",
+        "url": "https://docs.vapi.ai/advanced/sip/amazon-chime",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Amazon Chime SDK SIP Integration subtitle: How to integrate Amazon Chime SDK Voice Connector with Vapi slug: advanced/sip/amazon-chime description: >- Integrate Amazon Chime SDK Voice Connector with Vapi for inbound and outbound SIP trunking, connecting an AI assistant to a phone number without Lambda logic. --- This guide walks you through setting up both outbound and inbound SIP trunking between Amazon Chime SDK and Vapi using a Voice Connector. This is a **Voice Connector-only** integration — inbound and outbound calls work with no Lambda functions or custom logic required. Vapi...",
+        "score": 0.02247191011235955
+      },
+      {
+        "rank": 20,
+        "title": "Lead qualification",
+        "url": "https://docs.vapi.ai/assistants/examples/lead-qualification",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Lead qualification assistant subtitle: >- Build an outbound sales assistant that qualifies leads and books meetings using tools slug: assistants/examples/lead-qualification description: >- Build a voice AI outbound sales assistant with BANT data capture, CRM integration, objection handling, and automated follow-ups using Vapi Assistants. --- ## Overview Create an outbound sales assistant that calls prospects, qualifies them using BANT signals, and books meetings. The assistant uses tools to look up leads, score qualification, update CRM, and schedule on a calendar. **Assistant...",
+        "score": 0.022214040255277366
+      }
+    ]
+  }
+}

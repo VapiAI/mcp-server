@@ -1,0 +1,114 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# MiniMax
+
+> Configure MiniMax as your Vapi assistant's text-to-speech provider, including voice models, voice IDs, and subtitle timing.
+
+MiniMax provides text-to-speech for Vapi voice agents.
+
+You can use MiniMax through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations).
+
+## Supported capability
+
+| Capability     | Provider value |
+| -------------- | -------------- |
+| Text-to-speech | `minimax`      |
+
+## Text-to-speech
+
+MiniMax provides streaming text-to-speech over WebSocket, with multi-language support and voice cloning. Set `voice.provider` to `minimax`, `voice.model` to a MiniMax TTS model, and `voice.voiceId` to a voice.
+
+```bash
+curl -X PATCH "https://api.vapi.ai/assistant/ASSISTANT_ID" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "voice": {
+      "provider": "minimax",
+      "model": "speech-02-turbo",
+      "voiceId": "socialmedia_female_1_v1"
+    }
+  }'
+```
+
+For additional API configuration options, review the [`MinimaxVoice` fields](/api-reference/assistants/create#request.body.voice.MinimaxVoice) in the Create Assistant API reference.
+
+MiniMax offers many voices and supports voice cloning, you can browse and copy a voice's ID from the [Voice Library](/providers/voice/overview). The default voice is `socialmedia_female_1_v1`.
+
+### Region (`region`)
+
+`voice.region` selects which MiniMax API endpoint Vapi connects to. It accepts `worldwide` (default) or `china`. `worldwide` uses MiniMax's US West endpoint; `china` uses MiniMax's mainland China endpoint. There is no EU endpoint.
+
+```json
+{
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-02-turbo",
+    "voiceId": "socialmedia_female_1_v1",
+    "region": "china"
+  }
+}
+```
+
+### Subtitle timing for live captions (`subtitleType`)
+
+MiniMax can return subtitle data alongside synthesized audio, which Vapi forwards through the [`assistant.speechStarted`](/server-url/events#assistant-speech-started) client/server message. This is intended for live caption UIs and karaoke-style word highlighting.
+
+| Value                    | Behavior                                                                                                                                                                                                                                 |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `"sentence"` *(default)* | No subtitle data. `assistant.speechStarted` fires as a text-only event tied to audio playback.                                                                                                                                           |
+| `"word"`                 | Per-word timestamps. `assistant.speechStarted` fires with `timing.type: "word-progress"`, including `wordsSpoken`, `totalWords`, the current `segment` text, `segmentDurationMs`, and a `words[]` array with `startMs`/`endMs` per word. |
+
+```json
+{
+  "voice": {
+    "provider": "minimax",
+    "model": "speech-02-turbo",
+    "voiceId": "socialmedia_female_1_v1",
+    "subtitleType": "word"
+  }
+}
+```
+
+You also need to subscribe to the message itself by adding `"assistant.speechStarted"` to your assistant's `clientMessages` and/or `serverMessages` arrays.
+
+#### How the timing actually works (and what it can't do)
+
+MiniMax synthesizes audio incrementally, but it only attaches subtitle metadata to the **final audio chunk of each synthesis segment**. Vapi streams every audio chunk to the call as soon as it arrives, but the `wordsSpoken` cursor only advances when that final chunk is reached. In practice, this means:
+
+* You receive **one `assistant.speechStarted` event per MiniMax synthesis segment**, not one per word.
+* That event fires **near the end of the segment's audio playback**, not at the start. The `wordsSpoken` value jumps forward in segment-sized increments rather than ticking word by word.
+* The `timing.words[]` array in each event carries the per-word start/end timestamps for the segment that just finished. You can use it to animate that segment retroactively, or to extrapolate forward during the next segment, but you cannot use it to drive smooth real-time highlighting *in* the current segment.
+* Per-word timestamps are relative to the segment's start, not the start of the call.
+
+If your use case requires word-by-word highlighting at audio playback cadence with no interpolation, use ElevenLabs. Its `word-alignment` timing arrives every 50 to 200 ms with real per-word timestamps from the provider. MiniMax word-progress is best suited to:
+
+* Caption blocks that update once per spoken sentence or clause.
+* "How far through the response are we" progress indicators.
+* Post-hoc transcript annotation with word-level timing.
+
+#### Other behaviors to be aware of
+
+* **`totalWords === 0` is a valid value** on the first event of a turn, before MiniMax has confirmed the word count. Guard against divide-by-zero when computing progress fractions.
+* **`force-say` events** (your `firstMessage`, queued `say` actions) are emitted as text-only events, with no `timing` object, even when `subtitleType: "word"` is configured. MiniMax does not return subtitle metadata for these utterances.
+* **On user barge-in**, no further events fire for the interrupted turn. The most recent `wordsSpoken` tells you how much of `text` was actually spoken before the interruption.
+* **CJK languages** (Chinese, Japanese, Korean) are word-counted per ideograph, kana, or hangul. A 30-character Japanese sentence reports `totalWords: 30`.
+
+For the full event schema and `timing` shapes across all voice providers, see [Server events → Assistant Speech Started](/server-url/events#assistant-speech-started).
+
+## Supported languages
+
+MiniMax has no separate language setting. Language comes from the selected voice and the input text. To prioritize a specific language during synthesis, optionally set `voice.languageBoost`. For the accepted `languageBoost` values, review the [`MinimaxVoice` fields](/api-reference/assistants/create#request.body.voice.MinimaxVoice) in the Create Assistant API reference.
+
+## Related
+
+#### [MiniMax language models](/providers/model/minimax)
+
+Configure MiniMax for language models.
+
+#### [Voice providers](/providers/voice/overview)
+
+Compare every voice provider Vapi supports.

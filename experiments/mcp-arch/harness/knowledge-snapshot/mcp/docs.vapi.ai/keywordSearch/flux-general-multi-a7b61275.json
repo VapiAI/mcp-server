@@ -1,0 +1,79 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Supported languages\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram#supported-languages\",\n      \"anchor\": \"supported-languages\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The matrix shows the language and model combinations currently supported by Vapi. The Nova 3 column applies to Nova 3 and Nova 3 General, and the Nova 2 column applies to Nova 2 and Nova 2 General. Specialized Nova 2 includes Meeting, Phone Call, Finance, Conversational AI, Voicemail, Video, Medical, Drive-Thru, and Automotive. Language Language code Nova 3 Nova 3 Medical Nova 2 Specialized Nova …\",\n      \"score\": 1,\n      \"excerpt\": \"The matrix shows the language and model combinations currently supported by Vapi.\\n\\n\\nThe Nova 3 column applies to Nova 3 and Nova 3 General, and the Nova 2 column applies to Nova 2 and Nova 2 General. Specialized Nova 2 includes Meeting, Phone Call, Finance, Conversational AI, Voicemail, Video, Medical, Drive-Thru, and Automotive.\\nLanguage Language code Nova 3 Nova 3 Medical Nova 2 Specialized Nova 2 Flux General English Flux General Multilingual \\nArabic ar X      \\nBangla bn X      \\nBelarusian be X      \\nBosnian bs X      \\nBulgarian bg X  X    \\nCatalan ca X  X    \\nChinese zh X  X    \\nChinese (China) zh-CN X  X    \\nChinese (Hong Kong) zh-HK X  X    \\nChinese (Simplified) zh-Hans X  X    \\nChinese (Taiwan) zh-TW X  X    \\nChinese (Traditional) zh-Hant X  X    \\nCroatian hr X      \\nCzech cs X  X    \\nDanish da X  X    \\nDanish (Denmark) da-DK X  X    \\nDutch nl X  X   X \\nDutch (Belgium) nl-BE X  X    \\nEnglish en X X X X X X \\nEnglish (Australia) en-AU X X X    \\nEnglish (Canada) en-CA  X     \\nEnglish (India) en-IN …\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Speech-to-text\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram#speech-to-text\",\n      \"anchor\": \"speech-to-text\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Set transcriber.provider to deepgram and transcriber.model to a Deepgram model. For additional API configuration options, review the DeepgramTranscriber fields in the Create Assistant API reference. Model Model ID Nova 3 nova-3 Nova 3 General nova-3-general Nova 3 Medical nova-3-medical Nova 3 Pharma nova-3-pharma Nova 2 nova-2 Nova 2 General nova-2-general Nova 2 Meeting nova-2-meeting Nova 2 Ph…\",\n      \"score\": 0.5,\n      \"excerpt\": \"Set transcriber.provider to deepgram and transcriber.model to a Deepgram model.\\nFor additional API configuration options, review the DeepgramTranscriber fields in the Create Assistant API reference.\\nModel Model ID \\nNova 3 nova-3 \\nNova 3 General nova-3-general \\nNova 3 Medical nova-3-medical \\nNova 3 Pharma nova-3-pharma \\nNova 2 nova-2 \\nNova 2 General nova-2-general \\nNova 2 Meeting nova-2-meeting \\nNova 2 Phone Call nova-2-phonecall \\nNova 2 Finance nova-2-finance \\nNova 2 Conversational AI nova-2-conversationalai \\nNova 2 Voicemail nova-2-voicemail \\nNova 2 Video nova-2-video \\nNova 2 Medical nova-2-medical \\nNova 2 Drive-Thru nova-2-drivethru \\nNova 2 Automotive nova-2-automotive \\nFlux General English flux-general-en \\nFlux General Multilingual flux-general-multi\",\n      \"codeExample\": \"curl -X PATCH \\\"https://api.vapi.ai/assistant/ASSISTANT_ID\\\" \\\\\\n  -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d '{\\n    \\\"transcriber\\\": { \\\"provider\\\": \\\"deepgram\\\", \\\"model\\\": \\\"nova-3\\\" }\\n  }'\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Multilingual transcription\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram#multilingual-transcription\",\n      \"anchor\": \"multilingual-transcription\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"For Nova 3, Nova 3 Medical, or Nova 2, set transcriber.language to multi. For Flux, select flux-general-multi and omit transcriber.languages to use automatic language detection. You can also provide a languages array to give Flux language hints for multilingual or code-switching conversations. See Deepgram's Flux language prompting documentation.\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"For Nova 3, Nova 3 Medical, or Nova 2, set transcriber.language to multi. For Flux, select flux-general-multi and omit transcriber.languages to use automatic language detection. You can also provide a languages array to give Flux language hints for multilingual or code-switching conversations. See Deepgram's Flux language prompting documentation.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Smart endpointing\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration#smart-endpointing\",\n      \"anchor\": \"smart-endpointing\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Uses AI models to analyze speech patterns, context, and audio cues to predict when users have finished speaking. Only available for English conversations. Important: If your transcriber has built-in end-of-turn detection (like Deepgram Flux or Assembly) and you don't configure a smart endpointing plan, the system will automatically use the transcriber's EOT detection instead of smart endpointing.…\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Start Speaking Plan\",\n      \"url\": \"https://docs.vapi.ai/customization/speech-configuration#start-speaking-plan\",\n      \"anchor\": \"start-speaking-plan\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"… Vapi resets the timeout when it receives the next transcript and sends another request. If server is not configured, Vapi uses assistant.server, then org.server. See Custom endpointing model configuration for configuration details and Call endpointing request for the request and response contract. Audio-text based providers: Deepgram Flux: Deepgram's latest transcriber model with built-in conve…\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Deepgram Flux configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration#deepgram-flux-configuration\",\n      \"anchor\": \"deepgram-flux-configuration\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Deepgram Flux's end-of-turn detection is configured at the transcriber level, allowing you to fine-tune how aggressive or conservative the bot should be in detecting when users finish speaking. Do NOT set a smartEndpointingPlan to leverage Deepgram's end-of-turn events. Configuration parameters: eotThreshold (Default: 0.7): Confidence level required to trigger end-of-turn detection 0.5-0.6: Aggre…\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Audio-text based endpointing (Deepgram Flux example)\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration#audio-text-based-endpointing-deepgram-flux-example\",\n      \"anchor\": \"audio-text-based-endpointing-deepgram-flux-example\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Optimized for: English conversations where Deepgram is set as transcriber. Optimized for: Multilingual conversations where Deepgram is set as transcriber. Omit languages to enable automatic language detection, or set it to an array of expected language codes to provide hints. See Deepgram's supported languages for the current Flux language list.\",\n      \"score\": 0.14285714285714285\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Supported languages",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram#supported-languages",
+        "anchor": "supported-languages",
+        "kind": "markdown",
+        "snippet": "The matrix shows the language and model combinations currently supported by Vapi. The Nova 3 column applies to Nova 3 and Nova 3 General, and the Nova 2 column applies to Nova 2 and Nova 2 General. Specialized Nova 2 includes Meeting, Phone Call, Finance, Conversational AI, Voicemail, Video, Medical, Drive-Thru, and Automotive. Language Language code Nova 3 Nova 3 Medical Nova 2 Specialized Nova …",
+        "score": 1,
+        "excerpt": "The matrix shows the language and model combinations currently supported by Vapi.\n\n\nThe Nova 3 column applies to Nova 3 and Nova 3 General, and the Nova 2 column applies to Nova 2 and Nova 2 General. Specialized Nova 2 includes Meeting, Phone Call, Finance, Conversational AI, Voicemail, Video, Medical, Drive-Thru, and Automotive.\nLanguage Language code Nova 3 Nova 3 Medical Nova 2 Specialized Nova 2 Flux General English Flux General Multilingual \nArabic ar X      \nBangla bn X      \nBelarusian be X      \nBosnian bs X      \nBulgarian bg X  X    \nCatalan ca X  X    \nChinese zh X  X    \nChinese (China) zh-CN X  X    \nChinese (Hong Kong) zh-HK X  X    \nChinese (Simplified) zh-Hans X  X    \nChinese (Taiwan) zh-TW X  X    \nChinese (Traditional) zh-Hant X  X    \nCroatian hr X      \nCzech cs X  X    \nDanish da X  X    \nDanish (Denmark) da-DK X  X    \nDutch nl X  X   X \nDutch (Belgium) nl-BE X  X    \nEnglish en X X X X X X \nEnglish (Australia) en-AU X X X    \nEnglish (Canada) en-CA  X     \nEnglish (India) en-IN …"
+      },
+      {
+        "rank": 2,
+        "title": "Speech-to-text",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram#speech-to-text",
+        "anchor": "speech-to-text",
+        "kind": "markdown",
+        "snippet": "Set transcriber.provider to deepgram and transcriber.model to a Deepgram model. For additional API configuration options, review the DeepgramTranscriber fields in the Create Assistant API reference. Model Model ID Nova 3 nova-3 Nova 3 General nova-3-general Nova 3 Medical nova-3-medical Nova 3 Pharma nova-3-pharma Nova 2 nova-2 Nova 2 General nova-2-general Nova 2 Meeting nova-2-meeting Nova 2 Ph…",
+        "score": 0.5,
+        "excerpt": "Set transcriber.provider to deepgram and transcriber.model to a Deepgram model.\nFor additional API configuration options, review the DeepgramTranscriber fields in the Create Assistant API reference.\nModel Model ID \nNova 3 nova-3 \nNova 3 General nova-3-general \nNova 3 Medical nova-3-medical \nNova 3 Pharma nova-3-pharma \nNova 2 nova-2 \nNova 2 General nova-2-general \nNova 2 Meeting nova-2-meeting \nNova 2 Phone Call nova-2-phonecall \nNova 2 Finance nova-2-finance \nNova 2 Conversational AI nova-2-conversationalai \nNova 2 Voicemail nova-2-voicemail \nNova 2 Video nova-2-video \nNova 2 Medical nova-2-medical \nNova 2 Drive-Thru nova-2-drivethru \nNova 2 Automotive nova-2-automotive \nFlux General English flux-general-en \nFlux General Multilingual flux-general-multi",
+        "codeExample": "curl -X PATCH \"https://api.vapi.ai/assistant/ASSISTANT_ID\" \\\n  -H \"Authorization: Bearer $VAPI_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"transcriber\": { \"provider\": \"deepgram\", \"model\": \"nova-3\" }\n  }'"
+      },
+      {
+        "rank": 3,
+        "title": "Multilingual transcription",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram#multilingual-transcription",
+        "anchor": "multilingual-transcription",
+        "kind": "markdown",
+        "snippet": "For Nova 3, Nova 3 Medical, or Nova 2, set transcriber.language to multi. For Flux, select flux-general-multi and omit transcriber.languages to use automatic language detection. You can also provide a languages array to give Flux language hints for multilingual or code-switching conversations. See Deepgram's Flux language prompting documentation.",
+        "score": 0.3333333333333333,
+        "excerpt": "For Nova 3, Nova 3 Medical, or Nova 2, set transcriber.language to multi. For Flux, select flux-general-multi and omit transcriber.languages to use automatic language detection. You can also provide a languages array to give Flux language hints for multilingual or code-switching conversations. See Deepgram's Flux language prompting documentation."
+      },
+      {
+        "rank": 4,
+        "title": "Smart endpointing",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration#smart-endpointing",
+        "anchor": "smart-endpointing",
+        "kind": "markdown",
+        "snippet": "Uses AI models to analyze speech patterns, context, and audio cues to predict when users have finished speaking. Only available for English conversations. Important: If your transcriber has built-in end-of-turn detection (like Deepgram Flux or Assembly) and you don't configure a smart endpointing plan, the system will automatically use the transcriber's EOT detection instead of smart endpointing.…",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "Start Speaking Plan",
+        "url": "https://docs.vapi.ai/customization/speech-configuration#start-speaking-plan",
+        "anchor": "start-speaking-plan",
+        "kind": "markdown",
+        "snippet": "… Vapi resets the timeout when it receives the next transcript and sends another request. If server is not configured, Vapi uses assistant.server, then org.server. See Custom endpointing model configuration for configuration details and Call endpointing request for the request and response contract. Audio-text based providers: Deepgram Flux: Deepgram's latest transcriber model with built-in conve…",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "Deepgram Flux configuration",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration#deepgram-flux-configuration",
+        "anchor": "deepgram-flux-configuration",
+        "kind": "markdown",
+        "snippet": "Deepgram Flux's end-of-turn detection is configured at the transcriber level, allowing you to fine-tune how aggressive or conservative the bot should be in detecting when users finish speaking. Do NOT set a smartEndpointingPlan to leverage Deepgram's end-of-turn events. Configuration parameters: eotThreshold (Default: 0.7): Confidence level required to trigger end-of-turn detection 0.5-0.6: Aggre…",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "Audio-text based endpointing (Deepgram Flux example)",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration#audio-text-based-endpointing-deepgram-flux-example",
+        "anchor": "audio-text-based-endpointing-deepgram-flux-example",
+        "kind": "markdown",
+        "snippet": "Optimized for: English conversations where Deepgram is set as transcriber. Optimized for: Multilingual conversations where Deepgram is set as transcriber. Omit languages to enable automatic language detection, or set it to an array of expected language codes to provide hints. See Deepgram's supported languages for the current Flux language list.",
+        "score": 0.14285714285714285
+      }
+    ]
+  }
+}

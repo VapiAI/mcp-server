@@ -1,0 +1,191 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Voicemail tool\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling\",\n      \"score\": 1,\n      \"excerpt\": \"Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call.\\nLearn how to use the assistant-controlled Voicemail tool for flexible voicemail handling\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Configure the Voicemail tool\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool/configure\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Configuring the Voicemail tool takes two parts: create the tool and attach it to an assistant, then decide what the assistant does once it knows it has reached voicemail. You can do both in the Dashboard or through the API.\",\n      \"score\": 0.5,\n      \"excerpt\": \"Configuring the Voicemail tool takes two parts: create the tool and attach it to an assistant, then decide what the assistant does once it knows it has reached voicemail. You can do both in the Dashboard or through the API.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Campaign voicemail and call screening\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient. The system prompt and voicemail script shown on this page are an example configuration. For a complete, worked version, see the personalized appointment campa…\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient.\\n\\n\\nThe system prompt and voicemail script shown on this page are an example configuration. For a complete, worked version, see the personalized appointment campaign, then adapt the indicators, wording, and message to your own campaign.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Voicemail Detection\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"When you're running outbound voice agents, voicemails are a reality — but wasting time or missing opportunities because of them shouldn't be. Vapi's voicemail detection gives you faster, smarter, and more flexible handling of voicemail events, so you can keep your calls efficient, responsive, and professional.\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Voicemail tool vs. automatic detection\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool#voicemail-tool-vs-automatic-detection\",\n      \"anchor\": \"voicemail-tool-vs-automatic-detection\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Feature Voicemail tool Automatic detection Control Assistant-driven System-driven Flexibility High — custom logic and behavior modes Medium — predefined behavior Cost Lower — only when used Higher — continuous monitoring Setup complexity Simple — just add tool Moderate — configure detection Message customization Custom message, assistant fallback, or no message Limited to configured message Detec…\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Voicemail behavior modes\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool#voicemail-behavior-modes\",\n      \"anchor\": \"voicemail-behavior-modes\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"When you configure the Voicemail tool, you choose what the caller hears once voicemail is detected: Mode What happens When to use it Use assistant voicemail message The tool falls back to the assistant's top-level voicemailMessage field, then the call ends You want the message managed at the assistant level rather than on the tool Use custom script The tool speaks a message specific to this tool,…\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Assistant voicemail message\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool/configure#assistant-voicemail-message\",\n      \"anchor\": \"assistant-voicemail-message\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"To reuse the same voicemail across an assistant without configuring the tool separately, leave the tool's messages empty and set voicemailMessage on the assistant:\",\n      \"score\": 0.14285714285714285\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Diagnose busy, no answer, rejection, voicemail, and timeout\",\n      \"url\": \"https://docs.vapi.ai/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops#diagnose-busy-no-answer-rejection-voicemail-and-timeout\",\n      \"anchor\": \"diagnose-busy-no-answer-rejection-voicemail-and-timeout\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"… roll back a declined call or detected voicemail. After rollback, the original assistant says the configured fallback message. Blind SIP transfer with SIP transfer fallback Transfer outcome, fallbackPlan, and provider record After a busy, unanswered, or failed transfer, the original assistant says the fallback message, then continues or ends the call. For assistant-based warm transfer, set fallb…\",\n      \"score\": 0.125\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Troubleshoot voicemail handling\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening#troubleshoot-voicemail-handling\",\n      \"anchor\": \"troubleshoot-voicemail-handling\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"… and ended on the silence timeout without invoking the tool. Confirm that Assistant waits for user is selected and that the system prompt includes conservative voicemail indicators, exclusions, and the one-invocation limit. Confirm that the assistant does not have both the voicemail tool and automatic voicemail detection enabled. Choose one approach. Confirm that the voicemail tool contains the …\",\n      \"score\": 0.1111111111111111\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Set up the voicemail tool\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening#set-up-the-voicemail-tool\",\n      \"anchor\": \"set-up-the-voicemail-tool\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Configure the voicemail tool on the assistant used by the campaign. If the campaign uses a squad, configure the assistants that can handle its outbound calls. Set the assistant's first-message mode to Assistant waits for user, then attach the voicemail tool. Configure a custom script as the tool's request-start message, or choose to end without leaving a message. The tool description helps the mo…\",\n      \"score\": 0.1\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Choose a voicemail approach\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening#choose-a-voicemail-approach\",\n      \"anchor\": \"choose-a-voicemail-approach\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Vapi offers two ways to handle voicemail on a campaign assistant. Configure only one of them per assistant. Voicemail tool (used on this page): the assistant identifies voicemail from transcript cues and invokes a tool that leaves a message or ends the call. Choose it when you want flexibility, per-call personalization through template variables, and lower cost, since the tool only runs when the …\",\n      \"score\": 0.09090909090909091\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Why Voicemail Detection Matters\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#why-voicemail-detection-matters\",\n      \"anchor\": \"why-voicemail-detection-matters\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Save time by avoiding long waits on unanswered calls. Optimize costs by cutting down on wasted minutes. Improve UX by ensuring your agent behaves naturally when encountering voicemail greetings. Boost response rates by leaving cleaner, more intentional voicemail messages.\",\n      \"score\": 0.08333333333333333\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Vapi Voicemail Detection\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#vapi-voicemail-detection\",\n      \"anchor\": \"vapi-voicemail-detection\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"With Vapi Voicemail Detection, your assistant will: Detect voicemail faster (often within the first few seconds of the call). Handle real-time pickups gracefully — if a human picks up mid-voicemail, the agent will switch back naturally. Interrupt the bot's first message appropriately if voicemail is detected mid-sentence. Minimize false positives by combining audio analysis (beeps) and transcript…\",\n      \"score\": 0.07692307692307693\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Missed Voicemails (Not detecting actual voicemail)\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#missed-voicemails-not-detecting-actual-voicemail\",\n      \"anchor\": \"missed-voicemails-not-detecting-actual-voicemail\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Symptoms: Assistant continues talking to voicemail recording Solutions: Decrease startAtSeconds to 1-2 seconds Increase maxRetries to 8-10 Keep frequencySeconds at minimum value (2.5 seconds)\",\n      \"score\": 0.07142857142857142\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"False Positives (Detecting voicemail when human answers)\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#false-positives-detecting-voicemail-when-human-answers\",\n      \"anchor\": \"false-positives-detecting-voicemail-when-human-answers\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Symptoms: Assistant leaves voicemail message when human picks up Solutions: Increase startAtSeconds to 3-4 seconds Switch to Google or OpenAI provider Increase frequencySeconds to 3-4 seconds\",\n      \"score\": 0.06666666666666667\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Disabling Voicemail Detection\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#disabling-voicemail-detection\",\n      \"anchor\": \"disabling-voicemail-detection\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"To completely disable voicemail detection for your assistant, set the voicemailDetection property to \\\"off\\\": When voicemail detection is disabled, your assistant will continue the conversation normally regardless of whether it reaches a voicemail system.\",\n      \"score\": 0.0625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Create Assistant - voicemailDetection\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/create#request.body.voicemailDetection\",\n      \"anchor\": \"request.body.voicemailDetection\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"These are the settings to configure or disable voicemail detection. Alternatively, voicemail detection can be configured using the model.tools=[VoicemailTool]. By default, voicemail detection is disabled.\",\n      \"score\": 0.058823529411764705\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Update Assistant - voicemailDetection\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/update#request.body.voicemailDetection\",\n      \"anchor\": \"request.body.voicemailDetection\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"These are the settings to configure or disable voicemail detection. Alternatively, voicemail detection can be configured using the model.tools=[VoicemailTool]. By default, voicemail detection is disabled.\",\n      \"score\": 0.05555555555555555\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Get Assistant - voicemailDetection\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/get#response.200.voicemailDetection\",\n      \"anchor\": \"response.200.voicemailDetection\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"These are the settings to configure or disable voicemail detection. Alternatively, voicemail detection can be configured using the model.tools=[VoicemailTool]. By default, voicemail detection is disabled.\",\n      \"score\": 0.05263157894736842\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Delete Assistant - voicemailDetection\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/delete#response.200.voicemailDetection\",\n      \"anchor\": \"response.200.voicemailDetection\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"These are the settings to configure or disable voicemail detection. Alternatively, voicemail detection can be configured using the model.tools=[VoicemailTool]. By default, voicemail detection is disabled.\",\n      \"score\": 0.05\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Voicemail tool",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool",
+        "kind": "markdown",
+        "snippet": "Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call. Learn how to use the assistant-controlled Voicemail tool for flexible voicemail handling",
+        "score": 1,
+        "excerpt": "Give a Vapi assistant direct control over voicemail with the voicemail tool, deciding when it reaches voicemail to leave a message or end the call.\nLearn how to use the assistant-controlled Voicemail tool for flexible voicemail handling"
+      },
+      {
+        "rank": 2,
+        "title": "Configure the Voicemail tool",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool/configure",
+        "kind": "markdown",
+        "snippet": "Configuring the Voicemail tool takes two parts: create the tool and attach it to an assistant, then decide what the assistant does once it knows it has reached voicemail. You can do both in the Dashboard or through the API.",
+        "score": 0.5,
+        "excerpt": "Configuring the Voicemail tool takes two parts: create the tool and attach it to an assistant, then decide what the assistant does once it knows it has reached voicemail. You can do both in the Dashboard or through the API."
+      },
+      {
+        "rank": 3,
+        "title": "Campaign voicemail and call screening",
+        "url": "https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening",
+        "kind": "markdown",
+        "snippet": "Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient. The system prompt and voicemail script shown on this page are an example configuration. For a complete, worked version, see the personalized appointment campa…",
+        "score": 0.3333333333333333,
+        "excerpt": "Campaigns use the voicemail behavior configured on their assistant or squad. Configure it before launch so calls do not remain connected while the assistant talks to a mailbox or mistakes a device's call-screening service for the recipient.\n\n\nThe system prompt and voicemail script shown on this page are an example configuration. For a complete, worked version, see the personalized appointment campaign, then adapt the indicators, wording, and message to your own campaign."
+      },
+      {
+        "rank": 4,
+        "title": "Voicemail Detection",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection",
+        "kind": "markdown",
+        "snippet": "When you're running outbound voice agents, voicemails are a reality — but wasting time or missing opportunities because of them shouldn't be. Vapi's voicemail detection gives you faster, smarter, and more flexible handling of voicemail events, so you can keep your calls efficient, responsive, and professional.",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "Voicemail tool vs. automatic detection",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool#voicemail-tool-vs-automatic-detection",
+        "anchor": "voicemail-tool-vs-automatic-detection",
+        "kind": "markdown",
+        "snippet": "Feature Voicemail tool Automatic detection Control Assistant-driven System-driven Flexibility High — custom logic and behavior modes Medium — predefined behavior Cost Lower — only when used Higher — continuous monitoring Setup complexity Simple — just add tool Moderate — configure detection Message customization Custom message, assistant fallback, or no message Limited to configured message Detec…",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "Voicemail behavior modes",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool#voicemail-behavior-modes",
+        "anchor": "voicemail-behavior-modes",
+        "kind": "markdown",
+        "snippet": "When you configure the Voicemail tool, you choose what the caller hears once voicemail is detected: Mode What happens When to use it Use assistant voicemail message The tool falls back to the assistant's top-level voicemailMessage field, then the call ends You want the message managed at the assistant level rather than on the tool Use custom script The tool speaks a message specific to this tool,…",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "Assistant voicemail message",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool/configure#assistant-voicemail-message",
+        "anchor": "assistant-voicemail-message",
+        "kind": "markdown",
+        "snippet": "To reuse the same voicemail across an assistant without configuring the tool separately, leave the tool's messages empty and set voicemailMessage on the assistant:",
+        "score": 0.14285714285714285
+      },
+      {
+        "rank": 8,
+        "title": "Diagnose busy, no answer, rejection, voicemail, and timeout",
+        "url": "https://docs.vapi.ai/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops#diagnose-busy-no-answer-rejection-voicemail-and-timeout",
+        "anchor": "diagnose-busy-no-answer-rejection-voicemail-and-timeout",
+        "kind": "markdown",
+        "snippet": "… roll back a declined call or detected voicemail. After rollback, the original assistant says the configured fallback message. Blind SIP transfer with SIP transfer fallback Transfer outcome, fallbackPlan, and provider record After a busy, unanswered, or failed transfer, the original assistant says the fallback message, then continues or ends the call. For assistant-based warm transfer, set fallb…",
+        "score": 0.125
+      },
+      {
+        "rank": 9,
+        "title": "Troubleshoot voicemail handling",
+        "url": "https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening#troubleshoot-voicemail-handling",
+        "anchor": "troubleshoot-voicemail-handling",
+        "kind": "markdown",
+        "snippet": "… and ended on the silence timeout without invoking the tool. Confirm that Assistant waits for user is selected and that the system prompt includes conservative voicemail indicators, exclusions, and the one-invocation limit. Confirm that the assistant does not have both the voicemail tool and automatic voicemail detection enabled. Choose one approach. Confirm that the voicemail tool contains the …",
+        "score": 0.1111111111111111
+      },
+      {
+        "rank": 10,
+        "title": "Set up the voicemail tool",
+        "url": "https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening#set-up-the-voicemail-tool",
+        "anchor": "set-up-the-voicemail-tool",
+        "kind": "markdown",
+        "snippet": "Configure the voicemail tool on the assistant used by the campaign. If the campaign uses a squad, configure the assistants that can handle its outbound calls. Set the assistant's first-message mode to Assistant waits for user, then attach the voicemail tool. Configure a custom script as the tool's request-start message, or choose to end without leaving a message. The tool description helps the mo…",
+        "score": 0.1
+      },
+      {
+        "rank": 11,
+        "title": "Choose a voicemail approach",
+        "url": "https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening#choose-a-voicemail-approach",
+        "anchor": "choose-a-voicemail-approach",
+        "kind": "markdown",
+        "snippet": "Vapi offers two ways to handle voicemail on a campaign assistant. Configure only one of them per assistant. Voicemail tool (used on this page): the assistant identifies voicemail from transcript cues and invokes a tool that leaves a message or ends the call. Choose it when you want flexibility, per-call personalization through template variables, and lower cost, since the tool only runs when the …",
+        "score": 0.09090909090909091
+      },
+      {
+        "rank": 12,
+        "title": "Why Voicemail Detection Matters",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#why-voicemail-detection-matters",
+        "anchor": "why-voicemail-detection-matters",
+        "kind": "markdown",
+        "snippet": "Save time by avoiding long waits on unanswered calls. Optimize costs by cutting down on wasted minutes. Improve UX by ensuring your agent behaves naturally when encountering voicemail greetings. Boost response rates by leaving cleaner, more intentional voicemail messages.",
+        "score": 0.08333333333333333
+      },
+      {
+        "rank": 13,
+        "title": "Vapi Voicemail Detection",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#vapi-voicemail-detection",
+        "anchor": "vapi-voicemail-detection",
+        "kind": "markdown",
+        "snippet": "With Vapi Voicemail Detection, your assistant will: Detect voicemail faster (often within the first few seconds of the call). Handle real-time pickups gracefully — if a human picks up mid-voicemail, the agent will switch back naturally. Interrupt the bot's first message appropriately if voicemail is detected mid-sentence. Minimize false positives by combining audio analysis (beeps) and transcript…",
+        "score": 0.07692307692307693
+      },
+      {
+        "rank": 14,
+        "title": "Missed Voicemails (Not detecting actual voicemail)",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#missed-voicemails-not-detecting-actual-voicemail",
+        "anchor": "missed-voicemails-not-detecting-actual-voicemail",
+        "kind": "markdown",
+        "snippet": "Symptoms: Assistant continues talking to voicemail recording Solutions: Decrease startAtSeconds to 1-2 seconds Increase maxRetries to 8-10 Keep frequencySeconds at minimum value (2.5 seconds)",
+        "score": 0.07142857142857142
+      },
+      {
+        "rank": 15,
+        "title": "False Positives (Detecting voicemail when human answers)",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#false-positives-detecting-voicemail-when-human-answers",
+        "anchor": "false-positives-detecting-voicemail-when-human-answers",
+        "kind": "markdown",
+        "snippet": "Symptoms: Assistant leaves voicemail message when human picks up Solutions: Increase startAtSeconds to 3-4 seconds Switch to Google or OpenAI provider Increase frequencySeconds to 3-4 seconds",
+        "score": 0.06666666666666667
+      },
+      {
+        "rank": 16,
+        "title": "Disabling Voicemail Detection",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#disabling-voicemail-detection",
+        "anchor": "disabling-voicemail-detection",
+        "kind": "markdown",
+        "snippet": "To completely disable voicemail detection for your assistant, set the voicemailDetection property to \"off\": When voicemail detection is disabled, your assistant will continue the conversation normally regardless of whether it reaches a voicemail system.",
+        "score": 0.0625
+      },
+      {
+        "rank": 17,
+        "title": "Create Assistant - voicemailDetection",
+        "url": "https://docs.vapi.ai/api-reference/assistants/create#request.body.voicemailDetection",
+        "anchor": "request.body.voicemailDetection",
+        "kind": "parameter",
+        "snippet": "These are the settings to configure or disable voicemail detection. Alternatively, voicemail detection can be configured using the model.tools=[VoicemailTool]. By default, voicemail detection is disabled.",
+        "score": 0.058823529411764705
+      },
+      {
+        "rank": 18,
+        "title": "Update Assistant - voicemailDetection",
+        "url": "https://docs.vapi.ai/api-reference/assistants/update#request.body.voicemailDetection",
+        "anchor": "request.body.voicemailDetection",
+        "kind": "parameter",
+        "snippet": "These are the settings to configure or disable voicemail detection. Alternatively, voicemail detection can be configured using the model.tools=[VoicemailTool]. By default, voicemail detection is disabled.",
+        "score": 0.05555555555555555
+      },
+      {
+        "rank": 19,
+        "title": "Get Assistant - voicemailDetection",
+        "url": "https://docs.vapi.ai/api-reference/assistants/get#response.200.voicemailDetection",
+        "anchor": "response.200.voicemailDetection",
+        "kind": "parameter",
+        "snippet": "These are the settings to configure or disable voicemail detection. Alternatively, voicemail detection can be configured using the model.tools=[VoicemailTool]. By default, voicemail detection is disabled.",
+        "score": 0.05263157894736842
+      },
+      {
+        "rank": 20,
+        "title": "Delete Assistant - voicemailDetection",
+        "url": "https://docs.vapi.ai/api-reference/assistants/delete#response.200.voicemailDetection",
+        "anchor": "response.200.voicemailDetection",
+        "kind": "parameter",
+        "snippet": "These are the settings to configure or disable voicemail detection. Alternatively, voicemail detection can be configured using the model.tools=[VoicemailTool]. By default, voicemail detection is disabled.",
+        "score": 0.05
+      }
+    ]
+  }
+}

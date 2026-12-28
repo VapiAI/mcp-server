@@ -1,0 +1,164 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# ElevenLabs
+
+> Configure ElevenLabs as your Vapi assistant's text-to-speech provider and select an ElevenLabs voice.
+
+ElevenLabs provides text-to-speech for Vapi voice agents.
+
+You can use ElevenLabs through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations).
+
+> **Note**
+>
+> If you connect an ElevenLabs account, use an API key without endpoint access restrictions. See [set up a custom ElevenLabs voice](/customization/custom-voices/elevenlabs) to review the requirement and troubleshoot restricted keys.
+
+## Supported capability
+
+| Capability     | Provider value |
+| -------------- | -------------- |
+| Text-to-speech | `11labs`       |
+
+## Text-to-speech
+
+Set `voice.provider` to `11labs`, `voice.model` to a supported model, and `voice.voiceId` to a voice. ElevenLabs offers many voices and supports voice cloning. You can browse and copy a voice's ID from the [Voice Library](/providers/voice/overview); the default voice is `sarah`.
+
+```bash
+curl -X PATCH "https://api.vapi.ai/assistant/ASSISTANT_ID" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "voice": {
+      "provider": "11labs",
+      "model": "eleven_flash_v2_5",
+      "voiceId": "sarah"
+    }
+  }'
+```
+
+For additional API configuration options, review the [`ElevenLabsVoice` fields](/api-reference/assistants/create#request.body.voice.ElevenLabsVoice) in the Create Assistant API reference.
+
+### Supported models
+
+| Model                    | Model ID                   |
+| ------------------------ | -------------------------- |
+| Eleven Flash v2          | `eleven_flash_v2`          |
+| Eleven Flash v2.5        | `eleven_flash_v2_5`        |
+| Eleven Multilingual v2   | `eleven_multilingual_v2`   |
+| Eleven Turbo v2          | `eleven_turbo_v2`          |
+| Eleven Turbo v2.5        | `eleven_turbo_v2_5`        |
+| Eleven v3                | `eleven_v3`                |
+| Eleven v3 Conversational | `eleven_v3_conversational` |
+| Eleven v4 Turbo          | `eleven_v4_turbo`          |
+
+### Configuration options
+
+| Option                     | Accepted values   | Description                                                          |
+| -------------------------- | ----------------- | -------------------------------------------------------------------- |
+| `stability`                | `0` to `1`        | Controls consistency between generations.                            |
+| `similarityBoost`          | `0` to `1`        | Controls how closely the output matches the selected voice.          |
+| `style`                    | `0` to `1`        | Controls style exaggeration.                                         |
+| `useSpeakerBoost`          | `true` or `false` | Enables speaker similarity enhancement.                              |
+| `speed`                    | `0.7` to `1.2`    | Controls speaking speed.                                             |
+| `optimizeStreamingLatency` | `0` to `4`        | Controls streaming-latency optimization. The default is `3`.         |
+| `enableSsmlParsing`        | `true` or `false` | Enables supported SSML pronunciation syntax. The default is `false`. |
+| `autoMode`                 | `true` or `false` | Enables automatic mode selection. The default is `false`.            |
+
+Eleven v3 Conversational and Eleven v4 Turbo use `stability` and ignore the other options in this table.
+
+### Supported languages
+
+ElevenLabs models infer the language from the text. Language coverage depends on the selected model.
+
+The following language coverage is published for models supported by Vapi. See [ElevenLabs models](https://elevenlabs.io/docs/overview/models) for provider details.
+
+| Language         | Language code | Eleven Flash v2 | Eleven Flash v2.5 | Eleven Multilingual v2 | Eleven v3 |
+| ---------------- | ------------- | --------------- | ----------------- | ---------------------- | --------- |
+| Afrikaans        | `af`          |                 |                   |                        | X         |
+| Arabic           | `ar`          |                 | X                 | X                      | X         |
+| Armenian         | `hy`          |                 |                   |                        | X         |
+| Assamese         | `as`          |                 |                   |                        | X         |
+| Azerbaijani      | `az`          |                 |                   |                        | X         |
+| Belarusian       | `be`          |                 |                   |                        | X         |
+| Bengali          | `bn`          |                 |                   |                        | X         |
+| Bosnian          | `bs`          |                 |                   |                        | X         |
+| Bulgarian        | `bg`          |                 | X                 | X                      | X         |
+| Catalan          | `ca`          |                 |                   |                        | X         |
+| Cebuano          |               |                 |                   |                        | X         |
+| Chichewa         | `ny`          |                 |                   |                        | X         |
+| Croatian         | `hr`          |                 | X                 | X                      | X         |
+| Czech            | `cs`          |                 | X                 | X                      | X         |
+| Danish           | `da`          |                 | X                 | X                      | X         |
+| Dutch            | `nl`          |                 | X                 | X                      | X         |
+| English          | `en`          | X               | X                 | X                      | X         |
+| Estonian         | `et`          |                 |                   |                        | X         |
+| Filipino         |               |                 | X                 | X                      | X         |
+| Finnish          | `fi`          |                 | X                 | X                      | X         |
+| French           | `fr`          |                 | X                 | X                      | X         |
+| Galician         | `gl`          |                 |                   |                        | X         |
+| Georgian         | `ka`          |                 |                   |                        | X         |
+| German           | `de`          |                 | X                 | X                      | X         |
+| Greek            | `el`          |                 | X                 | X                      | X         |
+| Gujarati         | `gu`          |                 |                   |                        | X         |
+| Hausa            | `ha`          |                 |                   |                        | X         |
+| Hebrew           | `he`          |                 |                   |                        | X         |
+| Hindi            | `hi`          |                 | X                 | X                      | X         |
+| Hungarian        | `hu`          |                 | X                 |                        | X         |
+| Icelandic        | `is`          |                 |                   |                        | X         |
+| Indonesian       | `id`          |                 | X                 | X                      | X         |
+| Irish            | `ga`          |                 |                   |                        | X         |
+| Italian          | `it`          |                 | X                 | X                      | X         |
+| Japanese         | `ja`          |                 | X                 | X                      | X         |
+| Javanese         | `jv`          |                 |                   |                        | X         |
+| Kannada          | `kn`          |                 |                   |                        | X         |
+| Kazakh           | `kk`          |                 |                   |                        | X         |
+| Kirghiz          | `ky`          |                 |                   |                        | X         |
+| Korean           | `ko`          |                 | X                 | X                      | X         |
+| Latvian          | `lv`          |                 |                   |                        | X         |
+| Lingala          | `ln`          |                 |                   |                        | X         |
+| Lithuanian       | `lt`          |                 |                   |                        | X         |
+| Luxembourgish    | `lb`          |                 |                   |                        | X         |
+| Macedonian       | `mk`          |                 |                   |                        | X         |
+| Malay            | `ms`          |                 | X                 | X                      | X         |
+| Malayalam        | `ml`          |                 |                   |                        | X         |
+| Mandarin Chinese | `zh`          |                 | X                 | X                      | X         |
+| Marathi          | `mr`          |                 |                   |                        | X         |
+| Nepali           | `ne`          |                 |                   |                        | X         |
+| Norwegian        | `no`          |                 | X                 |                        | X         |
+| Pashto           | `ps`          |                 |                   |                        | X         |
+| Persian          | `fa`          |                 |                   |                        | X         |
+| Polish           | `pl`          |                 | X                 | X                      | X         |
+| Portuguese       | `pt`          |                 | X                 | X                      | X         |
+| Punjabi          | `pa`          |                 |                   |                        | X         |
+| Romanian         | `ro`          |                 | X                 | X                      | X         |
+| Russian          | `ru`          |                 | X                 | X                      | X         |
+| Serbian          | `sr`          |                 |                   |                        | X         |
+| Sindhi           | `sd`          |                 |                   |                        | X         |
+| Slovak           | `sk`          |                 | X                 | X                      | X         |
+| Slovenian        | `sl`          |                 |                   |                        | X         |
+| Somali           | `so`          |                 |                   |                        | X         |
+| Spanish          | `es`          |                 | X                 | X                      | X         |
+| Swahili          | `sw`          |                 |                   |                        | X         |
+| Swedish          | `sv`          |                 | X                 | X                      | X         |
+| Tamil            | `ta`          |                 | X                 | X                      | X         |
+| Telugu           | `te`          |                 |                   |                        | X         |
+| Thai             | `th`          |                 |                   |                        | X         |
+| Turkish          | `tr`          |                 | X                 | X                      | X         |
+| Ukrainian        | `uk`          |                 | X                 | X                      | X         |
+| Urdu             | `ur`          |                 |                   |                        | X         |
+| Vietnamese       | `vi`          |                 | X                 |                        | X         |
+| Welsh            | `cy`          |                 |                   |                        | X         |
+
+Set `voice.language` (an ISO 639-1 code) to enforce a specific language. Enforcement is supported only on Eleven Flash v2.5. For the other models you do not need to set a language code. They detect the language from the input text, and providing a code returns an error.
+
+## Related
+
+#### [ElevenLabs speech-to-text](/providers/transcriber/elevenlabs)
+
+Configure ElevenLabs for speech-to-text.
+
+#### [Voice providers](/providers/voice/overview)
+
+Compare every voice provider Vapi supports.

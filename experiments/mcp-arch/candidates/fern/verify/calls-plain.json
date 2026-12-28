@@ -1,0 +1,4 @@
+[
+  { "name": "assistant_controller_find_one", "arguments": { "id": "$assistantId" }, "show": 400 },
+  { "name": "assistant_controller_update", "arguments": { "id": "$assistantId", "body": { "model": { "provider": "openai", "model": "gpt-4.1", "maxTokens": 400 } } }, "show": 300 }
+]

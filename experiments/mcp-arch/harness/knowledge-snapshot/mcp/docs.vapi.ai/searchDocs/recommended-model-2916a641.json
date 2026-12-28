@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"OpenAI realtime speech-to-speech\",\n      \"url\": \"https://docs.vapi.ai/openai-realtime\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Available models The model picker offers three OpenAI realtime options: | Dashboard option | Model ID | Guidance | |------------------|----------|----------| | GPT Realtime Cluster | `gpt-realtime-2025-08-28` | Existing assistants | | GPT Realtime Mini | `gpt-realtime-mini-2025-12-15` | Cost-sensitive assistants | | GPT Realtime 2 | `gpt-realtime-2` | Recommended for new assistants | ## Voice options Realtime models support a specific set of OpenAI voices optimized for speech-to-speech: <Card title=\\\"Standard Voices\\\" > Available across all realtime models: - `alloy` - Neutral and balanced -...\",\n      \"score\": 0.028531243721117136\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"GPT-4.1 to Sapien\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Recommended settings Sapien is currently in **Beta**. Its behavior and recommended settings may change as we improve it. Set these fields inside your assistant's existing `model` object, and keep its other fields, such as `messages` and `tools`, as they are. ```json { \\\"model\\\": { \\\"provider\\\": \\\"vapi\\\", \\\"model\\\": \\\"sapien\\\" } } ``` Remove OpenAI-only fields such as `reasoningEffort`, and check that `fallbackModels` has no leftover GPT-4.1 entry.\",\n      \"score\": 0.027146130794993832\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"March 31, 2026\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2026/3/31\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# What's New: October 2025 – March 2026 Here's a summary of major items shipped from October 2025 through March 2026. --- ## Platform 1. **Squads v2**: Visual builder to simplify sophisticated multi-assistant orchestration with seamless handoffs between specialized agents. 2. **Composer (Alpha)**: Intelligent assistant inside the dashboard that allows you to describe what you need through plain text prompts to help build, adjust, and debug voice agents. 3. **Simulations (Alpha)**: Voice agent testing feature to build confidence through enabling systematic, AI-powered testing in specific...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Navigate phone menus\",\n      \"url\": \"https://docs.vapi.ai/ivr-navigation\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: IVR Navigation subtitle: How to navigate IVR menu systems effectively slug: ivr-navigation description: >- Navigate IVR phone menus reliably with Vapi's DTMF tool, using pauses between keys, provider-specific pause characters, and prompting tips for accurate input. --- ## Overview Vapi offers the [DTMF tool](/tools/dtmf) to enable your assistants to navigate IVR menus and press keys to enter values (for example, member IDs, account numbers, and dates). IVR systems can be sensitive to timing and formatting; this guide explains common challenges and provides practical recommendations...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"GPT-4.1 to Luna\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to 5.6 Luna or 6 Luna subtitle: The prompt habits that help 5.6 and 6 Luna, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to gpt-5.6-luna or gpt-6-luna with recommended settings, behavior differences, and prompt changes that helped. slug: migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6 Luna against...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"GPT-4.1 to Terra\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Migrate from GPT-4.1 to 5.6 Terra or 6.1 Terra subtitle: The prompt habits that help 5.6 and 6.1 Terra, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to gpt-5.6-terra or gpt-6.1-terra with recommended settings, behavior differences, and prompt changes that helped. slug: migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6.1...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Provider keys\",\n      \"url\": \"https://docs.vapi.ai/customization/provider-keys\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Provider Keys subtitle: Bring your own API keys to Vapi description: >- Connect provider credentials in Vapi and find configuration details for transcriber, model, voice, and cloud providers. slug: customization/provider-keys --- Have a custom model or voice with one of the providers? Or an enterprise account with volume pricing? No problem! You can bring your own API keys to Vapi. You can add them in the [Dashboard](https://dashboard.vapi.ai) under the **Integrations** tab. Once your API key is validated, you won't be charged when using that provider through Vapi. Instead, you'll...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Voice pipeline configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Quick start ### English conversations (recommended) ```json { \\\"startSpeakingPlan\\\": { \\\"smartEndpointingPlan\\\": { \\\"provider\\\": \\\"livekit\\\", \\\"waitFunction\\\": \\\"2000 / (1 + exp(-10 * (x - 0.5)))\\\" }, \\\"waitSeconds\\\": 0.4 }, \\\"stopSpeakingPlan\\\": { \\\"numWords\\\": 0, \\\"voiceSeconds\\\": 0.2, \\\"backoffSeconds\\\": 1.0 } } ``` **What this provides:** - Smart endpointing detects when users finish speaking (English only) - Fast interruption using voice detection (50-100ms response) - Natural timing with balanced wait periods ### Non-English languages ```json { \\\"startSpeakingPlan\\\": { \\\"transcriptionEndpointingPlan\\\": {...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"RimeAI\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/rimeai\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Rime AI subtitle: Use Rime AI text-to-speech voices with your Vapi voice agent description: >- Configure a Rime AI model and voice for a Vapi assistant and find its voice ID in the Vapi Voice Library. slug: providers/voice/rimeai --- Rime AI provides streaming text-to-speech models and voices that you can use as a Vapi assistant's voice. You can use Rime AI through Vapi's default integration, or use your own Rime AI account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `rime-ai`, `voice.model` to a Rime model, and...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Custom TTS\",\n      \"url\": \"https://docs.vapi.ai/customization/custom-voices/custom-tts\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"**In this guide, you'll learn to:** - Set up webhook authentication between VAPI and your TTS endpoint - Build a TTS server that handles VAPI's audio requirements - Process text requests and return properly formatted audio - Handle edge cases and troubleshoot common issues <Tip> Custom TTS maintains VAPI's real-time performance while giving you complete flexibility over voice synthesis, language support, and audio quality. </Tip> ## How custom TTS works VAPI's custom TTS system operates through a webhook pattern: <Steps> <Step title=\\\"Text conversion trigger\\\"> During a conversation, VAPI needs...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Gladia\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/gladia\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Gladia subtitle: Use Gladia for real-time speech-to-text in your Vapi voice agent description: >- Configure a Gladia transcription model, language, and provider settings for a Vapi assistant. slug: providers/transcriber/gladia --- ## Speech-to-text Set `transcriber.provider` to `gladia`. Vapi supports Gladia's real-time transcription models, automatic or manual language selection, partial transcripts, audio enhancement, and custom vocabulary controls. ```bash curl -X PATCH \\\"https://api.vapi.ai/assistant/ASSISTANT_ID\\\" \\\\ -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\ -H \\\"Content-Type:...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Function tools\",\n      \"url\": \"https://docs.vapi.ai/tools/custom-tools\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Creating Tools in the Dashboard (Recommended) ### Step 1: Navigate to the Tools Section 1. Open your [Vapi Dashboard](https://dashboard.vapi.ai) 2. Click **Tools** in the left sidebar 3. Click **Create Tool** to start building your Function tool ### Step 2: Configure Your Tool The dashboard provides a user-friendly interface to configure your tool: 1. **Tool Type**: Select **Function tool** for custom API integrations 2. **Tool Name**: Give your tool a descriptive name (e.g., \\\"Weather Lookup\\\") 3. **Description**: Explain what your tool does 4. **Tool Configuration**: - **Tool Name**: The...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"ElevenLabs\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/elevenlabs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: ElevenLabs subtitle: Use ElevenLabs text-to-speech voices in Vapi description: >- Configure ElevenLabs as your Vapi assistant's text-to-speech provider and select an ElevenLabs voice. slug: providers/voice/elevenlabs --- ElevenLabs provides text-to-speech for Vapi voice agents. You can use ElevenLabs through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). If you connect an ElevenLabs account, use an API key without endpoint access restrictions. See [set up a custom ElevenLabs voice](/customization/custom-voices/elevenlabs) to...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Overview\",\n      \"url\": \"https://docs.vapi.ai/assistants/model-intelligence/overview\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Model Intelligence for transcribers, models, and voices subtitle: Choose assistant components with curated Model Presets and Performance Metrics description: >- Model Intelligence helps you choose transcribers, models, and voices with curated presets and weekly refreshed performance metrics for latency, cost, and quality. slug: assistants/model-intelligence/overview --- Model Intelligence is a Vapi feature that helps you choose the transcriber, model, and voice for your assistant. Choose a preset for a strong default combination or compare every option using weekly refreshed...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Query tool\",\n      \"url\": \"https://docs.vapi.ai/knowledge-base/using-query-tool\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Query tool subtitle: >- Learn how to configure and use the query tool to enhance your AI assistants with custom knowledge bases slug: knowledge-base/using-query-tool description: >- Configure the Vapi query tool to give an assistant access to a knowledge base, retrieving information from your files by ID for accurate, grounded responses. --- ## **What is the Query Tool?** The Query Tool is a powerful feature that allows your AI assistant to access and retrieve information from custom knowledge bases. By configuring a query tool with specific file IDs, you can enable your assistant...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Cartesia\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/cartesia\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Cartesia subtitle: Use Cartesia text-to-speech voices in Vapi description: >- Configure Cartesia as your Vapi assistant's text-to-speech provider, including supported languages and voice options. slug: providers/voice/cartesia --- Cartesia provides text-to-speech for Vapi voice agents. You can use Cartesia through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `cartesia` | ## Text-to-speech Set `voice.provider` to `cartesia` and...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Configure handoff destinations\",\n      \"url\": \"https://docs.vapi.ai/squads/handoff/destinations\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"The Grid\",\n      \"url\": \"https://docs.vapi.ai/customization/custom-llm/thegrid\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: The Grid subtitle: Use The Grid instruments in Vapi through the custom-llm provider description: >- Wire The Grid, an OpenAI-compatible inference marketplace, into Vapi with the custom-llm provider and Custom Credentials. slug: customization/custom-llm/thegrid --- The Grid is an inference marketplace that serves models from several labs behind one OpenAI-compatible API. Its instrument IDs describe capability tiers rather than specific lab models. `text-standard`, `code-prime`, and `agent-max` each route to a current model for that tier. When The Grid replaces an underlying model,...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Call analysis\",\n      \"url\": \"https://docs.vapi.ai/assistants/call-analysis\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Call analysis subtitle: Summarize and evaluate calls automatically slug: assistants/call-analysis description: >- Automatically summarize and evaluate every Vapi call after it ends, using an LLM to generate summaries, extract structured data, and score calls for quality. --- ## Overview Call analysis automatically summarizes and evaluates every call for insights and quality control. As soon as a call ends, analysis is triggered in the background and typically completes within a few seconds. The system uses a large language model to: - Summarize the call - Extract structured data -...\",\n      \"score\": 0.014285714285714285\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "OpenAI realtime speech-to-speech",
+        "url": "https://docs.vapi.ai/openai-realtime",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Available models The model picker offers three OpenAI realtime options: | Dashboard option | Model ID | Guidance | |------------------|----------|----------| | GPT Realtime Cluster | `gpt-realtime-2025-08-28` | Existing assistants | | GPT Realtime Mini | `gpt-realtime-mini-2025-12-15` | Cost-sensitive assistants | | GPT Realtime 2 | `gpt-realtime-2` | Recommended for new assistants | ## Voice options Realtime models support a specific set of OpenAI voices optimized for speech-to-speech: <Card title=\"Standard Voices\" > Available across all realtime models: - `alloy` - Neutral and balanced -...",
+        "score": 0.028531243721117136
+      },
+      {
+        "rank": 2,
+        "title": "GPT-4.1 to Sapien",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-sapien",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Recommended settings Sapien is currently in **Beta**. Its behavior and recommended settings may change as we improve it. Set these fields inside your assistant's existing `model` object, and keep its other fields, such as `messages` and `tools`, as they are. ```json { \"model\": { \"provider\": \"vapi\", \"model\": \"sapien\" } } ``` Remove OpenAI-only fields such as `reasoningEffort`, and check that `fallbackModels` has no leftover GPT-4.1 entry.",
+        "score": 0.027146130794993832
+      },
+      {
+        "rank": 3,
+        "title": "March 31, 2026",
+        "url": "https://docs.vapi.ai/whats-new/2026/3/31",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# What's New: October 2025 – March 2026 Here's a summary of major items shipped from October 2025 through March 2026. --- ## Platform 1. **Squads v2**: Visual builder to simplify sophisticated multi-assistant orchestration with seamless handoffs between specialized agents. 2. **Composer (Alpha)**: Intelligent assistant inside the dashboard that allows you to describe what you need through plain text prompts to help build, adjust, and debug voice agents. 3. **Simulations (Alpha)**: Voice agent testing feature to build confidence through enabling systematic, AI-powered testing in specific...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 4,
+        "title": "Navigate phone menus",
+        "url": "https://docs.vapi.ai/ivr-navigation",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: IVR Navigation subtitle: How to navigate IVR menu systems effectively slug: ivr-navigation description: >- Navigate IVR phone menus reliably with Vapi's DTMF tool, using pauses between keys, provider-specific pause characters, and prompting tips for accurate input. --- ## Overview Vapi offers the [DTMF tool](/tools/dtmf) to enable your assistants to navigate IVR menus and press keys to enter values (for example, member IDs, account numbers, and dates). IVR systems can be sensitive to timing and formatting; this guide explains common challenges and provides practical recommendations...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 5,
+        "title": "GPT-4.1 to Luna",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to 5.6 Luna or 6 Luna subtitle: The prompt habits that help 5.6 and 6 Luna, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to gpt-5.6-luna or gpt-6-luna with recommended settings, behavior differences, and prompt changes that helped. slug: migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6 Luna against...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 6,
+        "title": "GPT-4.1 to Terra",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Migrate from GPT-4.1 to 5.6 Terra or 6.1 Terra subtitle: The prompt habits that help 5.6 and 6.1 Terra, and the settings we recommend description: >- Move a Vapi assistant from GPT-4.1 to gpt-5.6-terra or gpt-6.1-terra with recommended settings, behavior differences, and prompt changes that helped. slug: migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra --- Last updated November 2026. This guidance will change as the models evolve, so check this page again before each migration. This page is a starting point. It covers the main patterns we saw when we tested 5.6 and 6.1...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 7,
+        "title": "Provider keys",
+        "url": "https://docs.vapi.ai/customization/provider-keys",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Provider Keys subtitle: Bring your own API keys to Vapi description: >- Connect provider credentials in Vapi and find configuration details for transcriber, model, voice, and cloud providers. slug: customization/provider-keys --- Have a custom model or voice with one of the providers? Or an enterprise account with volume pricing? No problem! You can bring your own API keys to Vapi. You can add them in the [Dashboard](https://dashboard.vapi.ai) under the **Integrations** tab. Once your API key is validated, you won't be charged when using that provider through Vapi. Instead, you'll...",
+        "score": 0.015625
+      },
+      {
+        "rank": 8,
+        "title": "Voice pipeline configuration",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Quick start ### English conversations (recommended) ```json { \"startSpeakingPlan\": { \"smartEndpointingPlan\": { \"provider\": \"livekit\", \"waitFunction\": \"2000 / (1 + exp(-10 * (x - 0.5)))\" }, \"waitSeconds\": 0.4 }, \"stopSpeakingPlan\": { \"numWords\": 0, \"voiceSeconds\": 0.2, \"backoffSeconds\": 1.0 } } ``` **What this provides:** - Smart endpointing detects when users finish speaking (English only) - Fast interruption using voice detection (50-100ms response) - Natural timing with balanced wait periods ### Non-English languages ```json { \"startSpeakingPlan\": { \"transcriptionEndpointingPlan\": {...",
+        "score": 0.015625
+      },
+      {
+        "rank": 9,
+        "title": "RimeAI",
+        "url": "https://docs.vapi.ai/providers/voice/rimeai",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Rime AI subtitle: Use Rime AI text-to-speech voices with your Vapi voice agent description: >- Configure a Rime AI model and voice for a Vapi assistant and find its voice ID in the Vapi Voice Library. slug: providers/voice/rimeai --- Rime AI provides streaming text-to-speech models and voices that you can use as a Vapi assistant's voice. You can use Rime AI through Vapi's default integration, or use your own Rime AI account by connecting it in [Integrations](/providers/integrations). ## Text-to-speech Set `voice.provider` to `rime-ai`, `voice.model` to a Rime model, and...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 10,
+        "title": "Custom TTS",
+        "url": "https://docs.vapi.ai/customization/custom-voices/custom-tts",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "**In this guide, you'll learn to:** - Set up webhook authentication between VAPI and your TTS endpoint - Build a TTS server that handles VAPI's audio requirements - Process text requests and return properly formatted audio - Handle edge cases and troubleshoot common issues <Tip> Custom TTS maintains VAPI's real-time performance while giving you complete flexibility over voice synthesis, language support, and audio quality. </Tip> ## How custom TTS works VAPI's custom TTS system operates through a webhook pattern: <Steps> <Step title=\"Text conversion trigger\"> During a conversation, VAPI needs...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 11,
+        "title": "Gladia",
+        "url": "https://docs.vapi.ai/providers/transcriber/gladia",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Gladia subtitle: Use Gladia for real-time speech-to-text in your Vapi voice agent description: >- Configure a Gladia transcription model, language, and provider settings for a Vapi assistant. slug: providers/transcriber/gladia --- ## Speech-to-text Set `transcriber.provider` to `gladia`. Vapi supports Gladia's real-time transcription models, automatic or manual language selection, partial transcripts, audio enhancement, and custom vocabulary controls. ```bash curl -X PATCH \"https://api.vapi.ai/assistant/ASSISTANT_ID\" \\ -H \"Authorization: Bearer $VAPI_API_KEY\" \\ -H \"Content-Type:...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 12,
+        "title": "Function tools",
+        "url": "https://docs.vapi.ai/tools/custom-tools",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Creating Tools in the Dashboard (Recommended) ### Step 1: Navigate to the Tools Section 1. Open your [Vapi Dashboard](https://dashboard.vapi.ai) 2. Click **Tools** in the left sidebar 3. Click **Create Tool** to start building your Function tool ### Step 2: Configure Your Tool The dashboard provides a user-friendly interface to configure your tool: 1. **Tool Type**: Select **Function tool** for custom API integrations 2. **Tool Name**: Give your tool a descriptive name (e.g., \"Weather Lookup\") 3. **Description**: Explain what your tool does 4. **Tool Configuration**: - **Tool Name**: The...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 13,
+        "title": "ElevenLabs",
+        "url": "https://docs.vapi.ai/providers/voice/elevenlabs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: ElevenLabs subtitle: Use ElevenLabs text-to-speech voices in Vapi description: >- Configure ElevenLabs as your Vapi assistant's text-to-speech provider and select an ElevenLabs voice. slug: providers/voice/elevenlabs --- ElevenLabs provides text-to-speech for Vapi voice agents. You can use ElevenLabs through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). If you connect an ElevenLabs account, use an API key without endpoint access restrictions. See [set up a custom ElevenLabs voice](/customization/custom-voices/elevenlabs) to...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 14,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 15,
+        "title": "Overview",
+        "url": "https://docs.vapi.ai/assistants/model-intelligence/overview",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Model Intelligence for transcribers, models, and voices subtitle: Choose assistant components with curated Model Presets and Performance Metrics description: >- Model Intelligence helps you choose transcribers, models, and voices with curated presets and weekly refreshed performance metrics for latency, cost, and quality. slug: assistants/model-intelligence/overview --- Model Intelligence is a Vapi feature that helps you choose the transcriber, model, and voice for your assistant. Choose a preset for a strong default combination or compare every option using weekly refreshed...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 16,
+        "title": "Query tool",
+        "url": "https://docs.vapi.ai/knowledge-base/using-query-tool",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Query tool subtitle: >- Learn how to configure and use the query tool to enhance your AI assistants with custom knowledge bases slug: knowledge-base/using-query-tool description: >- Configure the Vapi query tool to give an assistant access to a knowledge base, retrieving information from your files by ID for accurate, grounded responses. --- ## **What is the Query Tool?** The Query Tool is a powerful feature that allows your AI assistant to access and retrieve information from custom knowledge bases. By configuring a query tool with specific file IDs, you can enable your assistant...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 17,
+        "title": "Cartesia",
+        "url": "https://docs.vapi.ai/providers/voice/cartesia",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Cartesia subtitle: Use Cartesia text-to-speech voices in Vapi description: >- Configure Cartesia as your Vapi assistant's text-to-speech provider, including supported languages and voice options. slug: providers/voice/cartesia --- Cartesia provides text-to-speech for Vapi voice agents. You can use Cartesia through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `cartesia` | ## Text-to-speech Set `voice.provider` to `cartesia` and...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 18,
+        "title": "Configure handoff destinations",
+        "url": "https://docs.vapi.ai/squads/handoff/destinations",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure handoff destinations subtitle: >- Declare where a handoff can go, from a fixed assistant to a runtime webhook decision description: >- Declare handoff destinations by assistant ID or name, offer the model several options, resolve one at runtime by webhook, or hand off to a whole squad. slug: squads/handoff/destinations --- Every handoff needs a destination. You can name a single assistant, offer the model several to choose from, resolve one at runtime from your own server, or hand the call to an entire squad. ## Basic configuration ### Single destination handoff ####...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 19,
+        "title": "The Grid",
+        "url": "https://docs.vapi.ai/customization/custom-llm/thegrid",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: The Grid subtitle: Use The Grid instruments in Vapi through the custom-llm provider description: >- Wire The Grid, an OpenAI-compatible inference marketplace, into Vapi with the custom-llm provider and Custom Credentials. slug: customization/custom-llm/thegrid --- The Grid is an inference marketplace that serves models from several labs behind one OpenAI-compatible API. Its instrument IDs describe capability tiers rather than specific lab models. `text-standard`, `code-prime`, and `agent-max` each route to a current model for that tier. When The Grid replaces an underlying model,...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 20,
+        "title": "Call analysis",
+        "url": "https://docs.vapi.ai/assistants/call-analysis",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Call analysis subtitle: Summarize and evaluate calls automatically slug: assistants/call-analysis description: >- Automatically summarize and evaluate every Vapi call after it ends, using an LLM to generate summaries, extract structured data, and score calls for quality. --- ## Overview Call analysis automatically summarizes and evaluates every call for insights and quality control. As soon as a call ends, analysis is triggered in the background and typically completes within a few seconds. The system uses a large language model to: - Summarize the call - Extract structured data -...",
+        "score": 0.014285714285714285
+      }
+    ]
+  }
+}

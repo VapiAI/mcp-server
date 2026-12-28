@@ -1,0 +1,247 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Configure an AI tester
+
+> Configure what a simulation AI tester should accomplish and how it behaves, including its model, transcriber, voice, turn-taking, and fallbacks.
+
+Configure the scenario and personality together to control an AI tester. The scenario defines what the tester should accomplish, while the personality defines how it behaves and communicates.
+
+## Scenario and personality roles
+
+Each simulation pairs one scenario with one personality. Keep their responsibilities separate so you can reuse the same customer behavior across different test cases:
+
+| Configuration   | What it controls                                                                   | Example                                                                                              |
+| --------------- | ---------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| **Scenario**    | The AI tester's goal, relevant context, actions, and stopping condition            | Dispute an unexpected charge, provide an account ID when asked, and end after receiving a resolution |
+| **Personality** | The AI tester's behavior, tone, conversation timing, model, transcriber, and voice | Act impatient, interrupt long answers, and ask for concise explanations                              |
+
+Write the scenario as instructions for the AI tester, not as the expected outcome. Define pass or fail conditions separately under **Success criteria**.
+
+## Dashboard and API settings
+
+The available settings depend on whether you configure the AI tester in the Dashboard or through the API:
+
+| Area            | Dashboard settings                                                    | Additional API settings                                                                                                          |
+| --------------- | --------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| **Scenario**    | Name and intent                                                       | Overrides for the assistant or squad under test, webhook destinations, transcript and message inclusion, and recording inclusion |
+| **Behavior**    | Behavior, who starts first, and [background sound](#background-sound) | First message, start-speaking plan, stop-speaking plan, duration limit, and background-speech denoising                          |
+| **Model**       | Provider and model                                                    | Temperature, maximum tokens, fallback models, tools, prompt caching, knowledge base, and model-specific reasoning                |
+| **Transcriber** | Provider, model, and language                                         | Language detection and hints, endpoint delay, vocabulary, contextual hints, and fallback transcribers                            |
+| **Voice**       | Provider and voice ID                                                 | Speed, version, language, pronunciation dictionaries, chunking, formatting, and caching                                          |
+
+In the Dashboard, Scenario settings are on the **Scenario** tab, and the Behavior, Model, Transcriber, and Voice settings are on the **Personality** tab.
+
+Chat simulations ignore transcriber and voice settings. Behavior, model, and turn-taking settings still apply.
+
+## Configure the AI tester
+
+#### Dashboard
+
+#### Open the simulation
+
+Open **Simulations**, select **Suites**, and create or edit a suite. Select the simulation you want to configure.
+
+#### Define the scenario
+
+On the **Scenario** tab, enter a scenario name and intent (the scenario's `instructions` field in the API). Include the AI tester's goal, information it can provide, actions it should take, and when it should end the conversation.
+
+Keep behavioral traits such as tone, patience, and interruption style out of the scenario. Configure those traits in the personality so you can reuse them with other scenarios.
+
+#### Set the behavior
+
+Open the **Personality** tab. Enter the instructions that define how the AI tester should act. Under **Who starts first?**, select **AI tester** or **Assistant or squad**.
+
+#### Configure the model
+
+Expand **Advanced settings**. Under **Model**, select the provider and model that control how the AI tester reasons.
+
+#### Configure voice settings
+
+For a voice simulation, configure these optional settings by expanding **Advanced settings**:
+
+* Under **Transcriber**, select the speech-to-text provider, language, and model.
+* Under **Voice**, select the provider and voice, or enter a custom voice ID.
+
+> **Note**
+>
+> Set the AI tester's transcriber to match the language used by the assistant or squad you're testing, or use a transcriber that supports [automatic language detection](/customization/multilingual#configure-automatic-language-detection). Otherwise, the AI tester may not understand the replies and may repeat the same questions. Also select a model and voice that support the same language.
+
+#### Continue configuring the suite
+
+Select **Next**, configure the success criteria and other advanced simulation options, then save or run the suite.
+
+#### cURL
+
+Update the scenario's `instructions` to define what the AI tester should accomplish:
+
+```bash
+curl -X PATCH "https://api.vapi.ai/eval/simulation/scenario/<scenario-id>" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Dispute an unexpected charge",
+    "instructions": "You are calling about an unexpected $40 charge. Provide account ID ACCT-1234 when asked. Ask the assistant to explain the charge and remove it if it is invalid. End the conversation after the assistant provides a resolution or next step."
+  }'
+```
+
+The `instructions` field sets the AI tester's goal and test conditions. Configure success criteria, overrides for the assistant or squad under test, tool mocks, and lifecycle hooks on the same scenario. See [**Update Scenario**](/api-reference/simulation-scenarios/scenario-controller-update) for the complete schema.
+
+A personality's `assistant` field defines how the AI tester behaves. First, retrieve the existing personality so you can preserve its current assistant fields and check whether it is built in:
+
+```bash
+curl -sS -X GET "https://api.vapi.ai/eval/simulation/personality/<personality-id>" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -o personality.json
+
+jq '{ id, orgId, name }' personality.json
+```
+
+If `orgId` is `null`, the personality is built in and cannot be updated with `PATCH`. Create an organization-owned copy, then use the returned `id` for subsequent updates:
+
+```bash
+jq '{ name: "Custom impatient customer", assistant: .assistant }' \
+  personality.json > personality-copy.json
+
+curl -X POST "https://api.vapi.ai/eval/simulation/personality" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  --data @personality-copy.json
+```
+
+If `orgId` contains your organization ID, update the existing personality. The following request shows representative settings for the model, Soniox transcriber, Vapi Voice, and conversation behavior:
+
+```bash
+curl -X PATCH "https://api.vapi.ai/eval/simulation/personality/<personality-id>" \
+  -H "Authorization: Bearer $VAPI_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "assistant": {
+      "model": {
+        "provider": "openai",
+        "model": "gpt-4.1",
+        "messages": [
+          {
+            "role": "system",
+            "content": "Act as an impatient customer who wants a concise answer."
+          }
+        ],
+        "temperature": 0.2,
+        "maxTokens": 500,
+        "fallbackModels": ["gpt-4.1-mini"]
+      },
+      "transcriber": {
+        "provider": "soniox",
+        "model": "stt-rt-v5",
+        "languages": ["en", "es"],
+        "languageHintsStrict": false,
+        "maxEndpointDelayMs": 800,
+        "customVocabulary": ["Vapi", "Acme"]
+      },
+      "voice": {
+        "provider": "vapi",
+        "voiceId": "Clara",
+        "version": "2",
+        "speed": 1.05,
+        "language": "en-US",
+        "cachingEnabled": true
+      },
+      "firstMessage": "I need help with an unexpected charge.",
+      "firstMessageMode": "assistant-speaks-first",
+      "startSpeakingPlan": {
+        "waitSeconds": 0.6
+      },
+      "stopSpeakingPlan": {
+        "numWords": 2,
+        "backoffSeconds": 1
+      },
+      "maxDurationSeconds": 600,
+      "backgroundSound": "office"
+    }
+  }'
+```
+
+> **Note**
+>
+> For a voice simulation, set the AI tester's `transcriber` to match the language used by the assistant or squad you're testing, or use a transcriber that supports [automatic language detection](/customization/multilingual#configure-automatic-language-detection). Otherwise, the AI tester may not understand the replies and may repeat the same questions. Also set a `model` and `voice` that support the same language. The transcriber's language field varies by provider, such as `language` for Deepgram or `language` and `languages` for Soniox.
+
+Within a personality's `assistant` configuration, `assistant-speaks-first` means the AI tester starts the conversation. Use `assistant-waits-for-user` when the assistant or squad under test should start.
+
+In `stopSpeakingPlan`, `voiceSeconds` only applies when `numWords` is `0`. When `numWords` is greater than `0`, the AI tester waits for that number of transcribed words instead. See [**Stop speaking plan**](/customization/voice-pipeline-configuration#stop-speaking-plan) for details.
+
+The available fields vary by provider. See [**Update Personality**](/api-reference/simulation-personalities/personality-controller-update) for the complete schema.
+
+> **Warning**
+>
+> The `assistant` field is a full nested configuration. Include every existing assistant field you want to preserve when you update a personality.
+
+> **Note**
+>
+> Editing a built-in **(Default)** personality in the Dashboard saves it as a new personality you own. The built-in personality remains unchanged.
+
+## Background sound
+
+Background sound is an audio file that the AI tester plays throughout a voice simulation, mixed with its speech. Use it to test how the assistant or squad you're testing handles a caller in a noisy place. Chat simulations ignore background sound.
+
+> **Warning**
+>
+> [GPT-Live](/gpt-live/overview) AI testers add background sound only while they're speaking, not during silence. They also don't play the **Office** preset, so choose another one.
+
+In the Dashboard, open the **Personality** tab, expand **Advanced settings**, and turn on **Background sound**. Turning it on selects **White noise**. To change it, select another preset or **Custom URL**.
+
+| Preset          | Sound                     | API value     |
+| --------------- | ------------------------- | ------------- |
+| **Office**      | Office chatter and typing | `office`      |
+| **White noise** | Steady static             | `white-noise` |
+| **City**        | Street traffic            | `city`        |
+| **Crowd**       | Many people talking       | `crowd`       |
+| **Farm**        | Chickens and roosters     | `farm`        |
+
+Office is the quietest preset, at about 30 dB below the AI tester's speech. The others play about 15 dB below it.
+
+With **Custom URL**, enter a public HTTPS URL of up to 1,000 characters that points to an audio file of 25 MB or less. The file loops for the whole call. Use WAV when you can, because an MP3 file can leave a short gap at the loop point.
+
+Through the API, set `backgroundSound` in the personality's `assistant` to a preset's API value or your own URL:
+
+```json
+{
+  "assistant": {
+    "backgroundSound": "white-noise"
+  }
+}
+```
+
+Include the rest of the personality's assistant configuration in the same request, as described in [Configure the AI tester](#configure-the-ai-tester).
+
+> **Note**
+>
+> The assistant or squad you're testing denoises incoming audio before it transcribes and records the call. Smart Denoising is on by default, so it removes most of the background sound, and the recording may sound clean. A clean recording is expected, because the simulation tests your production setup.
+
+### Hear the raw noise
+
+To hear the raw noise, turn off denoising in the scenario's `targetOverrides`. Also set `backgroundDenoisingEnabled` to `false`, because this legacy flag takes precedence when the assistant or squad you're testing sets it:
+
+```json
+{
+  "targetOverrides": {
+    "backgroundDenoisingEnabled": false,
+    "backgroundSpeechDenoisingPlan": {
+      "smartDenoisingPlan": { "enabled": false }
+    }
+  }
+}
+```
+
+If the assistant or squad you're testing enables [Fourier denoising](/documentation/assistants/conversation-behavior/background-speech-denoising#fourier-denoising-experimental), also set `backgroundSpeechDenoisingPlan.fourierDenoisingPlan.enabled` to `false`. Updating a scenario replaces its `targetOverrides`, so include any existing overrides you want to keep.
+
+## Next steps
+
+#### [Simulations advanced](/observability/simulations-advanced)
+
+Configure variables, tool mocks, webhooks, and reusable structured outputs.
+
+#### [Manage simulations](/observability/simulations-manage)
+
+Edit suites, review and rerun results, and maintain test coverage.

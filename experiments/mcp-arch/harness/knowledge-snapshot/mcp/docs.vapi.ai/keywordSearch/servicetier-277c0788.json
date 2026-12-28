@@ -1,0 +1,67 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Service tier\",\n      \"url\": \"https://docs.vapi.ai/providers/model/openai#service-tier\",\n      \"anchor\": \"service-tier\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"For latency-sensitive assistants, you can run supported OpenAI models in OpenAI's faster processing tier. In the assistant's model settings, turn on Priority processing. Through the API, set model.serviceTier on a supported model. Value Behavior fast Requests OpenAI's fast processing tier for lower latency, billed at OpenAI's fast-tier rates. If OpenAI downgrades the request under load, the call …\",\n      \"score\": 1,\n      \"excerpt\": \"For latency-sensitive assistants, you can run supported OpenAI models in OpenAI's faster processing tier. In the assistant's model settings, turn on Priority processing. Through the API, set model.serviceTier on a supported model.\\nValue Behavior \\nfast Requests OpenAI's fast processing tier for lower latency, billed at OpenAI's fast-tier rates. If OpenAI downgrades the request under load, the call is billed at standard rates. The Priority processing switch sets this value. \\nauto Uses the service tier configured for your OpenAI project. \\ndefault Standard processing and billing. \\n\\nThe serviceTier field applies only to models that support fast processing: gpt-6.1-terra, gpt-6-luna, gpt-5.6-sol, gpt-5.6-terra, gpt-5.6-luna, and gpt-5.5. It is ignored for other models. When unset, Vapi uses the service tier configured for your OpenAI project. See OpenAI's pricing for fast-tier rates, and the OpenAIModel fields in the Create Assistant API reference.\\nWhen OpenAI reports the tier it served for a Fast-mode request, the model's cost in the call …\",\n      \"codeExample\": \"curl -X PATCH \\\"https://api.vapi.ai/assistant/ASSISTANT_ID\\\" \\\\\\n  -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\\\n  -H \\\"Content-Type: application/json\\\" \\\\\\n  -d '{\\n    \\\"model\\\": { \\\"provider\\\": \\\"openai\\\", \\\"model\\\": \\\"gpt-5.6-sol\\\", \\\"serviceTier\\\": \\\"fast\\\" }\\n  }'\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"September 21, 2026\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2026/9/21\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"What's New: Week of September 21, 2026 Faster OpenAI Responses with Service Tiers: You can now set serviceTier to fast on your OpenAI GPT-5.6 and GPT-5.5 models to request OpenAI's faster processing tier for latency-sensitive calls. Provider Request IDs for Bring Your Own Key (BYOK): For BYOK models, call logs now include the provider's request ID for your language model, transcriber, and voice p…\",\n      \"score\": 0.5,\n      \"excerpt\": \"What's New: Week of September 21, 2026\\nFaster OpenAI Responses with Service Tiers: You can now set serviceTier to fast on your OpenAI GPT-5.6 and GPT-5.5 models to request OpenAI's faster processing tier for latency-sensitive calls.\\n\\nProvider Request IDs for Bring Your Own Key (BYOK): For BYOK models, call logs now include the provider's request ID for your language model, transcriber, and voice providers, so you can share it with the provider when getting support.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"October 19, 2026\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2026/10/19\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"What's New: Week of October 19, 2026 New Models and Voices Claude Haiku 5.5: The claude-haiku-5-5 model is now available for assistants and squads, with a reasoning-effort control, and it can be selected as an eval judge model. Gemini 3.8 Flash: The gemini-3.8-flash model is now available on the Google provider. Cartesia Sonic-3.6: The Cartesia sonic-3.6 voice is now available in the dashboard vo…\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"What's New: Week of October 19, 2026\\nNew Models and Voices\\nClaude Haiku 5.5: The claude-haiku-5-5 model is now available for assistants and squads, with a reasoning-effort control, and it can be selected as an eval judge model.\\n\\nGemini 3.8 Flash: The gemini-3.8-flash model is now available on the Google provider.\\n\\nCartesia Sonic-3.6: The Cartesia sonic-3.6 voice is now available in the dashboard voice settings.\\n\\n\\nFeatures\\nPriority processing (OpenAI Fast mode): A new Priority processing switch in the assistant editor runs supported OpenAI models in OpenAI's Fast service tier, billed at OpenAI's Fast rates, and the served service tier now appears in call.costs.\\n\\nMonitor failed server messages: You can now add a \\\"Server message failed\\\" monitor that alerts you when a server message (webhook) fails to deliver, filterable by message type, URL, status code, and failure reason.\\n\\n\\nFixes and Improvements\\nTwilio SIP warm-transfer fix: On Twilio SIP calls, the warm-transfer URL is now set on the <Sip> verb instead of <Dial …\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"October 5, 2026\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2026/10/5\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"What's New: Week of October 5, 2026 OpenAI GPT-6 Luna: OpenAI's GPT-6 Luna (gpt-6-luna) is now available for assistants in the API and dashboard, with model-specific pricing, reasoning support, and fast service tier. ElevenLabs v4 Turbo: The eleven_v4_turbo voice model is now available in the dashboard voice picker and the API. Deepgram nova-3-pharma: Deepgram's nova-3-pharma transcription model …\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Recommended settings\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna#recommended-settings\",\n      \"anchor\": \"recommended-settings\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Set these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are. For 5.6 Luna, set model to gpt-5.6-luna and keep the other settings the same.\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Recommended settings\",\n      \"url\": \"https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra#recommended-settings\",\n      \"anchor\": \"recommended-settings\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Set these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are. For 5.6 Terra, set model to gpt-5.6-terra and keep the other settings the same.\",\n      \"score\": 0.16666666666666666\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Service tier",
+        "url": "https://docs.vapi.ai/providers/model/openai#service-tier",
+        "anchor": "service-tier",
+        "kind": "markdown",
+        "snippet": "For latency-sensitive assistants, you can run supported OpenAI models in OpenAI's faster processing tier. In the assistant's model settings, turn on Priority processing. Through the API, set model.serviceTier on a supported model. Value Behavior fast Requests OpenAI's fast processing tier for lower latency, billed at OpenAI's fast-tier rates. If OpenAI downgrades the request under load, the call …",
+        "score": 1,
+        "excerpt": "For latency-sensitive assistants, you can run supported OpenAI models in OpenAI's faster processing tier. In the assistant's model settings, turn on Priority processing. Through the API, set model.serviceTier on a supported model.\nValue Behavior \nfast Requests OpenAI's fast processing tier for lower latency, billed at OpenAI's fast-tier rates. If OpenAI downgrades the request under load, the call is billed at standard rates. The Priority processing switch sets this value. \nauto Uses the service tier configured for your OpenAI project. \ndefault Standard processing and billing. \n\nThe serviceTier field applies only to models that support fast processing: gpt-6.1-terra, gpt-6-luna, gpt-5.6-sol, gpt-5.6-terra, gpt-5.6-luna, and gpt-5.5. It is ignored for other models. When unset, Vapi uses the service tier configured for your OpenAI project. See OpenAI's pricing for fast-tier rates, and the OpenAIModel fields in the Create Assistant API reference.\nWhen OpenAI reports the tier it served for a Fast-mode request, the model's cost in the call …",
+        "codeExample": "curl -X PATCH \"https://api.vapi.ai/assistant/ASSISTANT_ID\" \\\n  -H \"Authorization: Bearer $VAPI_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"model\": { \"provider\": \"openai\", \"model\": \"gpt-5.6-sol\", \"serviceTier\": \"fast\" }\n  }'"
+      },
+      {
+        "rank": 2,
+        "title": "September 21, 2026",
+        "url": "https://docs.vapi.ai/whats-new/2026/9/21",
+        "kind": "changelog",
+        "snippet": "What's New: Week of September 21, 2026 Faster OpenAI Responses with Service Tiers: You can now set serviceTier to fast on your OpenAI GPT-5.6 and GPT-5.5 models to request OpenAI's faster processing tier for latency-sensitive calls. Provider Request IDs for Bring Your Own Key (BYOK): For BYOK models, call logs now include the provider's request ID for your language model, transcriber, and voice p…",
+        "score": 0.5,
+        "excerpt": "What's New: Week of September 21, 2026\nFaster OpenAI Responses with Service Tiers: You can now set serviceTier to fast on your OpenAI GPT-5.6 and GPT-5.5 models to request OpenAI's faster processing tier for latency-sensitive calls.\n\nProvider Request IDs for Bring Your Own Key (BYOK): For BYOK models, call logs now include the provider's request ID for your language model, transcriber, and voice providers, so you can share it with the provider when getting support."
+      },
+      {
+        "rank": 3,
+        "title": "October 19, 2026",
+        "url": "https://docs.vapi.ai/whats-new/2026/10/19",
+        "kind": "changelog",
+        "snippet": "What's New: Week of October 19, 2026 New Models and Voices Claude Haiku 5.5: The claude-haiku-5-5 model is now available for assistants and squads, with a reasoning-effort control, and it can be selected as an eval judge model. Gemini 3.8 Flash: The gemini-3.8-flash model is now available on the Google provider. Cartesia Sonic-3.6: The Cartesia sonic-3.6 voice is now available in the dashboard vo…",
+        "score": 0.3333333333333333,
+        "excerpt": "What's New: Week of October 19, 2026\nNew Models and Voices\nClaude Haiku 5.5: The claude-haiku-5-5 model is now available for assistants and squads, with a reasoning-effort control, and it can be selected as an eval judge model.\n\nGemini 3.8 Flash: The gemini-3.8-flash model is now available on the Google provider.\n\nCartesia Sonic-3.6: The Cartesia sonic-3.6 voice is now available in the dashboard voice settings.\n\n\nFeatures\nPriority processing (OpenAI Fast mode): A new Priority processing switch in the assistant editor runs supported OpenAI models in OpenAI's Fast service tier, billed at OpenAI's Fast rates, and the served service tier now appears in call.costs.\n\nMonitor failed server messages: You can now add a \"Server message failed\" monitor that alerts you when a server message (webhook) fails to deliver, filterable by message type, URL, status code, and failure reason.\n\n\nFixes and Improvements\nTwilio SIP warm-transfer fix: On Twilio SIP calls, the warm-transfer URL is now set on the <Sip> verb instead of <Dial …"
+      },
+      {
+        "rank": 4,
+        "title": "October 5, 2026",
+        "url": "https://docs.vapi.ai/whats-new/2026/10/5",
+        "kind": "changelog",
+        "snippet": "What's New: Week of October 5, 2026 OpenAI GPT-6 Luna: OpenAI's GPT-6 Luna (gpt-6-luna) is now available for assistants in the API and dashboard, with model-specific pricing, reasoning support, and fast service tier. ElevenLabs v4 Turbo: The eleven_v4_turbo voice model is now available in the dashboard voice picker and the API. Deepgram nova-3-pharma: Deepgram's nova-3-pharma transcription model …",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "Recommended settings",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-luna#recommended-settings",
+        "anchor": "recommended-settings",
+        "kind": "markdown",
+        "snippet": "Set these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are. For 5.6 Luna, set model to gpt-5.6-luna and keep the other settings the same.",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "Recommended settings",
+        "url": "https://docs.vapi.ai/migrating-from-gpt-4-1/gpt-4-1-to-gpt-5-6-and-gpt-6-1-terra#recommended-settings",
+        "anchor": "recommended-settings",
+        "kind": "markdown",
+        "snippet": "Set these fields inside your assistant's existing model object, and keep its other fields, such as messages and tools, as they are. For 5.6 Terra, set model to gpt-5.6-terra and keep the other settings the same.",
+        "score": 0.16666666666666666
+      }
+    ]
+  }
+}

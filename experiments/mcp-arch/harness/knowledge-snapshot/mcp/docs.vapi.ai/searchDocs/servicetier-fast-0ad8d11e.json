@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"OpenAI\",\n      \"url\": \"https://docs.vapi.ai/providers/model/openai\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: OpenAI subtitle: Use OpenAI GPT models with your Vapi voice agent description: >- Configure OpenAI as your Vapi assistant's language model and choose from the GPT models Vapi supports. slug: providers/model/openai --- OpenAI provides language models for Vapi voice agents. You can use OpenAI through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Language model | `openai` | ## Language model Set `model.provider` to `openai` and `model.model` to a GPT model....\",\n      \"score\": 0.03252247488101534\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Model Presets\",\n      \"url\": \"https://docs.vapi.ai/assistants/model-intelligence/presets\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Ultra Fast **Ultra Fast** prioritizes low latency and responsive conversations. Use it when response speed matters more than complex reasoning. Choose **Ultra Fast** when any of the following apply. - Responsiveness is the priority and replies should feel fast. - Calls are high-volume and relatively straightforward. - The flow is scripted or transactional rather than open-ended. The fastest models are smaller and less capable, so **Ultra Fast** may not suit complex reasoning or heavy tool use. Choose **Balanced** or **High Intelligence** if difficult tasks produce quality issues.\",\n      \"score\": 0.031009615384615385\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"September 21, 2026\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2026/9/21\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# What's New: Week of September 21, 2026 1. **Faster OpenAI Responses with Service Tiers**: You can now set `serviceTier` to `fast` on your OpenAI [GPT-5.6 and GPT-5.5 models](/providers/model/openai#service-tier) to request OpenAI's faster processing tier for latency-sensitive calls. 2. **Provider Request IDs for Bring Your Own Key (BYOK)**: For [BYOK](/customization/provider-keys) models, call logs now include the provider's request ID for your language model, transcriber, and voice providers, so you can share it with the provider when getting support.\",\n      \"score\": 0.028588564574170333\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Get Session\",\n      \"url\": \"https://docs.vapi.ai/api-reference/sessions/get\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## OpenAPI Specification ````yaml openapi: 3.1.0 info: title: api version: '1.0' paths: /session/{id}: get: operationId: sessions_get summary: Get Session tags: - Sessions parameters: - name: id in: path description: The unique identifier for the resource. required: true schema: type: string format: uuid responses: '200': description: '' content: application/json: schema: $ref: '#/components/schemas/Session' security: - bearer: [] tags: - name: Sessions servers: - url: https://api.vapi.ai description: https://api.vapi.ai components: schemas: ModelCostType: type: string enum: - model...\",\n      \"score\": 0.02105496453900709\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Delete Session\",\n      \"url\": \"https://docs.vapi.ai/api-reference/sessions/delete\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## OpenAPI Specification ````yaml openapi: 3.1.0 info: title: api version: '1.0' paths: /session/{id}: delete: operationId: sessions_delete summary: Delete Session tags: - Sessions parameters: - name: id in: path description: The unique identifier for the resource. required: true schema: type: string format: uuid responses: '200': description: '' content: application/json: schema: $ref: '#/components/schemas/Session' security: - bearer: [] tags: - name: Sessions servers: - url: https://api.vapi.ai description: https://api.vapi.ai components: schemas: ModelCostType: type: string enum: - model...\",\n      \"score\": 0.019803921568627453\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Support escalation\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/support-escalation\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Prerequisites * A [Vapi account](https://dashboard.vapi.ai/) * Node.js or Python server environment * (Optional) CRM or customer database for tier lookup ## Scenario We will build a customer support escalation system for TechCorp that intelligently routes support calls based on customer tier, issue complexity, and agent expertise in real-time. --- ## 1. Create a Dynamic Escalation Tool <Tabs> <Tab title=\\\"Dashboard\\\"> <Steps> <Step title=\\\"Navigate to Tools\\\"> In your Vapi dashboard, click **Tools** in the left sidebar. </Step> <Step title=\\\"Create the escalation tool\\\"> - Click **Create Tool**...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Support escalation\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/support-escalation\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Scenario We will build a customer support escalation system for TechCorp that intelligently routes support calls based on customer tier, issue complexity, and agent expertise in real-time. --- ## 1. Create a Dynamic Escalation Tool <Tabs> <Tab title=\\\"Dashboard\\\"> <Steps> <Step title=\\\"Navigate to Tools\\\"> In your Vapi dashboard, click **Tools** in the left sidebar. </Step> <Step title=\\\"Create the escalation tool\\\"> - Click **Create Tool** - Select **Transfer Call** as the tool type - Set tool name: `Smart Support Escalation` - **Important**: Leave the destinations array empty - this creates a...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Gladia\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/gladia\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Gladia subtitle: Use Gladia for real-time speech-to-text in your Vapi voice agent description: >- Configure a Gladia transcription model, language, and provider settings for a Vapi assistant. slug: providers/transcriber/gladia --- ## Speech-to-text Set `transcriber.provider` to `gladia`. Vapi supports Gladia's real-time transcription models, automatic or manual language selection, partial transcripts, audio enhancement, and custom vocabulary controls. ```bash curl -X PATCH \\\"https://api.vapi.ai/assistant/ASSISTANT_ID\\\" \\\\ -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\ -H \\\"Content-Type:...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"October 19, 2026\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2026/10/19\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# What's New: Week of October 19, 2026 ## New Models and Voices 1. **Claude Haiku 5.5**: The [`claude-haiku-5-5`](/providers/model/anthropic) model is now available for assistants and squads, with a reasoning-effort control, and it can be selected as an eval judge model. 2. **Gemini 3.8 Flash**: The [`gemini-3.8-flash`](/providers/model/gemini) model is now available on the Google provider. 3. **Cartesia Sonic-3.6**: The Cartesia [`sonic-3.6`](/providers/voice/cartesia) voice is now available in the dashboard voice settings. ## Features 1. **Priority processing (OpenAI Fast mode)**: A new...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"April 5, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/4/5\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"1. **Introducing `SmsSendTool` for SMS messaging support**: You can now create and send `sms` text messages using the new `[Send Text`](https://api.vapi.ai/api#:~:text=SmsSendTool) tool, enabling assistants to send SMS messages via defined servers. <Frame caption=\\\"Send SMS with 'Send Text' tool\\\"> <img src=\\\"file:static/images/changelog/send-text-tool.png\\\" alt=\\\"SmsSendTool\\\" /> </Frame> 2. **[Eleven Labs Voice](https://api.vapi.ai/api#:~:text=ElevenLabsVoice) Auto Mode and Confidence Threshold configuration options**: When using [`Eleven Labs...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Property management routing\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/property-management\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Property management routing squad subtitle: Route maintenance vs leasing with a router assistant and domain specialists slug: squads/examples/property-management description: >- Build a property management Squad with a router assistant plus maintenance and leasing specialists for accurate transfers. --- ## Overview Replace visual flows with a Squad: a Router assistant classifies the inquiry and transfers to Maintenance or Leasing specialists. Use a dynamic transfer tool for human escalation. **Squad Capabilities:** * Tenant verification and inquiry classification * Maintenance vs...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"April 3, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/4/3\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"1. **Introducing `SmsSendTool` for SMS messaging support**: You can now create and manage tools of type `sms` using the new [SMS Send Tool](https://api.vapi.ai/api#:~:text=SmsSendTool), allowing you to send SMS messages via defined servers. The `sms` tool type is also now recognized in API endpoints, ensuring that SMS send tools are correctly processed during CRUD operations. 2. **New configuration options for voice and transcriber settings**: The `autoMode` property has been added to [Eleven Labs Voice Settings](https://api.vapi.ai/api#:~:text=ElevenLabsVoice), letting developers control...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Support escalation\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/support-escalation\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"def determine_support_destination(request_data: Dict[str, Any]) -> Dict[str, Any]: \\\"\\\"\\\"Determine support escalation destination based on request context\\\"\\\"\\\" function_call = request_data.get('functionCall', {}) parameters = function_call.get('parameters', {}) customer = request_data.get('customer', {}) issue_category = parameters.get('issue_category', 'general') complexity_level = parameters.get('complexity_level', 'basic') customer_context = parameters.get('customer_context', '') escalation_reason = parameters.get('escalation_reason', '') # Simulate customer tier lookup customer_data =...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Advanced\",\n      \"url\": \"https://docs.vapi.ai/observability/evals-advanced\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"**Decision tree:** ```text Is the exact wording critical? ├─ Yes → Use Exact Match └─ No → Does it follow a pattern? ├─ Yes → Use Regex └─ No → Does it require understanding context/tone? ├─ Yes → Use AI Judge └─ No → Use Regex with flexible pattern ``` ### Performance optimization **Minimize test execution time:** 1. **Use exit-on-failure for early steps:** ```json { \\\"continuePlan\\\": { \\\"exitOnFailureEnabled\\\": true } } ``` Applies to checkpoints within an individual Eval. It does not control whether other Evals run; your own automation must handle that decision. 2. **Run critical tests...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Property management routing\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/property-management\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Property management routing squad subtitle: Route maintenance vs leasing with a router assistant and domain specialists slug: squads/examples/property-management description: >- Build a property management Squad with a router assistant plus maintenance and leasing specialists for accurate transfers. --- ## Overview Replace visual flows with a Squad: a Router assistant classifies the inquiry and transfers to Maintenance or Leasing specialists. Use a dynamic transfer tool for human escalation. **Squad Capabilities:** * Tenant verification and inquiry classification * Maintenance vs...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Test outcomes with Simulations\",\n      \"url\": \"https://docs.vapi.ai/test/simulations-best-practices\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Test outcomes with Simulations subtitle: >- Learn to design full-conversation tests around the result your voice agent should achieve description: >- Write Simulation scenarios that give the AI tester a goal, set success criteria two reviewers would score alike, and cover recovery, guardrail, and voice paths. slug: /test/simulations-best-practices --- ## Overview Simulations answer: **Can the agent guide the caller to the right result?** An AI tester follows a goal and adapts during a complete conversation with your assistant or squad. Score the final result and important...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Support escalation\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/support-escalation\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## 3. Build Escalation Logic Server def lookup_customer_tier(phone_number: str) -> Optional[Dict[str, Any]]: \\\"\\\"\\\"Simulate customer tier lookup\\\"\\\"\\\" mock_customer_data = { \\\"+1234567890\\\": {\\\"tier\\\": \\\"enterprise\\\", \\\"account\\\": \\\"TechCorp Enterprise\\\"}, \\\"+0987654321\\\": {\\\"tier\\\": \\\"standard\\\", \\\"account\\\": \\\"Basic Plan\\\"}, \\\"+1111111111\\\": {\\\"tier\\\": \\\"premium\\\", \\\"account\\\": \\\"Premium Support\\\"} } return mock_customer_data.get(phone_number) def determine_support_destination(request_data: Dict[str, Any]) -> Dict[str, Any]: \\\"\\\"\\\"Determine support escalation destination based on request context\\\"\\\"\\\" function_call =...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Model Presets\",\n      \"url\": \"https://docs.vapi.ai/assistants/model-intelligence/presets\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Model Presets for transcribers, models, and voices subtitle: Configure an assistant's transcriber, model, and voice with one preset description: >- Model presets optimize for balanced performance, reasoning, low latency, or low cost. Learn when to use each preset and how to apply or customize its configuration. slug: assistants/model-intelligence/presets --- **Model Presets** are curated configurations that bundle a transcriber, model, and voice for a specific goal. Use a preset for a dependable setup or as a starting point for further customization. ## How it works New assistants...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Property management routing\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/property-management\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Property management routing squad subtitle: Route maintenance vs leasing with a router assistant and domain specialists slug: squads/examples/property-management description: >- Build a property management Squad with a router assistant plus maintenance and leasing specialists for accurate transfers. --- ## Overview Replace visual flows with a Squad: a Router assistant classifies the inquiry and transfers to Maintenance or Leasing specialists. Use a dynamic transfer tool for human escalation. **Squad Capabilities:** * Tenant verification and inquiry classification * Maintenance vs...\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Gladia\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/gladia\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Gladia subtitle: Use Gladia for real-time speech-to-text in your Vapi voice agent description: >- Configure a Gladia transcription model, language, and provider settings for a Vapi assistant. slug: providers/transcriber/gladia --- ## Speech-to-text Set `transcriber.provider` to `gladia`. Vapi supports Gladia's real-time transcription models, automatic or manual language selection, partial transcripts, audio enhancement, and custom vocabulary controls. ```bash curl -X PATCH \\\"https://api.vapi.ai/assistant/ASSISTANT_ID\\\" \\\\ -H \\\"Authorization: Bearer $VAPI_API_KEY\\\" \\\\ -H \\\"Content-Type:...\",\n      \"score\": 0.014285714285714285\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "OpenAI",
+        "url": "https://docs.vapi.ai/providers/model/openai",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: OpenAI subtitle: Use OpenAI GPT models with your Vapi voice agent description: >- Configure OpenAI as your Vapi assistant's language model and choose from the GPT models Vapi supports. slug: providers/model/openai --- OpenAI provides language models for Vapi voice agents. You can use OpenAI through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Language model | `openai` | ## Language model Set `model.provider` to `openai` and `model.model` to a GPT model....",
+        "score": 0.03252247488101534
+      },
+      {
+        "rank": 2,
+        "title": "Model Presets",
+        "url": "https://docs.vapi.ai/assistants/model-intelligence/presets",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Ultra Fast **Ultra Fast** prioritizes low latency and responsive conversations. Use it when response speed matters more than complex reasoning. Choose **Ultra Fast** when any of the following apply. - Responsiveness is the priority and replies should feel fast. - Calls are high-volume and relatively straightforward. - The flow is scripted or transactional rather than open-ended. The fastest models are smaller and less capable, so **Ultra Fast** may not suit complex reasoning or heavy tool use. Choose **Balanced** or **High Intelligence** if difficult tasks produce quality issues.",
+        "score": 0.031009615384615385
+      },
+      {
+        "rank": 3,
+        "title": "September 21, 2026",
+        "url": "https://docs.vapi.ai/whats-new/2026/9/21",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# What's New: Week of September 21, 2026 1. **Faster OpenAI Responses with Service Tiers**: You can now set `serviceTier` to `fast` on your OpenAI [GPT-5.6 and GPT-5.5 models](/providers/model/openai#service-tier) to request OpenAI's faster processing tier for latency-sensitive calls. 2. **Provider Request IDs for Bring Your Own Key (BYOK)**: For [BYOK](/customization/provider-keys) models, call logs now include the provider's request ID for your language model, transcriber, and voice providers, so you can share it with the provider when getting support.",
+        "score": 0.028588564574170333
+      },
+      {
+        "rank": 4,
+        "title": "Get Session",
+        "url": "https://docs.vapi.ai/api-reference/sessions/get",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## OpenAPI Specification ````yaml openapi: 3.1.0 info: title: api version: '1.0' paths: /session/{id}: get: operationId: sessions_get summary: Get Session tags: - Sessions parameters: - name: id in: path description: The unique identifier for the resource. required: true schema: type: string format: uuid responses: '200': description: '' content: application/json: schema: $ref: '#/components/schemas/Session' security: - bearer: [] tags: - name: Sessions servers: - url: https://api.vapi.ai description: https://api.vapi.ai components: schemas: ModelCostType: type: string enum: - model...",
+        "score": 0.02105496453900709
+      },
+      {
+        "rank": 5,
+        "title": "Delete Session",
+        "url": "https://docs.vapi.ai/api-reference/sessions/delete",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## OpenAPI Specification ````yaml openapi: 3.1.0 info: title: api version: '1.0' paths: /session/{id}: delete: operationId: sessions_delete summary: Delete Session tags: - Sessions parameters: - name: id in: path description: The unique identifier for the resource. required: true schema: type: string format: uuid responses: '200': description: '' content: application/json: schema: $ref: '#/components/schemas/Session' security: - bearer: [] tags: - name: Sessions servers: - url: https://api.vapi.ai description: https://api.vapi.ai components: schemas: ModelCostType: type: string enum: - model...",
+        "score": 0.019803921568627453
+      },
+      {
+        "rank": 6,
+        "title": "Support escalation",
+        "url": "https://docs.vapi.ai/assistants/examples/support-escalation",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Prerequisites * A [Vapi account](https://dashboard.vapi.ai/) * Node.js or Python server environment * (Optional) CRM or customer database for tier lookup ## Scenario We will build a customer support escalation system for TechCorp that intelligently routes support calls based on customer tier, issue complexity, and agent expertise in real-time. --- ## 1. Create a Dynamic Escalation Tool <Tabs> <Tab title=\"Dashboard\"> <Steps> <Step title=\"Navigate to Tools\"> In your Vapi dashboard, click **Tools** in the left sidebar. </Step> <Step title=\"Create the escalation tool\"> - Click **Create Tool**...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 7,
+        "title": "Support escalation",
+        "url": "https://docs.vapi.ai/assistants/examples/support-escalation",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Scenario We will build a customer support escalation system for TechCorp that intelligently routes support calls based on customer tier, issue complexity, and agent expertise in real-time. --- ## 1. Create a Dynamic Escalation Tool <Tabs> <Tab title=\"Dashboard\"> <Steps> <Step title=\"Navigate to Tools\"> In your Vapi dashboard, click **Tools** in the left sidebar. </Step> <Step title=\"Create the escalation tool\"> - Click **Create Tool** - Select **Transfer Call** as the tool type - Set tool name: `Smart Support Escalation` - **Important**: Leave the destinations array empty - this creates a...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 8,
+        "title": "Gladia",
+        "url": "https://docs.vapi.ai/providers/transcriber/gladia",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Gladia subtitle: Use Gladia for real-time speech-to-text in your Vapi voice agent description: >- Configure a Gladia transcription model, language, and provider settings for a Vapi assistant. slug: providers/transcriber/gladia --- ## Speech-to-text Set `transcriber.provider` to `gladia`. Vapi supports Gladia's real-time transcription models, automatic or manual language selection, partial transcripts, audio enhancement, and custom vocabulary controls. ```bash curl -X PATCH \"https://api.vapi.ai/assistant/ASSISTANT_ID\" \\ -H \"Authorization: Bearer $VAPI_API_KEY\" \\ -H \"Content-Type:...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 9,
+        "title": "October 19, 2026",
+        "url": "https://docs.vapi.ai/whats-new/2026/10/19",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# What's New: Week of October 19, 2026 ## New Models and Voices 1. **Claude Haiku 5.5**: The [`claude-haiku-5-5`](/providers/model/anthropic) model is now available for assistants and squads, with a reasoning-effort control, and it can be selected as an eval judge model. 2. **Gemini 3.8 Flash**: The [`gemini-3.8-flash`](/providers/model/gemini) model is now available on the Google provider. 3. **Cartesia Sonic-3.6**: The Cartesia [`sonic-3.6`](/providers/voice/cartesia) voice is now available in the dashboard voice settings. ## Features 1. **Priority processing (OpenAI Fast mode)**: A new...",
+        "score": 0.015625
+      },
+      {
+        "rank": 10,
+        "title": "April 5, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/4/5",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "1. **Introducing `SmsSendTool` for SMS messaging support**: You can now create and send `sms` text messages using the new `[Send Text`](https://api.vapi.ai/api#:~:text=SmsSendTool) tool, enabling assistants to send SMS messages via defined servers. <Frame caption=\"Send SMS with 'Send Text' tool\"> <img src=\"file:static/images/changelog/send-text-tool.png\" alt=\"SmsSendTool\" /> </Frame> 2. **[Eleven Labs Voice](https://api.vapi.ai/api#:~:text=ElevenLabsVoice) Auto Mode and Confidence Threshold configuration options**: When using [`Eleven Labs...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 11,
+        "title": "Property management routing",
+        "url": "https://docs.vapi.ai/squads/examples/property-management",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Property management routing squad subtitle: Route maintenance vs leasing with a router assistant and domain specialists slug: squads/examples/property-management description: >- Build a property management Squad with a router assistant plus maintenance and leasing specialists for accurate transfers. --- ## Overview Replace visual flows with a Squad: a Router assistant classifies the inquiry and transfers to Maintenance or Leasing specialists. Use a dynamic transfer tool for human escalation. **Squad Capabilities:** * Tenant verification and inquiry classification * Maintenance vs...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 12,
+        "title": "April 3, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/4/3",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "1. **Introducing `SmsSendTool` for SMS messaging support**: You can now create and manage tools of type `sms` using the new [SMS Send Tool](https://api.vapi.ai/api#:~:text=SmsSendTool), allowing you to send SMS messages via defined servers. The `sms` tool type is also now recognized in API endpoints, ensuring that SMS send tools are correctly processed during CRUD operations. 2. **New configuration options for voice and transcriber settings**: The `autoMode` property has been added to [Eleven Labs Voice Settings](https://api.vapi.ai/api#:~:text=ElevenLabsVoice), letting developers control...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 13,
+        "title": "Support escalation",
+        "url": "https://docs.vapi.ai/assistants/examples/support-escalation",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "def determine_support_destination(request_data: Dict[str, Any]) -> Dict[str, Any]: \"\"\"Determine support escalation destination based on request context\"\"\" function_call = request_data.get('functionCall', {}) parameters = function_call.get('parameters', {}) customer = request_data.get('customer', {}) issue_category = parameters.get('issue_category', 'general') complexity_level = parameters.get('complexity_level', 'basic') customer_context = parameters.get('customer_context', '') escalation_reason = parameters.get('escalation_reason', '') # Simulate customer tier lookup customer_data =...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 14,
+        "title": "Advanced",
+        "url": "https://docs.vapi.ai/observability/evals-advanced",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "**Decision tree:** ```text Is the exact wording critical? ├─ Yes → Use Exact Match └─ No → Does it follow a pattern? ├─ Yes → Use Regex └─ No → Does it require understanding context/tone? ├─ Yes → Use AI Judge └─ No → Use Regex with flexible pattern ``` ### Performance optimization **Minimize test execution time:** 1. **Use exit-on-failure for early steps:** ```json { \"continuePlan\": { \"exitOnFailureEnabled\": true } } ``` Applies to checkpoints within an individual Eval. It does not control whether other Evals run; your own automation must handle that decision. 2. **Run critical tests...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 15,
+        "title": "Property management routing",
+        "url": "https://docs.vapi.ai/squads/examples/property-management",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Property management routing squad subtitle: Route maintenance vs leasing with a router assistant and domain specialists slug: squads/examples/property-management description: >- Build a property management Squad with a router assistant plus maintenance and leasing specialists for accurate transfers. --- ## Overview Replace visual flows with a Squad: a Router assistant classifies the inquiry and transfers to Maintenance or Leasing specialists. Use a dynamic transfer tool for human escalation. **Squad Capabilities:** * Tenant verification and inquiry classification * Maintenance vs...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 16,
+        "title": "Test outcomes with Simulations",
+        "url": "https://docs.vapi.ai/test/simulations-best-practices",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Test outcomes with Simulations subtitle: >- Learn to design full-conversation tests around the result your voice agent should achieve description: >- Write Simulation scenarios that give the AI tester a goal, set success criteria two reviewers would score alike, and cover recovery, guardrail, and voice paths. slug: /test/simulations-best-practices --- ## Overview Simulations answer: **Can the agent guide the caller to the right result?** An AI tester follows a goal and adapts during a complete conversation with your assistant or squad. Score the final result and important...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 17,
+        "title": "Support escalation",
+        "url": "https://docs.vapi.ai/assistants/examples/support-escalation",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## 3. Build Escalation Logic Server def lookup_customer_tier(phone_number: str) -> Optional[Dict[str, Any]]: \"\"\"Simulate customer tier lookup\"\"\" mock_customer_data = { \"+1234567890\": {\"tier\": \"enterprise\", \"account\": \"TechCorp Enterprise\"}, \"+0987654321\": {\"tier\": \"standard\", \"account\": \"Basic Plan\"}, \"+1111111111\": {\"tier\": \"premium\", \"account\": \"Premium Support\"} } return mock_customer_data.get(phone_number) def determine_support_destination(request_data: Dict[str, Any]) -> Dict[str, Any]: \"\"\"Determine support escalation destination based on request context\"\"\" function_call =...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 18,
+        "title": "Model Presets",
+        "url": "https://docs.vapi.ai/assistants/model-intelligence/presets",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Model Presets for transcribers, models, and voices subtitle: Configure an assistant's transcriber, model, and voice with one preset description: >- Model presets optimize for balanced performance, reasoning, low latency, or low cost. Learn when to use each preset and how to apply or customize its configuration. slug: assistants/model-intelligence/presets --- **Model Presets** are curated configurations that bundle a transcriber, model, and voice for a specific goal. Use a preset for a dependable setup or as a starting point for further customization. ## How it works New assistants...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 19,
+        "title": "Property management routing",
+        "url": "https://docs.vapi.ai/squads/examples/property-management",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Property management routing squad subtitle: Route maintenance vs leasing with a router assistant and domain specialists slug: squads/examples/property-management description: >- Build a property management Squad with a router assistant plus maintenance and leasing specialists for accurate transfers. --- ## Overview Replace visual flows with a Squad: a Router assistant classifies the inquiry and transfers to Maintenance or Leasing specialists. Use a dynamic transfer tool for human escalation. **Squad Capabilities:** * Tenant verification and inquiry classification * Maintenance vs...",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 20,
+        "title": "Gladia",
+        "url": "https://docs.vapi.ai/providers/transcriber/gladia",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Gladia subtitle: Use Gladia for real-time speech-to-text in your Vapi voice agent description: >- Configure a Gladia transcription model, language, and provider settings for a Vapi assistant. slug: providers/transcriber/gladia --- ## Speech-to-text Set `transcriber.provider` to `gladia`. Vapi supports Gladia's real-time transcription models, automatic or manual language selection, partial transcripts, audio enhancement, and custom vocabulary controls. ```bash curl -X PATCH \"https://api.vapi.ai/assistant/ASSISTANT_ID\" \\ -H \"Authorization: Bearer $VAPI_API_KEY\" \\ -H \"Content-Type:...",
+        "score": 0.014285714285714285
+      }
+    ]
+  }
+}

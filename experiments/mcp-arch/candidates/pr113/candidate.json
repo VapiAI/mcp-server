@@ -1,0 +1,22 @@
+{
+  "name": "pr113",
+  "variant": "default",
+  "transport": "stdio",
+  "command": "node",
+  "args": [
+    "server.mjs"
+  ],
+  "env": {},
+  "build": {
+    "command": "node",
+    "args": [
+      "build.mjs"
+    ]
+  },
+  "readyTimeoutMs": 30000,
+  "smoke": {
+    "tool": "list_assistants",
+    "arguments": {}
+  },
+  "notes": "v2 at claude/create-assistant-provider-fields (abd93a0: PR 113: accept every provider field in create_assistant/update_assistant), no other PRs. build.mjs transpiles that tree's src/ unmodified with its own npm ci'd dependencies; server.mjs mirrors its src/index.ts with the Vapi SDK baseUrl set to VAPI_BASE_URL. Legacy knowledge tools on, Call Health off. Docs/skills/read_vapi network: rewritten to KNOWLEDGE_MIRROR_URL when set, otherwise blocked."
+}

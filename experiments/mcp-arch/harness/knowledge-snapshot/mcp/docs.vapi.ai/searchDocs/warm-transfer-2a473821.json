@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Warm transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/warm-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure warm transfer modes subtitle: Introduce a caller with a message, summary, or TwiML before connecting description: >- Configure traditional warm transfer modes in the Vapi Dashboard or API, including messages, summaries, operator-first timing, TwiML, and timeouts. slug: tools/transfer-call/warm-transfer --- Traditional warm transfer dials the destination, delivers context on the destination call leg, and then connects the customer. Use these modes when the destination needs a fixed message, generated summary, or [Twilio Markup Language...\",\n      \"score\": 0.03125\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Assistant-based warm transfer\",\n      \"url\": \"https://docs.vapi.ai/calls/assistant-based-warm-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Step title=\\\"Add a destination\\\"> Under **Destinations**, click **Add Destination**, then select **Phone Number** or **SIP**. Enter the destination and describe when the assistant should select it. For a phone number, use E.164 format. On Twilio, use a phone-number destination. </Step> <Step title=\\\"Select assistant-based warm transfer\\\"> Expand **Transfer Plan**. Under **Transfer mode**, select **Warm transfer - experimental**. </Step> <Step title=\\\"Configure the operator experience\\\"> Enter the **Message to Operator**. Under **Fallback Plan**, enter the **Fallback Message** spoken to the caller...\",\n      \"score\": 0.030798389007344232\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Warm transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/warm-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure warm transfer modes subtitle: Introduce a caller with a message, summary, or TwiML before connecting description: >- Configure traditional warm transfer modes in the Vapi Dashboard or API, including messages, summaries, operator-first timing, TwiML, and timeouts. slug: tools/transfer-call/warm-transfer --- Traditional warm transfer dials the destination, delivers context on the destination call leg, and then connects the customer. Use these modes when the destination needs a fixed message, generated summary, or [Twilio Markup Language...\",\n      \"score\": 0.030679156908665108\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Warm transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/warm-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure warm transfer modes subtitle: Introduce a caller with a message, summary, or TwiML before connecting description: >- Configure traditional warm transfer modes in the Vapi Dashboard or API, including messages, summaries, operator-first timing, TwiML, and timeouts. slug: tools/transfer-call/warm-transfer --- Traditional warm transfer dials the destination, delivers context on the destination call leg, and then connects the customer. Use these modes when the destination needs a fixed message, generated summary, or [Twilio Markup Language...\",\n      \"score\": 0.030017921146953404\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Assistant-based warm transfer\",\n      \"url\": \"https://docs.vapi.ai/calls/assistant-based-warm-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure assistant-based warm transfer subtitle: Let an AI assistant introduce a caller before connecting a transfer description: >- Configure an assistant-based warm transfer in the Vapi Dashboard or API, including operator prompts, fallback behavior, summaries, custom audio, and testing. slug: calls/assistant-based-warm-transfer --- Assistant-based warm transfer places the customer on hold while a transfer assistant calls the destination. The transfer assistant can give the operator context, confirm that a person is ready, and then complete or cancel the transfer. Use this mode...\",\n      \"score\": 0.029857397504456328\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Assistant-based warm transfer\",\n      \"url\": \"https://docs.vapi.ai/calls/assistant-based-warm-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Configure the warm transfer <Step title=\\\"Update the assistant prompt\\\"> In the original assistant's system prompt, define when to start the transfer and require the assistant to invoke the tool in the same response as its spoken acknowledgment. </Step> </Steps> </Tab> </Tabs>\",\n      \"score\": 0.029857397504456328\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Assistant-based warm transfer\",\n      \"url\": \"https://docs.vapi.ai/calls/assistant-based-warm-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## How assistant-based warm transfer works When the original assistant invokes the transfer call tool: 1. The customer hears the configured transfer message and is placed on hold. 2. Vapi calls the destination and starts the transfer assistant. 3. The transfer assistant speaks with the operator and uses the previous conversation as context by default. 4. The transfer assistant calls `transferSuccessful` to connect the parties or `transferCancel` to return the customer to the original assistant. 5. With `transferAssistant` configured, a busy or unanswered destination rolls back to the...\",\n      \"score\": 0.029273504273504274\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Warm transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/warm-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure warm transfer modes subtitle: Introduce a caller with a message, summary, or TwiML before connecting description: >- Configure traditional warm transfer modes in the Vapi Dashboard or API, including messages, summaries, operator-first timing, TwiML, and timeouts. slug: tools/transfer-call/warm-transfer --- Traditional warm transfer dials the destination, delivers context on the destination call leg, and then connects the customer. Use these modes when the destination needs a fixed message, generated summary, or [Twilio Markup Language...\",\n      \"score\": 0.029083245521601686\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Assistant-based warm transfer\",\n      \"url\": \"https://docs.vapi.ai/calls/assistant-based-warm-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Configure the warm transfer Create a reusable transfer call tool, configure a phone-number or SIP destination, and add the tool to the original assistant. <Tabs> <Tab title=\\\"Dashboard\\\"> <Steps> <Step title=\\\"Create a transfer call tool\\\"> In the Vapi Dashboard, open **Tools**, click **Create Tool**, and select **Transfer Call**. Enter a name and a description that state when the assistant should use the tool. </Step> <Step title=\\\"Add a destination\\\"> Under **Destinations**, click **Add Destination**, then select **Phone Number** or **SIP**. Enter the destination and describe when the...\",\n      \"score\": 0.028258706467661692\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Warm transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/warm-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure warm transfer modes subtitle: Introduce a caller with a message, summary, or TwiML before connecting description: >- Configure traditional warm transfer modes in the Vapi Dashboard or API, including messages, summaries, operator-first timing, TwiML, and timeouts. slug: tools/transfer-call/warm-transfer --- Traditional warm transfer dials the destination, delivers context on the destination call leg, and then connects the customer. Use these modes when the destination needs a fixed message, generated summary, or [Twilio Markup Language...\",\n      \"score\": 0.026289682539682536\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Assistant-based warm transfer\",\n      \"url\": \"https://docs.vapi.ai/calls/assistant-based-warm-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## If the transfer fails If the transfer doesn't complete, the caller returns to the original assistant, which says `fallbackPlan.message`. The default is `Could not transfer the call.` If `fallbackPlan.endCallEnabled` isn't set, the caller stays on the call with the original assistant. If the call ends after the fallback message, its `endedReason` shows why the transfer failed: | What happened | `endedReason` | | --- | --- | | The destination was busy, didn't answer, or the call to it failed | `call.forwarding.operator-busy` | | The transfer assistant called `transferCancel` |...\",\n      \"score\": 0.025849212924606464\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Transfer Call tool\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"To create the tool and add it to an assistant, see [Set up the Transfer Call tool](/tools/transfer-call/setup). If a transfer doesn't start, connect, or return the caller to the assistant, see [Troubleshoot call transfers](/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops). ## What happens during a transfer Every transfer follows the same steps until the destination call leg starts: 1. The model calls the transfer call tool. 2. If the tool has no stored destination, Vapi sends a [`transfer-destination-request`](/server-url/events#transfer-destination-request) to your server...\",\n      \"score\": 0.024809741248097414\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Call end reasons\",\n      \"url\": \"https://docs.vapi.ai/calls/call-ended-reason\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Call start errors These occur before the call connects, during resource setup. ### Account and billing - `call.start.error-subscription-frozen` — Your subscription is frozen due to a failed payment. Update your payment method in the [dashboard](https://dashboard.vapi.ai/). - `call.start.error-subscription-insufficient-credits` — Not enough credits to start the call. Add credits or enable auto-reload. - `call.start.error-subscription-wallet-does-not-exist` — No billing wallet found for the subscription. Contact [support](/support). - `call.start.error-subscription-upgrade-failed` — An...\",\n      \"score\": 0.023856578204404292\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Assistant-based warm transfer\",\n      \"url\": \"https://docs.vapi.ai/calls/assistant-based-warm-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Step title=\\\"Add a destination\\\"> Under **Destinations**, click **Add Destination**, then select **Phone Number** or **SIP**. Enter the destination and describe when the assistant should select it. For a phone number, use E.164 format. On Twilio, use a phone-number destination. </Step> <Step title=\\\"Select assistant-based warm transfer\\\"> Expand **Transfer Plan**. Under **Transfer mode**, select **Warm transfer - experimental**. </Step> <Step title=\\\"Configure the operator experience\\\"> Enter the **Message to Operator**. Under **Fallback Plan**, enter the **Fallback Message** spoken to the caller...\",\n      \"score\": 0.02233220666344761\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Warm transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/warm-transfer\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure warm transfer modes subtitle: Introduce a caller with a message, summary, or TwiML before connecting description: >- Configure traditional warm transfer modes in the Vapi Dashboard or API, including messages, summaries, operator-first timing, TwiML, and timeouts. slug: tools/transfer-call/warm-transfer --- Traditional warm transfer dials the destination, delivers context on the destination call leg, and then connects the customer. Use these modes when the destination needs a fixed message, generated summary, or [Twilio Markup Language...\",\n      \"score\": 0.02227361246348588\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Transfer Call tool\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"To create the tool and add it to an assistant, see [Set up the Transfer Call tool](/tools/transfer-call/setup). If a transfer doesn't start, connect, or return the caller to the assistant, see [Troubleshoot call transfers](/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops). ## What happens during a transfer Every transfer follows the same steps until the destination call leg starts: 1. The model calls the transfer call tool. 2. If the tool has no stored destination, Vapi sends a [`transfer-destination-request`](/server-url/events#transfer-destination-request) to your server...\",\n      \"score\": 0.02210552027357108\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Server events\",\n      \"url\": \"https://docs.vapi.ai/server-url/events\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"```json { \\\"message\\\": { \\\"type\\\": \\\"assistant-request\\\", \\\"call\\\": { /* Call Object */ } } } ``` <Note> You must respond to the `assistant-request` webhook within <strong>7.5 seconds end-to-end</strong>. This limit is fixed and not configurable: the telephony provider enforces a 15-second cap, and Vapi reserves ~7.5 seconds for call setup. The timeout value shown elsewhere in the dashboard does not apply to this webhook. To avoid timeouts: - Return quickly with an existing <code>assistantId</code> or a minimal assistant, then enrich context asynchronously after the call starts using <a...\",\n      \"score\": 0.021431828545371637\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Clinic triage & scheduling\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/clinic-triage-scheduling\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Clinic triage and scheduling squad subtitle: >- Route patients between triage, emergency, and scheduler assistants with context-preserving transfers slug: squads/examples/clinic-triage-scheduling description: >- Build a multi-assistant clinic experience with specialized assistants for triage, emergency handling, and scheduling using Squads. --- ## Overview Compose multiple assistants into a Squad for safe, specialized healthcare flows: a triage assistant assesses symptoms, an emergency assistant handles urgent cases, and a scheduler books appointments. **Squad Capabilities:** *...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Dynamic call transfers\",\n      \"url\": \"https://docs.vapi.ai/calls/call-dynamic-transfers\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Step title=\\\"Create an assistant with the transfer tool\\\"> <Tabs> <Tab title=\\\"Dashboard\\\"> - Navigate to **Assistants** - Create a new assistant or edit an existing one - Add your `transfer_call` Function tool to the assistant - Configure the system prompt to guide when transfers should occur </Tab> <Tab title=\\\"TypeScript (Server SDK)\\\"> ```typescript const assistant = await vapi.assistants.create({ name: \\\"Dynamic Transfer Assistant\\\", firstMessage: \\\"Hello! How can I help you today?\\\", model: { provider: \\\"openai\\\", model: \\\"gpt-4o\\\", messages: [ { role: \\\"system\\\", content: \\\"You help customers and can...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"July 27, 2026\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2026/7/27\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"# What's New: Week of July 27, 2026 ## New Models 1. **Anthropic Claude Sonnet 5**: Anthropic's Claude Sonnet 5 is now available as a model for assistants. 2. **OpenAI GPT-5.5 \\\"Instant\\\"**: OpenAI's [GPT-5.5](/providers/model/openai) (`gpt-5.5` and `chat-latest`) is now available as a model for assistants. 3. **OpenAI GPT-5.6 Models**: OpenAI's [GPT-5.6](/providers/model/openai) models (`sol`, `terra`, and `luna`) are now available for assistants. 4. **Inworld TTS-2**: Inworld's [TTS-2](/providers/voice/inworld) voice is now available for assistants. ## SIP Call Transfers 1. **SIP Warm...\",\n      \"score\": 0.014492753623188406\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Warm transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call/warm-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure warm transfer modes subtitle: Introduce a caller with a message, summary, or TwiML before connecting description: >- Configure traditional warm transfer modes in the Vapi Dashboard or API, including messages, summaries, operator-first timing, TwiML, and timeouts. slug: tools/transfer-call/warm-transfer --- Traditional warm transfer dials the destination, delivers context on the destination call leg, and then connects the customer. Use these modes when the destination needs a fixed message, generated summary, or [Twilio Markup Language...",
+        "score": 0.03125
+      },
+      {
+        "rank": 2,
+        "title": "Assistant-based warm transfer",
+        "url": "https://docs.vapi.ai/calls/assistant-based-warm-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Step title=\"Add a destination\"> Under **Destinations**, click **Add Destination**, then select **Phone Number** or **SIP**. Enter the destination and describe when the assistant should select it. For a phone number, use E.164 format. On Twilio, use a phone-number destination. </Step> <Step title=\"Select assistant-based warm transfer\"> Expand **Transfer Plan**. Under **Transfer mode**, select **Warm transfer - experimental**. </Step> <Step title=\"Configure the operator experience\"> Enter the **Message to Operator**. Under **Fallback Plan**, enter the **Fallback Message** spoken to the caller...",
+        "score": 0.030798389007344232
+      },
+      {
+        "rank": 3,
+        "title": "Warm transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call/warm-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure warm transfer modes subtitle: Introduce a caller with a message, summary, or TwiML before connecting description: >- Configure traditional warm transfer modes in the Vapi Dashboard or API, including messages, summaries, operator-first timing, TwiML, and timeouts. slug: tools/transfer-call/warm-transfer --- Traditional warm transfer dials the destination, delivers context on the destination call leg, and then connects the customer. Use these modes when the destination needs a fixed message, generated summary, or [Twilio Markup Language...",
+        "score": 0.030679156908665108
+      },
+      {
+        "rank": 4,
+        "title": "Warm transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call/warm-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure warm transfer modes subtitle: Introduce a caller with a message, summary, or TwiML before connecting description: >- Configure traditional warm transfer modes in the Vapi Dashboard or API, including messages, summaries, operator-first timing, TwiML, and timeouts. slug: tools/transfer-call/warm-transfer --- Traditional warm transfer dials the destination, delivers context on the destination call leg, and then connects the customer. Use these modes when the destination needs a fixed message, generated summary, or [Twilio Markup Language...",
+        "score": 0.030017921146953404
+      },
+      {
+        "rank": 5,
+        "title": "Assistant-based warm transfer",
+        "url": "https://docs.vapi.ai/calls/assistant-based-warm-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure assistant-based warm transfer subtitle: Let an AI assistant introduce a caller before connecting a transfer description: >- Configure an assistant-based warm transfer in the Vapi Dashboard or API, including operator prompts, fallback behavior, summaries, custom audio, and testing. slug: calls/assistant-based-warm-transfer --- Assistant-based warm transfer places the customer on hold while a transfer assistant calls the destination. The transfer assistant can give the operator context, confirm that a person is ready, and then complete or cancel the transfer. Use this mode...",
+        "score": 0.029857397504456328
+      },
+      {
+        "rank": 6,
+        "title": "Assistant-based warm transfer",
+        "url": "https://docs.vapi.ai/calls/assistant-based-warm-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Configure the warm transfer <Step title=\"Update the assistant prompt\"> In the original assistant's system prompt, define when to start the transfer and require the assistant to invoke the tool in the same response as its spoken acknowledgment. </Step> </Steps> </Tab> </Tabs>",
+        "score": 0.029857397504456328
+      },
+      {
+        "rank": 7,
+        "title": "Assistant-based warm transfer",
+        "url": "https://docs.vapi.ai/calls/assistant-based-warm-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## How assistant-based warm transfer works When the original assistant invokes the transfer call tool: 1. The customer hears the configured transfer message and is placed on hold. 2. Vapi calls the destination and starts the transfer assistant. 3. The transfer assistant speaks with the operator and uses the previous conversation as context by default. 4. The transfer assistant calls `transferSuccessful` to connect the parties or `transferCancel` to return the customer to the original assistant. 5. With `transferAssistant` configured, a busy or unanswered destination rolls back to the...",
+        "score": 0.029273504273504274
+      },
+      {
+        "rank": 8,
+        "title": "Warm transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call/warm-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure warm transfer modes subtitle: Introduce a caller with a message, summary, or TwiML before connecting description: >- Configure traditional warm transfer modes in the Vapi Dashboard or API, including messages, summaries, operator-first timing, TwiML, and timeouts. slug: tools/transfer-call/warm-transfer --- Traditional warm transfer dials the destination, delivers context on the destination call leg, and then connects the customer. Use these modes when the destination needs a fixed message, generated summary, or [Twilio Markup Language...",
+        "score": 0.029083245521601686
+      },
+      {
+        "rank": 9,
+        "title": "Assistant-based warm transfer",
+        "url": "https://docs.vapi.ai/calls/assistant-based-warm-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Configure the warm transfer Create a reusable transfer call tool, configure a phone-number or SIP destination, and add the tool to the original assistant. <Tabs> <Tab title=\"Dashboard\"> <Steps> <Step title=\"Create a transfer call tool\"> In the Vapi Dashboard, open **Tools**, click **Create Tool**, and select **Transfer Call**. Enter a name and a description that state when the assistant should use the tool. </Step> <Step title=\"Add a destination\"> Under **Destinations**, click **Add Destination**, then select **Phone Number** or **SIP**. Enter the destination and describe when the...",
+        "score": 0.028258706467661692
+      },
+      {
+        "rank": 10,
+        "title": "Warm transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call/warm-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure warm transfer modes subtitle: Introduce a caller with a message, summary, or TwiML before connecting description: >- Configure traditional warm transfer modes in the Vapi Dashboard or API, including messages, summaries, operator-first timing, TwiML, and timeouts. slug: tools/transfer-call/warm-transfer --- Traditional warm transfer dials the destination, delivers context on the destination call leg, and then connects the customer. Use these modes when the destination needs a fixed message, generated summary, or [Twilio Markup Language...",
+        "score": 0.026289682539682536
+      },
+      {
+        "rank": 11,
+        "title": "Assistant-based warm transfer",
+        "url": "https://docs.vapi.ai/calls/assistant-based-warm-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## If the transfer fails If the transfer doesn't complete, the caller returns to the original assistant, which says `fallbackPlan.message`. The default is `Could not transfer the call.` If `fallbackPlan.endCallEnabled` isn't set, the caller stays on the call with the original assistant. If the call ends after the fallback message, its `endedReason` shows why the transfer failed: | What happened | `endedReason` | | --- | --- | | The destination was busy, didn't answer, or the call to it failed | `call.forwarding.operator-busy` | | The transfer assistant called `transferCancel` |...",
+        "score": 0.025849212924606464
+      },
+      {
+        "rank": 12,
+        "title": "Transfer Call tool",
+        "url": "https://docs.vapi.ai/tools/transfer-call",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "To create the tool and add it to an assistant, see [Set up the Transfer Call tool](/tools/transfer-call/setup). If a transfer doesn't start, connect, or return the caller to the assistant, see [Troubleshoot call transfers](/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops). ## What happens during a transfer Every transfer follows the same steps until the destination call leg starts: 1. The model calls the transfer call tool. 2. If the tool has no stored destination, Vapi sends a [`transfer-destination-request`](/server-url/events#transfer-destination-request) to your server...",
+        "score": 0.024809741248097414
+      },
+      {
+        "rank": 13,
+        "title": "Call end reasons",
+        "url": "https://docs.vapi.ai/calls/call-ended-reason",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Call start errors These occur before the call connects, during resource setup. ### Account and billing - `call.start.error-subscription-frozen` — Your subscription is frozen due to a failed payment. Update your payment method in the [dashboard](https://dashboard.vapi.ai/). - `call.start.error-subscription-insufficient-credits` — Not enough credits to start the call. Add credits or enable auto-reload. - `call.start.error-subscription-wallet-does-not-exist` — No billing wallet found for the subscription. Contact [support](/support). - `call.start.error-subscription-upgrade-failed` — An...",
+        "score": 0.023856578204404292
+      },
+      {
+        "rank": 14,
+        "title": "Assistant-based warm transfer",
+        "url": "https://docs.vapi.ai/calls/assistant-based-warm-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Step title=\"Add a destination\"> Under **Destinations**, click **Add Destination**, then select **Phone Number** or **SIP**. Enter the destination and describe when the assistant should select it. For a phone number, use E.164 format. On Twilio, use a phone-number destination. </Step> <Step title=\"Select assistant-based warm transfer\"> Expand **Transfer Plan**. Under **Transfer mode**, select **Warm transfer - experimental**. </Step> <Step title=\"Configure the operator experience\"> Enter the **Message to Operator**. Under **Fallback Plan**, enter the **Fallback Message** spoken to the caller...",
+        "score": 0.02233220666344761
+      },
+      {
+        "rank": 15,
+        "title": "Warm transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call/warm-transfer",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure warm transfer modes subtitle: Introduce a caller with a message, summary, or TwiML before connecting description: >- Configure traditional warm transfer modes in the Vapi Dashboard or API, including messages, summaries, operator-first timing, TwiML, and timeouts. slug: tools/transfer-call/warm-transfer --- Traditional warm transfer dials the destination, delivers context on the destination call leg, and then connects the customer. Use these modes when the destination needs a fixed message, generated summary, or [Twilio Markup Language...",
+        "score": 0.02227361246348588
+      },
+      {
+        "rank": 16,
+        "title": "Transfer Call tool",
+        "url": "https://docs.vapi.ai/tools/transfer-call",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "To create the tool and add it to an assistant, see [Set up the Transfer Call tool](/tools/transfer-call/setup). If a transfer doesn't start, connect, or return the caller to the assistant, see [Troubleshoot call transfers](/phone-calling/in-call-control/transfer-calls/debug-forwarding-drops). ## What happens during a transfer Every transfer follows the same steps until the destination call leg starts: 1. The model calls the transfer call tool. 2. If the tool has no stored destination, Vapi sends a [`transfer-destination-request`](/server-url/events#transfer-destination-request) to your server...",
+        "score": 0.02210552027357108
+      },
+      {
+        "rank": 17,
+        "title": "Server events",
+        "url": "https://docs.vapi.ai/server-url/events",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "```json { \"message\": { \"type\": \"assistant-request\", \"call\": { /* Call Object */ } } } ``` <Note> You must respond to the `assistant-request` webhook within <strong>7.5 seconds end-to-end</strong>. This limit is fixed and not configurable: the telephony provider enforces a 15-second cap, and Vapi reserves ~7.5 seconds for call setup. The timeout value shown elsewhere in the dashboard does not apply to this webhook. To avoid timeouts: - Return quickly with an existing <code>assistantId</code> or a minimal assistant, then enrich context asynchronously after the call starts using <a...",
+        "score": 0.021431828545371637
+      },
+      {
+        "rank": 18,
+        "title": "Clinic triage & scheduling",
+        "url": "https://docs.vapi.ai/squads/examples/clinic-triage-scheduling",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Clinic triage and scheduling squad subtitle: >- Route patients between triage, emergency, and scheduler assistants with context-preserving transfers slug: squads/examples/clinic-triage-scheduling description: >- Build a multi-assistant clinic experience with specialized assistants for triage, emergency handling, and scheduling using Squads. --- ## Overview Compose multiple assistants into a Squad for safe, specialized healthcare flows: a triage assistant assesses symptoms, an emergency assistant handles urgent cases, and a scheduler books appointments. **Squad Capabilities:** *...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 19,
+        "title": "Dynamic call transfers",
+        "url": "https://docs.vapi.ai/calls/call-dynamic-transfers",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Step title=\"Create an assistant with the transfer tool\"> <Tabs> <Tab title=\"Dashboard\"> - Navigate to **Assistants** - Create a new assistant or edit an existing one - Add your `transfer_call` Function tool to the assistant - Configure the system prompt to guide when transfers should occur </Tab> <Tab title=\"TypeScript (Server SDK)\"> ```typescript const assistant = await vapi.assistants.create({ name: \"Dynamic Transfer Assistant\", firstMessage: \"Hello! How can I help you today?\", model: { provider: \"openai\", model: \"gpt-4o\", messages: [ { role: \"system\", content: \"You help customers and can...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 20,
+        "title": "July 27, 2026",
+        "url": "https://docs.vapi.ai/whats-new/2026/7/27",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "# What's New: Week of July 27, 2026 ## New Models 1. **Anthropic Claude Sonnet 5**: Anthropic's Claude Sonnet 5 is now available as a model for assistants. 2. **OpenAI GPT-5.5 \"Instant\"**: OpenAI's [GPT-5.5](/providers/model/openai) (`gpt-5.5` and `chat-latest`) is now available as a model for assistants. 3. **OpenAI GPT-5.6 Models**: OpenAI's [GPT-5.6](/providers/model/openai) models (`sol`, `terra`, and `luna`) are now available for assistants. 4. **Inworld TTS-2**: Inworld's [TTS-2](/providers/voice/inworld) voice is now available for assistants. ## SIP Call Transfers 1. **SIP Warm...",
+        "score": 0.014492753623188406
+      }
+    ]
+  }
+}

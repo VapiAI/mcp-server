@@ -1,0 +1,36 @@
+{
+  "name": "mcp-arch-harness",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Evaluation harness for the MCP architecture comparison (v2 / v3 / Fern). Not shipped.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "node --import tsx --test test/*.test.ts",
+    "test:controls": "node --import tsx --test test/controls.test.ts",
+    "validate-candidates": "tsx src/cli.ts validate",
+    "build-candidates": "tsx src/cli.ts build",
+    "smoke": "tsx src/cli.ts smoke",
+    "pilot": "tsx src/cli.ts pilot",
+    "compare": "tsx src/cli.ts compare",
+    "report": "tsx src/cli.ts report",
+    "fixture": "tsx src/cli.ts fixture",
+    "scripted": "tsx src/cli.ts scripted",
+    "record-knowledge": "tsx src/knowledge/record.ts",
+    "test:knowledge": "node --import tsx --test test/knowledge.test.ts"
+  },
+  "dependencies": {
+    "@mcpjam/sdk": "10.2.0",
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "gpt-tokenizer": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "ai": "7.0.137",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.3"
+  }
+}

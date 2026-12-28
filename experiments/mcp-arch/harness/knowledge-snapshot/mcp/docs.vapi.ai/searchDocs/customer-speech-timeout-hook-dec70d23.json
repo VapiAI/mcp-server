@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Assistant hooks\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-hooks\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Example: Handle customer speech timeout Respond when the customer doesn't speak within a specified time: ```json { \\\"hooks\\\": [ { \\\"on\\\": \\\"customer.speech.timeout\\\", \\\"options\\\": { \\\"timeoutSeconds\\\": 10, \\\"triggerMaxCount\\\": 2, \\\"triggerResetMode\\\": \\\"onUserSpeech\\\" }, \\\"do\\\": [ { \\\"type\\\": \\\"say\\\", \\\"prompt\\\": \\\"Are you still there? Please let me know how I can help you.\\\" } ], \\\"name\\\": \\\"customer_timeout_check\\\" } ] } ``` The `customer.speech.timeout` hook supports special options: - `timeoutSeconds`: How long to wait for customer speech (1-1000 seconds, default: 7.5) - `triggerMaxCount`: Maximum times the hook...\",\n      \"score\": 0.032266458495966696\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Settings and compatibility\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...\",\n      \"score\": 0.032018442622950824\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.030536130536130537\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Configuration Configure idle messages using [Assistant Hooks](/assistants/assistant-hooks). Use the `customer.speech.timeout` hook to send a message when the user is silent for a specified period: <CodeBlocks> ```typescript title=\\\"TypeScript (Server SDK)\\\" import { VapiClient } from \\\"@vapi-ai/server-sdk\\\"; const client = new VapiClient({ token: process.env.VAPI_API_KEY }); await client.assistants.create({ name: \\\"Support Assistant\\\", hooks: [ { on: \\\"customer.speech.timeout\\\", options: { timeoutSeconds: 10, triggerMaxCount: 3, triggerResetMode: \\\"onUserSpeech\\\" }, do: [ { type: \\\"say\\\", exact: [...\",\n      \"score\": 0.030309988518943745\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Customer join timeout\",\n      \"url\": \"https://docs.vapi.ai/calls/customer-join-timeout\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...\",\n      \"score\": 0.028949545078577336\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Test and improve\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/testing\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"To test failures and slow tools on demand, point your tools at a test version of your service that can return errors or delay its responses. [Actions that change state](/gpt-live/tools#actions-that-change-state) covers what your service should check in each case. ## Repeat scenarios with Voice Simulations [Voice Simulations](/observability/simulations-quickstart) run scripted scenarios against your assistant with an AI tester, so you can repeat the set above without calling in yourself. GPT-Live can be the assistant under test, the tester, or both. | Setup | Support | | --- | --- | | GPT-Live...\",\n      \"score\": 0.028850145288501453\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Customer join timeout\",\n      \"url\": \"https://docs.vapi.ai/calls/customer-join-timeout\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...\",\n      \"score\": 0.028381642512077296\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.02821939586645469\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Design conversations\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/design\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"| Moment | Delivery to aim for | | --- | --- | | The caller knows what they want | Short questions and concise answers | | The caller is choosing between options | Two or three options at a time, with room to respond | | Reading a date, time, or unfamiliar name | Slower, clear delivery | | \\\"Can you walk me through it?\\\" | One step at a time | | \\\"Just the short version\\\" | A brief summary, with an offer to explain more | These are prompted behaviors. GPT-Live doesn't have fixed speed or pause settings, so listen to calls to check the result. Test \\\"slow down\\\", \\\"a bit faster\\\", and \\\"say that...\",\n      \"score\": 0.028169014084507043\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Assistant hooks\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-hooks\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Overview Assistant hooks let you automate actions when specific events occur during a call. Use hooks to transfer calls, run functions, or send messages in response to events like call ending or speech interruptions. Supported events include: - `call.ending`: When a call is ending - `call.timeElapsed`: When a specified number of seconds has elapsed from call start - `assistant.speech.interrupted`: When the assistant's speech is interrupted - `customer.speech.interrupted`: When the customer's speech is interrupted - `customer.speech.timeout`: When the customer doesn't speak within a...\",\n      \"score\": 0.027820121951219513\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/assistants/idle-messages\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...\",\n      \"score\": 0.027799227799227798\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Assistant hooks\",\n      \"url\": \"https://docs.vapi.ai/assistants/assistant-hooks\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Note> Use `\\\"oneOf\\\": [\\\"pipeline-error\\\"]` as a catch-all filter for any pipeline-related error reason. </Note> If the call is ending because the voice failed and no [fallback voice](/voice-fallback-plan) is left, the hook's actions still run to the end. Tools such as `transferCall`, `endCall`, and functions run, and a `say` that plays an audio file still plays. A `say` with text is silent, because it uses the failed voice. If the hooks don't run, for example while voicemail detection is still active, the call ends with the reason that triggered the hooks. ## Example: Handle speech...\",\n      \"score\": 0.026397515527950312\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Advanced\",\n      \"url\": \"https://docs.vapi.ai/observability/simulations-advanced\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Hooks and call endings Simulations run the [**hooks**](/assistants/assistant-hooks) on the assistant or squad under test, just like a real call. For example, a `call.ending` hook runs in a voice simulation. The exception is `customer.speech.timeout`. Those hooks are removed from the assistant and every squad member so the assistant doesn't prompt the AI tester when the tester pauses. To test re-engagement, set `targetOverrides.hooks` on the scenario. Those hooks are used exactly as set. If the AI tester hangs up first in a voice simulation, the call ends with `customer-ended-call`, just...\",\n      \"score\": 0.02552166934189406\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Configure the SIP Request tool\",\n      \"url\": \"https://docs.vapi.ai/tools/sip-request/configure\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the SIP Request tool subtitle: Create the tool, guide the assistant, and control what the caller hears slug: tools/sip-request/configure description: >- Configure the Vapi SIP Request tool in the dashboard or API, prompt the assistant, send requests from hooks, set tool messages and variables, and verify delivery. --- Before you start, read [SIP Request tool](/tools/sip-request) for what the tool does, the call requirements, and how to choose a SIP method. ## Create the tool Put everything your receiving system needs in the headers and body. For example, to tell your...\",\n      \"score\": 0.025206087507926443\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Speech configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/speech-configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Speech configuration subtitle: Control when your assistant starts and stops speaking slug: customization/speech-configuration description: >- Control when a Vapi assistant starts and stops speaking, tuning speech settings to sound natural, avoid interrupting the customer, and reduce awkward pauses. --- ## Overview Speech configuration lets you control exactly when your assistant starts and stops speaking during a conversation. By tuning these settings, you can make your assistant feel more natural, avoid interrupting the customer, and reduce awkward pauses. Some voice providers...\",\n      \"score\": 0.023690078037904124\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Customer join timeout\",\n      \"url\": \"https://docs.vapi.ai/calls/customer-join-timeout\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...\",\n      \"score\": 0.023369565217391305\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Customer join timeout\",\n      \"url\": \"https://docs.vapi.ai/calls/customer-join-timeout\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...\",\n      \"score\": 0.022988505747126436\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Customer join timeout\",\n      \"url\": \"https://docs.vapi.ai/calls/customer-join-timeout\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...\",\n      \"score\": 0.022983976884686105\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Customer join timeout\",\n      \"url\": \"https://docs.vapi.ai/calls/customer-join-timeout\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...\",\n      \"score\": 0.022154222766217868\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Customer join timeout\",\n      \"url\": \"https://docs.vapi.ai/calls/customer-join-timeout\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...\",\n      \"score\": 0.02197802197802198\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Assistant hooks",
+        "url": "https://docs.vapi.ai/assistants/assistant-hooks",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Example: Handle customer speech timeout Respond when the customer doesn't speak within a specified time: ```json { \"hooks\": [ { \"on\": \"customer.speech.timeout\", \"options\": { \"timeoutSeconds\": 10, \"triggerMaxCount\": 2, \"triggerResetMode\": \"onUserSpeech\" }, \"do\": [ { \"type\": \"say\", \"prompt\": \"Are you still there? Please let me know how I can help you.\" } ], \"name\": \"customer_timeout_check\" } ] } ``` The `customer.speech.timeout` hook supports special options: - `timeoutSeconds`: How long to wait for customer speech (1-1000 seconds, default: 7.5) - `triggerMaxCount`: Maximum times the hook...",
+        "score": 0.032266458495966696
+      },
+      {
+        "rank": 2,
+        "title": "Settings and compatibility",
+        "url": "https://docs.vapi.ai/gpt-live/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...",
+        "score": 0.032018442622950824
+      },
+      {
+        "rank": 3,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.030536130536130537
+      },
+      {
+        "rank": 4,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Configuration Configure idle messages using [Assistant Hooks](/assistants/assistant-hooks). Use the `customer.speech.timeout` hook to send a message when the user is silent for a specified period: <CodeBlocks> ```typescript title=\"TypeScript (Server SDK)\" import { VapiClient } from \"@vapi-ai/server-sdk\"; const client = new VapiClient({ token: process.env.VAPI_API_KEY }); await client.assistants.create({ name: \"Support Assistant\", hooks: [ { on: \"customer.speech.timeout\", options: { timeoutSeconds: 10, triggerMaxCount: 3, triggerResetMode: \"onUserSpeech\" }, do: [ { type: \"say\", exact: [...",
+        "score": 0.030309988518943745
+      },
+      {
+        "rank": 5,
+        "title": "Customer join timeout",
+        "url": "https://docs.vapi.ai/calls/customer-join-timeout",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...",
+        "score": 0.028949545078577336
+      },
+      {
+        "rank": 6,
+        "title": "Test and improve",
+        "url": "https://docs.vapi.ai/gpt-live/testing",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "To test failures and slow tools on demand, point your tools at a test version of your service that can return errors or delay its responses. [Actions that change state](/gpt-live/tools#actions-that-change-state) covers what your service should check in each case. ## Repeat scenarios with Voice Simulations [Voice Simulations](/observability/simulations-quickstart) run scripted scenarios against your assistant with an AI tester, so you can repeat the set above without calling in yourself. GPT-Live can be the assistant under test, the tester, or both. | Setup | Support | | --- | --- | | GPT-Live...",
+        "score": 0.028850145288501453
+      },
+      {
+        "rank": 7,
+        "title": "Customer join timeout",
+        "url": "https://docs.vapi.ai/calls/customer-join-timeout",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...",
+        "score": 0.028381642512077296
+      },
+      {
+        "rank": 8,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.02821939586645469
+      },
+      {
+        "rank": 9,
+        "title": "Design conversations",
+        "url": "https://docs.vapi.ai/gpt-live/design",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "| Moment | Delivery to aim for | | --- | --- | | The caller knows what they want | Short questions and concise answers | | The caller is choosing between options | Two or three options at a time, with room to respond | | Reading a date, time, or unfamiliar name | Slower, clear delivery | | \"Can you walk me through it?\" | One step at a time | | \"Just the short version\" | A brief summary, with an offer to explain more | These are prompted behaviors. GPT-Live doesn't have fixed speed or pause settings, so listen to calls to check the result. Test \"slow down\", \"a bit faster\", and \"say that...",
+        "score": 0.028169014084507043
+      },
+      {
+        "rank": 10,
+        "title": "Assistant hooks",
+        "url": "https://docs.vapi.ai/assistants/assistant-hooks",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Overview Assistant hooks let you automate actions when specific events occur during a call. Use hooks to transfer calls, run functions, or send messages in response to events like call ending or speech interruptions. Supported events include: - `call.ending`: When a call is ending - `call.timeElapsed`: When a specified number of seconds has elapsed from call start - `assistant.speech.interrupted`: When the assistant's speech is interrupted - `customer.speech.interrupted`: When the customer's speech is interrupted - `customer.speech.timeout`: When the customer doesn't speak within a...",
+        "score": 0.027820121951219513
+      },
+      {
+        "rank": 11,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/assistants/idle-messages",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Idle messages subtitle: Keep users engaged during conversation pauses slug: assistants/idle-messages description: >- Keep users engaged during Vapi call pauses with idle messages that trigger on customer silence, using fixed text or model-generated prompts via assistant hooks. --- ## Overview Idle messages automatically prompt users during periods of inactivity to maintain engagement and reduce call abandonment. They are set up using [Assistant Hooks](/assistants/assistant-hooks) to trigger on customer silence timeout, and can be configured to say exact messages or use a...",
+        "score": 0.027799227799227798
+      },
+      {
+        "rank": 12,
+        "title": "Assistant hooks",
+        "url": "https://docs.vapi.ai/assistants/assistant-hooks",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Note> Use `\"oneOf\": [\"pipeline-error\"]` as a catch-all filter for any pipeline-related error reason. </Note> If the call is ending because the voice failed and no [fallback voice](/voice-fallback-plan) is left, the hook's actions still run to the end. Tools such as `transferCall`, `endCall`, and functions run, and a `say` that plays an audio file still plays. A `say` with text is silent, because it uses the failed voice. If the hooks don't run, for example while voicemail detection is still active, the call ends with the reason that triggered the hooks. ## Example: Handle speech...",
+        "score": 0.026397515527950312
+      },
+      {
+        "rank": 13,
+        "title": "Advanced",
+        "url": "https://docs.vapi.ai/observability/simulations-advanced",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Hooks and call endings Simulations run the [**hooks**](/assistants/assistant-hooks) on the assistant or squad under test, just like a real call. For example, a `call.ending` hook runs in a voice simulation. The exception is `customer.speech.timeout`. Those hooks are removed from the assistant and every squad member so the assistant doesn't prompt the AI tester when the tester pauses. To test re-engagement, set `targetOverrides.hooks` on the scenario. Those hooks are used exactly as set. If the AI tester hangs up first in a voice simulation, the call ends with `customer-ended-call`, just...",
+        "score": 0.02552166934189406
+      },
+      {
+        "rank": 14,
+        "title": "Configure the SIP Request tool",
+        "url": "https://docs.vapi.ai/tools/sip-request/configure",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the SIP Request tool subtitle: Create the tool, guide the assistant, and control what the caller hears slug: tools/sip-request/configure description: >- Configure the Vapi SIP Request tool in the dashboard or API, prompt the assistant, send requests from hooks, set tool messages and variables, and verify delivery. --- Before you start, read [SIP Request tool](/tools/sip-request) for what the tool does, the call requirements, and how to choose a SIP method. ## Create the tool Put everything your receiving system needs in the headers and body. For example, to tell your...",
+        "score": 0.025206087507926443
+      },
+      {
+        "rank": 15,
+        "title": "Speech configuration",
+        "url": "https://docs.vapi.ai/customization/speech-configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Speech configuration subtitle: Control when your assistant starts and stops speaking slug: customization/speech-configuration description: >- Control when a Vapi assistant starts and stops speaking, tuning speech settings to sound natural, avoid interrupting the customer, and reduce awkward pauses. --- ## Overview Speech configuration lets you control exactly when your assistant starts and stops speaking during a conversation. By tuning these settings, you can make your assistant feel more natural, avoid interrupting the customer, and reduce awkward pauses. Some voice providers...",
+        "score": 0.023690078037904124
+      },
+      {
+        "rank": 16,
+        "title": "Customer join timeout",
+        "url": "https://docs.vapi.ai/calls/customer-join-timeout",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...",
+        "score": 0.023369565217391305
+      },
+      {
+        "rank": 17,
+        "title": "Customer join timeout",
+        "url": "https://docs.vapi.ai/calls/customer-join-timeout",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...",
+        "score": 0.022988505747126436
+      },
+      {
+        "rank": 18,
+        "title": "Customer join timeout",
+        "url": "https://docs.vapi.ai/calls/customer-join-timeout",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...",
+        "score": 0.022983976884686105
+      },
+      {
+        "rank": 19,
+        "title": "Customer join timeout",
+        "url": "https://docs.vapi.ai/calls/customer-join-timeout",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...",
+        "score": 0.022154222766217868
+      },
+      {
+        "rank": 20,
+        "title": "Customer join timeout",
+        "url": "https://docs.vapi.ai/calls/customer-join-timeout",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Customer Join Timeout subtitle: Configure web call join timeout for better success rates slug: calls/customer-join-timeout description: Set maximum time for users to join web calls before automatic termination --- ## Overview **Customer Join Timeout** sets the maximum time users have to join a web call before it's automatically terminated. This parameter helps you optimize call success rates by accounting for real-world connection challenges. **You'll learn to:** - Configure timeout values for different user scenarios - Monitor join success rates and failures - Troubleshoot...",
+        "score": 0.02197802197802198
+      }
+    ]
+  }
+}

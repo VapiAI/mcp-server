@@ -1,0 +1,9 @@
+[
+  { "name": "update_resource", "arguments": { "resource": "squad", "id": "$squadId", "edits": [ { "op": "set", "path": "members[0].assistantOverrides.model.model", "value": "gpt-5.1" } ] }, "show": 900 },
+  { "name": "update_resource", "arguments": { "resource": "assistant", "id": "$assistantId", "merge": { "model": { "provider": "anthropic", "model": "claude-sonnet-4" } }, "dryRun": true }, "show": 1500 },
+  { "name": "calls", "arguments": { "action": "get", "id": "$callId" }, "show": 600 },
+  { "name": "read_fields", "arguments": { "resource": "call", "id": "$callId", "fields": ["messages"], "maxChars": 1000 }, "show": 400 },
+  { "name": "assistants", "arguments": { "action": "list" }, "show": 1500 },
+  { "name": "assistants", "arguments": { "action": "frobnicate" }, "show": 600 },
+  { "name": "tools", "arguments": { "action": "list" }, "show": 700 }
+]

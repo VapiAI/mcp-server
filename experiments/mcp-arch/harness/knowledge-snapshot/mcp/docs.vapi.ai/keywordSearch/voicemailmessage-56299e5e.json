@@ -1,0 +1,194 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Assistant voicemail message\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool/configure#assistant-voicemail-message\",\n      \"anchor\": \"assistant-voicemail-message\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"To reuse the same voicemail across an assistant without configuring the tool separately, leave the tool's messages empty and set voicemailMessage on the assistant:\",\n      \"score\": 1,\n      \"excerpt\": \"To reuse the same voicemail across an assistant without configuring the tool separately, leave the tool's messages empty and set voicemailMessage on the assistant:\",\n      \"codeExample\": \"{\\n  \\\"voicemailMessage\\\": \\\"Hi, sorry I missed you — please give us a call back at 555-0100.\\\",\\n  \\\"model\\\": {\\n    \\\"provider\\\": \\\"openai\\\",\\n    \\\"model\\\": \\\"gpt-6-luna\\\",\\n    \\\"reasoningEffort\\\": \\\"none\\\",\\n    \\\"messages\\\": [\\n      {\\n        \\\"type\\\": \\\"system\\\",\\n        \\\"content\\\": \\\"You are an outbound sales agent. If you detect a voicemail system, use the leave_voicemail tool to leave the configured message.\\\"\\n      }\\n    ],\\n    \\\"tools\\\": [\\n      {\\n        \\\"type\\\": \\\"voicemail\\\",\\n        \\\"function\\\": {\\n          \\\"name\\\": \\\"leave_voicemail\\\",\\n          \\\"description\\\": \\\"Leave a voicemail when you detect a voicemail system\\\"\\n        },\\n        \\\"messages\\\": []\\n      }\\n    ]\\n  }\\n}\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Create Assistant - voicemailMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/create#request.body.voicemailMessage\",\n      \"anchor\": \"request.body.voicemailMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the message that the assistant will say if the call is forwarded to voicemail. If unspecified, it will hang up.\",\n      \"score\": 0.5,\n      \"excerpt\": \"This is the message that the assistant will say if the call is forwarded to voicemail.\\nIf unspecified, it will hang up.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Update Assistant - voicemailMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/update#request.body.voicemailMessage\",\n      \"anchor\": \"request.body.voicemailMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the message that the assistant will say if the call is forwarded to voicemail. If unspecified, it will hang up.\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"This is the message that the assistant will say if the call is forwarded to voicemail.\\nIf unspecified, it will hang up.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Get Assistant - voicemailMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/get#response.200.voicemailMessage\",\n      \"anchor\": \"response.200.voicemailMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the message that the assistant will say if the call is forwarded to voicemail. If unspecified, it will hang up.\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Delete Assistant - voicemailMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/delete#response.200.voicemailMessage\",\n      \"anchor\": \"response.200.voicemailMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the message that the assistant will say if the call is forwarded to voicemail. If unspecified, it will hang up.\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"List Assistants - voicemailMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/list#response.200.voicemailMessage\",\n      \"anchor\": \"response.200.voicemailMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the message that the assistant will say if the call is forwarded to voicemail. If unspecified, it will hang up.\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Create Assistant - voicemailMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/create#response.201.voicemailMessage\",\n      \"anchor\": \"response.201.voicemailMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the message that the assistant will say if the call is forwarded to voicemail. If unspecified, it will hang up.\",\n      \"score\": 0.14285714285714285\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Update Assistant - voicemailMessage\",\n      \"url\": \"https://docs.vapi.ai/api-reference/assistants/update#response.200.voicemailMessage\",\n      \"anchor\": \"response.200.voicemailMessage\",\n      \"kind\": \"parameter\",\n      \"snippet\": \"This is the message that the assistant will say if the call is forwarded to voicemail. If unspecified, it will hang up.\",\n      \"score\": 0.125\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"September 26, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/9/26\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"Voicemail Detection & Handling Improvements Enhanced Beep Detection: Improve voicemail detection accuracy with CreateVoicemailToolDTO.beepDetectionEnabled specifically for Twilio-based calls. This feature detects the characteristic beep sound that indicates voicemail recording has started. Workflow Voicemail Integration: Configure comprehensive voicemail handling in workflows with enhanced messag…\",\n      \"score\": 0.1111111111111111\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"September 17, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/9/17\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"API Versioning & Infrastructure Updates API Version 2 Introduction: Access enhanced functionality through new versioned endpoints while maintaining full backward compatibility: /v2/call: Enhanced call management with new features and improved response formats /v2/phone-number: Advanced phone number management with extended capabilities Enhanced Pagination: Improved pagination controls across all …\",\n      \"score\": 0.1\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Voicemail behavior modes\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool#voicemail-behavior-modes\",\n      \"anchor\": \"voicemail-behavior-modes\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"When you configure the Voicemail tool, you choose what the caller hears once voicemail is detected: Mode What happens When to use it Use assistant voicemail message The tool falls back to the assistant's top-level voicemailMessage field, then the call ends You want the message managed at the assistant level rather than on the tool Use custom script The tool speaks a message specific to this tool,…\",\n      \"score\": 0.09090909090909091\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"How the modes map to the underlying fields\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool#how-the-modes-map-to-the-underlying-fields\",\n      \"anchor\": \"how-the-modes-map-to-the-underlying-fields\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Two fields work together to drive these modes: the tool's messages array (which can hold a request-start message with optional template variables) and the assistant-level voicemailMessage property. The dashboard radio buttons orchestrate these for you, but if you're configuring via the API, set the fields directly: Mode Tool's messages Assistant's voicemailMessage Use assistant voicemail message …\",\n      \"score\": 0.08333333333333333\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Skip mode (silent end-call)\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool/configure#skip-mode-silent-end-call\",\n      \"anchor\": \"skip-mode-silent-end-call\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"To silently terminate the call on voicemail, leave the tool's messages array empty and clear voicemailMessage on the assistant: Use this mode for outbound outreach where the value is a live conversation and a missed voicemail is fine — silent termination keeps the call short and avoids the cost of running it to the max-duration cap.\",\n      \"score\": 0.07692307692307693\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Pre-recorded Audio Messages\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#pre-recorded-audio-messages\",\n      \"anchor\": \"pre-recorded-audio-messages\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Instead of text-to-speech, you can use pre-recorded audio files for your voicemail messages. Simply provide the URL to your audio file in the voicemailMessage property: Supported formats: .wav and .mp3 files Pre-recorded audio messages provide consistent quality and pronunciation, especially useful for brand-specific messaging or complex information like phone numbers and website URLs.\",\n      \"score\": 0.07142857142857142\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Custom script mode\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool/configure#custom-script-mode\",\n      \"anchor\": \"custom-script-mode\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"For custom-script mode, define the voicemail message inline: You can set a hardcoded message, or use template variables like {{company}}, {{message}}, and {{phone}} that are substituted at call time. See Variables for how to pass values.\",\n      \"score\": 0.06666666666666667\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Configuration\",\n      \"url\": \"https://docs.vapi.ai/tools/voicemail-tool/configure#configuration\",\n      \"anchor\": \"configuration\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Add the Voicemail tool to your assistant and configure your system prompt to invoke it when voicemail is detected. In the Dashboard, select Tools, then select Create Tool. Select Leave Voicemail under Phone Call Tools. Give the tool a name and description. The description tells the LLM when to invoke the tool — keep it consistent with the voicemail-detection instruction you'll add to your system …\",\n      \"score\": 0.0625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Troubleshoot voicemail handling\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening#troubleshoot-voicemail-handling\",\n      \"anchor\": \"troubleshoot-voicemail-handling\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"After the tool leaves its configured message, the call should end with the voicemail ended reason. If the message is missing, repeats, or the call remains connected: Review the transcript. If the greeting was clipped or transcribed as unrelated human speech, the assistant may have remained silent and ended on the silence timeout without invoking the tool. Confirm that Assistant waits for user is …\",\n      \"score\": 0.058823529411764705\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Choose a voicemail approach\",\n      \"url\": \"https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening#choose-a-voicemail-approach\",\n      \"anchor\": \"choose-a-voicemail-approach\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Vapi offers two ways to handle voicemail on a campaign assistant. Configure only one of them per assistant. Voicemail tool (used on this page): the assistant identifies voicemail from transcript cues and invokes a tool that leaves a message or ends the call. Choose it when you want flexibility, per-call personalization through template variables, and lower cost, since the tool only runs when the …\",\n      \"score\": 0.05555555555555555\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Important: beepMaxAwaitSeconds Configuration\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#important-beepmaxawaitseconds-configuration\",\n      \"anchor\": \"important-beepmaxawaitseconds-configuration\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The beepMaxAwaitSeconds parameter is critical for voicemail message timing: What it does: Sets the maximum time from call start to wait for a voicemail beep before the bot starts speaking its message If beep detected early: Bot speaks immediately after the beep (optimal) If no beep by timeout: Bot starts speaking the voicemail message anyway Risk of low values: Bot may start speaking before the a…\",\n      \"score\": 0.05263157894736842\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"How to Configure It\",\n      \"url\": \"https://docs.vapi.ai/calls/voicemail-detection#how-to-configure-it\",\n      \"anchor\": \"how-to-configure-it\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Open the Dashboard. Select Assistants, then select the assistant you want to configure. Select the Advanced tab, then locate Voicemail Detection. Under Voicemail Detection Provider, choose Off, Vapi (Recommended), Google, OpenAI, or Twilio. For Vapi (Recommended), Google, or OpenAI, set Initial Detection Delay, Detection Retry Interval, Max Detection Retries, and Max Voicemail Message Wait. Twili…\",\n      \"score\": 0.05\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Assistant voicemail message",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool/configure#assistant-voicemail-message",
+        "anchor": "assistant-voicemail-message",
+        "kind": "markdown",
+        "snippet": "To reuse the same voicemail across an assistant without configuring the tool separately, leave the tool's messages empty and set voicemailMessage on the assistant:",
+        "score": 1,
+        "excerpt": "To reuse the same voicemail across an assistant without configuring the tool separately, leave the tool's messages empty and set voicemailMessage on the assistant:",
+        "codeExample": "{\n  \"voicemailMessage\": \"Hi, sorry I missed you — please give us a call back at 555-0100.\",\n  \"model\": {\n    \"provider\": \"openai\",\n    \"model\": \"gpt-6-luna\",\n    \"reasoningEffort\": \"none\",\n    \"messages\": [\n      {\n        \"type\": \"system\",\n        \"content\": \"You are an outbound sales agent. If you detect a voicemail system, use the leave_voicemail tool to leave the configured message.\"\n      }\n    ],\n    \"tools\": [\n      {\n        \"type\": \"voicemail\",\n        \"function\": {\n          \"name\": \"leave_voicemail\",\n          \"description\": \"Leave a voicemail when you detect a voicemail system\"\n        },\n        \"messages\": []\n      }\n    ]\n  }\n}"
+      },
+      {
+        "rank": 2,
+        "title": "Create Assistant - voicemailMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/create#request.body.voicemailMessage",
+        "anchor": "request.body.voicemailMessage",
+        "kind": "parameter",
+        "snippet": "This is the message that the assistant will say if the call is forwarded to voicemail. If unspecified, it will hang up.",
+        "score": 0.5,
+        "excerpt": "This is the message that the assistant will say if the call is forwarded to voicemail.\nIf unspecified, it will hang up."
+      },
+      {
+        "rank": 3,
+        "title": "Update Assistant - voicemailMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/update#request.body.voicemailMessage",
+        "anchor": "request.body.voicemailMessage",
+        "kind": "parameter",
+        "snippet": "This is the message that the assistant will say if the call is forwarded to voicemail. If unspecified, it will hang up.",
+        "score": 0.3333333333333333,
+        "excerpt": "This is the message that the assistant will say if the call is forwarded to voicemail.\nIf unspecified, it will hang up."
+      },
+      {
+        "rank": 4,
+        "title": "Get Assistant - voicemailMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/get#response.200.voicemailMessage",
+        "anchor": "response.200.voicemailMessage",
+        "kind": "parameter",
+        "snippet": "This is the message that the assistant will say if the call is forwarded to voicemail. If unspecified, it will hang up.",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "Delete Assistant - voicemailMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/delete#response.200.voicemailMessage",
+        "anchor": "response.200.voicemailMessage",
+        "kind": "parameter",
+        "snippet": "This is the message that the assistant will say if the call is forwarded to voicemail. If unspecified, it will hang up.",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "List Assistants - voicemailMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/list#response.200.voicemailMessage",
+        "anchor": "response.200.voicemailMessage",
+        "kind": "parameter",
+        "snippet": "This is the message that the assistant will say if the call is forwarded to voicemail. If unspecified, it will hang up.",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "Create Assistant - voicemailMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/create#response.201.voicemailMessage",
+        "anchor": "response.201.voicemailMessage",
+        "kind": "parameter",
+        "snippet": "This is the message that the assistant will say if the call is forwarded to voicemail. If unspecified, it will hang up.",
+        "score": 0.14285714285714285
+      },
+      {
+        "rank": 8,
+        "title": "Update Assistant - voicemailMessage",
+        "url": "https://docs.vapi.ai/api-reference/assistants/update#response.200.voicemailMessage",
+        "anchor": "response.200.voicemailMessage",
+        "kind": "parameter",
+        "snippet": "This is the message that the assistant will say if the call is forwarded to voicemail. If unspecified, it will hang up.",
+        "score": 0.125
+      },
+      {
+        "rank": 9,
+        "title": "September 26, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/9/26",
+        "kind": "changelog",
+        "snippet": "Voicemail Detection & Handling Improvements Enhanced Beep Detection: Improve voicemail detection accuracy with CreateVoicemailToolDTO.beepDetectionEnabled specifically for Twilio-based calls. This feature detects the characteristic beep sound that indicates voicemail recording has started. Workflow Voicemail Integration: Configure comprehensive voicemail handling in workflows with enhanced messag…",
+        "score": 0.1111111111111111
+      },
+      {
+        "rank": 10,
+        "title": "September 17, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/9/17",
+        "kind": "changelog",
+        "snippet": "API Versioning & Infrastructure Updates API Version 2 Introduction: Access enhanced functionality through new versioned endpoints while maintaining full backward compatibility: /v2/call: Enhanced call management with new features and improved response formats /v2/phone-number: Advanced phone number management with extended capabilities Enhanced Pagination: Improved pagination controls across all …",
+        "score": 0.1
+      },
+      {
+        "rank": 11,
+        "title": "Voicemail behavior modes",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool#voicemail-behavior-modes",
+        "anchor": "voicemail-behavior-modes",
+        "kind": "markdown",
+        "snippet": "When you configure the Voicemail tool, you choose what the caller hears once voicemail is detected: Mode What happens When to use it Use assistant voicemail message The tool falls back to the assistant's top-level voicemailMessage field, then the call ends You want the message managed at the assistant level rather than on the tool Use custom script The tool speaks a message specific to this tool,…",
+        "score": 0.09090909090909091
+      },
+      {
+        "rank": 12,
+        "title": "How the modes map to the underlying fields",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool#how-the-modes-map-to-the-underlying-fields",
+        "anchor": "how-the-modes-map-to-the-underlying-fields",
+        "kind": "markdown",
+        "snippet": "Two fields work together to drive these modes: the tool's messages array (which can hold a request-start message with optional template variables) and the assistant-level voicemailMessage property. The dashboard radio buttons orchestrate these for you, but if you're configuring via the API, set the fields directly: Mode Tool's messages Assistant's voicemailMessage Use assistant voicemail message …",
+        "score": 0.08333333333333333
+      },
+      {
+        "rank": 13,
+        "title": "Skip mode (silent end-call)",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool/configure#skip-mode-silent-end-call",
+        "anchor": "skip-mode-silent-end-call",
+        "kind": "markdown",
+        "snippet": "To silently terminate the call on voicemail, leave the tool's messages array empty and clear voicemailMessage on the assistant: Use this mode for outbound outreach where the value is a live conversation and a missed voicemail is fine — silent termination keeps the call short and avoids the cost of running it to the max-duration cap.",
+        "score": 0.07692307692307693
+      },
+      {
+        "rank": 14,
+        "title": "Pre-recorded Audio Messages",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#pre-recorded-audio-messages",
+        "anchor": "pre-recorded-audio-messages",
+        "kind": "markdown",
+        "snippet": "Instead of text-to-speech, you can use pre-recorded audio files for your voicemail messages. Simply provide the URL to your audio file in the voicemailMessage property: Supported formats: .wav and .mp3 files Pre-recorded audio messages provide consistent quality and pronunciation, especially useful for brand-specific messaging or complex information like phone numbers and website URLs.",
+        "score": 0.07142857142857142
+      },
+      {
+        "rank": 15,
+        "title": "Custom script mode",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool/configure#custom-script-mode",
+        "anchor": "custom-script-mode",
+        "kind": "markdown",
+        "snippet": "For custom-script mode, define the voicemail message inline: You can set a hardcoded message, or use template variables like {{company}}, {{message}}, and {{phone}} that are substituted at call time. See Variables for how to pass values.",
+        "score": 0.06666666666666667
+      },
+      {
+        "rank": 16,
+        "title": "Configuration",
+        "url": "https://docs.vapi.ai/tools/voicemail-tool/configure#configuration",
+        "anchor": "configuration",
+        "kind": "markdown",
+        "snippet": "Add the Voicemail tool to your assistant and configure your system prompt to invoke it when voicemail is detected. In the Dashboard, select Tools, then select Create Tool. Select Leave Voicemail under Phone Call Tools. Give the tool a name and description. The description tells the LLM when to invoke the tool — keep it consistent with the voicemail-detection instruction you'll add to your system …",
+        "score": 0.0625
+      },
+      {
+        "rank": 17,
+        "title": "Troubleshoot voicemail handling",
+        "url": "https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening#troubleshoot-voicemail-handling",
+        "anchor": "troubleshoot-voicemail-handling",
+        "kind": "markdown",
+        "snippet": "After the tool leaves its configured message, the call should end with the voicemail ended reason. If the message is missing, repeats, or the call remains connected: Review the transcript. If the greeting was clipped or transcribed as unrelated human speech, the assistant may have remained silent and ended on the silence timeout without invoking the tool. Confirm that Assistant waits for user is …",
+        "score": 0.058823529411764705
+      },
+      {
+        "rank": 18,
+        "title": "Choose a voicemail approach",
+        "url": "https://docs.vapi.ai/outbound-campaigns/voicemail-and-call-screening#choose-a-voicemail-approach",
+        "anchor": "choose-a-voicemail-approach",
+        "kind": "markdown",
+        "snippet": "Vapi offers two ways to handle voicemail on a campaign assistant. Configure only one of them per assistant. Voicemail tool (used on this page): the assistant identifies voicemail from transcript cues and invokes a tool that leaves a message or ends the call. Choose it when you want flexibility, per-call personalization through template variables, and lower cost, since the tool only runs when the …",
+        "score": 0.05555555555555555
+      },
+      {
+        "rank": 19,
+        "title": "Important: beepMaxAwaitSeconds Configuration",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#important-beepmaxawaitseconds-configuration",
+        "anchor": "important-beepmaxawaitseconds-configuration",
+        "kind": "markdown",
+        "snippet": "The beepMaxAwaitSeconds parameter is critical for voicemail message timing: What it does: Sets the maximum time from call start to wait for a voicemail beep before the bot starts speaking its message If beep detected early: Bot speaks immediately after the beep (optimal) If no beep by timeout: Bot starts speaking the voicemail message anyway Risk of low values: Bot may start speaking before the a…",
+        "score": 0.05263157894736842
+      },
+      {
+        "rank": 20,
+        "title": "How to Configure It",
+        "url": "https://docs.vapi.ai/calls/voicemail-detection#how-to-configure-it",
+        "anchor": "how-to-configure-it",
+        "kind": "markdown",
+        "snippet": "Open the Dashboard. Select Assistants, then select the assistant you want to configure. Select the Advanced tab, then locate Voicemail Detection. Under Voicemail Detection Provider, choose Off, Vapi (Recommended), Google, OpenAI, or Twilio. For Vapi (Recommended), Google, or OpenAI, set Initial Detection Delay, Detection Retry Interval, Max Detection Retries, and Max Voicemail Message Wait. Twili…",
+        "score": 0.05
+      }
+    ]
+  }
+}

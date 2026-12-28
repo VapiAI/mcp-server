@@ -1,0 +1,20 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Simulation Personalities
+
+
+## API Docs
+
+- [List Personalities](https://docs.vapi.ai/api-reference/simulation-personalities/personality-controller-find-all.md): Simulation Personalities
+- [Create Personality](https://docs.vapi.ai/api-reference/simulation-personalities/personality-controller-create.md): Simulation Personalities
+- [Get Personality](https://docs.vapi.ai/api-reference/simulation-personalities/personality-controller-find-one.md): Simulation Personalities
+- [Delete Personality](https://docs.vapi.ai/api-reference/simulation-personalities/personality-controller-remove.md): Simulation Personalities
+- [Update Personality](https://docs.vapi.ai/api-reference/simulation-personalities/personality-controller-update.md): Simulation Personalities
+
+## OpenAPI Specification
+
+- [OpenAPI JSON](https://docs.vapi.ai/openapi.json): whole OpenAPI 3.1 definition, JSON format (large, covers every endpoint. For one endpoint, open its page from API Docs or a section index instead)
+- [OpenAPI YAML](https://docs.vapi.ai/openapi.yaml): whole OpenAPI 3.1 definition, YAML format (large, covers every endpoint. For one endpoint, open its page from API Docs or a section index instead)

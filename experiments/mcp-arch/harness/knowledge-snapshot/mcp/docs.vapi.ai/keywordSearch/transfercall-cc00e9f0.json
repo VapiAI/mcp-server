@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Transfer Call tool\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The transfer call tool lets an assistant route an active phone call to a phone number or Session Initiation Protocol (SIP) URI. Use it to connect a caller with a person, department, or external phone system based on the conversation. To move a call between assistants, use the handoff tool instead; handoff works with standalone assistants and assistants in a Squad. To create the tool and add it to…\",\n      \"score\": 1,\n      \"excerpt\": \"The transfer call tool lets an assistant route an active phone call to a phone number or Session Initiation Protocol (SIP) URI. Use it to connect a caller with a person, department, or external phone system based on the conversation. To move a call between assistants, use the handoff tool instead; handoff works with standalone assistants and assistants in a Squad.\\nTo create the tool and add it to an assistant, see Set up the Transfer Call tool. If a transfer doesn't start, connect, or return the caller to the assistant, see Troubleshoot call transfers.\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Set up the Transfer Call tool\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/setup\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Create a transfer call tool, give it destinations and messages, and add it to an assistant. For how transfers behave, which mode to choose, and what happens when a transfer fails, see the Transfer Call tool overview.\",\n      \"score\": 0.5,\n      \"excerpt\": \"Create a transfer call tool, give it destinations and messages, and add it to an assistant. For how transfers behave, which mode to choose, and what happens when a transfer fails, see the Transfer Call tool overview.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Transfer calls using API Request and Transfer Call tools\",\n      \"url\": \"https://docs.vapi.ai/calls/transfer-calls-with-api-lookup\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Use an API Request tool to look up the branch that serves a caller, then use a Transfer Call tool to connect them. This guide configures one assistant with two tools: lookup_branch calls your HTTPS API, and transferCall transfers to one of two predefined phone numbers. The lookup API returns a branch identifier, not a phone number. The assistant uses that identifier and the transfer destinations'…\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"Use an API Request tool to look up the branch that serves a caller, then use a Transfer Call tool to connect them. This guide configures one assistant with two tools: lookup_branch calls your HTTPS API, and transferCall transfers to one of two predefined phone numbers.\\nThe lookup API returns a branch identifier, not a phone number. The assistant uses that identifier and the transfer destinations' descriptions to choose the matching phone number.\\n\\n\\nThe system prompt guides tool ordering and destination selection; it does not enforce them as backend rules. If the model sends a destination that matches no configured phone number, Vapi transfers the call to the assistant's forwarding phone number if one is set, or otherwise to the first destination in the Transfer Call tool.\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Configure the transfer call tool\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/setup#configure-the-transfer-call-tool\",\n      \"anchor\": \"configure-the-transfer-call-tool\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Create a reusable transfer call tool, define its destinations, and add it to an assistant. Open Tools in the Vapi Dashboard, click Create Tool, and select Transfer Call. Under Tool Settings, enter a clear Tool Name and Description. Describe the conditions that should trigger a transfer so the assistant can choose the tool reliably. For example: Under Destinations, click Add Destination, then sele…\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Transfer Call\",\n      \"url\": \"https://docs.vapi.ai/tools/default-tools#transfer-call\",\n      \"anchor\": \"transfer-call\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Create a transfer call tool, configure its destinations, and choose a transfer mode.\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"What the destination receives\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call#what-the-destination-receives\",\n      \"anchor\": \"what-the-destination-receives\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"A phone or SIP destination receives the call audio and, depending on the mode and phone provider, an introduction. It doesn't receive the transcript, variables, or assistant context. To move a conversation to another assistant with its context, use the handoff tool.\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"What happens during a transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call#what-happens-during-a-transfer\",\n      \"anchor\": \"what-happens-during-a-transfer\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Every transfer follows the same steps until the destination call leg starts: The model calls the transfer call tool. If the tool has no stored destination, Vapi sends a transfer-destination-request to your server and waits for the response. Nothing plays to the caller while Vapi waits, so a slow response is silence on the call. The assistant says one transfer message. See Configure transfer messa…\",\n      \"score\": 0.14285714285714285\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Understand transfer outcomes and fallback\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call#understand-transfer-outcomes-and-fallback\",\n      \"anchor\": \"understand-transfer-outcomes-and-fallback\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The assistant-forwarded-call ended reason means Vapi initiated a transfer or delegated call control to your server. By itself, it does not confirm that the destination answered or that the caller and destination spoke. Check the provider's call record to confirm the downstream result. Transfer mode Caller state before connection If the transfer fails blind-transfer The transfer starts without an …\",\n      \"score\": 0.125\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Summaries\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call#summaries\",\n      \"anchor\": \"summaries\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Vapi generates summaries from the conversation transcript using transferPlan.summaryPlan. Who hears the summary depends on the mode: Mode Summary is delivered to warm-transfer-say-summary, warm-transfer-wait-for-operator-to-speak-first-and-then-say-summary The destination, spoken by Twilio blind-transfer-add-summary-to-sip-header The destination's SIP system, in the X-Transfer-Summary header warm…\",\n      \"score\": 0.1111111111111111\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Return the caller to the assistant after a failed transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call#return-the-caller-to-the-assistant-after-a-failed-transfer\",\n      \"anchor\": \"return-the-caller-to-the-assistant-after-a-failed-transfer\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"On Vapi numbers and bring-your-own SIP trunks, add a fallbackPlan to the destination's transferPlan so a failed blind transfer returns the caller to the assistant. The assistant says fallbackPlan.message, which defaults to Could not transfer the call. Then: With endCallEnabled set to false, the assistant keeps helping the caller. With endCallEnabled set to true or not set, the call ends. In assis…\",\n      \"score\": 0.1\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Related guides\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call#related-guides\",\n      \"anchor\": \"related-guides\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Create the tool, add destinations and messages, and assign it to an assistant. Connect the caller immediately or add a SIP summary header. Introduce the caller with a message, summary, or TwiML. Select a transfer destination at runtime. Look up a branch, then transfer to a stored phone number. Introduce the caller before connecting the parties. Move the conversation to another assistant or Squad.…\",\n      \"score\": 0.09090909090909091\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Introductions and headers\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call#introductions-and-headers\",\n      \"anchor\": \"introductions-and-headers\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Spoken introduction: Twilio warm transfer modes speak a message or summary to the destination before the caller joins. Twilio speaks it, so it doesn't use the assistant's voice. See Warm transfer. Summary header: On Vapi numbers and bring-your-own SIP trunks, blind-transfer-add-summary-to-sip-header sends a generated summary in the X-Transfer-Summary SIP header. It's never spoken. Custom SIP head…\",\n      \"score\": 0.08333333333333333\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Find out what happened to a transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call#find-out-what-happened-to-a-transfer\",\n      \"anchor\": \"find-out-what-happened-to-a-transfer\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"No server message reports a failed phone or SIP transfer. After the call, check: endedReason: On Vapi numbers and bring-your-own SIP trunks, a busy destination ends the call with call.forwarding.operator-busy, an unanswered one with call.forwarding.no-answer, and a rejected or failed transfer with call.in-progress.error-transfer-failed. See Call end reasons. Call logs: Open the call in Calls unde…\",\n      \"score\": 0.07692307692307693\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Common transfer scenarios\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call#common-transfer-scenarios\",\n      \"anchor\": \"common-transfer-scenarios\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Each scenario pairs a common reason for handing a caller to a person with the destination, transfer mode, and fallback settings that fit it. The scenarios differ in how much control you keep. A blind transfer connects the caller fastest but can't bring them back if no one answers. Assistant-based warm transfer confirms that a person accepted before connecting the caller. Start from the scenario t…\",\n      \"score\": 0.07142857142857142\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Choose a transfer mode\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call#choose-a-transfer-mode\",\n      \"anchor\": \"choose-a-transfer-mode\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The transfer mode controls what happens on the destination call leg before the caller is connected. The Dashboard displays a readable label; API requests use the corresponding transferPlan.mode value. Dashboard mode API value What it does Blind transfer blind-transfer Connects the caller without speaking to the destination. This is the default. See Blind transfer. Blind transfer with summary in S…\",\n      \"score\": 0.06666666666666667\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Caller ID\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call#caller-id\",\n      \"anchor\": \"caller-id\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Set callerId on a destination to choose the number the destination sees. It accepts an E.164 number, {{customer.number}} for the caller's number, or {{phoneNumber.number}} for the phone number that received the call. Without callerId, the default depends on the phone provider: Phone provider Default caller ID Twilio The caller's number. If the caller's number is withheld, the phone number that re…\",\n      \"score\": 0.0625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Verify the transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/setup#verify-the-transfer\",\n      \"anchor\": \"verify-the-transfer\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Place a test call and ask for the destination described in the tool. Confirm that the call log contains a transferCall tool invocation and that the destination rings or answers. The assistant-forwarded-call ended reason confirms that Vapi initiated or delegated the transfer. It does not confirm that the downstream telephony provider completed it, so check the provider's call logs when the destina…\",\n      \"score\": 0.058823529411764705\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Transfer without a message\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/setup#transfer-without-a-message\",\n      \"anchor\": \"transfer-without-a-message\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"To transfer silently, set the destination's message to an empty string. This works for destinations stored on the tool. A destination your server returns in response to a transfer-destination-request can't use an empty message to make the transfer silent.\",\n      \"score\": 0.05555555555555555\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Route to multiple destinations\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/setup#route-to-multiple-destinations\",\n      \"anchor\": \"route-to-multiple-destinations\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"A single transfer call tool can contain multiple phone-number destinations, SIP destinations, or a mix of both. When the assistant invokes the tool, it uses the conversation and each destination's description to select one destination; it does not call every destination in the array. In the Dashboard, click Add Destination for each route. Give every destination a distinct description, then add ma…\",\n      \"score\": 0.05263157894736842\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Respond when your server refuses a transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/setup#respond-when-your-server-refuses-a-transfer\",\n      \"anchor\": \"respond-when-your-server-refuses-a-transfer\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"When your server responds to transfer-destination-request with an error instead of a destination, the transfer doesn't happen. Add a request-failed message to the tool's messages so the caller hears what happened: With role set to system, the model reads the content as an instruction and explains the refusal in its own words. With the default assistant role, the assistant speaks the content as wr…\",\n      \"score\": 0.05\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Transfer Call tool",
+        "url": "https://docs.vapi.ai/tools/transfer-call",
+        "kind": "markdown",
+        "snippet": "The transfer call tool lets an assistant route an active phone call to a phone number or Session Initiation Protocol (SIP) URI. Use it to connect a caller with a person, department, or external phone system based on the conversation. To move a call between assistants, use the handoff tool instead; handoff works with standalone assistants and assistants in a Squad. To create the tool and add it to…",
+        "score": 1,
+        "excerpt": "The transfer call tool lets an assistant route an active phone call to a phone number or Session Initiation Protocol (SIP) URI. Use it to connect a caller with a person, department, or external phone system based on the conversation. To move a call between assistants, use the handoff tool instead; handoff works with standalone assistants and assistants in a Squad.\nTo create the tool and add it to an assistant, see Set up the Transfer Call tool. If a transfer doesn't start, connect, or return the caller to the assistant, see Troubleshoot call transfers."
+      },
+      {
+        "rank": 2,
+        "title": "Set up the Transfer Call tool",
+        "url": "https://docs.vapi.ai/tools/transfer-call/setup",
+        "kind": "markdown",
+        "snippet": "Create a transfer call tool, give it destinations and messages, and add it to an assistant. For how transfers behave, which mode to choose, and what happens when a transfer fails, see the Transfer Call tool overview.",
+        "score": 0.5,
+        "excerpt": "Create a transfer call tool, give it destinations and messages, and add it to an assistant. For how transfers behave, which mode to choose, and what happens when a transfer fails, see the Transfer Call tool overview."
+      },
+      {
+        "rank": 3,
+        "title": "Transfer calls using API Request and Transfer Call tools",
+        "url": "https://docs.vapi.ai/calls/transfer-calls-with-api-lookup",
+        "kind": "markdown",
+        "snippet": "Use an API Request tool to look up the branch that serves a caller, then use a Transfer Call tool to connect them. This guide configures one assistant with two tools: lookup_branch calls your HTTPS API, and transferCall transfers to one of two predefined phone numbers. The lookup API returns a branch identifier, not a phone number. The assistant uses that identifier and the transfer destinations'…",
+        "score": 0.3333333333333333,
+        "excerpt": "Use an API Request tool to look up the branch that serves a caller, then use a Transfer Call tool to connect them. This guide configures one assistant with two tools: lookup_branch calls your HTTPS API, and transferCall transfers to one of two predefined phone numbers.\nThe lookup API returns a branch identifier, not a phone number. The assistant uses that identifier and the transfer destinations' descriptions to choose the matching phone number.\n\n\nThe system prompt guides tool ordering and destination selection; it does not enforce them as backend rules. If the model sends a destination that matches no configured phone number, Vapi transfers the call to the assistant's forwarding phone number if one is set, or otherwise to the first destination in the Transfer Call tool."
+      },
+      {
+        "rank": 4,
+        "title": "Configure the transfer call tool",
+        "url": "https://docs.vapi.ai/tools/transfer-call/setup#configure-the-transfer-call-tool",
+        "anchor": "configure-the-transfer-call-tool",
+        "kind": "markdown",
+        "snippet": "Create a reusable transfer call tool, define its destinations, and add it to an assistant. Open Tools in the Vapi Dashboard, click Create Tool, and select Transfer Call. Under Tool Settings, enter a clear Tool Name and Description. Describe the conditions that should trigger a transfer so the assistant can choose the tool reliably. For example: Under Destinations, click Add Destination, then sele…",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "Transfer Call",
+        "url": "https://docs.vapi.ai/tools/default-tools#transfer-call",
+        "anchor": "transfer-call",
+        "kind": "markdown",
+        "snippet": "Create a transfer call tool, configure its destinations, and choose a transfer mode.",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "What the destination receives",
+        "url": "https://docs.vapi.ai/tools/transfer-call#what-the-destination-receives",
+        "anchor": "what-the-destination-receives",
+        "kind": "markdown",
+        "snippet": "A phone or SIP destination receives the call audio and, depending on the mode and phone provider, an introduction. It doesn't receive the transcript, variables, or assistant context. To move a conversation to another assistant with its context, use the handoff tool.",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "What happens during a transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call#what-happens-during-a-transfer",
+        "anchor": "what-happens-during-a-transfer",
+        "kind": "markdown",
+        "snippet": "Every transfer follows the same steps until the destination call leg starts: The model calls the transfer call tool. If the tool has no stored destination, Vapi sends a transfer-destination-request to your server and waits for the response. Nothing plays to the caller while Vapi waits, so a slow response is silence on the call. The assistant says one transfer message. See Configure transfer messa…",
+        "score": 0.14285714285714285
+      },
+      {
+        "rank": 8,
+        "title": "Understand transfer outcomes and fallback",
+        "url": "https://docs.vapi.ai/tools/transfer-call#understand-transfer-outcomes-and-fallback",
+        "anchor": "understand-transfer-outcomes-and-fallback",
+        "kind": "markdown",
+        "snippet": "The assistant-forwarded-call ended reason means Vapi initiated a transfer or delegated call control to your server. By itself, it does not confirm that the destination answered or that the caller and destination spoke. Check the provider's call record to confirm the downstream result. Transfer mode Caller state before connection If the transfer fails blind-transfer The transfer starts without an …",
+        "score": 0.125
+      },
+      {
+        "rank": 9,
+        "title": "Summaries",
+        "url": "https://docs.vapi.ai/tools/transfer-call#summaries",
+        "anchor": "summaries",
+        "kind": "markdown",
+        "snippet": "Vapi generates summaries from the conversation transcript using transferPlan.summaryPlan. Who hears the summary depends on the mode: Mode Summary is delivered to warm-transfer-say-summary, warm-transfer-wait-for-operator-to-speak-first-and-then-say-summary The destination, spoken by Twilio blind-transfer-add-summary-to-sip-header The destination's SIP system, in the X-Transfer-Summary header warm…",
+        "score": 0.1111111111111111
+      },
+      {
+        "rank": 10,
+        "title": "Return the caller to the assistant after a failed transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call#return-the-caller-to-the-assistant-after-a-failed-transfer",
+        "anchor": "return-the-caller-to-the-assistant-after-a-failed-transfer",
+        "kind": "markdown",
+        "snippet": "On Vapi numbers and bring-your-own SIP trunks, add a fallbackPlan to the destination's transferPlan so a failed blind transfer returns the caller to the assistant. The assistant says fallbackPlan.message, which defaults to Could not transfer the call. Then: With endCallEnabled set to false, the assistant keeps helping the caller. With endCallEnabled set to true or not set, the call ends. In assis…",
+        "score": 0.1
+      },
+      {
+        "rank": 11,
+        "title": "Related guides",
+        "url": "https://docs.vapi.ai/tools/transfer-call#related-guides",
+        "anchor": "related-guides",
+        "kind": "markdown",
+        "snippet": "Create the tool, add destinations and messages, and assign it to an assistant. Connect the caller immediately or add a SIP summary header. Introduce the caller with a message, summary, or TwiML. Select a transfer destination at runtime. Look up a branch, then transfer to a stored phone number. Introduce the caller before connecting the parties. Move the conversation to another assistant or Squad.…",
+        "score": 0.09090909090909091
+      },
+      {
+        "rank": 12,
+        "title": "Introductions and headers",
+        "url": "https://docs.vapi.ai/tools/transfer-call#introductions-and-headers",
+        "anchor": "introductions-and-headers",
+        "kind": "markdown",
+        "snippet": "Spoken introduction: Twilio warm transfer modes speak a message or summary to the destination before the caller joins. Twilio speaks it, so it doesn't use the assistant's voice. See Warm transfer. Summary header: On Vapi numbers and bring-your-own SIP trunks, blind-transfer-add-summary-to-sip-header sends a generated summary in the X-Transfer-Summary SIP header. It's never spoken. Custom SIP head…",
+        "score": 0.08333333333333333
+      },
+      {
+        "rank": 13,
+        "title": "Find out what happened to a transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call#find-out-what-happened-to-a-transfer",
+        "anchor": "find-out-what-happened-to-a-transfer",
+        "kind": "markdown",
+        "snippet": "No server message reports a failed phone or SIP transfer. After the call, check: endedReason: On Vapi numbers and bring-your-own SIP trunks, a busy destination ends the call with call.forwarding.operator-busy, an unanswered one with call.forwarding.no-answer, and a rejected or failed transfer with call.in-progress.error-transfer-failed. See Call end reasons. Call logs: Open the call in Calls unde…",
+        "score": 0.07692307692307693
+      },
+      {
+        "rank": 14,
+        "title": "Common transfer scenarios",
+        "url": "https://docs.vapi.ai/tools/transfer-call#common-transfer-scenarios",
+        "anchor": "common-transfer-scenarios",
+        "kind": "markdown",
+        "snippet": "Each scenario pairs a common reason for handing a caller to a person with the destination, transfer mode, and fallback settings that fit it. The scenarios differ in how much control you keep. A blind transfer connects the caller fastest but can't bring them back if no one answers. Assistant-based warm transfer confirms that a person accepted before connecting the caller. Start from the scenario t…",
+        "score": 0.07142857142857142
+      },
+      {
+        "rank": 15,
+        "title": "Choose a transfer mode",
+        "url": "https://docs.vapi.ai/tools/transfer-call#choose-a-transfer-mode",
+        "anchor": "choose-a-transfer-mode",
+        "kind": "markdown",
+        "snippet": "The transfer mode controls what happens on the destination call leg before the caller is connected. The Dashboard displays a readable label; API requests use the corresponding transferPlan.mode value. Dashboard mode API value What it does Blind transfer blind-transfer Connects the caller without speaking to the destination. This is the default. See Blind transfer. Blind transfer with summary in S…",
+        "score": 0.06666666666666667
+      },
+      {
+        "rank": 16,
+        "title": "Caller ID",
+        "url": "https://docs.vapi.ai/tools/transfer-call#caller-id",
+        "anchor": "caller-id",
+        "kind": "markdown",
+        "snippet": "Set callerId on a destination to choose the number the destination sees. It accepts an E.164 number, {{customer.number}} for the caller's number, or {{phoneNumber.number}} for the phone number that received the call. Without callerId, the default depends on the phone provider: Phone provider Default caller ID Twilio The caller's number. If the caller's number is withheld, the phone number that re…",
+        "score": 0.0625
+      },
+      {
+        "rank": 17,
+        "title": "Verify the transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call/setup#verify-the-transfer",
+        "anchor": "verify-the-transfer",
+        "kind": "markdown",
+        "snippet": "Place a test call and ask for the destination described in the tool. Confirm that the call log contains a transferCall tool invocation and that the destination rings or answers. The assistant-forwarded-call ended reason confirms that Vapi initiated or delegated the transfer. It does not confirm that the downstream telephony provider completed it, so check the provider's call logs when the destina…",
+        "score": 0.058823529411764705
+      },
+      {
+        "rank": 18,
+        "title": "Transfer without a message",
+        "url": "https://docs.vapi.ai/tools/transfer-call/setup#transfer-without-a-message",
+        "anchor": "transfer-without-a-message",
+        "kind": "markdown",
+        "snippet": "To transfer silently, set the destination's message to an empty string. This works for destinations stored on the tool. A destination your server returns in response to a transfer-destination-request can't use an empty message to make the transfer silent.",
+        "score": 0.05555555555555555
+      },
+      {
+        "rank": 19,
+        "title": "Route to multiple destinations",
+        "url": "https://docs.vapi.ai/tools/transfer-call/setup#route-to-multiple-destinations",
+        "anchor": "route-to-multiple-destinations",
+        "kind": "markdown",
+        "snippet": "A single transfer call tool can contain multiple phone-number destinations, SIP destinations, or a mix of both. When the assistant invokes the tool, it uses the conversation and each destination's description to select one destination; it does not call every destination in the array. In the Dashboard, click Add Destination for each route. Give every destination a distinct description, then add ma…",
+        "score": 0.05263157894736842
+      },
+      {
+        "rank": 20,
+        "title": "Respond when your server refuses a transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call/setup#respond-when-your-server-refuses-a-transfer",
+        "anchor": "respond-when-your-server-refuses-a-transfer",
+        "kind": "markdown",
+        "snippet": "When your server responds to transfer-destination-request with an error instead of a destination, the transfer doesn't happen. Add a request-failed message to the tool's messages so the caller hears what happened: With role set to system, the model reads the content as an instruction and explains the refusal in its own words. With the default assistant role, the assistant speaks the content as wr…",
+        "score": 0.05
+      }
+    ]
+  }
+}

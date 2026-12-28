@@ -1,0 +1,8 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "Yes. According to the documentation, OpenAI is retiring GPT-4.1 on January 14, 2027 [^1].\n\n## Affected models\n\nSeveral other models are being retired on the same date. The affected models are [^1]:\n\n- `gpt-4.1`, including `gpt-4.1-2025-04-14`\n- `gpt-4.1-mini`, including `gpt-4.1-mini-2025-04-14`\n- `gpt-4o`, including `gpt-4o-2024-08-06` and `gpt-4o-2024-11-20`\n- `gpt-4o-mini`, including `gpt-4o-mini-2024-07-18`\n\n## What Vapi recommends\n\nVapi recommends considering Sapien, a model that Vapi builds and hosts, if latency and intelligence matter for your assistant [^1]. Sapien is in beta, so its behavior and recommended settings may change [^1]. To use it, set the following in your assistant's `model` object [^1]:\n\n```json\n{\n  \"model\": {\n    \"provider\": \"vapi\",\n    \"model\": \"sapien\"\n  }\n}\n```\n\nIf Sapien doesn't fit your assistant, Vapi also provides prompt tips for 5.6 Terra and 6.1 Terra, and for 5.6 Luna and 6 Luna [^1].\n\n## Testing before you switch\n\nVapi provides a migration guide that tests the new model on copies of your assistant. Your live assistant doesn't change until you make the switch yourself [^1].\n\nIn summary, GPT-4.1 and related GPT-4o models are being retired on January 14, 2027, and Vapi suggests migrating, with Sapien as its recommended starting point.\n\n[^1]: https://docs.vapi.ai/migrating-from-gpt-4-1"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Handle latency and retries\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...\",\n      \"score\": 0.032266458495966696\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Handle latency and retries\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...\",\n      \"score\": 0.03225806451612903\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Server events\",\n      \"url\": \"https://docs.vapi.ai/server-url/events\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"#### Retries By default, Vapi doesn't retry a server message request that fails or times out. Retries can be set only through the API, not the Dashboard. To retry, add a `backoffPlan` to the server configuration: ```json { \\\"server\\\": { \\\"url\\\": \\\"https://example.com/webhook\\\", \\\"timeoutSeconds\\\": 20, \\\"backoffPlan\\\": { \\\"type\\\": \\\"exponential\\\", \\\"maxRetries\\\": 3, \\\"baseDelaySeconds\\\": 1, \\\"excludedStatusCodes\\\": [400, 401, 403, 404] } } } ``` This example makes up to three attempts: the first request, then two retries after 1 second and 2 seconds. | Field | Description | | --- | --- | | `type` | `fixed` waits...\",\n      \"score\": 0.032018442622950824\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"End-of-call report\",\n      \"url\": \"https://docs.vapi.ai/server-url/end-of-call-report\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"This example subscribes to only these two server messages. To stop receiving the report, leave `end-of-call-report` out of the list. ## Verify requests Add a [custom credential](/server-url/server-authentication) and set its ID in `server.credentialId` on the assistant, phone number, or organization whose server URL receives the report. <Warning> Always set `server.credentialId`. Without it, Vapi may sign the request with a different credential from your organization, and your signature check fails. </Warning> ### Signing options With an HMAC credential, Vapi signs each request with your...\",\n      \"score\": 0.029083245521601686\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Handle latency and retries\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...\",\n      \"score\": 0.028531243721117136\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Handle latency and retries\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...\",\n      \"score\": 0.027972027972027972\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Generate with the API\",\n      \"url\": \"https://docs.vapi.ai/observability/simulations-generate-api\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"<Step title=\\\"Edit the suite (optional)\\\"> Edit the suite with a new `patchKey` for each edit. In one request, you can: - Remove simulations with `removeSimulationIds`. They are unlinked from the suite, not deleted. - Rewrite up to 10 simulations with `edits`, each an instruction in your own words. Put every change for a simulation in one instruction. - Set `retryFailed: true` to regenerate scenarios that failed or didn't fit. The `coverage.retryable` field is the number of scenarios a retry would regenerate. ```bash curl --fail-with-body -sS -X PATCH...\",\n      \"score\": 0.024652147610405323\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"When to use API Request or Function tools\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request-vs-function\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: When to use API Request or Function tools subtitle: >- Choose API Request for direct HTTPS APIs and Function for Vapi tool-calls webhooks description: >- Compare Vapi's API Request and Function tools, choosing API Request for direct HTTPS APIs and Function for tool-calls webhooks or async and client-side execution. slug: tools/api-request-vs-function --- Use an **[API Request tool](/tools/api-request)** when your assistant needs to call an ordinary HTTPS API. Use a **[Function tool](/tools/custom-tools)** when your server implements Vapi's `tool-calls` webhook protocol, when the...\",\n      \"score\": 0.023856578204404292\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Server events\",\n      \"url\": \"https://docs.vapi.ai/server-url/events\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Delivery, timeouts, and retries Vapi sends each event as an HTTP `POST` to the [Server URL](/server-url/setting-server-urls) with the highest priority for that event. Your server's response depends on the message type: | Message type | What your server returns | Time limit | | --- | --- | --- | | `assistant-request` | An `assistantId`, a transient `assistant`, a `squadId`, a transient `squad`, a `destination`, or an `error` | 7.5 seconds end-to-end. This limit is fixed, and `timeoutSeconds` doesn't change it. | | `tool-calls` | A `200` response with a `results` array, one entry per...\",\n      \"score\": 0.020638297872340425\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"August 27, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/8/27\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"1. **Enhanced Tool Retry Logic with Backoff Plans**: You can now use [`Assistant.hooks.do[type=tool].tool.backoffPlan`](https://api.vapi.ai/api#:~:text=CartesiaTranscriber-,BackoffPlan,-%7B) and [`Assistant.hooks.do[type=tool].tool.server.backoffPlan`](https://api.vapi.ai/api#:~:text=CartesiaTranscriber-,BackoffPlan,-%7B) to configure retry behavior for tool calls. Options include: - **`fixed` backoff** (default): Consistent delay between retries. - **`exponential` backoff**: Increasing delays for subsequent retries - **Configurable retry limits**: Set `maxRetries` (0-10, default: 0) -...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"API request logs\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/api-request-logs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"API request logs\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/api-request-logs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"List Campaigns\",\n      \"url\": \"https://docs.vapi.ai/api-reference/campaigns/campaign-controller-find-all\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"BackoffPlan: type: object properties: type: $ref: '#/components/schemas/BackoffPlanType' description: |- This is the type of backoff plan to use. Defaults to fixed. @default fixed maxRetries: type: number format: double minimum: 0 maximum: 10 description: >- Total number of attempts, including the first request. For example, `3` sends the request up to 3 times. Values of `0` and `1` both send it once, with no retries. Defaults to 0. baseDelaySeconds: type: number format: double minimum: 0 maximum: 10 description: >- Base delay in seconds. For fixed backoff, this is the delay between retries....\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"API request logs\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/api-request-logs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Create Campaign V2\",\n      \"url\": \"https://docs.vapi.ai/api-reference/campaigns/campaign-controller-create-v-2\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"BackoffPlan: type: object properties: type: $ref: '#/components/schemas/BackoffPlanType' description: |- This is the type of backoff plan to use. Defaults to fixed. @default fixed maxRetries: type: number format: double minimum: 0 maximum: 10 description: >- Total number of attempts, including the first request. For example, `3` sends the request up to 3 times. Values of `0` and `1` both send it once, with no retries. Defaults to 0. baseDelaySeconds: type: number format: double minimum: 0 maximum: 10 description: >- Base delay in seconds. For fixed backoff, this is the delay between retries....\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"API Request tool\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API Request tool subtitle: >- Call an HTTP endpoint from an assistant with a structured request and use its response description: >- Learn when to use an API Request Tool, how requests move between an assistant and an HTTP endpoint, and how to build your first working integration with Vapi. slug: tools/api-request --- An API Request Tool lets an assistant call an HTTP endpoint during a conversation. The assistant collects values defined by a request schema, Vapi sends the request, and the assistant can use the response when it speaks to the caller. ## When to use an API Request...\",\n      \"score\": 0.014705882352941176\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Get Campaign\",\n      \"url\": \"https://docs.vapi.ai/api-reference/campaigns/campaign-controller-find-one\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"BackoffPlan: type: object properties: type: $ref: '#/components/schemas/BackoffPlanType' description: |- This is the type of backoff plan to use. Defaults to fixed. @default fixed maxRetries: type: number format: double minimum: 0 maximum: 10 description: >- Total number of attempts, including the first request. For example, `3` sends the request up to 3 times. Values of `0` and `1` both send it once, with no retries. Defaults to 0. baseDelaySeconds: type: number format: double minimum: 0 maximum: 10 description: >- Base delay in seconds. For fixed backoff, this is the delay between retries....\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"API request logs\",\n      \"url\": \"https://docs.vapi.ai/observability/logs/api-request-logs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...\",\n      \"score\": 0.014492753623188406\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"List Campaigns V2\",\n      \"url\": \"https://docs.vapi.ai/api-reference/campaigns/campaign-controller-find-all-v-2\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"BackoffPlan: type: object properties: type: $ref: '#/components/schemas/BackoffPlanType' description: |- This is the type of backoff plan to use. Defaults to fixed. @default fixed maxRetries: type: number format: double minimum: 0 maximum: 10 description: >- Total number of attempts, including the first request. For example, `3` sends the request up to 3 times. Values of `0` and `1` both send it once, with no retries. Defaults to 0. baseDelaySeconds: type: number format: double minimum: 0 maximum: 10 description: >- Base delay in seconds. For fixed backoff, this is the delay between retries....\",\n      \"score\": 0.014285714285714285\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"API Request tool\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: API Request tool subtitle: >- Call an HTTP endpoint from an assistant with a structured request and use its response description: >- Learn when to use an API Request Tool, how requests move between an assistant and an HTTP endpoint, and how to build your first working integration with Vapi. slug: tools/api-request --- An API Request Tool lets an assistant call an HTTP endpoint during a conversation. The assistant collects values defined by a request schema, Vapi sends the request, and the assistant can use the response when it speaks to the caller. ## When to use an API Request...\",\n      \"score\": 0.014285714285714285\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Handle latency and retries",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...",
+        "score": 0.032266458495966696
+      },
+      {
+        "rank": 2,
+        "title": "Handle latency and retries",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...",
+        "score": 0.03225806451612903
+      },
+      {
+        "rank": 3,
+        "title": "Server events",
+        "url": "https://docs.vapi.ai/server-url/events",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "#### Retries By default, Vapi doesn't retry a server message request that fails or times out. Retries can be set only through the API, not the Dashboard. To retry, add a `backoffPlan` to the server configuration: ```json { \"server\": { \"url\": \"https://example.com/webhook\", \"timeoutSeconds\": 20, \"backoffPlan\": { \"type\": \"exponential\", \"maxRetries\": 3, \"baseDelaySeconds\": 1, \"excludedStatusCodes\": [400, 401, 403, 404] } } } ``` This example makes up to three attempts: the first request, then two retries after 1 second and 2 seconds. | Field | Description | | --- | --- | | `type` | `fixed` waits...",
+        "score": 0.032018442622950824
+      },
+      {
+        "rank": 4,
+        "title": "End-of-call report",
+        "url": "https://docs.vapi.ai/server-url/end-of-call-report",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "This example subscribes to only these two server messages. To stop receiving the report, leave `end-of-call-report` out of the list. ## Verify requests Add a [custom credential](/server-url/server-authentication) and set its ID in `server.credentialId` on the assistant, phone number, or organization whose server URL receives the report. <Warning> Always set `server.credentialId`. Without it, Vapi may sign the request with a different credential from your organization, and your signature check fails. </Warning> ### Signing options With an HMAC credential, Vapi signs each request with your...",
+        "score": 0.029083245521601686
+      },
+      {
+        "rank": 5,
+        "title": "Handle latency and retries",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...",
+        "score": 0.028531243721117136
+      },
+      {
+        "rank": 6,
+        "title": "Handle latency and retries",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Handle API Request Tool latency and retries subtitle: >- Set request timeouts, explain failures, and handle safe retries in your own service description: >- Learn how API Request Tool timeouts and failed HTTP requests behave, keep callers informed, and handle safe retries in a service you control. slug: tools/api-request/reliability --- API Request Tools do not currently retry a request after a non-2xx response or a timeout, even when `backoffPlan` is set. Set a timeout and tool messages so the assistant can handle a slow or failed request. ## Prerequisites - An existing API...",
+        "score": 0.027972027972027972
+      },
+      {
+        "rank": 7,
+        "title": "Generate with the API",
+        "url": "https://docs.vapi.ai/observability/simulations-generate-api",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "<Step title=\"Edit the suite (optional)\"> Edit the suite with a new `patchKey` for each edit. In one request, you can: - Remove simulations with `removeSimulationIds`. They are unlinked from the suite, not deleted. - Rewrite up to 10 simulations with `edits`, each an instruction in your own words. Put every change for a simulation in one instruction. - Set `retryFailed: true` to regenerate scenarios that failed or didn't fit. The `coverage.retryable` field is the number of scenarios a retry would regenerate. ```bash curl --fail-with-body -sS -X PATCH...",
+        "score": 0.024652147610405323
+      },
+      {
+        "rank": 8,
+        "title": "When to use API Request or Function tools",
+        "url": "https://docs.vapi.ai/tools/api-request-vs-function",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: When to use API Request or Function tools subtitle: >- Choose API Request for direct HTTPS APIs and Function for Vapi tool-calls webhooks description: >- Compare Vapi's API Request and Function tools, choosing API Request for direct HTTPS APIs and Function for tool-calls webhooks or async and client-side execution. slug: tools/api-request-vs-function --- Use an **[API Request tool](/tools/api-request)** when your assistant needs to call an ordinary HTTPS API. Use a **[Function tool](/tools/custom-tools)** when your server implements Vapi's `tool-calls` webhook protocol, when the...",
+        "score": 0.023856578204404292
+      },
+      {
+        "rank": 9,
+        "title": "Server events",
+        "url": "https://docs.vapi.ai/server-url/events",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Delivery, timeouts, and retries Vapi sends each event as an HTTP `POST` to the [Server URL](/server-url/setting-server-urls) with the highest priority for that event. Your server's response depends on the message type: | Message type | What your server returns | Time limit | | --- | --- | --- | | `assistant-request` | An `assistantId`, a transient `assistant`, a `squadId`, a transient `squad`, a `destination`, or an `error` | 7.5 seconds end-to-end. This limit is fixed, and `timeoutSeconds` doesn't change it. | | `tool-calls` | A `200` response with a `results` array, one entry per...",
+        "score": 0.020638297872340425
+      },
+      {
+        "rank": 10,
+        "title": "August 27, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/8/27",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "1. **Enhanced Tool Retry Logic with Backoff Plans**: You can now use [`Assistant.hooks.do[type=tool].tool.backoffPlan`](https://api.vapi.ai/api#:~:text=CartesiaTranscriber-,BackoffPlan,-%7B) and [`Assistant.hooks.do[type=tool].tool.server.backoffPlan`](https://api.vapi.ai/api#:~:text=CartesiaTranscriber-,BackoffPlan,-%7B) to configure retry behavior for tool calls. Options include: - **`fixed` backoff** (default): Consistent delay between retries. - **`exponential` backoff**: Increasing delays for subsequent retries - **Configurable retry limits**: Set `maxRetries` (0-10, default: 0) -...",
+        "score": 0.015625
+      },
+      {
+        "rank": 11,
+        "title": "API request logs",
+        "url": "https://docs.vapi.ai/observability/logs/api-request-logs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 12,
+        "title": "API request logs",
+        "url": "https://docs.vapi.ai/observability/logs/api-request-logs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 13,
+        "title": "List Campaigns",
+        "url": "https://docs.vapi.ai/api-reference/campaigns/campaign-controller-find-all",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "BackoffPlan: type: object properties: type: $ref: '#/components/schemas/BackoffPlanType' description: |- This is the type of backoff plan to use. Defaults to fixed. @default fixed maxRetries: type: number format: double minimum: 0 maximum: 10 description: >- Total number of attempts, including the first request. For example, `3` sends the request up to 3 times. Values of `0` and `1` both send it once, with no retries. Defaults to 0. baseDelaySeconds: type: number format: double minimum: 0 maximum: 10 description: >- Base delay in seconds. For fixed backoff, this is the delay between retries....",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 14,
+        "title": "API request logs",
+        "url": "https://docs.vapi.ai/observability/logs/api-request-logs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 15,
+        "title": "Create Campaign V2",
+        "url": "https://docs.vapi.ai/api-reference/campaigns/campaign-controller-create-v-2",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "BackoffPlan: type: object properties: type: $ref: '#/components/schemas/BackoffPlanType' description: |- This is the type of backoff plan to use. Defaults to fixed. @default fixed maxRetries: type: number format: double minimum: 0 maximum: 10 description: >- Total number of attempts, including the first request. For example, `3` sends the request up to 3 times. Values of `0` and `1` both send it once, with no retries. Defaults to 0. baseDelaySeconds: type: number format: double minimum: 0 maximum: 10 description: >- Base delay in seconds. For fixed backoff, this is the delay between retries....",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 16,
+        "title": "API Request tool",
+        "url": "https://docs.vapi.ai/tools/api-request",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API Request tool subtitle: >- Call an HTTP endpoint from an assistant with a structured request and use its response description: >- Learn when to use an API Request Tool, how requests move between an assistant and an HTTP endpoint, and how to build your first working integration with Vapi. slug: tools/api-request --- An API Request Tool lets an assistant call an HTTP endpoint during a conversation. The assistant collects values defined by a request schema, Vapi sends the request, and the assistant can use the response when it speaks to the caller. ## When to use an API Request...",
+        "score": 0.014705882352941176
+      },
+      {
+        "rank": 17,
+        "title": "Get Campaign",
+        "url": "https://docs.vapi.ai/api-reference/campaigns/campaign-controller-find-one",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "BackoffPlan: type: object properties: type: $ref: '#/components/schemas/BackoffPlanType' description: |- This is the type of backoff plan to use. Defaults to fixed. @default fixed maxRetries: type: number format: double minimum: 0 maximum: 10 description: >- Total number of attempts, including the first request. For example, `3` sends the request up to 3 times. Values of `0` and `1` both send it once, with no retries. Defaults to 0. baseDelaySeconds: type: number format: double minimum: 0 maximum: 10 description: >- Base delay in seconds. For fixed backoff, this is the delay between retries....",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 18,
+        "title": "API request logs",
+        "url": "https://docs.vapi.ai/observability/logs/api-request-logs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API request logs subtitle: Inspect logged Vapi API requests and their responses slug: observability/logs/api-request-logs description: >- Use Vapi API request logs to inspect recorded requests to the Vapi API, review stored request and response details, check status codes, and debug integrations. --- The **API** tab shows requests recorded after they reached Vapi's API logging layer, along with their stored request and response details. Use it to investigate logged requests from scripts and integrations. Requests rejected before request logging, such as some authentication or...",
+        "score": 0.014492753623188406
+      },
+      {
+        "rank": 19,
+        "title": "List Campaigns V2",
+        "url": "https://docs.vapi.ai/api-reference/campaigns/campaign-controller-find-all-v-2",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "BackoffPlan: type: object properties: type: $ref: '#/components/schemas/BackoffPlanType' description: |- This is the type of backoff plan to use. Defaults to fixed. @default fixed maxRetries: type: number format: double minimum: 0 maximum: 10 description: >- Total number of attempts, including the first request. For example, `3` sends the request up to 3 times. Values of `0` and `1` both send it once, with no retries. Defaults to 0. baseDelaySeconds: type: number format: double minimum: 0 maximum: 10 description: >- Base delay in seconds. For fixed backoff, this is the delay between retries....",
+        "score": 0.014285714285714285
+      },
+      {
+        "rank": 20,
+        "title": "API Request tool",
+        "url": "https://docs.vapi.ai/tools/api-request",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: API Request tool subtitle: >- Call an HTTP endpoint from an assistant with a structured request and use its response description: >- Learn when to use an API Request Tool, how requests move between an assistant and an HTTP endpoint, and how to build your first working integration with Vapi. slug: tools/api-request --- An API Request Tool lets an assistant call an HTTP endpoint during a conversation. The assistant collects values defined by a request schema, Vapi sends the request, and the assistant can use the response when it speaks to the caller. ## When to use an API Request...",
+        "score": 0.014285714285714285
+      }
+    ]
+  }
+}

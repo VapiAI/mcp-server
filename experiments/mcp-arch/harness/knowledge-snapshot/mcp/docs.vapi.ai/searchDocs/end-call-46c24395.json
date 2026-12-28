@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Live call control\",\n      \"url\": \"https://docs.vapi.ai/calls/call-features\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Control settings Live call control is configured in the assistant's `monitorPlan`. It's on by default and doesn't require authentication by default. | Field | Default | Effect | | --- | --- | --- | | `controlEnabled` | `true` | Issues a `controlUrl` for the assistant's calls | | `controlAuthenticationEnabled` | `false` | Requires a public API key on every control command | For the Call Listen fields, see [Listen settings](/calls/call-listen#listen-settings). ### Turn live call control on or off Set `controlEnabled` to `false` to turn off live call control for an assistant. If any assistant...\",\n      \"score\": 0.028814262023217248\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"January 14, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/1/14\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"**End Call Message Support in ClientInboundMessage**: Developers can now programmatically end a call by sending an `end-call` message type within `ClientInboundMessage`. To use this feature, include a message with the `type` property set to `\\\"end-call\\\"` when sending inbound messages to the client.\",\n      \"score\": 0.028484848484848488\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"End call phrases\",\n      \"url\": \"https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: End call phrases subtitle: End calls when an assistant says a configured phrase description: >- End call phrases let assistants end calls after saying configured text. Choose reliable phrases and prevent unintended transcript matches during calls. --- End call phrases are configured phrases that end a call after the assistant says them. A customer can initiate the closing exchange by saying goodbye, but the customer's words do not trigger the match directly. The assistant must respond with a configured phrase, such as \\\"have a good day.\\\" To let the model decide when to end the call...\",\n      \"score\": 0.02749266862170088\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"End call phrases\",\n      \"url\": \"https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: End call phrases subtitle: End calls when an assistant says a configured phrase description: >- End call phrases let assistants end calls after saying configured text. Choose reliable phrases and prevent unintended transcript matches during calls. --- End call phrases are configured phrases that end a call after the assistant says them. A customer can initiate the closing exchange by saying goodbye, but the customer's words do not trigger the match directly. The assistant must respond with a configured phrase, such as \\\"have a good day.\\\" To let the model decide when to end the call...\",\n      \"score\": 0.02738970588235294\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Settings and compatibility\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...\",\n      \"score\": 0.02639344262295082\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Prompting guide\",\n      \"url\": \"https://docs.vapi.ai/prompting-guide\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"```text ## Out-of-Scope Requests For requests outside your configured capabilities: \\\"I specialize in [your scope]. For anything else, I can connect you with our team. Would you like me to transfer you now?\\\" ``` ## Making your agent sound human The techniques above will get you a reliable, well-structured voice agent. The techniques in this section are what make callers say \\\"wait — that was AI?\\\" ### Design disfluency into the prompt LLMs default to clean, polished output. In text, that's a feature. In voice, it's the uncanny valley. Real people stutter, restart sentences, and drop filler...\",\n      \"score\": 0.02638888888888889\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Configure the Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...\",\n      \"score\": 0.02541827541827542\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Troubleshoot call errors\",\n      \"url\": \"https://docs.vapi.ai/calls/troubleshoot-call-errors\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Troubleshoot call errors subtitle: Learn to diagnose failed calls based on what the caller experienced slug: calls/troubleshoot-call-errors description: >- Diagnose failed Vapi calls by what the caller experienced, with errors organized by symptom so you can jump to the right fix for each call failure. --- ## Overview When a call fails, the fastest path to a fix is identifying **what the caller experienced**. This guide organizes errors by symptom so you can jump to the right section and resolve the issue. **In this guide, you'll learn to:** - Match caller-reported symptoms to...\",\n      \"score\": 0.024481265860576206\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Server events\",\n      \"url\": \"https://docs.vapi.ai/server-url/events\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"```json { \\\"message\\\": { \\\"type\\\": \\\"assistant-request\\\", \\\"call\\\": { /* Call Object */ } } } ``` <Note> You must respond to the `assistant-request` webhook within <strong>7.5 seconds end-to-end</strong>. This limit is fixed and not configurable: the telephony provider enforces a 15-second cap, and Vapi reserves ~7.5 seconds for call setup. The timeout value shown elsewhere in the dashboard does not apply to this webhook. To avoid timeouts: - Return quickly with an existing <code>assistantId</code> or a minimal assistant, then enrich context asynchronously after the call starts using <a...\",\n      \"score\": 0.023994452149791956\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Configure the Hang Up tool\",\n      \"url\": \"https://docs.vapi.ai/tools/hang-up/configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...\",\n      \"score\": 0.018265221017514596\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"End-of-call report\",\n      \"url\": \"https://docs.vapi.ai/server-url/end-of-call-report\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: End-of-call report subtitle: >- Receive a call's transcript, recording links, costs, and structured outputs on your server description: >- Receive the end-of-call-report server message: when it is sent, server URL and signature setup, payload fields, timeouts, retries, and duplicates. slug: server-url/end-of-call-report --- When a call ends and a server URL is configured, Vapi sends an `end-of-call-report` message after post-call processing. The report can include the call's transcript, messages, recording links, costs, ended reason, and structured outputs. By default, Vapi sends...\",\n      \"score\": 0.01639344262295082\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Troubleshoot call connection errors\",\n      \"url\": \"https://docs.vapi.ai/calls/troubleshoot-call-connection-errors\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Outbound calls ### The call request is rejected Vapi validates the request before it creates a call. When validation fails, `POST /call` returns a `400` error and no call is created, so the call doesn't appear in your call logs. The most common cause is a customer number that isn't in E.164 format: ```text wordWrap customer.number must be a valid phone number in the E.164 format. Hot tip, you may be missing the country code (Eg. US: +1). ``` E.164 format is a `+`, the country code, and the subscriber number with no spaces or separators. For example, `+14155550100`. Numbers that come from a...\",\n      \"score\": 0.016129032258064516\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"End call phrases\",\n      \"url\": \"https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: End call phrases subtitle: End calls when an assistant says a configured phrase description: >- End call phrases let assistants end calls after saying configured text. Choose reliable phrases and prevent unintended transcript matches during calls. --- End call phrases are configured phrases that end a call after the assistant says them. A customer can initiate the closing exchange by saying goodbye, but the customer's words do not trigger the match directly. The assistant must respond with a configured phrase, such as \\\"have a good day.\\\" To let the model decide when to end the call...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"End-of-call report\",\n      \"url\": \"https://docs.vapi.ai/server-url/end-of-call-report\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"This example subscribes to only these two server messages. To stop receiving the report, leave `end-of-call-report` out of the list. ## Verify requests Add a [custom credential](/server-url/server-authentication) and set its ID in `server.credentialId` on the assistant, phone number, or organization whose server URL receives the report. <Warning> Always set `server.credentialId`. Without it, Vapi may sign the request with a different credential from your organization, and your signature check fails. </Warning> ### Signing options With an HMAC credential, Vapi signs each request with your...\",\n      \"score\": 0.015873015873015872\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"WebSocket transport\",\n      \"url\": \"https://docs.vapi.ai/calls/websocket-transport\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: WebSocket Transport description: >- Stream audio directly via WebSockets for real-time, bidirectional communication slug: calls/websocket-transport --- Vapi's WebSocket transport enables real-time, bidirectional audio communication directly between your application and Vapi's AI assistants. Unlike traditional phone or web calls, this transport method lets you stream raw audio data instantly with minimal latency. ## Key Benefits - **Low Latency**: Direct streaming ensures minimal delays. - **Bidirectional Streaming**: Real-time audio flow in both directions. - **Easy Integration**:...\",\n      \"score\": 0.015625\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Tool rejection plan\",\n      \"url\": \"https://docs.vapi.ai/tools/tool-rejection-plan\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Tool rejection plan subtitle: Prevent unintended tool calls using conditions based on conversation state slug: tools/tool-rejection-plan description: >- Prevent unintended Vapi tool calls with a rejection plan that evaluates recent conversation state and blocks a tool when your conditions are met. --- ## Overview A rejection plan lets you prevent a tool from executing when certain conditions are met. It is configuration attached to a tool or tool action, not a separate tool in the Dashboard. It evaluates the recent conversation state to decide whether to reject the call. - If all...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"End-of-call report\",\n      \"url\": \"https://docs.vapi.ai/server-url/end-of-call-report\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"This example subscribes to only these two server messages. To stop receiving the report, leave `end-of-call-report` out of the list. ## Verify requests Add a [custom credential](/server-url/server-authentication) and set its ID in `server.credentialId` on the assistant, phone number, or organization whose server URL receives the report. <Warning> Always set `server.credentialId`. Without it, Vapi may sign the request with a different credential from your organization, and your signature check fails. </Warning> ### Signing options With an HMAC credential, Vapi signs each request with your...\",\n      \"score\": 0.015384615384615385\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"End call phrases\",\n      \"url\": \"https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: End call phrases subtitle: End calls when an assistant says a configured phrase description: >- End call phrases let assistants end calls after saying configured text. Choose reliable phrases and prevent unintended transcript matches during calls. --- End call phrases are configured phrases that end a call after the assistant says them. A customer can initiate the closing exchange by saying goodbye, but the customer's words do not trigger the match directly. The assistant must respond with a configured phrase, such as \\\"have a good day.\\\" To let the model decide when to end the call...\",\n      \"score\": 0.015151515151515152\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"End-of-call report\",\n      \"url\": \"https://docs.vapi.ai/server-url/end-of-call-report\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Turn the report on or off The default `serverMessages` list includes `end-of-call-report`. Setting `serverMessages` replaces that list, so include `end-of-call-report` and any other messages your server needs. For valid values, see the [assistant API reference](/api-reference/assistants/create#request.body.serverMessages). ```json { \\\"serverMessages\\\": [\\\"end-of-call-report\\\", \\\"status-update\\\"] } ``` This example subscribes to only these two server messages. To stop receiving the report, leave `end-of-call-report` out of the list. ## Verify requests Add a [custom...\",\n      \"score\": 0.014925373134328358\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Troubleshoot call errors\",\n      \"url\": \"https://docs.vapi.ai/calls/troubleshoot-call-errors\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Troubleshoot call errors subtitle: Learn to diagnose failed calls based on what the caller experienced slug: calls/troubleshoot-call-errors description: >- Diagnose failed Vapi calls by what the caller experienced, with errors organized by symptom so you can jump to the right fix for each call failure. --- ## Overview When a call fails, the fastest path to a fix is identifying **what the caller experienced**. This guide organizes errors by symptom so you can jump to the right section and resolve the issue. **In this guide, you'll learn to:** - Match caller-reported symptoms to...\",\n      \"score\": 0.014705882352941176\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Live call control",
+        "url": "https://docs.vapi.ai/calls/call-features",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Control settings Live call control is configured in the assistant's `monitorPlan`. It's on by default and doesn't require authentication by default. | Field | Default | Effect | | --- | --- | --- | | `controlEnabled` | `true` | Issues a `controlUrl` for the assistant's calls | | `controlAuthenticationEnabled` | `false` | Requires a public API key on every control command | For the Call Listen fields, see [Listen settings](/calls/call-listen#listen-settings). ### Turn live call control on or off Set `controlEnabled` to `false` to turn off live call control for an assistant. If any assistant...",
+        "score": 0.028814262023217248
+      },
+      {
+        "rank": 2,
+        "title": "January 14, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/1/14",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "**End Call Message Support in ClientInboundMessage**: Developers can now programmatically end a call by sending an `end-call` message type within `ClientInboundMessage`. To use this feature, include a message with the `type` property set to `\"end-call\"` when sending inbound messages to the client.",
+        "score": 0.028484848484848488
+      },
+      {
+        "rank": 3,
+        "title": "End call phrases",
+        "url": "https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: End call phrases subtitle: End calls when an assistant says a configured phrase description: >- End call phrases let assistants end calls after saying configured text. Choose reliable phrases and prevent unintended transcript matches during calls. --- End call phrases are configured phrases that end a call after the assistant says them. A customer can initiate the closing exchange by saying goodbye, but the customer's words do not trigger the match directly. The assistant must respond with a configured phrase, such as \"have a good day.\" To let the model decide when to end the call...",
+        "score": 0.02749266862170088
+      },
+      {
+        "rank": 4,
+        "title": "End call phrases",
+        "url": "https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: End call phrases subtitle: End calls when an assistant says a configured phrase description: >- End call phrases let assistants end calls after saying configured text. Choose reliable phrases and prevent unintended transcript matches during calls. --- End call phrases are configured phrases that end a call after the assistant says them. A customer can initiate the closing exchange by saying goodbye, but the customer's words do not trigger the match directly. The assistant must respond with a configured phrase, such as \"have a good day.\" To let the model decide when to end the call...",
+        "score": 0.02738970588235294
+      },
+      {
+        "rank": 5,
+        "title": "Settings and compatibility",
+        "url": "https://docs.vapi.ai/gpt-live/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### More voices | Voice | API ID | Preview | | --- | --- | --- | | Alloy | `alloy` | [Listen to Alloy](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/alloy.mp3) | | Ash | `ash` | [Listen to Ash](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ash.mp3) | | Ballad | `ballad` | [Listen to Ballad](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/ballad.mp3) | | Cedar | `cedar` | [Listen to Cedar](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/cedar.mp3) | | Coral | `coral` | [Listen to Coral](https://voices-storage.vapi.ai/gpt-live/marble-alpha-v6/coral.mp3) | |...",
+        "score": 0.02639344262295082
+      },
+      {
+        "rank": 6,
+        "title": "Prompting guide",
+        "url": "https://docs.vapi.ai/prompting-guide",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "```text ## Out-of-Scope Requests For requests outside your configured capabilities: \"I specialize in [your scope]. For anything else, I can connect you with our team. Would you like me to transfer you now?\" ``` ## Making your agent sound human The techniques above will get you a reliable, well-structured voice agent. The techniques in this section are what make callers say \"wait — that was AI?\" ### Design disfluency into the prompt LLMs default to clean, polished output. In text, that's a feature. In voice, it's the uncanny valley. Real people stutter, restart sentences, and drop filler...",
+        "score": 0.02638888888888889
+      },
+      {
+        "rank": 7,
+        "title": "Configure the Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...",
+        "score": 0.02541827541827542
+      },
+      {
+        "rank": 8,
+        "title": "Troubleshoot call errors",
+        "url": "https://docs.vapi.ai/calls/troubleshoot-call-errors",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Troubleshoot call errors subtitle: Learn to diagnose failed calls based on what the caller experienced slug: calls/troubleshoot-call-errors description: >- Diagnose failed Vapi calls by what the caller experienced, with errors organized by symptom so you can jump to the right fix for each call failure. --- ## Overview When a call fails, the fastest path to a fix is identifying **what the caller experienced**. This guide organizes errors by symptom so you can jump to the right section and resolve the issue. **In this guide, you'll learn to:** - Match caller-reported symptoms to...",
+        "score": 0.024481265860576206
+      },
+      {
+        "rank": 9,
+        "title": "Server events",
+        "url": "https://docs.vapi.ai/server-url/events",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "```json { \"message\": { \"type\": \"assistant-request\", \"call\": { /* Call Object */ } } } ``` <Note> You must respond to the `assistant-request` webhook within <strong>7.5 seconds end-to-end</strong>. This limit is fixed and not configurable: the telephony provider enforces a 15-second cap, and Vapi reserves ~7.5 seconds for call setup. The timeout value shown elsewhere in the dashboard does not apply to this webhook. To avoid timeouts: - Return quickly with an existing <code>assistantId</code> or a minimal assistant, then enrich context asynchronously after the call starts using <a...",
+        "score": 0.023994452149791956
+      },
+      {
+        "rank": 10,
+        "title": "Configure the Hang Up tool",
+        "url": "https://docs.vapi.ai/tools/hang-up/configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Configure the Hang Up tool subtitle: >- Set the goodbye message, attach the tool to an assistant, and guard against calls that end too early description: >- Configure the Hang Up (endCall) tool's goodbye message, attach it to an assistant, write prompt rules, add a rejection plan, and confirm how calls end with Dashboard and cURL examples. slug: tools/hang-up/configuration --- This page shows how to configure each part of the Hang Up tool. To build a working assistant first, see the [Hang Up tool quickstart](/tools/hang-up/quickstart). ## Prerequisites - A [Vapi...",
+        "score": 0.018265221017514596
+      },
+      {
+        "rank": 11,
+        "title": "End-of-call report",
+        "url": "https://docs.vapi.ai/server-url/end-of-call-report",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: End-of-call report subtitle: >- Receive a call's transcript, recording links, costs, and structured outputs on your server description: >- Receive the end-of-call-report server message: when it is sent, server URL and signature setup, payload fields, timeouts, retries, and duplicates. slug: server-url/end-of-call-report --- When a call ends and a server URL is configured, Vapi sends an `end-of-call-report` message after post-call processing. The report can include the call's transcript, messages, recording links, costs, ended reason, and structured outputs. By default, Vapi sends...",
+        "score": 0.01639344262295082
+      },
+      {
+        "rank": 12,
+        "title": "Troubleshoot call connection errors",
+        "url": "https://docs.vapi.ai/calls/troubleshoot-call-connection-errors",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Outbound calls ### The call request is rejected Vapi validates the request before it creates a call. When validation fails, `POST /call` returns a `400` error and no call is created, so the call doesn't appear in your call logs. The most common cause is a customer number that isn't in E.164 format: ```text wordWrap customer.number must be a valid phone number in the E.164 format. Hot tip, you may be missing the country code (Eg. US: +1). ``` E.164 format is a `+`, the country code, and the subscriber number with no spaces or separators. For example, `+14155550100`. Numbers that come from a...",
+        "score": 0.016129032258064516
+      },
+      {
+        "rank": 13,
+        "title": "End call phrases",
+        "url": "https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: End call phrases subtitle: End calls when an assistant says a configured phrase description: >- End call phrases let assistants end calls after saying configured text. Choose reliable phrases and prevent unintended transcript matches during calls. --- End call phrases are configured phrases that end a call after the assistant says them. A customer can initiate the closing exchange by saying goodbye, but the customer's words do not trigger the match directly. The assistant must respond with a configured phrase, such as \"have a good day.\" To let the model decide when to end the call...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 14,
+        "title": "End-of-call report",
+        "url": "https://docs.vapi.ai/server-url/end-of-call-report",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "This example subscribes to only these two server messages. To stop receiving the report, leave `end-of-call-report` out of the list. ## Verify requests Add a [custom credential](/server-url/server-authentication) and set its ID in `server.credentialId` on the assistant, phone number, or organization whose server URL receives the report. <Warning> Always set `server.credentialId`. Without it, Vapi may sign the request with a different credential from your organization, and your signature check fails. </Warning> ### Signing options With an HMAC credential, Vapi signs each request with your...",
+        "score": 0.015873015873015872
+      },
+      {
+        "rank": 15,
+        "title": "WebSocket transport",
+        "url": "https://docs.vapi.ai/calls/websocket-transport",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: WebSocket Transport description: >- Stream audio directly via WebSockets for real-time, bidirectional communication slug: calls/websocket-transport --- Vapi's WebSocket transport enables real-time, bidirectional audio communication directly between your application and Vapi's AI assistants. Unlike traditional phone or web calls, this transport method lets you stream raw audio data instantly with minimal latency. ## Key Benefits - **Low Latency**: Direct streaming ensures minimal delays. - **Bidirectional Streaming**: Real-time audio flow in both directions. - **Easy Integration**:...",
+        "score": 0.015625
+      },
+      {
+        "rank": 16,
+        "title": "Tool rejection plan",
+        "url": "https://docs.vapi.ai/tools/tool-rejection-plan",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Tool rejection plan subtitle: Prevent unintended tool calls using conditions based on conversation state slug: tools/tool-rejection-plan description: >- Prevent unintended Vapi tool calls with a rejection plan that evaluates recent conversation state and blocks a tool when your conditions are met. --- ## Overview A rejection plan lets you prevent a tool from executing when certain conditions are met. It is configuration attached to a tool or tool action, not a separate tool in the Dashboard. It evaluates the recent conversation state to decide whether to reject the call. - If all...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 17,
+        "title": "End-of-call report",
+        "url": "https://docs.vapi.ai/server-url/end-of-call-report",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "This example subscribes to only these two server messages. To stop receiving the report, leave `end-of-call-report` out of the list. ## Verify requests Add a [custom credential](/server-url/server-authentication) and set its ID in `server.credentialId` on the assistant, phone number, or organization whose server URL receives the report. <Warning> Always set `server.credentialId`. Without it, Vapi may sign the request with a different credential from your organization, and your signature check fails. </Warning> ### Signing options With an HMAC credential, Vapi signs each request with your...",
+        "score": 0.015384615384615385
+      },
+      {
+        "rank": 18,
+        "title": "End call phrases",
+        "url": "https://docs.vapi.ai/documentation/assistants/conversation-behavior/end-call-phrases",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: End call phrases subtitle: End calls when an assistant says a configured phrase description: >- End call phrases let assistants end calls after saying configured text. Choose reliable phrases and prevent unintended transcript matches during calls. --- End call phrases are configured phrases that end a call after the assistant says them. A customer can initiate the closing exchange by saying goodbye, but the customer's words do not trigger the match directly. The assistant must respond with a configured phrase, such as \"have a good day.\" To let the model decide when to end the call...",
+        "score": 0.015151515151515152
+      },
+      {
+        "rank": 19,
+        "title": "End-of-call report",
+        "url": "https://docs.vapi.ai/server-url/end-of-call-report",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Turn the report on or off The default `serverMessages` list includes `end-of-call-report`. Setting `serverMessages` replaces that list, so include `end-of-call-report` and any other messages your server needs. For valid values, see the [assistant API reference](/api-reference/assistants/create#request.body.serverMessages). ```json { \"serverMessages\": [\"end-of-call-report\", \"status-update\"] } ``` This example subscribes to only these two server messages. To stop receiving the report, leave `end-of-call-report` out of the list. ## Verify requests Add a [custom...",
+        "score": 0.014925373134328358
+      },
+      {
+        "rank": 20,
+        "title": "Troubleshoot call errors",
+        "url": "https://docs.vapi.ai/calls/troubleshoot-call-errors",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Troubleshoot call errors subtitle: Learn to diagnose failed calls based on what the caller experienced slug: calls/troubleshoot-call-errors description: >- Diagnose failed Vapi calls by what the caller experienced, with errors organized by symptom so you can jump to the right fix for each call failure. --- ## Overview When a call fails, the fastest path to a fix is identifying **what the caller experienced**. This guide organizes errors by symptom so you can jump to the right section and resolve the issue. **In this guide, you'll learn to:** - Match caller-reported symptoms to...",
+        "score": 0.014705882352941176
+      }
+    ]
+  }
+}

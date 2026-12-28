@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"May 20, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/5/20\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"New API Request Tool (apiRequest): Developers can now create custom API request tools using the apiRequest tool type, allowing assistants to make HTTP requests to specified URLs. 'TextEditor' Tool Type Renamed: The type value for the Text Editor tool has changed from text-editor to textEditor. Update your code to use textEditor when specifying this tool type. Enhanced Call Entry Points Descriptio…\",\n      \"score\": 1,\n      \"excerpt\": \"New API Request Tool (apiRequest): Developers can now create custom API request tools using the apiRequest tool type, allowing assistants to make HTTP requests to specified URLs.\\n\\n'TextEditor' Tool Type Renamed: The type value for the Text Editor tool has changed from text-editor to textEditor. Update your code to use textEditor when specifying this tool type.\\n\\nEnhanced Call Entry Points Descriptions: The properties related to starting calls with assistants, squads, or workflows have updated descriptions, providing clearer guidance on how to use assistant, assistantId, squad, squadId, workflow, and workflowId.\\n\\nExtended Server Timeout Limit: The maximum value for timeoutSeconds in server configurations has increased from 120 to 300 seconds, allowing server requests to take up to 5 minutes.\\n\\nRemoval of secret Property in Server Schema: The secret property has been removed from the Server schema. Adjust your server configurations by removing any references to server.secret.\\n\\nNew Voice Option Kylie: The voice ID Kylie is now available for use in VapiVoice and FallbackVapiVoice, providing an additional voice option for your assistants.\\n\\nWorkflows in Server Message Responses: You can now specify …\"\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"March 17, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/3/17\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"New timeoutSeconds Property in Custom LLM Model New timeoutSeconds Property in Custom LLM Model: Developers can now specify a custom timeout duration (between 20 and 600 seconds) for connections to their custom language model provider using the new timeoutSeconds property. This enhancement allows for better control over response waiting times, accommodating longer operations or varying network co…\",\n      \"score\": 0.5,\n      \"excerpt\": \"New timeoutSeconds Property in Custom LLM Model\\nNew timeoutSeconds Property in Custom LLM Model: Developers can now specify a custom timeout duration (between 20 and 600 seconds) for connections to their custom language model provider using the new timeoutSeconds property. This enhancement allows for better control over response waiting times, accommodating longer operations or varying network conditions.\"\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"March 2, 2025\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2025/3/2\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"… Provider: Integrated Hume AI as a new voice provider with the \\\"octave\\\" model for text-to-speech synthesis. Supabase Storage Integration: New Supabase S3-compatible storage support for file operations. This integration lets developers configure buckets and paths across 16 regions, enabling structured file storage with proper authentication. Configure SupabaseBucketPlan in assistant.credentials.b…\",\n      \"score\": 0.3333333333333333,\n      \"excerpt\": \"… Provider:\\nIntegrated Hume AI as a new voice provider with the \\\"octave\\\" model for text-to-speech synthesis.\\n\\n\\n\\n\\n\\n\\nSupabase Storage Integration:\\nNew Supabase S3-compatible storage support for file operations. This integration lets developers configure buckets and paths across 16 regions, enabling structured file storage with proper authentication.\\nConfigure SupabaseBucketPlan in assistant.credentials.bucketPlan,call.squad.members.assistant.credentials.bucketPlan\\n\\nVoice Speed Control\\nAdded a speed parameter to ElevenLabs voices ranging from 0.7 (slower) to 1.2 (faster) ElevenLabsVoice. This enhancement gives developers more control over speech cadence for more natural-sounding conversations.\\n\\nEnhanced Call Transfer Options in TransferPlan\\nAdded a new dial option to the sipVerb parameter for call transfers. This complements the existing refer (default) and bye options, providing more flexibility in call handling.\\n\\n\\n'dial': Uses SIP DIAL to transfer the call\\n\\n\\nZero-Value Minumum Subscription Minutes\\nChanged the minimum value for minutesUsed and minutesIncluded from 1 to 0. This supports tracking of new subscriptions and free tiers with no included minutes.\\n\\nZero-Value Minimum KeypadInputPlan Timeout\\nAdjusted the KeypadInputPlan.timeoutSeconds minimum from 0.5 to 0.\",\n      \"codeExample\": \"{\\n  \\\"model\\\": \\\"gpt-4.5-preview\\\",\\n  \\\"provider\\\": \\\"openai\\\"\\n}\"\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"November 21, 2024\",\n      \"url\": \"https://docs.vapi.ai/whats-new/2024/11/21\",\n      \"kind\": \"changelog\",\n      \"snippet\": \"Voice Fallback Plan: You can now define a fallbackPlan in your assistant's voice settings in assistant.voice.fallbackPlan or call.squad.members.assistant.voice.fallbackPlan to specify alternative voices if your primary voice provider fails. AssemblyAI Credential Management: You can now specify your AssemblyAI API keys in the updated \\\"Transcriber Providers\\\" page. Create your API key in the Assembl…\",\n      \"score\": 0.25\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Behavior at a glance\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request#behavior-at-a-glance\",\n      \"anchor\": \"behavior-at-a-glance\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Behavior API Request Tool behavior Endpoint Sends requests to an HTTPS URL. HTTP methods Supports GET, POST, PUT, PATCH, and DELETE. Model-generated values Uses the body JSON Schema to define values the model can supply. Server-resolved values Supports fixed values and Liquid templates in the URL, request headers, and static body fields. Authentication Applies a reusable Vapi credential through c…\",\n      \"score\": 0.2\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Troubleshooting\",\n      \"url\": \"https://docs.vapi.ai/customization/custom-voices/custom-tts#troubleshooting\",\n      \"anchor\": \"troubleshooting\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Symptoms: VAPI doesn't receive your audio response. The call switches to a fallback voice, or ends with pipeline-error-custom-voice-failed if no fallback voice is left Common causes: TTS processing takes longer than configured timeout Network connectivity issues between VAPI and your server Server overload or unresponsiveness Solutions: Increase timeoutSeconds in your assistant configuration Opti…\",\n      \"score\": 0.16666666666666666\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Troubleshooting\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/warm-transfer#troubleshooting\",\n      \"anchor\": \"troubleshooting\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"If the transfer is initiated but the destination never rings or the call drops, follow Troubleshoot call transfers. Symptom Likely cause Resolution The call transfers, but the destination hears no introduction The call is not using supported Twilio telephony or the selected mode does not match the configured field Confirm the call's telephony provider. Use a message mode with message, a summary m…\",\n      \"score\": 0.14285714285714285\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Configure warm transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/warm-transfer#configure-warm-transfer\",\n      \"anchor\": \"configure-warm-transfer\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Update the transfer plan on each destination that should use a traditional warm transfer. In the Vapi Dashboard, open Tools, select the transfer call tool, and expand Destinations. Select the phone-number destination you want to configure. Expand Transfer Plan. Under Transfer mode, select one of the five warm-transfer modes covered by this guide. For a message mode, enter the fixed introduction u…\",\n      \"score\": 0.125\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Configure blind transfer\",\n      \"url\": \"https://docs.vapi.ai/tools/transfer-call/blind-transfer#configure-blind-transfer\",\n      \"anchor\": \"configure-blind-transfer\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Update the transfer plan on each destination that should use blind transfer. In the Vapi Dashboard, open Tools, select the transfer call tool, and expand Destinations. Select the phone-number or SIP destination you want to configure. Expand Transfer Plan. Under Transfer mode, select Blind transfer or Blind transfer with summary in SIP header. Under SIP Verb, select the behavior required by your S…\",\n      \"score\": 0.1111111111111111\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Common problems\",\n      \"url\": \"https://docs.vapi.ai/tools/mcp/troubleshooting#common-problems\",\n      \"anchor\": \"common-problems\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"… The variable has no value for this call, or the header was on the tool list request. Set the variable for the call. See Use variables in headers. The server never receives a tool call. The model didn't choose the tool. Improve the tool's description on the server, and check the system prompt. Confirm the tool appears in Available Tools. A tool call fails with a connection error. Wrong URL or pr…\",\n      \"score\": 0.1\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Configuration reference\",\n      \"url\": \"https://docs.vapi.ai/tools/mcp/configure#configuration-reference\",\n      \"anchor\": \"configuration-reference\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"The following fields configure an MCP tool through the API. Only type and server.url are required. The rest control authentication, timeouts, transport, and what the caller hears while a tool runs. Field Description type Always \\\"mcp\\\". server.url The MCP server URL. Required. server.headers Headers sent with every request to the server. Values can be static or use variables. See Use variables in h…\",\n      \"score\": 0.09090909090909091\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Troubleshoot the connection\",\n      \"url\": \"https://docs.vapi.ai/tools/integrations/n8n#troubleshoot-the-connection\",\n      \"anchor\": \"troubleshoot-the-connection\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Symptom Check first n8n returns 404 or the webhook is not registered Publish the workflow and use its Production URL, not the Test URL. Vapi receives an acknowledgment instead of business-hours fields Set the Webhook node to respond using Respond to Webhook, and return JSON from that node. Vapi reports a failed request Check the n8n execution for an error or non-2xx response. See API Request resp…\",\n      \"score\": 0.08333333333333333\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Settings reference\",\n      \"url\": \"https://docs.vapi.ai/tools/integrations/n8n#settings-reference\",\n      \"anchor\": \"settings-reference\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Setting Starter value Why it matters n8n Webhook HTTP Method GET Must match the API Request tool's method. n8n Webhook Respond Using 'Respond to Webhook' Node Returns the workflow's JSON result instead of an immediate acknowledgment. n8n Respond to Webhook Respond With JSON Makes the business-hours fields available to the assistant. Vapi API Request tool url n8n Production URL The runner inserts …\",\n      \"score\": 0.07692307692307693\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Understand retries and timeouts\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability#understand-retries-and-timeouts\",\n      \"anchor\": \"understand-retries-and-timeouts\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"An API Request Tool accepts a backoffPlan in its configuration, but the current execution path does not use it for automatic retries. A non-2xx response or a timeoutSeconds timeout ends that tool invocation without a retry. Values such as maxRetries and excludedStatusCodes do not change this behavior for API Request Tools. Result What happens Non-2xx HTTP response The assistant receives a failed …\",\n      \"score\": 0.07142857142857142\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Retry through a service you control\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability#retry-through-a-service-you-control\",\n      \"anchor\": \"retry-through-a-service-you-control\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"For an upstream request that is safe to repeat, point the API Request Tool at a service or proxy you control. That service can make a bounded number of upstream attempts, wait between them, and return a result before the tool's timeoutSeconds expires. Situation Handling Temporary failure on a read-only request Retry the upstream request in your service with a small limit and delay. 400, 401, 403,…\",\n      \"score\": 0.06666666666666667\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Choose a timeout\",\n      \"url\": \"https://docs.vapi.ai/tools/api-request/reliability#choose-a-timeout\",\n      \"anchor\": \"choose-a-timeout\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"timeoutSeconds controls how long the tool waits for an API request. It defaults to 20 seconds and accepts values from 1 to 300 seconds. When the timeout expires, the assistant receives Request timed out. Vapi stops waiting for the response, but the destination API may continue processing the request. Choose a timeout that accommodates the API's normal response time without leaving the caller wait…\",\n      \"score\": 0.0625\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"Delivery, timeouts, and retries\",\n      \"url\": \"https://docs.vapi.ai/server-url/events#delivery-timeouts-and-retries\",\n      \"anchor\": \"delivery-timeouts-and-retries\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"… limit is fixed, and timeoutSeconds doesn't change it. tool-calls A 200 response with a results array, one entry per toolCallId The Server URL's timeout transfer-destination-request A destination, or an error to refuse the transfer The Server URL's timeout knowledge-base-request A documents array The Server URL's timeout handoff-destination-request A destination The Server URL's timeout campaign…\",\n      \"score\": 0.058823529411764705\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Troubleshooting\",\n      \"url\": \"https://docs.vapi.ai/server-url/end-of-call-report#troubleshooting\",\n      \"anchor\": \"troubleshooting\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Problem What to check No report arrives Check that serverMessages includes end-of-call-report, and which server URL receives it. The server URL must resolve to a public address. If it doesn't, the call log shows that the destination was refused. Open Webhook logs to see whether Vapi tried to send it. Webhook logs aren't available under Zero Data Retention. 401 or 403 from your server Check server…\",\n      \"score\": 0.05555555555555555\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Timeouts and retries\",\n      \"url\": \"https://docs.vapi.ai/server-url/end-of-call-report#timeouts-and-retries\",\n      \"anchor\": \"timeouts-and-retries\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Timeout: Vapi waits for your response for server.timeoutSeconds, 20 seconds by default. Success: Any 2xx status. Vapi ignores the response body. Retries: By default, Vapi tries once. If your server times out or returns an error, Vapi doesn't send the report again, and you can't request it again later. To turn on retries, set server.backoffPlan. The maxRetries value is the total number of attempts…\",\n      \"score\": 0.05263157894736842\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Idle messages\",\n      \"url\": \"https://docs.vapi.ai/gpt-live/configuration#idle-messages\",\n      \"anchor\": \"idle-messages\",\n      \"kind\": \"markdown\",\n      \"snippet\": \"Idle messages use customer.speech.timeout assistant hooks. See When the caller goes quiet for a complete example. Hook option Behavior options.timeoutSeconds Set explicitly for each hook. Accepts 2–1000 seconds options.triggerMaxCount Limits how many times the hook fires across quiet periods. Accepts 1–10. Defaults to 3 options.triggerResetMode Defaults to never, which keeps the count for the who…\",\n      \"score\": 0.05\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "May 20, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/5/20",
+        "kind": "changelog",
+        "snippet": "New API Request Tool (apiRequest): Developers can now create custom API request tools using the apiRequest tool type, allowing assistants to make HTTP requests to specified URLs. 'TextEditor' Tool Type Renamed: The type value for the Text Editor tool has changed from text-editor to textEditor. Update your code to use textEditor when specifying this tool type. Enhanced Call Entry Points Descriptio…",
+        "score": 1,
+        "excerpt": "New API Request Tool (apiRequest): Developers can now create custom API request tools using the apiRequest tool type, allowing assistants to make HTTP requests to specified URLs.\n\n'TextEditor' Tool Type Renamed: The type value for the Text Editor tool has changed from text-editor to textEditor. Update your code to use textEditor when specifying this tool type.\n\nEnhanced Call Entry Points Descriptions: The properties related to starting calls with assistants, squads, or workflows have updated descriptions, providing clearer guidance on how to use assistant, assistantId, squad, squadId, workflow, and workflowId.\n\nExtended Server Timeout Limit: The maximum value for timeoutSeconds in server configurations has increased from 120 to 300 seconds, allowing server requests to take up to 5 minutes.\n\nRemoval of secret Property in Server Schema: The secret property has been removed from the Server schema. Adjust your server configurations by removing any references to server.secret.\n\nNew Voice Option Kylie: The voice ID Kylie is now available for use in VapiVoice and FallbackVapiVoice, providing an additional voice option for your assistants.\n\nWorkflows in Server Message Responses: You can now specify …"
+      },
+      {
+        "rank": 2,
+        "title": "March 17, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/3/17",
+        "kind": "changelog",
+        "snippet": "New timeoutSeconds Property in Custom LLM Model New timeoutSeconds Property in Custom LLM Model: Developers can now specify a custom timeout duration (between 20 and 600 seconds) for connections to their custom language model provider using the new timeoutSeconds property. This enhancement allows for better control over response waiting times, accommodating longer operations or varying network co…",
+        "score": 0.5,
+        "excerpt": "New timeoutSeconds Property in Custom LLM Model\nNew timeoutSeconds Property in Custom LLM Model: Developers can now specify a custom timeout duration (between 20 and 600 seconds) for connections to their custom language model provider using the new timeoutSeconds property. This enhancement allows for better control over response waiting times, accommodating longer operations or varying network conditions."
+      },
+      {
+        "rank": 3,
+        "title": "March 2, 2025",
+        "url": "https://docs.vapi.ai/whats-new/2025/3/2",
+        "kind": "changelog",
+        "snippet": "… Provider: Integrated Hume AI as a new voice provider with the \"octave\" model for text-to-speech synthesis. Supabase Storage Integration: New Supabase S3-compatible storage support for file operations. This integration lets developers configure buckets and paths across 16 regions, enabling structured file storage with proper authentication. Configure SupabaseBucketPlan in assistant.credentials.b…",
+        "score": 0.3333333333333333,
+        "excerpt": "… Provider:\nIntegrated Hume AI as a new voice provider with the \"octave\" model for text-to-speech synthesis.\n\n\n\n\n\n\nSupabase Storage Integration:\nNew Supabase S3-compatible storage support for file operations. This integration lets developers configure buckets and paths across 16 regions, enabling structured file storage with proper authentication.\nConfigure SupabaseBucketPlan in assistant.credentials.bucketPlan,call.squad.members.assistant.credentials.bucketPlan\n\nVoice Speed Control\nAdded a speed parameter to ElevenLabs voices ranging from 0.7 (slower) to 1.2 (faster) ElevenLabsVoice. This enhancement gives developers more control over speech cadence for more natural-sounding conversations.\n\nEnhanced Call Transfer Options in TransferPlan\nAdded a new dial option to the sipVerb parameter for call transfers. This complements the existing refer (default) and bye options, providing more flexibility in call handling.\n\n\n'dial': Uses SIP DIAL to transfer the call\n\n\nZero-Value Minumum Subscription Minutes\nChanged the minimum value for minutesUsed and minutesIncluded from 1 to 0. This supports tracking of new subscriptions and free tiers with no included minutes.\n\nZero-Value Minimum KeypadInputPlan Timeout\nAdjusted the KeypadInputPlan.timeoutSeconds minimum from 0.5 to 0.",
+        "codeExample": "{\n  \"model\": \"gpt-4.5-preview\",\n  \"provider\": \"openai\"\n}"
+      },
+      {
+        "rank": 4,
+        "title": "November 21, 2024",
+        "url": "https://docs.vapi.ai/whats-new/2024/11/21",
+        "kind": "changelog",
+        "snippet": "Voice Fallback Plan: You can now define a fallbackPlan in your assistant's voice settings in assistant.voice.fallbackPlan or call.squad.members.assistant.voice.fallbackPlan to specify alternative voices if your primary voice provider fails. AssemblyAI Credential Management: You can now specify your AssemblyAI API keys in the updated \"Transcriber Providers\" page. Create your API key in the Assembl…",
+        "score": 0.25
+      },
+      {
+        "rank": 5,
+        "title": "Behavior at a glance",
+        "url": "https://docs.vapi.ai/tools/api-request#behavior-at-a-glance",
+        "anchor": "behavior-at-a-glance",
+        "kind": "markdown",
+        "snippet": "Behavior API Request Tool behavior Endpoint Sends requests to an HTTPS URL. HTTP methods Supports GET, POST, PUT, PATCH, and DELETE. Model-generated values Uses the body JSON Schema to define values the model can supply. Server-resolved values Supports fixed values and Liquid templates in the URL, request headers, and static body fields. Authentication Applies a reusable Vapi credential through c…",
+        "score": 0.2
+      },
+      {
+        "rank": 6,
+        "title": "Troubleshooting",
+        "url": "https://docs.vapi.ai/customization/custom-voices/custom-tts#troubleshooting",
+        "anchor": "troubleshooting",
+        "kind": "markdown",
+        "snippet": "Symptoms: VAPI doesn't receive your audio response. The call switches to a fallback voice, or ends with pipeline-error-custom-voice-failed if no fallback voice is left Common causes: TTS processing takes longer than configured timeout Network connectivity issues between VAPI and your server Server overload or unresponsiveness Solutions: Increase timeoutSeconds in your assistant configuration Opti…",
+        "score": 0.16666666666666666
+      },
+      {
+        "rank": 7,
+        "title": "Troubleshooting",
+        "url": "https://docs.vapi.ai/tools/transfer-call/warm-transfer#troubleshooting",
+        "anchor": "troubleshooting",
+        "kind": "markdown",
+        "snippet": "If the transfer is initiated but the destination never rings or the call drops, follow Troubleshoot call transfers. Symptom Likely cause Resolution The call transfers, but the destination hears no introduction The call is not using supported Twilio telephony or the selected mode does not match the configured field Confirm the call's telephony provider. Use a message mode with message, a summary m…",
+        "score": 0.14285714285714285
+      },
+      {
+        "rank": 8,
+        "title": "Configure warm transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call/warm-transfer#configure-warm-transfer",
+        "anchor": "configure-warm-transfer",
+        "kind": "markdown",
+        "snippet": "Update the transfer plan on each destination that should use a traditional warm transfer. In the Vapi Dashboard, open Tools, select the transfer call tool, and expand Destinations. Select the phone-number destination you want to configure. Expand Transfer Plan. Under Transfer mode, select one of the five warm-transfer modes covered by this guide. For a message mode, enter the fixed introduction u…",
+        "score": 0.125
+      },
+      {
+        "rank": 9,
+        "title": "Configure blind transfer",
+        "url": "https://docs.vapi.ai/tools/transfer-call/blind-transfer#configure-blind-transfer",
+        "anchor": "configure-blind-transfer",
+        "kind": "markdown",
+        "snippet": "Update the transfer plan on each destination that should use blind transfer. In the Vapi Dashboard, open Tools, select the transfer call tool, and expand Destinations. Select the phone-number or SIP destination you want to configure. Expand Transfer Plan. Under Transfer mode, select Blind transfer or Blind transfer with summary in SIP header. Under SIP Verb, select the behavior required by your S…",
+        "score": 0.1111111111111111
+      },
+      {
+        "rank": 10,
+        "title": "Common problems",
+        "url": "https://docs.vapi.ai/tools/mcp/troubleshooting#common-problems",
+        "anchor": "common-problems",
+        "kind": "markdown",
+        "snippet": "… The variable has no value for this call, or the header was on the tool list request. Set the variable for the call. See Use variables in headers. The server never receives a tool call. The model didn't choose the tool. Improve the tool's description on the server, and check the system prompt. Confirm the tool appears in Available Tools. A tool call fails with a connection error. Wrong URL or pr…",
+        "score": 0.1
+      },
+      {
+        "rank": 11,
+        "title": "Configuration reference",
+        "url": "https://docs.vapi.ai/tools/mcp/configure#configuration-reference",
+        "anchor": "configuration-reference",
+        "kind": "markdown",
+        "snippet": "The following fields configure an MCP tool through the API. Only type and server.url are required. The rest control authentication, timeouts, transport, and what the caller hears while a tool runs. Field Description type Always \"mcp\". server.url The MCP server URL. Required. server.headers Headers sent with every request to the server. Values can be static or use variables. See Use variables in h…",
+        "score": 0.09090909090909091
+      },
+      {
+        "rank": 12,
+        "title": "Troubleshoot the connection",
+        "url": "https://docs.vapi.ai/tools/integrations/n8n#troubleshoot-the-connection",
+        "anchor": "troubleshoot-the-connection",
+        "kind": "markdown",
+        "snippet": "Symptom Check first n8n returns 404 or the webhook is not registered Publish the workflow and use its Production URL, not the Test URL. Vapi receives an acknowledgment instead of business-hours fields Set the Webhook node to respond using Respond to Webhook, and return JSON from that node. Vapi reports a failed request Check the n8n execution for an error or non-2xx response. See API Request resp…",
+        "score": 0.08333333333333333
+      },
+      {
+        "rank": 13,
+        "title": "Settings reference",
+        "url": "https://docs.vapi.ai/tools/integrations/n8n#settings-reference",
+        "anchor": "settings-reference",
+        "kind": "markdown",
+        "snippet": "Setting Starter value Why it matters n8n Webhook HTTP Method GET Must match the API Request tool's method. n8n Webhook Respond Using 'Respond to Webhook' Node Returns the workflow's JSON result instead of an immediate acknowledgment. n8n Respond to Webhook Respond With JSON Makes the business-hours fields available to the assistant. Vapi API Request tool url n8n Production URL The runner inserts …",
+        "score": 0.07692307692307693
+      },
+      {
+        "rank": 14,
+        "title": "Understand retries and timeouts",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability#understand-retries-and-timeouts",
+        "anchor": "understand-retries-and-timeouts",
+        "kind": "markdown",
+        "snippet": "An API Request Tool accepts a backoffPlan in its configuration, but the current execution path does not use it for automatic retries. A non-2xx response or a timeoutSeconds timeout ends that tool invocation without a retry. Values such as maxRetries and excludedStatusCodes do not change this behavior for API Request Tools. Result What happens Non-2xx HTTP response The assistant receives a failed …",
+        "score": 0.07142857142857142
+      },
+      {
+        "rank": 15,
+        "title": "Retry through a service you control",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability#retry-through-a-service-you-control",
+        "anchor": "retry-through-a-service-you-control",
+        "kind": "markdown",
+        "snippet": "For an upstream request that is safe to repeat, point the API Request Tool at a service or proxy you control. That service can make a bounded number of upstream attempts, wait between them, and return a result before the tool's timeoutSeconds expires. Situation Handling Temporary failure on a read-only request Retry the upstream request in your service with a small limit and delay. 400, 401, 403,…",
+        "score": 0.06666666666666667
+      },
+      {
+        "rank": 16,
+        "title": "Choose a timeout",
+        "url": "https://docs.vapi.ai/tools/api-request/reliability#choose-a-timeout",
+        "anchor": "choose-a-timeout",
+        "kind": "markdown",
+        "snippet": "timeoutSeconds controls how long the tool waits for an API request. It defaults to 20 seconds and accepts values from 1 to 300 seconds. When the timeout expires, the assistant receives Request timed out. Vapi stops waiting for the response, but the destination API may continue processing the request. Choose a timeout that accommodates the API's normal response time without leaving the caller wait…",
+        "score": 0.0625
+      },
+      {
+        "rank": 17,
+        "title": "Delivery, timeouts, and retries",
+        "url": "https://docs.vapi.ai/server-url/events#delivery-timeouts-and-retries",
+        "anchor": "delivery-timeouts-and-retries",
+        "kind": "markdown",
+        "snippet": "… limit is fixed, and timeoutSeconds doesn't change it. tool-calls A 200 response with a results array, one entry per toolCallId The Server URL's timeout transfer-destination-request A destination, or an error to refuse the transfer The Server URL's timeout knowledge-base-request A documents array The Server URL's timeout handoff-destination-request A destination The Server URL's timeout campaign…",
+        "score": 0.058823529411764705
+      },
+      {
+        "rank": 18,
+        "title": "Troubleshooting",
+        "url": "https://docs.vapi.ai/server-url/end-of-call-report#troubleshooting",
+        "anchor": "troubleshooting",
+        "kind": "markdown",
+        "snippet": "Problem What to check No report arrives Check that serverMessages includes end-of-call-report, and which server URL receives it. The server URL must resolve to a public address. If it doesn't, the call log shows that the destination was refused. Open Webhook logs to see whether Vapi tried to send it. Webhook logs aren't available under Zero Data Retention. 401 or 403 from your server Check server…",
+        "score": 0.05555555555555555
+      },
+      {
+        "rank": 19,
+        "title": "Timeouts and retries",
+        "url": "https://docs.vapi.ai/server-url/end-of-call-report#timeouts-and-retries",
+        "anchor": "timeouts-and-retries",
+        "kind": "markdown",
+        "snippet": "Timeout: Vapi waits for your response for server.timeoutSeconds, 20 seconds by default. Success: Any 2xx status. Vapi ignores the response body. Retries: By default, Vapi tries once. If your server times out or returns an error, Vapi doesn't send the report again, and you can't request it again later. To turn on retries, set server.backoffPlan. The maxRetries value is the total number of attempts…",
+        "score": 0.05263157894736842
+      },
+      {
+        "rank": 20,
+        "title": "Idle messages",
+        "url": "https://docs.vapi.ai/gpt-live/configuration#idle-messages",
+        "anchor": "idle-messages",
+        "kind": "markdown",
+        "snippet": "Idle messages use customer.speech.timeout assistant hooks. See When the caller goes quiet for a complete example. Hook option Behavior options.timeoutSeconds Set explicitly for each hook. Accepts 2–1000 seconds options.triggerMaxCount Limits how many times the hook fires across quiet periods. Accepts 1–10. Defaults to 3 options.triggerResetMode Defaults to never, which keeps the count for the who…",
+        "score": 0.05
+      }
+    ]
+  }
+}

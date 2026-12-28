@@ -1,0 +1,192 @@
+{
+  "content": [
+    {
+      "type": "text",
+      "text": "{\n  \"results\": [\n    {\n      \"rank\": 1,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...\",\n      \"score\": 0.03252247488101534\n    },\n    {\n      \"rank\": 2,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"## Configure automatic language detection Set up your transcriber to automatically detect and process multiple languages. <Tabs> <Tab title=\\\"Dashboard\\\"> 1. Navigate to **Assistants** in your [Vapi Dashboard](https://dashboard.vapi.ai/) 2. Create a new assistant or edit an existing one 3. In the **Transcriber** section: - **Provider**: Select `Deepgram` (recommended), `Google`, or `Gladia` - **Model**: For Deepgram, choose `Nova 3`; for Google, choose `Gemini 3.8 Flash`; for Gladia, choose `Solaria` - **Language / Mode**: Set `Multi` (Deepgram), `Multilingual` (Google), or choose the language...\",\n      \"score\": 0.031024531024531024\n    },\n    {\n      \"rank\": 3,\n      \"title\": \"Voice pipeline configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"**Aggressive (Fast Response):** ```json \\\"waitFunction\\\": \\\"2000 / (1 + exp(-10 * (x - 0.5)))\\\" ``` - **Behavior:** Responds quickly when confident user is done speaking - **Use case:** Customer service, gaming, real-time interactions - **Timing:** ~200ms wait at 50% confidence, ~50ms at 90% confidence **Normal (Balanced):** ```json \\\"waitFunction\\\": \\\"(20 + 500 * sqrt(x) + 2500 * x^3 + 700 + 4000 * max(0, x-0.5)) / 2\\\" ``` - **Behavior:** Waits for natural pauses in conversation - **Use case:** Most conversations, general purpose - **Timing:** ~800ms wait at 50% confidence, ~300ms at 90% confidence...\",\n      \"score\": 0.030798389007344232\n    },\n    {\n      \"rank\": 4,\n      \"title\": \"Voice pipeline configuration\",\n      \"url\": \"https://docs.vapi.ai/customization/voice-pipeline-configuration\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"### Deepgram Flux configuration Deepgram Flux's end-of-turn detection is configured at the transcriber level, allowing you to fine-tune how aggressive or conservative the bot should be in detecting when users finish speaking. Do NOT set a `smartEndpointingPlan` to leverage Deepgram's end-of-turn events. **Configuration parameters:** - **eotThreshold** (Default: 0.7): Confidence level required to trigger end-of-turn detection - **0.5-0.6:** Aggressive detection - responds quickly but may interrupt users mid-sentence - **0.6-0.8:** Balanced detection (default: 0.7) - good balance between...\",\n      \"score\": 0.03076923076923077\n    },\n    {\n      \"rank\": 5,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- ## 3. Configure Multilingual Transcription <Steps> <Step title=\\\"Set up automatic language detection\\\"> Use Deepgram `nova-3` with `language: \\\"multi\\\"` for English, Spanish, and French. Choose one transcriber configuration below. <Tabs> <Tab title=\\\"Dashboard\\\"> 1. In your assistant configuration, find the **Transcriber** section 2. **Provider**: Select `Deepgram` (recommended for speed and accuracy) 3. **Model**: Choose `Nova 3` 4. **Language**: Select `Multi` (enables automatic language detection) 5. **Alternative**: Use `Google` provider with `Multilingual` language setting </Tab> <Tab...\",\n      \"score\": 0.030330882352941176\n    },\n    {\n      \"rank\": 6,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"// Option 2: Specific voices with fallbacks const voiceWithFallbacks = { provider: \\\"azure\\\", voiceId: \\\"en-US-AriaNeural\\\", // Primary voice fallbackPlan: { voices: [ { provider: \\\"azure\\\", voiceId: \\\"es-ES-ElviraNeural\\\" }, { provider: \\\"azure\\\", voiceId: \\\"fr-FR-DeniseNeural\\\" }, { provider: \\\"azure\\\", voiceId: \\\"de-DE-KatjaNeural\\\" } ] } }; await vapi.assistants.update(assistantId, { voice }); ``` </Tab> <Tab title=\\\"Python (Server SDK)\\\"> ```python # Option 1: Automatic voice selection (recommended) voice = { \\\"provider\\\": \\\"azure\\\", \\\"voiceId\\\": \\\"multilingual-auto\\\" } # Option 2: Specific voices with fallbacks...\",\n      \"score\": 0.02964426877470356\n    },\n    {\n      \"rank\": 7,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...\",\n      \"score\": 0.028790389395194696\n    },\n    {\n      \"rank\": 8,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...\",\n      \"score\": 0.028474711270410194\n    },\n    {\n      \"rank\": 9,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...\",\n      \"score\": 0.02819138376017471\n    },\n    {\n      \"rank\": 10,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...\",\n      \"score\": 0.027777777777777776\n    },\n    {\n      \"rank\": 11,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram for text-to-speech in Vapi description: >- Configure Deepgram as your Vapi assistant's text-to-speech provider and select a Deepgram Aura voice. slug: providers/voice/deepgram --- Deepgram provides text-to-speech for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `deepgram` | ## Text-to-speech Set `voice.provider` to `deepgram` and `voice.voiceId` to a Deepgram...\",\n      \"score\": 0.027031963470319637\n    },\n    {\n      \"rank\": 12,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/customization/multilingual\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Multilingual support subtitle: Enable voice assistants to speak multiple languages fluently slug: customization/multilingual description: >- Configure multilingual voice AI agents with automatic language detection, cross-language conversation, and localized voices --- ## Overview Configure your voice assistant to communicate in multiple languages with automatic language detection, native voice quality, and cultural context awareness. **In this guide, you'll learn to:** - Set up automatic language detection for speech recognition - Configure multilingual voice synthesis - Design...\",\n      \"score\": 0.026144907723855092\n    },\n    {\n      \"rank\": 13,\n      \"title\": \"Multilingual agent\",\n      \"url\": \"https://docs.vapi.ai/assistants/examples/multilingual-agent\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Multilingual support agent subtitle: >- Configure transcription, a multilingual voice, and file-based support answers in English, Spanish, and French slug: assistants/examples/multilingual-agent description: >- Build a multilingual Vapi support demo with transcription, voice settings, prompts, and a Query tool for sample customer, product, and support article data. --- <Warning> Use sample customer records only. A knowledge-base lookup does not authenticate callers or enforce access to real customer accounts. </Warning> ## Overview Build a support assistant for GlobalTech...\",\n      \"score\": 0.025978407557354925\n    },\n    {\n      \"rank\": 14,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram for text-to-speech in Vapi description: >- Configure Deepgram as your Vapi assistant's text-to-speech provider and select a Deepgram Aura voice. slug: providers/voice/deepgram --- Deepgram provides text-to-speech for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `deepgram` | ## Text-to-speech Set `voice.provider` to `deepgram` and `voice.voiceId` to a Deepgram...\",\n      \"score\": 0.025155279503105588\n    },\n    {\n      \"rank\": 15,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram for text-to-speech in Vapi description: >- Configure Deepgram as your Vapi assistant's text-to-speech provider and select a Deepgram Aura voice. slug: providers/voice/deepgram --- Deepgram provides text-to-speech for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `deepgram` | ## Text-to-speech Set `voice.provider` to `deepgram` and `voice.voiceId` to a Deepgram...\",\n      \"score\": 0.024624624624624628\n    },\n    {\n      \"rank\": 16,\n      \"title\": \"Multilingual support\",\n      \"url\": \"https://docs.vapi.ai/squads/examples/multilingual-support\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Multilingual support squad subtitle: Use language‑specific assistants with selection and seamless context handoff slug: squads/examples/multilingual-support description: >- Build a Squad with dedicated English, Spanish, and French assistants and a language selection entrance flow. --- ## Overview Provide structured multilingual support using a Squad: present a short language selection, then route to dedicated EN/ES/FR assistants with tuned prompts and voices. **Squad Capabilities:** * Explicit language choice for clarity * Language‑specific prompts and voices * Seamless handoffs...\",\n      \"score\": 0.024322344322344324\n    },\n    {\n      \"rank\": 17,\n      \"title\": \"ElevenLabs\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/elevenlabs\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: ElevenLabs subtitle: Use ElevenLabs for speech-to-text in Vapi description: >- Configure ElevenLabs as your Vapi assistant's transcriber, including Scribe models and supported languages. slug: providers/transcriber/elevenlabs --- ElevenLabs provides speech-to-text for Vapi voice agents. You can use ElevenLabs through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `11labs` | ## Speech-to-text Set `transcriber.provider` to `11labs` and...\",\n      \"score\": 0.023527793065492568\n    },\n    {\n      \"rank\": 18,\n      \"title\": \"Custom keywords\",\n      \"url\": \"https://docs.vapi.ai/customization/custom-keywords\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Keywords and keyterm prompting subtitle: Boost STT accuracy for domain words and phrases slug: customization/custom-keywords description: >- Boost Vapi transcription accuracy for domain terms and proper nouns using Deepgram keyword boosting, AssemblyAI keyterm prompting, ElevenLabs keyterms, and OpenAI keywords on your assistant. --- Vapi allows you to improve the accuracy of your transcriptions by leveraging keyword boosting and keyterm prompting. This is particularly useful when dealing with specialized terminology or uncommon proper nouns. The...\",\n      \"score\": 0.023513328776486674\n    },\n    {\n      \"rank\": 19,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/transcriber/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...\",\n      \"score\": 0.0231841329402305\n    },\n    {\n      \"rank\": 20,\n      \"title\": \"Deepgram\",\n      \"url\": \"https://docs.vapi.ai/providers/voice/deepgram\",\n      \"anchor\": null,\n      \"kind\": \"page\",\n      \"snippet\": \"--- title: Deepgram subtitle: Use Deepgram for text-to-speech in Vapi description: >- Configure Deepgram as your Vapi assistant's text-to-speech provider and select a Deepgram Aura voice. slug: providers/voice/deepgram --- Deepgram provides text-to-speech for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `deepgram` | ## Text-to-speech Set `voice.provider` to `deepgram` and `voice.voiceId` to a Deepgram...\",\n      \"score\": 0.02247191011235955\n    }\n  ]\n}"
+    }
+  ],
+  "structuredContent": {
+    "results": [
+      {
+        "rank": 1,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...",
+        "score": 0.03252247488101534
+      },
+      {
+        "rank": 2,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "## Configure automatic language detection Set up your transcriber to automatically detect and process multiple languages. <Tabs> <Tab title=\"Dashboard\"> 1. Navigate to **Assistants** in your [Vapi Dashboard](https://dashboard.vapi.ai/) 2. Create a new assistant or edit an existing one 3. In the **Transcriber** section: - **Provider**: Select `Deepgram` (recommended), `Google`, or `Gladia` - **Model**: For Deepgram, choose `Nova 3`; for Google, choose `Gemini 3.8 Flash`; for Gladia, choose `Solaria` - **Language / Mode**: Set `Multi` (Deepgram), `Multilingual` (Google), or choose the language...",
+        "score": 0.031024531024531024
+      },
+      {
+        "rank": 3,
+        "title": "Voice pipeline configuration",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "**Aggressive (Fast Response):** ```json \"waitFunction\": \"2000 / (1 + exp(-10 * (x - 0.5)))\" ``` - **Behavior:** Responds quickly when confident user is done speaking - **Use case:** Customer service, gaming, real-time interactions - **Timing:** ~200ms wait at 50% confidence, ~50ms at 90% confidence **Normal (Balanced):** ```json \"waitFunction\": \"(20 + 500 * sqrt(x) + 2500 * x^3 + 700 + 4000 * max(0, x-0.5)) / 2\" ``` - **Behavior:** Waits for natural pauses in conversation - **Use case:** Most conversations, general purpose - **Timing:** ~800ms wait at 50% confidence, ~300ms at 90% confidence...",
+        "score": 0.030798389007344232
+      },
+      {
+        "rank": 4,
+        "title": "Voice pipeline configuration",
+        "url": "https://docs.vapi.ai/customization/voice-pipeline-configuration",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "### Deepgram Flux configuration Deepgram Flux's end-of-turn detection is configured at the transcriber level, allowing you to fine-tune how aggressive or conservative the bot should be in detecting when users finish speaking. Do NOT set a `smartEndpointingPlan` to leverage Deepgram's end-of-turn events. **Configuration parameters:** - **eotThreshold** (Default: 0.7): Confidence level required to trigger end-of-turn detection - **0.5-0.6:** Aggressive detection - responds quickly but may interrupt users mid-sentence - **0.6-0.8:** Balanced detection (default: 0.7) - good balance between...",
+        "score": 0.03076923076923077
+      },
+      {
+        "rank": 5,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- ## 3. Configure Multilingual Transcription <Steps> <Step title=\"Set up automatic language detection\"> Use Deepgram `nova-3` with `language: \"multi\"` for English, Spanish, and French. Choose one transcriber configuration below. <Tabs> <Tab title=\"Dashboard\"> 1. In your assistant configuration, find the **Transcriber** section 2. **Provider**: Select `Deepgram` (recommended for speed and accuracy) 3. **Model**: Choose `Nova 3` 4. **Language**: Select `Multi` (enables automatic language detection) 5. **Alternative**: Use `Google` provider with `Multilingual` language setting </Tab> <Tab...",
+        "score": 0.030330882352941176
+      },
+      {
+        "rank": 6,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "// Option 2: Specific voices with fallbacks const voiceWithFallbacks = { provider: \"azure\", voiceId: \"en-US-AriaNeural\", // Primary voice fallbackPlan: { voices: [ { provider: \"azure\", voiceId: \"es-ES-ElviraNeural\" }, { provider: \"azure\", voiceId: \"fr-FR-DeniseNeural\" }, { provider: \"azure\", voiceId: \"de-DE-KatjaNeural\" } ] } }; await vapi.assistants.update(assistantId, { voice }); ``` </Tab> <Tab title=\"Python (Server SDK)\"> ```python # Option 1: Automatic voice selection (recommended) voice = { \"provider\": \"azure\", \"voiceId\": \"multilingual-auto\" } # Option 2: Specific voices with fallbacks...",
+        "score": 0.02964426877470356
+      },
+      {
+        "rank": 7,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...",
+        "score": 0.028790389395194696
+      },
+      {
+        "rank": 8,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...",
+        "score": 0.028474711270410194
+      },
+      {
+        "rank": 9,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...",
+        "score": 0.02819138376017471
+      },
+      {
+        "rank": 10,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...",
+        "score": 0.027777777777777776
+      },
+      {
+        "rank": 11,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/voice/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram for text-to-speech in Vapi description: >- Configure Deepgram as your Vapi assistant's text-to-speech provider and select a Deepgram Aura voice. slug: providers/voice/deepgram --- Deepgram provides text-to-speech for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `deepgram` | ## Text-to-speech Set `voice.provider` to `deepgram` and `voice.voiceId` to a Deepgram...",
+        "score": 0.027031963470319637
+      },
+      {
+        "rank": 12,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/customization/multilingual",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Multilingual support subtitle: Enable voice assistants to speak multiple languages fluently slug: customization/multilingual description: >- Configure multilingual voice AI agents with automatic language detection, cross-language conversation, and localized voices --- ## Overview Configure your voice assistant to communicate in multiple languages with automatic language detection, native voice quality, and cultural context awareness. **In this guide, you'll learn to:** - Set up automatic language detection for speech recognition - Configure multilingual voice synthesis - Design...",
+        "score": 0.026144907723855092
+      },
+      {
+        "rank": 13,
+        "title": "Multilingual agent",
+        "url": "https://docs.vapi.ai/assistants/examples/multilingual-agent",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Multilingual support agent subtitle: >- Configure transcription, a multilingual voice, and file-based support answers in English, Spanish, and French slug: assistants/examples/multilingual-agent description: >- Build a multilingual Vapi support demo with transcription, voice settings, prompts, and a Query tool for sample customer, product, and support article data. --- <Warning> Use sample customer records only. A knowledge-base lookup does not authenticate callers or enforce access to real customer accounts. </Warning> ## Overview Build a support assistant for GlobalTech...",
+        "score": 0.025978407557354925
+      },
+      {
+        "rank": 14,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/voice/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram for text-to-speech in Vapi description: >- Configure Deepgram as your Vapi assistant's text-to-speech provider and select a Deepgram Aura voice. slug: providers/voice/deepgram --- Deepgram provides text-to-speech for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `deepgram` | ## Text-to-speech Set `voice.provider` to `deepgram` and `voice.voiceId` to a Deepgram...",
+        "score": 0.025155279503105588
+      },
+      {
+        "rank": 15,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/voice/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram for text-to-speech in Vapi description: >- Configure Deepgram as your Vapi assistant's text-to-speech provider and select a Deepgram Aura voice. slug: providers/voice/deepgram --- Deepgram provides text-to-speech for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `deepgram` | ## Text-to-speech Set `voice.provider` to `deepgram` and `voice.voiceId` to a Deepgram...",
+        "score": 0.024624624624624628
+      },
+      {
+        "rank": 16,
+        "title": "Multilingual support",
+        "url": "https://docs.vapi.ai/squads/examples/multilingual-support",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Multilingual support squad subtitle: Use language‑specific assistants with selection and seamless context handoff slug: squads/examples/multilingual-support description: >- Build a Squad with dedicated English, Spanish, and French assistants and a language selection entrance flow. --- ## Overview Provide structured multilingual support using a Squad: present a short language selection, then route to dedicated EN/ES/FR assistants with tuned prompts and voices. **Squad Capabilities:** * Explicit language choice for clarity * Language‑specific prompts and voices * Seamless handoffs...",
+        "score": 0.024322344322344324
+      },
+      {
+        "rank": 17,
+        "title": "ElevenLabs",
+        "url": "https://docs.vapi.ai/providers/transcriber/elevenlabs",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: ElevenLabs subtitle: Use ElevenLabs for speech-to-text in Vapi description: >- Configure ElevenLabs as your Vapi assistant's transcriber, including Scribe models and supported languages. slug: providers/transcriber/elevenlabs --- ElevenLabs provides speech-to-text for Vapi voice agents. You can use ElevenLabs through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `11labs` | ## Speech-to-text Set `transcriber.provider` to `11labs` and...",
+        "score": 0.023527793065492568
+      },
+      {
+        "rank": 18,
+        "title": "Custom keywords",
+        "url": "https://docs.vapi.ai/customization/custom-keywords",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Keywords and keyterm prompting subtitle: Boost STT accuracy for domain words and phrases slug: customization/custom-keywords description: >- Boost Vapi transcription accuracy for domain terms and proper nouns using Deepgram keyword boosting, AssemblyAI keyterm prompting, ElevenLabs keyterms, and OpenAI keywords on your assistant. --- Vapi allows you to improve the accuracy of your transcriptions by leveraging keyword boosting and keyterm prompting. This is particularly useful when dealing with specialized terminology or uncommon proper nouns. The...",
+        "score": 0.023513328776486674
+      },
+      {
+        "rank": 19,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/transcriber/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram speech-to-text models in Vapi description: >- Configure Deepgram as your Vapi assistant's transcriber, including supported models and languages. slug: providers/transcriber/deepgram --- Deepgram provides speech-to-text for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Speech-to-text | `deepgram` | ## Speech-to-text Set `transcriber.provider` to `deepgram` and `transcriber.model`...",
+        "score": 0.0231841329402305
+      },
+      {
+        "rank": 20,
+        "title": "Deepgram",
+        "url": "https://docs.vapi.ai/providers/voice/deepgram",
+        "anchor": null,
+        "kind": "page",
+        "snippet": "--- title: Deepgram subtitle: Use Deepgram for text-to-speech in Vapi description: >- Configure Deepgram as your Vapi assistant's text-to-speech provider and select a Deepgram Aura voice. slug: providers/voice/deepgram --- Deepgram provides text-to-speech for Vapi voice agents. You can use Deepgram through Vapi's default integration, or connect your own account in [Integrations](/providers/integrations). ## Supported capability | Capability | Provider value | | --- | --- | | Text-to-speech | `deepgram` | ## Text-to-speech Set `voice.provider` to `deepgram` and `voice.voiceId` to a Deepgram...",
+        "score": 0.02247191011235955
+      }
+    ]
+  }
+}

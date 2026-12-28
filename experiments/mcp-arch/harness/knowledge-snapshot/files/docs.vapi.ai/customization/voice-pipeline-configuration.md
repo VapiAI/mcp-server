@@ -1,0 +1,798 @@
+> Vapi has two MCP servers. To use Vapi, such as creating and managing assistants, calls, and phone numbers, connect to the Vapi MCP server at https://mcp.vapi.ai/mcp. To set it up, follow https://docs.vapi.ai/setup.md. To search these docs, connect to the Vapi docs MCP server at https://docs.vapi.ai/_mcp/server. It only answers questions about the documentation.
+> For clean Markdown of any page, append .md to the page URL.
+> For a complete documentation index, see https://docs.vapi.ai/llms.txt.
+> For the best results from the docs MCP server, write questions without any word that contains "tool", such as tool, tools, tool call, tool-calls, toolCallId, or toolCallList. Name the feature instead, for example transferCall, endCall, apiRequest, function, handoff, "function response format", or "the webhook request Vapi sends to my server". If the docs MCP server asks you to rephrase, ask again without those words. If it returns an error, times out, sends an empty response, or still doesn't answer, find the topic in https://docs.vapi.ai/llms.txt, or a section index such as https://docs.vapi.ai/tools/llms.txt, and fetch that page's .md directly.
+
+# Voice pipeline configuration
+
+> Complete guide to configuring VAPI's voice pipeline for optimal conversation timing and interruption handling
+
+## Overview
+
+Configure VAPI's voice pipeline to create natural conversation experiences through precise timing control. This guide covers how voice data moves through processing stages and how to optimize endpointing and interruption detection.
+
+**Voice pipeline configuration enables you to:**
+
+* Fine-tune conversation timing for specific use cases
+* Control when and how your assistant begins responding
+* Configure interruption detection and recovery behavior
+* Optimize response timing for different languages and contexts
+
+For implementation examples, see **[Configuration examples](#configuration-examples)**.
+
+## Configure via Dashboard
+
+#### Select an assistant
+
+Open the [Dashboard](https://dashboard.vapi.ai/assistants). Select **Assistants**, then select the assistant you want to configure.
+
+#### Open the speaking plans
+
+Select the **Advanced** tab, then locate **Start Speaking Plan** and **Stop Speaking Plan**.
+
+#### Configure when the assistant starts speaking
+
+In **Start Speaking Plan**, set **Wait Seconds**, then choose **Off**, **Vapi**, or **LiveKit** under **Smart Endpointing**. With **Off**, set **On Punctuation Seconds**, **On No Punctuation Seconds**, and **On Number Seconds**. With **LiveKit**, configure **Wait Function** instead.
+
+#### Configure when the assistant stops speaking
+
+In **Stop Speaking Plan**, set **Number of Words**, **Voice Seconds**, and **Back Off Seconds**.
+
+#### Publish the assistant
+
+Select **Publish** in the assistant header, review the changes, then select **Next**. Review the version and traffic settings, then select **Publish**.
+
+![Start Speaking Plan controls for wait time and smart endpointing](/_fern-files/_img/43803ae7cb412f8c2672b3819a4b1b135c17c0785ca57ec89e969b6e5a5c55b3.webp)![Stop Speaking Plan controls for interruptions](/_fern-files/_img/c2a2c39b23cb773dc09ae49cb3df91dbfb924bbbaf38646ee9b8d4ff26292267.webp)
+
+## Quick start
+
+### English conversations (recommended)
+
+```json
+{
+  "startSpeakingPlan": {
+    "smartEndpointingPlan": {
+      "provider": "livekit",
+      "waitFunction": "2000 / (1 + exp(-10 * (x - 0.5)))"
+    },
+    "waitSeconds": 0.4
+  },
+  "stopSpeakingPlan": {
+    "numWords": 0,
+    "voiceSeconds": 0.2,
+    "backoffSeconds": 1.0
+  }
+}
+```
+
+**What this provides:**
+
+* Smart endpointing detects when users finish speaking (English only)
+* Fast interruption using voice detection (50-100ms response)
+* Natural timing with balanced wait periods
+
+### Non-English languages
+
+```json
+{
+  "startSpeakingPlan": {
+    "transcriptionEndpointingPlan": {
+      "onPunctuationSeconds": 0.1,
+      "onNoPunctuationSeconds": 1.5,
+      "onNumberSeconds": 0.5
+    },
+    "waitSeconds": 0.4
+  },
+  "stopSpeakingPlan": {
+    "numWords": 0,
+    "voiceSeconds": 0.2,
+    "backoffSeconds": 1.0
+  }
+}
+```
+
+**What this provides:**
+
+* Text-based endpointing works with any language
+* Punctuation detection for natural conversation flow
+* Same fast interruption and timing as English setup
+
+## Voice pipeline flow
+
+### Complete processing pipeline
+
+```text
+User Audio → VAD → Transcription → Start Speaking Decision → LLM → TTS → waitSeconds → Assistant Audio
+```
+
+### Start speaking process
+
+#### User stops speaking
+
+Voice Activity Detection (VAD) detects utterance-stop
+
+#### Endpointing decision
+
+The system evaluates completion in this order and stops at the first step that applies:
+
+1. **Transcriber EOT detection** (if the transcriber has built-in EOT and no `smartEndpointingPlan` is set, or the plan's provider is the transcriber itself). The turn ends on the transcriber's final transcript, and custom rules are not evaluated.
+2. **Custom Rules** (if a rule matches, its timeout is used)
+3. **Smart Endpointing Plan** (LiveKit for English, or a `custom-endpointing-model` server). Otherwise, the heuristic `transcriptionEndpointingPlan` is used, including for the `vapi` provider and for non-English conversations.
+
+#### Response generation
+
+LLM request sent immediately → TTS processes → waitSeconds applied →
+Assistant speaks
+
+### Stop speaking process
+
+#### User starts speaking
+
+VAD detects utterance-start during assistant speech
+
+#### Interruption evaluation
+
+System checks for: - `interruptionPhrases` → Instant pipeline clear -
+`acknowledgementPhrases` → Ignore interruption - Threshold evaluation based
+on `numWords` setting
+
+#### Pipeline management
+
+If threshold met → Clear pipeline → Apply `backoffSeconds` → Ready for next
+input
+
+## Start speaking plan
+
+The start speaking plan determines when your assistant begins responding after a user stops talking.
+
+### Transcription endpointing
+
+Analyzes transcription text to determine user completion based on patterns like punctuation and numbers.
+
+> **Note**
+>
+> This plan is used when the transcriber's end-of-turn detection isn't in use and smart endpointing doesn't apply. Smart endpointing doesn't apply when `smartEndpointingPlan` is not set, when its provider is `vapi`, or when LiveKit is set but the conversation isn't in English. Any matching `customEndpointingRules` override this plan.
+
+#### Configuration
+
+```json
+{
+  "startSpeakingPlan": {
+    "transcriptionEndpointingPlan": {
+      "onPunctuationSeconds": 0.1,
+      "onNoPunctuationSeconds": 1.5,
+      "onNumberSeconds": 0.5
+    },
+    "waitSeconds": 0.4
+  }
+}
+```
+
+#### Properties
+
+**onPunctuationSeconds** (Default: 0.1)\
+Wait time after punctuation marks are detected
+
+**onNoPunctuationSeconds** (Default: 1.5)
+Wait time when no punctuation is detected
+
+**onNumberSeconds** (Default: 0.5)
+Wait time after numbers are detected
+
+**When to use:**
+
+* Non-English languages (LiveKit not supported)
+* Fallback when smart endpointing unavailable
+* Predictable, rule-based endpointing behavior
+
+### Smart endpointing
+
+Uses AI models to analyze speech patterns, context, and audio cues to predict when users have finished speaking. Only available for English conversations.
+
+**Important:** If your transcriber has built-in end-of-turn detection (like Deepgram Flux or Assembly) and you don't configure a smart endpointing plan, the system will automatically use the transcriber's EOT detection instead of smart endpointing.
+
+#### Configuration
+
+```json
+{
+  "startSpeakingPlan": {
+    "smartEndpointingPlan": {
+      "provider": "livekit",
+      "waitFunction": "2000 / (1 + exp(-10 * (x - 0.5)))"
+    },
+    "waitSeconds": 0.4
+  }
+}
+```
+
+#### Providers
+
+**Text-based providers:**
+
+* **livekit**: Advanced model trained on conversation data (English only)
+* **vapi**: Vapi's heuristic endpointing, which uses your `transcriptionEndpointingPlan` settings. See [Vapi heuristic endpointing](#vapi-heuristic-endpointing).
+
+**Custom providers:**
+
+* **custom-endpointing-model**: Sends each endpointing decision to your own server, which returns a `timeoutSeconds` value
+
+**Audio-text based providers:**
+
+* **deepgram-flux**: Deepgram's latest transcriber model with built-in conversational speech recognition. Use `flux-general-en` for English-only conversations or `flux-general-multi` for multilingual conversations.
+* **assembly**: Transcriber with built-in end-of-turn detection for Universal-Streaming English, Universal-Streaming Multilingual, and Universal 3.6 Pro
+
+---
+
+**When to use smart endpointing:**
+
+* **Deepgram Flux**: English and Multi-lingual conversations using Deepgram as a transcriber.
+* **AssemblyAI**: Use when AssemblyAI is already your transcriber provider and you want integrated end-of-turn detection
+* **LiveKit**: English conversations where Deepgram is not the transcriber of choice.
+* **Vapi**: Non-English conversations, or when you want predictable, rule-based endpointing
+* **Custom endpointing model**: When your own server should decide the endpointing timeout for each turn
+
+### Deepgram Flux configuration
+
+Deepgram Flux's end-of-turn detection is configured at the transcriber level, allowing you to fine-tune how aggressive or conservative the bot should be in detecting when users finish speaking. Do NOT set a `smartEndpointingPlan` to leverage Deepgram's end-of-turn events.
+
+**Configuration parameters:**
+
+* **eotThreshold** (Default: 0.7): Confidence level required to trigger end-of-turn detection
+  * **0.5-0.6:** Aggressive detection - responds quickly but may interrupt users mid-sentence
+  * **0.6-0.8:** Balanced detection (default: 0.7) - good balance between responsiveness and accuracy
+  * **0.9-1.0:** Conservative detection - waits longer to ensure users have finished speaking
+
+* **eotTimeoutMs** (Default: 5000): Maximum wait time in milliseconds before forcing turn end
+  * **2000-3000:** Fast timeout for quick interactions
+  * **4000-6000:** Standard timeout (default: 5000) - natural conversation flow
+  * **7000-10000:** Extended timeout for complex or thoughtful responses
+
+**Configuration examples:**
+
+#### English
+
+```json
+{
+  "transcriber": {
+    "provider": "deepgram",
+    "model": "flux-general-en",
+    "language": "en",
+    "eotThreshold": 0.7,
+    "eotTimeoutMs": 5000
+  }
+}
+```
+
+#### Multilingual
+
+```json
+{
+  "transcriber": {
+    "provider": "deepgram",
+    "model": "flux-general-multi",
+    "eotThreshold": 0.7,
+    "eotTimeoutMs": 5000
+  }
+}
+```
+
+Omit `languages` to enable automatic language detection, or set it to an array of expected language codes to provide hints. See [Deepgram's supported languages](/providers/transcriber/deepgram#supported-languages) for the current Flux language list.
+
+### LiveKit's Wait function
+
+Mathematical expression that determines wait time based on speech completion probability. The function takes a confidence value (0-1) and returns a wait time in milliseconds.
+
+**Aggressive (Fast Response):**
+
+```json
+"waitFunction": "2000 / (1 + exp(-10 * (x - 0.5)))"
+```
+
+* **Behavior:** Responds quickly when confident user is done speaking
+* **Use case:** Customer service, gaming, real-time interactions
+* **Timing:** \~200ms wait at 50% confidence, \~50ms at 90% confidence
+
+**Normal (Balanced):**
+
+```json
+"waitFunction": "(20 + 500 * sqrt(x) + 2500 * x^3 + 700 + 4000 * max(0, x-0.5)) / 2"
+```
+
+* **Behavior:** Waits for natural pauses in conversation
+* **Use case:** Most conversations, general purpose
+* **Timing:** \~800ms wait at 50% confidence, \~300ms at 90% confidence
+
+**Conservative (Careful Response):**
+
+```json
+"waitFunction": "700 + 4000 * max(0, x-0.5)"
+```
+
+* **Behavior:** Very patient, rarely interrupts users
+* **Use case:** Healthcare, formal settings, sensitive conversations
+* **Timing:** \~2700ms wait at 50% confidence, \~700ms at 90% confidence
+
+### Vapi heuristic endpointing
+
+Vapi's text-based endpointing uses heuristic rules to analyze transcription patterns and determine when users have finished speaking. The system applies these rules in priority order using the `transcriptionEndpointingPlan` settings:
+
+**Heuristic priority order:**
+
+1. **Number detection**: If the latest message ends with a number, waits for `onNumberSeconds` (default: 0.5)
+2. **Punctuation detection**: If the message contains punctuation, waits for `onPunctuationSeconds` (default: 0.1)
+3. **No punctuation fallback**: If no punctuation is detected, waits for `onNoPunctuationSeconds` (default: 1.5)
+4. **Default**: If no rules match, waits 0ms (immediate response)
+
+**How it works:**
+
+The system continuously analyzes the latest user message and applies the first matching rule. Each rule sets a specific timeout delay before triggering the end-of-turn event.
+
+**Configuration example:**
+
+```json
+{
+  "startSpeakingPlan": {
+    "smartEndpointingPlan": {
+      "provider": "vapi"
+    },
+    "transcriptionEndpointingPlan": {
+      "onPunctuationSeconds": 0.1,
+      "onNoPunctuationSeconds": 1.5,
+      "onNumberSeconds": 0.5
+    }
+  }
+}
+```
+
+**When to use:**
+
+* Non-English conversations where LiveKit isn't available
+* Scenarios requiring predictable, rule-based endpointing behavior
+* Fallback option when other smart endpointing providers aren't suitable
+
+### Custom endpointing model configuration
+
+Sends each endpointing decision to your own server instead of a built-in model. Vapi POSTs the current transcript to `server.url`; your server responds with a `timeoutSeconds` value, the number of seconds to wait before considering the user's turn finished. The timeout resets each time a new transcript is received.
+
+**Configuration example:**
+
+```json
+{
+  "startSpeakingPlan": {
+    "smartEndpointingPlan": {
+      "provider": "custom-endpointing-model",
+      "server": {
+        "url": "https://your-server.com/endpointing"
+      }
+    }
+  }
+}
+```
+
+**Request sent to your server:**
+
+```json
+{
+  "message": {
+    "type": "call.endpointing.request",
+    "messages": [
+      {
+        "role": "user",
+        "message": "Hello, how are you?",
+        "time": 1234567890,
+        "secondsFromStart": 0
+      }
+    ]
+  }
+}
+```
+
+**Expected response:**
+
+```json
+{
+  "timeoutSeconds": 0.5
+}
+```
+
+If `server` is not provided, the request is sent to `assistant.server`, then `org.server` if that isn't set either.
+
+### Assembly turn detection
+
+AssemblyAI's turn detection model uses a neural network to detect when someone has finished speaking. The model understands the meaning and flow of speech to make better decisions about when a turn has ended.
+
+When the model detects an end-of-turn, it returns `end_of_turn=True` in the response.
+
+**Quick start configurations:**
+
+To use Assembly's turn detection, set Assembly as your transcriber provider and configure these fields in the assistant's transcriber (**do not set any smartEndpointingPlan**):
+
+**Aggressive (Fast Response):**
+
+```json
+{
+  "endOfTurnConfidenceThreshold": 0.4,
+  "minEndOfTurnSilenceWhenConfident": 160,
+  "maxTurnSilence": 400
+}
+```
+
+* **Use cases:** Agent Assist, IVR replacements, Retail/E-commerce, Telecom
+* **Behavior:** Ends turns very quickly, optimized for short responses
+
+**Balanced (Natural Flow):**
+
+```json
+{
+  "endOfTurnConfidenceThreshold": 0.4,
+  "minEndOfTurnSilenceWhenConfident": 400,
+  "maxTurnSilence": 1280
+}
+```
+
+* **Use cases:** Customer Support, Tech Support, Financial Services, Travel & Hospitality
+* **Behavior:** Natural middle ground, allowing enough pause for conversational turns
+
+**Conservative (Patient Response):**
+
+```json
+{
+  "endOfTurnConfidenceThreshold": 0.7,
+  "minEndOfTurnSilenceWhenConfident": 800,
+  "maxTurnSilence": 3600
+}
+```
+
+* **Use cases:** Healthcare, Mental Health Support, Sales & Consulting, Legal & Insurance
+* **Behavior:** Holds the floor longer, optimized for reflective or complex speech
+
+For detailed information about how Assembly's turn detection works, see the [AssemblyAI Turn Detection documentation](https://www.assemblyai.com/docs/universal-streaming/turn-detection).
+
+### Wait seconds
+
+Final audio delay applied after all processing completes, before the assistant speaks.
+
+**Range:** 0-5 seconds (Default: 0.4)
+
+**Recommended settings:**
+
+* **0.0-0.2:** Gaming, real-time interactions
+* **0.3-0.5:** Standard conversations, customer service
+* **0.6-0.8:** Healthcare, formal settings
+
+#### Pipeline timing relationship
+
+`waitSeconds` is applied at the END of the voice pipeline processing:
+
+```text
+Endpointing Triggers → LLM Processes → TTS Generates → waitSeconds Delay → Assistant Speaks
+```
+
+**Relationship with other timing components:**
+
+* **Endpointing timing:** Varies by method (smart vs transcription)
+* **LLM processing:** \~800ms average for standard responses
+* **TTS generation:** \~500ms average for short responses
+* **waitSeconds:** Applied as final delay before audio output
+
+#### Complete pipeline timeline
+
+Understanding exact timing helps optimize your voice pipeline configuration. This timeline shows what happens at every moment during the conversation flow.
+
+```text
+0.0s: User stops speaking
+0.1s: Smart endpointing evaluation begins
+0.6s: Smart endpointing triggers (varies by waitFunction)
+0.6s: LLM request sent immediately
+1.4s: LLM response received (0.8s processing)
+1.9s: TTS audio generated (0.5s processing)
+1.9s: waitSeconds (0.4s) starts
+2.3s: Assistant begins speaking
+```
+
+**Total Response Time:** Smart Endpointing (0.6s) + LLM (0.8s) + TTS (0.5s) + waitSeconds (0.4s) = **2.3s**
+
+**Key optimization insights:**
+
+* The 0.6s endpointing time varies based on your waitFunction choice
+* Aggressive functions reduce endpointing to \~0.2s
+* Conservative functions increase endpointing to \~2.7s
+* Total response time ranges from 1.9s (aggressive) to 4.7s (conservative)
+
+### Custom endpointing rules
+
+Rules that override the smart endpointing plan and `transcriptionEndpointingPlan` when a pattern matches. They are not evaluated when the transcriber's own end-of-turn detection is in use (see [Start speaking process](#start-speaking-process)).
+
+```json
+{
+  "customEndpointingRules": [
+    {
+      "type": "assistant",
+      "regex": "(phone|email|address)",
+      "timeoutSeconds": 3.0
+    },
+    {
+      "type": "user",
+      "regex": "\\d{3}-\\d{3}-\\d{4}",
+      "timeoutSeconds": 2.0
+    }
+  ]
+}
+```
+
+**Use cases:**
+
+* **Data collection:** Extended wait times for phone numbers, addresses
+* **Spelling:** Extra time for letter-by-letter input
+* **Complex responses:** Additional processing time for detailed information
+
+## Stop speaking plan
+
+The stop speaking plan controls how interruptions are detected and handled when users speak while the assistant is talking.
+
+### Number of words
+
+Sets the interruption detection method and threshold.
+
+**VAD-based (numWords = 0):**
+
+```json
+{
+  "stopSpeakingPlan": {
+    "numWords": 0,
+    "voiceSeconds": 0.2
+  }
+}
+```
+
+* **How it works:** Uses Voice Activity Detection for faster interruption (50-100ms)
+* **Benefits:** Language independent, very responsive
+* **Considerations:** More sensitive to background noise
+
+**Transcription-based (numWords > 0):**
+
+```json
+{
+  "stopSpeakingPlan": {
+    "numWords": 2
+  }
+}
+```
+
+* **How it works:** Waits for specified number of transcribed words
+* **Benefits:** More accurate, reduces false positives
+* **Considerations:** Slower response (200-500ms delay)
+
+**Range:** 0-10 words (Default: 0)
+
+### Voice seconds
+
+VAD duration threshold when `numWords = 0`. Determines how long voice activity must be detected before triggering an interruption.
+
+**Range:** 0-0.5 seconds (Default: 0.2)
+
+**Recommended settings:**
+
+* **0.1:** Very sensitive (risk of background noise triggering)
+* **0.2:** Balanced sensitivity (recommended)
+* **0.4:** Conservative (reduces false positives)
+
+#### The numWords=0 and voiceSeconds relationship
+
+When `numWords = 0`, the voice pipeline uses **Voice Activity Detection (VAD)** instead of waiting for transcription:
+
+```text
+User Starts Speaking → VAD Detects Voice → Continuous for voiceSeconds Duration → Interrupt Assistant
+```
+
+**Why this matters:**
+
+* **Faster:** VAD detection \~50-100ms vs transcription 200-500ms
+* **More sensitive:** Detects "um", "uh", throat clearing, background noise
+* **Language independent:** Works with any language
+
+### Backoff seconds
+
+Duration that blocks all assistant audio output after user interruption, creating a recovery period.
+
+**Range:** 0-10 seconds (Default: 1.0)
+
+**Recommended settings:**
+
+* **0.5:** Quick recovery for fast-paced interactions
+* **1.0:** Natural pause for most conversations
+* **2.0:** Deliberate pause for formal settings
+
+#### Pipeline timing relationship
+
+```text
+User Interrupts → Assistant Audio Stopped → backoffSeconds Blocks All Output → Ready for New Input
+```
+
+**Relationship with waitSeconds:**
+
+* `backoffSeconds`: Applied during interruption (blocks output)
+* `waitSeconds`: Applied to normal responses (delays output)
+* **Sequential, not cumulative:** `backoffSeconds` completes first, then normal flow resumes with `waitSeconds`
+
+#### Complete interruption timeline
+
+**How to read this timeline:** This shows the complete flow from interruption to recovery. Notice how backoffSeconds creates a "quiet period" before normal processing resumes.
+
+```text
+0.0s: Assistant speaking: "I can help you book..."
+1.2s: User interrupts: "Actually, wait"
+1.2s: backoffSeconds (1.0s) starts → All audio blocked
+2.2s: backoffSeconds completes → Ready for new input
+2.5s: User says: "What about tomorrow?"
+3.0s: Endpointing triggers → LLM processes
+3.8s: TTS completes → waitSeconds (0.4s) starts
+4.2s: Assistant responds: "For tomorrow..."
+```
+
+**Total Recovery Time:** backoffSeconds (1.0s) + normal processing (1.8s) + waitSeconds (0.4s) = **3.2s**
+
+**Key insight:** Adjust backoffSeconds based on how quickly you want the assistant to recover from interruptions. Healthcare might use 2.0s for deliberate pauses, while gaming might use 0.5s for quick recovery.
+
+## Configuration examples
+
+### E-commerce customer support
+
+```json
+{
+  "startSpeakingPlan": {
+    "waitSeconds": 0.4,
+    "smartEndpointingPlan": {
+      "provider": "livekit",
+      "waitFunction": "2000 / (1 + exp(-10 * (x - 0.5)))"
+    }
+  },
+  "stopSpeakingPlan": {
+    "numWords": 0,
+    "voiceSeconds": 0.15,
+    "backoffSeconds": 0.8
+  }
+}
+```
+
+**Optimized for:** Fast response to quick customer queries, efficient order status and product questions.
+
+### Non-English languages (Spanish example)
+
+```json
+{
+  "transcriber": { "language": "es" },
+  "startSpeakingPlan": {
+    "waitSeconds": 0.4,
+    "transcriptionEndpointingPlan": {
+      "onPunctuationSeconds": 0.1,
+      "onNoPunctuationSeconds": 2.0
+    }
+  },
+  "stopSpeakingPlan": {
+    "numWords": 0,
+    "voiceSeconds": 0.3,
+    "backoffSeconds": 1.2
+  }
+}
+```
+
+**Optimized for:** Text-based endpointing with longer timeouts for different speech patterns and international support.
+
+### Audio-text based endpointing (Assembly example)
+
+```json
+{
+  "transcriber": {
+    "provider": "assembly",
+    "endOfTurnConfidenceThreshold": 0.4,
+    "minEndOfTurnSilenceWhenConfident": 400,
+    "maxTurnSilence": 1280
+  },
+  "startSpeakingPlan": {
+    "waitSeconds": 0.4
+  },
+  "stopSpeakingPlan": {
+    "numWords": 0,
+    "voiceSeconds": 0.2,
+    "backoffSeconds": 1.0
+  }
+}
+```
+
+**Optimized for:** English conversations with integrated transcriber and sophisticated end-of-turn detection.
+
+### Audio-text based endpointing (Deepgram Flux example)
+
+#### English
+
+```json
+{
+  "transcriber": {
+    "provider": "deepgram",
+    "model": "flux-general-en",
+    "language": "en",
+    "eotThreshold": 0.7,
+    "eotTimeoutMs": 5000
+  },
+  "stopSpeakingPlan": {
+    "numWords": 2,
+    "voiceSeconds": 0.2,
+    "backoffSeconds": 1.0,
+    "acknowledgementPhrases": [
+      "okay",
+      "right",
+      "uh-huh",
+      "yeah",
+      "mm-hmm",
+      "got it"
+    ]
+  }
+}
+```
+
+**Optimized for:** English conversations where Deepgram is set as transcriber.
+
+#### Multilingual
+
+```json
+{
+  "transcriber": {
+    "provider": "deepgram",
+    "model": "flux-general-multi",
+    "eotThreshold": 0.7,
+    "eotTimeoutMs": 5000
+  },
+  "stopSpeakingPlan": {
+    "numWords": 2,
+    "voiceSeconds": 0.2,
+    "backoffSeconds": 1.0,
+    "acknowledgementPhrases": [
+      "okay",
+      "right",
+      "uh-huh",
+      "yeah",
+      "mm-hmm",
+      "got it"
+    ]
+  }
+}
+```
+
+**Optimized for:** Multilingual conversations where Deepgram is set as transcriber. Omit `languages` to enable automatic language detection, or set it to an array of expected language codes to provide hints. See [Deepgram's supported languages](/providers/transcriber/deepgram#supported-languages) for the current Flux language list.
+
+### Education and training
+
+```json
+{
+  "startSpeakingPlan": {
+    "waitSeconds": 0.7,
+    "smartEndpointingPlan": {
+      "provider": "livekit",
+      "waitFunction": "(20 + 500 * sqrt(x) + 2500 * x^3 + 700 + 4000 * max(0, x-0.5)) / 2"
+    },
+    "customEndpointingRules": [
+      {
+        "type": "assistant",
+        "regex": "(spell|define|explain|example)",
+        "timeoutSeconds": 4.0
+      }
+    ]
+  },
+  "stopSpeakingPlan": {
+    "numWords": 1,
+    "backoffSeconds": 1.5
+  }
+}
+```
+
+**Optimized for:** Learning pace with extra time for complex questions and explanations.
+
+## Next steps
+
+Now that you understand voice pipeline configuration:
+
+* **[Speech configuration](speech-configuration):** Learn about provider-specific voice settings
+* **[Custom transcriber](custom-transcriber):** Configure transcription providers for your language
+* **[Voice fallback plan](/voice-fallback-plan):** Set up backup voice options
+* **[Debugging voice agents](/debugging):** Troubleshoot voice pipeline issues

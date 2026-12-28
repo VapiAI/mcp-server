@@ -1,11 +1,7 @@
 # Changelog
 
-Each release lists the MCP tools and tool parameters it added, deprecated,
-removed, renamed or changed, including changes to tool responses. Check these
-notes before upgrading if your allowlists, prompts, skills or scripts rely on
-specific tool names, parameters or response shapes. See
-[Tool changes and versioning](README.md#tool-changes-and-versioning) for what
-counts as a breaking change and how it affects the version number.
+See [GitHub Releases](https://github.com/VapiAI/mcp-server/releases) for new releases.
+This file preserves the tool changes recorded before automated releases.
 
 ## 0.5.1
 

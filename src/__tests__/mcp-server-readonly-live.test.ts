@@ -65,7 +65,7 @@ liveDescribe('live Vapi read-only compatibility', () => {
     );
 
     const catalog = await client!.listTools();
-    expect(catalog.tools).toHaveLength(32);
+    expect(catalog.tools).toHaveLength(28);
   });
 
   test.each([
@@ -79,19 +79,19 @@ liveDescribe('live Vapi read-only compatibility', () => {
   });
 
   test.each([
-    ['list_assistants', 'get_assistant', 'assistantId'],
-    ['list_calls', 'get_call', 'callId'],
-    ['list_phone_numbers', 'get_phone_number', 'phoneNumberId'],
-    ['list_tools', 'get_tool', 'toolId'],
+    ['list_assistants', 'get_assistant'],
+    ['list_calls', 'get_call'],
+    ['list_phone_numbers', 'get_phone_number'],
+    ['list_tools', 'get_tool'],
   ])(
     '%s results can be retrieved through %s when present',
-    async (listName, getName, idArgument) => {
+    async (listName, getName) => {
       const listed = await invoke(listName);
       if (listed.length === 0) return;
 
       expect(typeof listed[0].id).toBe('string');
       const retrieved = await invoke(getName, {
-        [idArgument]: listed[0].id,
+        id: listed[0].id,
       });
       expect(typeof retrieved.id).toBe('string');
     }

@@ -46,18 +46,13 @@ describe.each([
   { schema: GetPhoneNumberInputSchema, key: 'phoneNumberId', id: phoneNumberId },
   { schema: GetToolInputSchema, key: 'toolId', id: toolId },
 ])('$key lookup contract', ({ schema, key, id }) => {
-  test('normalizes the legacy identifier and accepts the standard spelling', () => {
-    expect(schema.parse({ [key]: id })).toEqual({ id });
+  test('accepts the canonical identifier', () => {
     expect(schema.parse({ id })).toEqual({ id });
-    expect(schema.parse({ id, [key]: id })).toEqual({ id });
-    expect(schema.safeParse({ id, [key]: '00000000-0000-4000-8000-000000012345' }).success).toBe(false);
   });
-  test.each([{}, { [key]: null }, { [key]: 42 }])('rejects a missing or malformed identifier: %j', input => {
-    expect(schema.safeParse(input).success).toBe(false);
-  });
-  test('rejects an identifier outside the API UUID format', () => {
-    expect(schema.safeParse({ [key]: 'not-a-uuid' }).success).toBe(false);
-  });
+  test.each([{}, { id: null }, { id: 42 }, { [key]: id }, { id: 'not-a-uuid' }])(
+    'rejects a missing or malformed identifier: %j',
+    input => expect(schema.safeParse(input).success).toBe(false),
+  );
 });
 
 test.each([

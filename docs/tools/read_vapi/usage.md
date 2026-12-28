@@ -37,3 +37,18 @@ read_vapi({"mode":"load_skill","name":"simulations"})
 - API schema modes read the OpenAPI spec for the server's Vapi API environment. With `tool`, they read the bundled create or update contract for this MCP version. Use the component definitions for exact payloads and the docs modes for endpoint and usage guidance.
 
 Use the [manual MCPJam checklist](MCPJAM.md) to try the routing and clarification cases in Playground.
+
+## Migrate from the legacy knowledge tools
+
+Use these `read_vapi` modes in saved calls.
+
+| Removed tool | Replacement mode | Input changes |
+| --- | --- | --- |
+| `ask_vapi_docs` | `search_docs` | Rename `question` to `query`. |
+| `search_skills` | `search_skills` | Keep the query and limit. |
+| `load_skill` | `load_skill` | Keep the name and optional path. |
+| `get_api_schema` | `search_api_schema` or `get_api_schema` | Use `query` to search or `name` to read one schema. Keep `tool` to scope the lookup. |
+
+Embedders can remove the `legacyKnowledgeTools` registration option and
+`setLegacyKnowledgeToolsEnabled` calls. Local configurations can remove
+`VAPI_MCP_LEGACY_KNOWLEDGE_TOOLS`.

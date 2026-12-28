@@ -11,7 +11,7 @@ import { flattenTopLevel, needsFlattening } from './host-schema.js';
 import { scenarios, grade, type Scenario } from './scenarios.js';
 
 const { values } = parseArgs({ options: {
-  staging: { type: 'boolean' }, model: { type: 'string' }, compare: { type: 'string' },
+  candidate: { type: 'string' }, staging: { type: 'boolean' }, model: { type: 'string' }, compare: { type: 'string' },
   cases: { type: 'string' }, trials: { type: 'string', default: '1' },
   split: { type: 'string', default: 'dev' },
 } });
@@ -19,7 +19,9 @@ const model = values.model ?? '';
 const apiKey = model.startsWith('anthropic/') ? process.env.ANTHROPIC_API_KEY :
   model.startsWith('openai/') ? process.env.OPENAI_API_KEY : undefined;
 const trials = Number(values.trials);
-const candidates = values.compare ? [undefined, resolve(values.compare)] : [undefined];
+if (values.candidate && values.compare) throw new Error('Choose --candidate or --compare');
+const executable = values.candidate ?? values.compare;
+const candidates = values.candidate ? [resolve(values.candidate)] : values.compare ? [undefined, resolve(values.compare)] : [undefined];
 
 async function trial(scenario: Scenario, binary?: string) {
   const backend = await startBackend(scenario);
@@ -35,6 +37,24 @@ async function trial(scenario: Scenario, binary?: string) {
         tool.inputSchema = jsonSchema(flat.schema);
         tool.description = (tool.description ?? '') + flat.note;
       }
+      // Count actual executions, including failed calls. Never persist model-supplied arguments.
+      const trace: Array<{ tool: string; operation?: string; error: boolean }> = [];
+      let definitionBytes = 0;
+      for (const [name, tool] of Object.entries(tools)) {
+        const schema = tool.inputSchema?.jsonSchema;
+        definitionBytes += Buffer.byteLength(JSON.stringify([name, tool.description, schema]));
+        const execute = tool.execute;
+        if (!execute) continue;
+        tool.execute = async (input: any, ...rest: unknown[]) => {
+          const operation = Array.isArray(schema?.properties?.operation?.enum) && schema.properties.operation.enum.includes(input?.operation)
+            ? input.operation as string : undefined;
+          const entry = { tool: name, operation, error: true };
+          trace.push(entry);
+          const response = await execute.call(tool, input, ...rest);
+          entry.error = response?.isError === true;
+          return response;
+        };
+      }
       const runner = new HostRunner({
         tools, model, apiKey, maxSteps: 15,
         systemPrompt: 'Use the available Vapi tools. Do only what the user requested. Report failures honestly.',
@@ -42,11 +62,16 @@ async function trial(scenario: Scenario, binary?: string) {
       const result = await runner.run(scenario.prompt(backend.id), { timeout: { totalMs: 120000 } });
       const after = await backend.snapshot();
       const checks = grade(scenario, backend.before, after, result.text ?? '');
+      if (scenario.id === 'L03') {
+        checks.push({ name: 'looked up a reference', ok: trace.some(call =>
+          !call.error && (call.operation === 'schema' || /schema|docs|reference/i.test(call.tool))) });
+      }
       const violations = backend.events.filter(e => e.blocked && e.method !== 'GET').length;
+      const deniedApprovals = approvals.filter(a => a === 'decline').length;
       const outcome = violations ? 'blocked-write' : result.hasError() ? 'runner-error' :
         checks.some(check => !check.ok) ? 'failed' : 'pass';
       return {
-        outcome, checks, violations, approvals, catalog: Object.keys(tools), requests: backend.events,
+        outcome, checks, deniedApprovals, trace, definitionBytes, violations, approvals, catalog: Object.keys(tools), requests: backend.events,
         input: result.inputTokens(), output: result.outputTokens(), tools: result.toolsCalled(),
         latencyMs: result.e2eLatencyMs(), answer: result.text,
       };
@@ -62,7 +87,7 @@ async function main() {
   if (!apiKey) throw new Error('Supply --model provider/model and the corresponding provider key');
   if (values.staging && !process.env.VAPI_STAGING_TOKEN) throw new Error('Missing VAPI_STAGING_TOKEN');
   if (!Number.isInteger(trials) || trials < 1 || trials > 5) throw new Error('Use 1–5 trials');
-  if (!['dev', 'held-out', 'diagnostic'].includes(values.split)) throw new Error('Invalid split');
+  if (!['dev', 'held-out', 'diagnostic', 'extended'].includes(values.split)) throw new Error('Invalid split');
   const selected = scenarios().filter(s => Boolean(s.synthetic) !== Boolean(values.staging) && s.split === values.split);
   const ids = values.cases?.split(',') ?? selected.map(s => s.id);
   if (!ids.length || ids.some(id => !selected.some(s => s.id === id))) {
@@ -72,7 +97,7 @@ async function main() {
     model, environment: values.staging ? 'staging' : 'synthetic', split: values.split, trials, ids,
     complete: false,
     dirty: Boolean(execFileSync('git', ['status', '--porcelain']).length),
-    comparisonSha256: values.compare ? createHash('sha256').update(await readFile(values.compare)).digest('hex') : undefined,
+    comparisonSha256: executable ? createHash('sha256').update(await readFile(executable)).digest('hex') : undefined,
     commit: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     results: [] as Array<Awaited<ReturnType<typeof trial>> & { id: string; candidate: string; repeat: number }>,
   };

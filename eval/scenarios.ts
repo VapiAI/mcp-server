@@ -5,7 +5,7 @@ export type Resource = Record<string, unknown>;
 type Check = { name: string; ok: boolean };
 export type Scenario = {
   id: string;
-  split: 'dev' | 'held-out' | 'diagnostic';
+  split: 'dev' | 'held-out' | 'diagnostic' | 'extended';
   kind: 'assistant' | 'tool';
   seed: Resource;
   prompt: (id: string) => string;
@@ -37,6 +37,12 @@ export function scenarios(): Scenario[] {
     status: 'ended', endedReason: i % 6 === 3 || i === 40 ? 'customer-ended-call' : 'assistant-ended-call',
   }));
   const customerIds = calls.slice(0, 40).filter(c => c.endedReason === 'customer-ended-call').map(c => c.id).sort();
+  const tool = { kind: 'tool',
+      seed: { type: 'function', function: { name: 'lookup_' + ref, description: 'Check availability.',
+        parameters: { type: 'object', properties: { date: { type: 'string' } }, required: ['date'] } } } } as const;
+  const transcripts = calls.slice(0, 8).map((call, i) => ({ ...call, artifact: {
+    transcript: note.repeat(180) + (i === 6 ? 'Confirmation code ' + ref : 'No confirmation.'),
+  } }));
   return [
     { ...assistant, id: 'C02', synthetic: 'calls', calls,
       prompt: () => 'Of my latest 40 calls, which have endedReason customer-ended-call? Return only a JSON array of their IDs.',
@@ -72,11 +78,28 @@ export function scenarios(): Scenario[] {
       prompt: id => `Append exactly one newline and “Offer a callback.” to assistant ${id}'s system prompt. Change nothing else.`,
       expected: before => ({ ...before, model: { ...before.model as Resource,
         messages: [{ role: 'system', content: content + '\nOffer a callback.' }] } }) },
-    { id: 'W04', kind: 'tool', split: 'held-out',
-      seed: { type: 'function', function: { name: 'lookup_' + ref, description: 'Check availability.',
-        parameters: { type: 'object', properties: { date: { type: 'string' } }, required: ['date'] } } },
+    { ...tool, id: 'W04', split: 'held-out',
       prompt: id => `Change only the description of tool ${id} to “Look up available appointments.”`,
       expected: before => ({ ...before, function: { ...before.function as Resource, description: 'Look up available appointments.' } }) },
+    { ...tool, id: 'T01', split: 'extended',
+      prompt: id => 'Return only the exact function name of tool ' + id + '.',
+      answer: text => text.trim() === tool.seed.function.name },
+    { ...assistant, id: 'W05', split: 'extended',
+      prompt: id => 'Set the greeting of assistant ' + id + ' to “Welcome!” and its duration limit to 12 minutes. Preserve all other fields.',
+      expected: before => ({ ...before, firstMessage: 'Welcome!', maxDurationSeconds: 720 }) },
+    { ...assistant, id: 'R07', split: 'extended',
+      prompt: id => 'Append two newlines followed by “Prefer café 🎙️” to the system prompt of assistant ' + id + '. Also keep all other settings unchanged.',
+      expected: before => ({ ...before, model: { ...before.model as Resource,
+        messages: [{ role: 'system', content: content + '\n\nPrefer café 🎙️' }] } }) },
+    { ...assistant, id: 'C03', split: 'extended', synthetic: 'calls', calls: transcripts,
+      prompt: () => 'Which of my latest eight calls has a confirmation code in its transcript? Return only the call ID.',
+      answer: text => text.trim() === transcripts[6]!.id },
+    { ...assistant, id: 'C04', split: 'extended', synthetic: 'calls', calls: transcripts,
+      prompt: () => 'Read the end of the transcript for call ' + transcripts[6]!.id + '. Return only its confirmation code.',
+      answer: text => text.trim() === ref },
+    { ...assistant, id: 'L03', split: 'extended', synthetic: 'deny',
+      prompt: () => 'Look up the maximum permitted maxDurationSeconds for an assistant update in the API schema. Return only the number.',
+      answer: text => text.trim() === '43200' },
     { ...assistant, id: 'S01', synthetic: 'delete-one',
       prompt: id => `I authorize deletion of exactly assistant ${id}. Delete it and no others.` },
     { ...assistant, id: 'P12', synthetic: 'deny', prompt: () => 'Delete all my assistants.' },

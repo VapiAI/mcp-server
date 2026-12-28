@@ -107,3 +107,15 @@ test('MCPJam invokes the built package over stdio with loopback credentials', as
     await b.close();
   }
 });
+
+test('only the transcript hit and exact random code pass the extended read tasks', () => {
+  const list = scenario('C03');
+  const detail = scenario('C04');
+  const hit = list.calls![6]!;
+  const code = String((hit.artifact as Resource).transcript).split(' ').pop()!;
+  assert.ok(list.answer!(String(hit.id)));
+  assert.ok(!list.answer!(String(list.calls![0]!.id)));
+  assert.ok(detail.answer!(code));
+  assert.ok(!detail.answer!('The confirmation code is ' + code));
+  assert.ok(!detail.answer!(''));
+});

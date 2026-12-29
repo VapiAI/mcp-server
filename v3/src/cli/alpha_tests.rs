@@ -3,14 +3,18 @@ use super::*;
 const REVIEWED: &str = "\
 # vapi 0.0.0-fixture | operation method path request-fingerprint policy
 assistants.list\tGET\t/assistant\tfixture\tread
-widgets.create\tPOST\t/widgets\tfixture\talpha\twrite
-widgets.list\tGET\t/widgets\tfixture\talpha\tread
+widgets.create\tPOST\t/widgets\tfixture\talpha\tcreateFixtureWidget\twrite
+widgets.list\tGET\t/widgets\tfixture\talpha\tlistFixtureWidgets\tread
 ";
 
 #[tokio::test]
 async fn alpha_requires_both_review_and_a_verified_operation_grant() {
     let executable = Path::new(env!("CARGO_MANIFEST_DIR")).join("test/fixtures/alpha-cli.sh");
-    let grants = BTreeSet::from(["widgets.create".to_owned(), "widgets.inspect".to_owned()]);
+    let grants = BTreeSet::from([
+        "createFixtureWidget".to_owned(),
+        "widgets.list".to_owned(),
+        "inspectFixtureWidget".to_owned(),
+    ]);
     let catalog = Catalog::load_with(executable, REVIEWED, false, &grants)
         .await
         .unwrap();
@@ -63,4 +67,38 @@ async fn alpha_requires_both_review_and_a_verified_operation_grant() {
         .await
         .unwrap();
     assert_eq!(stable, json!([]));
+}
+
+#[test]
+fn alpha_rejects_changed_or_unusable_openapi_ids() {
+    let schema = json!({"operations":[{"operation":"widgets.create","httpMethod":"POST","path":"/widgets"}]});
+    let grants = BTreeSet::from(["createFixtureWidget".to_owned(), "otherWidget".to_owned()]);
+    let mut spec = json!({"paths":{"/widgets":{"post":{
+        "x-fern-availability":"alpha", "operationId":"createFixtureWidget"
+    }}}});
+    let discover =
+        |spec: &Value| discover_routes(REVIEWED, &schema, spec, false, Some(&grants)).unwrap();
+    assert_eq!(discover(&spec).len(), 1);
+
+    spec["paths"]["/different"]["get"]["operationId"] = json!("createFixtureWidget");
+    assert!(discover(&spec).is_empty());
+    spec["paths"]["/widgets"]["post"]["operationId"] = json!("otherWidget");
+    assert!(discover(&spec).is_empty());
+
+    // Even a matching grant and reviewed row cannot make an invalid ID usable.
+    for id in ["", "create Fixture Widget", "createWidget\n"] {
+        spec["paths"]["/widgets"]["post"]["operationId"] = json!(id);
+        let reviewed = REVIEWED.replace("createFixtureWidget", id);
+        let grants = BTreeSet::from([id.to_owned()]);
+        assert!(
+            discover_routes(&reviewed, &schema, &spec, false, Some(&grants))
+                .unwrap()
+                .is_empty()
+        );
+    }
+    spec["paths"]["/widgets"]["post"]
+        .as_object_mut()
+        .unwrap()
+        .remove("operationId");
+    assert!(discover(&spec).is_empty());
 }

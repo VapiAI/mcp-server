@@ -50,7 +50,7 @@ fn policy(
     method: &str,
     path: &str,
     standard: bool,
-    alpha: bool,
+    alpha_id: Option<&str>,
 ) -> Option<(&'static str, bool)> {
     if !standard && name.starts_with("campaigns.") {
         return None;
@@ -63,11 +63,15 @@ fn policy(
     if fields.next()? != method || fields.next()? != path {
         return None;
     }
-    let policy = match (fields.nth(1)?, fields.next(), alpha) {
-        (tool, None, false) => tool,
-        ("alpha", Some(tool), true) => tool,
+    let scope_or_tool = fields.nth(1)?;
+    let policy = match (scope_or_tool, alpha_id) {
+        ("alpha", Some(id)) if fields.next() == Some(id) => fields.next()?,
+        (tool, None) => tool,
         _ => return None,
     };
+    if fields.next().is_some() {
+        return None;
+    }
     match policy {
         "read" if method == "GET" => Some(("read", false)),
         "write" if method != "DELETE" => Some(("write", false)),
@@ -84,7 +88,7 @@ pub fn is_list(operation: &str) -> bool {
 }
 
 impl Catalog {
-    /// Only the server's verified capability lookup may supply alpha operation IDs.
+    /// Only the server's verified capability lookup may supply OpenAPI operation IDs.
     pub async fn load(verified_alpha: &BTreeSet<String>) -> Result<Self, Failure> {
         let standard = std::env::var("VAPI_MCP_CLIENT").as_deref() == Ok("standard");
         Self::load_with(PathBuf::from("vapi"), OPERATIONS, standard, verified_alpha).await
@@ -189,6 +193,34 @@ async fn discovery(executable: &Path, alpha: bool) -> Result<(Value, Value), Fai
     Ok((schema, spec))
 }
 
+fn operation_id_counts(spec: &Value) -> BTreeMap<&str, usize> {
+    const METHODS: [&str; 8] = [
+        "get", "put", "post", "delete", "options", "head", "patch", "trace",
+    ];
+    let mut counts = BTreeMap::new();
+    for section in ["paths", "webhooks"] {
+        for path in spec[section]
+            .as_object()
+            .into_iter()
+            .flat_map(|paths| paths.values())
+        {
+            for method in METHODS {
+                if let Some(id) = path[method]["operationId"].as_str() {
+                    *counts.entry(id).or_default() += 1;
+                }
+            }
+        }
+    }
+    counts
+}
+
+fn valid_operation_id(id: &str) -> bool {
+    id.as_bytes().first().is_some_and(u8::is_ascii_alphanumeric)
+        && id
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"_.-".contains(&b))
+}
+
 fn discover_routes(
     reviewed: &str,
     schema: &Value,
@@ -197,6 +229,7 @@ fn discover_routes(
     verified_alpha: Option<&BTreeSet<String>>,
 ) -> Result<BTreeMap<String, Route>, Failure> {
     let mut routes = BTreeMap::new();
+    let id_counts = verified_alpha.map_or_else(BTreeMap::new, |_| operation_id_counts(spec));
     for op in schema["operations"]
         .as_array()
         .ok_or("Expected an operation list from vapi --schema")?
@@ -210,13 +243,21 @@ fn discover_routes(
         };
         let def = &spec["paths"][path][method.to_lowercase()];
         let alpha = def["x-fern-availability"] == "alpha";
-        if !def.is_object()
-            || alpha != verified_alpha.is_some()
-            || verified_alpha.is_some_and(|grants| !grants.contains(name))
-        {
+        if !def.is_object() || alpha != verified_alpha.is_some() {
             continue;
         }
-        if let Some((tool, approval)) = policy(reviewed, name, method, path, standard, alpha) {
+        let alpha_id = match verified_alpha {
+            Some(grants) => {
+                let Some(id) = def["operationId"].as_str().filter(|id| {
+                    valid_operation_id(id) && grants.contains(*id) && id_counts.get(id) == Some(&1)
+                }) else {
+                    continue;
+                };
+                Some(id)
+            }
+            None => None,
+        };
+        if let Some((tool, approval)) = policy(reviewed, name, method, path, standard, alpha_id) {
             routes.insert(
                 name.to_owned(),
                 Route {
@@ -409,7 +450,7 @@ async fn invoke(
 #[test]
 fn only_reviewed_routes_are_exposed() {
     let policy =
-        |name, method, path, standard| policy(OPERATIONS, name, method, path, standard, false);
+        |name, method, path, standard| policy(OPERATIONS, name, method, path, standard, None);
     assert_eq!(
         policy("assistants.delete", "DELETE", "/assistant/{id}", true),
         Some(("write", true))

@@ -52,6 +52,7 @@ jobs:
           npm ci --ignore-scripts
           npm install --prefix "$RUNNER_TEMP/vapi" --no-audit --no-fund @vapi-ai/cli@1.0.1
           export PATH="$RUNNER_TEMP/vapi/node_modules/.bin:$PATH"
+          cargo test --locked --manifest-path v3/Cargo.toml scoped_pinned_cli_lists_assistants -- --ignored
           node v3/regenerate.mjs
           node --import tsx --test v3/test/*.integration.ts
 

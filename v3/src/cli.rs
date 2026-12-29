@@ -35,6 +35,7 @@ pub struct Catalog {
     pub spec: Value,
     pub routes: BTreeMap<String, Route>,
     scoped: bool,
+    alpha: bool,
     read_only: bool,
     executable: PathBuf,
     assistant_versions: AssistantVersionLookup,
@@ -136,18 +137,31 @@ impl Catalog {
             return Err(format!("Incompatible CLI. {}", cli_install_hint()).into());
         }
         let scoped = matches!(scope, CatalogScope::Scoped(_));
+        // 1.0.1 accepts --alpha for discovery but rejects it on commands.
+        // Only select the inclusive view for a grant in the reviewed alpha catalog.
+        let alpha = matches!(scope, CatalogScope::Scoped(Some(ids)) if reviewed.lines().any(|row| {
+            let mut fields = row.split('\t').skip(4);
+            fields.next() == Some("alpha") && fields.next().is_some_and(|id| ids.contains(id))
+        }));
         let (schema, spec) = match scope {
-            CatalogScope::Legacy => discovery(&executable, false).await?,
-            CatalogScope::Scoped(Some(ids)) if !ids.is_empty() => {
-                discovery(&executable, true).await?
+            CatalogScope::Scoped(ids) if ids.is_none_or(BTreeSet::is_empty) => {
+                (json!({"operations": []}), Value::Null)
             }
-            CatalogScope::Scoped(_) => (json!({"operations": []}), Value::Null),
+            _ => discovery(&executable, alpha).await?,
         };
-        let routes = discover_routes(reviewed, &schema, &spec, standard, scope, read_only)?;
+        let mut routes = discover_routes(reviewed, &schema, &spec, standard, scope, read_only)?;
         if !scoped && !routes.contains_key("assistants.list") {
             return Err("Incompatible CLI catalog".into());
         }
         let assistant_versions = assistant_version_lookup(reviewed, &schema, &routes, scoped);
+        if scoped
+            && (assistant_versions != AssistantVersionLookup::Cli
+                || !routes
+                    .get("assistants.get")
+                    .is_some_and(|route| route.tool == "read"))
+        {
+            routes.remove("calls.create");
+        }
         let spec = if scoped {
             schema_scope::project(&spec, routes.values())
         } else {
@@ -157,6 +171,7 @@ impl Catalog {
             spec,
             routes,
             scoped,
+            alpha,
             read_only,
             executable,
             assistant_versions,
@@ -250,7 +265,7 @@ impl Catalog {
             write: route.tool != "read",
             approval: route.approval,
             // The command must run against the same CLI view that defined it.
-            alpha: self.scoped,
+            alpha: self.alpha,
             executable: &self.executable,
         })
     }

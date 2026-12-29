@@ -222,7 +222,7 @@ async fn a_restricted_session_lists_and_reads_only_granted_surfaces() {
     }
     assert_eq!(
         fixture.dispatches(),
-        "--alpha skills list\n--alpha widgets list\n--alpha assistants get-version\n"
+        "skills list\nwidgets list\nassistants get-version\n"
     );
     client.cancel().await.unwrap();
 }
@@ -259,6 +259,82 @@ async fn missing_or_empty_grants_cannot_activate_legacy_fallback() {
             Some(true)
         );
         client.cancel().await.unwrap();
+    }
+    assert!(fixture.dispatches().is_empty());
+}
+
+#[tokio::test]
+#[ignore = "requires the pinned CLI installed by the stdio CI step"]
+async fn scoped_pinned_cli_lists_assistants() {
+    let fixture = Fixture::new();
+    let api = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    fs::write(
+        fixture.directory.join("vapi.url"),
+        format!("http://{}", api.local_addr().unwrap()),
+    )
+    .unwrap();
+    let grants = BTreeSet::from(["AssistantController_findAll".to_owned()]);
+    let catalog = Catalog::load_with(
+        fixture.executable.clone(),
+        OPERATIONS,
+        false,
+        CatalogScope::Scoped(Some(&grants)),
+        true,
+    )
+    .await
+    .unwrap();
+    assert_eq!(catalog.routes.len(), 1);
+    assert!(!catalog.alpha);
+    let receiver = tokio::spawn(async move {
+        let (mut stream, _) = api.accept().await.unwrap();
+        let mut reader = tokio::io::BufReader::new(&mut stream);
+        use tokio::io::AsyncBufReadExt;
+        let mut line = String::new();
+        reader.read_line(&mut line).await.unwrap();
+        assert!(line.starts_with("GET /assistant "));
+        while !line.ends_with("\r\n\r\n") {
+            assert_ne!(reader.read_line(&mut line).await.unwrap(), 0);
+        }
+        stream
+            .write_all(
+                b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\nContent-Length: 2\r\n\r\n[]",
+            )
+            .await
+            .unwrap();
+    });
+    let result = catalog
+        .prepare_read("assistants.list", &json!({}))
+        .unwrap()
+        .send()
+        .await
+        .unwrap();
+    assert_eq!(result, json!([]));
+    receiver.await.unwrap();
+}
+
+#[tokio::test]
+async fn scoped_calls_require_both_preflight_reads() {
+    let fixture = Fixture::new();
+    for (assistant, version) in [(false, false), (true, false), (false, true), (true, true)] {
+        let mut ids = BTreeSet::from(["createFixtureCall".to_owned()]);
+        if assistant {
+            ids.insert("getFixtureAssistant".to_owned());
+        }
+        if version {
+            ids.insert("getFixtureVersion".to_owned());
+        }
+        let server = fixture
+            .server(CatalogScope::Scoped(Some(&ids)), false)
+            .await;
+        let enabled = assistant && version;
+        let tools = serde_json::to_string(&server.tools()).unwrap();
+        assert_eq!(tools.contains("calls.create"), enabled);
+        let catalog = learn::reference(&server.catalog, "catalog", &json!({})).unwrap();
+        assert_eq!(catalog.get("calls.create").is_some(), enabled);
+        assert_eq!(
+            resources::read(&server, "vapi://operations/calls.create".into()).is_ok(),
+            enabled
+        );
     }
     assert!(fixture.dispatches().is_empty());
 }
@@ -304,14 +380,16 @@ async fn write_and_call_permissions_do_not_grant_implicit_reads() {
     assert!(!warning.contains("assistants.get"));
     assert!(!warning.contains("preserveMessages"));
     let edit = json!({"operation":"assistants.update","params":{"id":"fixture-assistant"},"edit":{"appendSystemPrompt":"fixture suffix"}});
-    for (tool, args) in [("write", edit), ("act", call.clone())] {
-        let result = invoke_tool(&client, tool, args).await;
-        assert_eq!(result.is_error, Some(true));
-        assert_eq!(
-            result.structured_content.unwrap()["error"],
-            "Unknown operation"
-        );
-    }
+    let result = invoke_tool(&client, "write", edit).await;
+    assert_eq!(result.is_error, Some(true));
+    assert_eq!(
+        result.structured_content.unwrap()["error"],
+        "Unknown operation"
+    );
+    assert_eq!(
+        invoke_tool(&client, "act", call.clone()).await.is_error,
+        Some(true)
+    );
     assert!(fixture.dispatches().is_empty());
     client.cancel().await.unwrap();
 
@@ -345,13 +423,7 @@ async fn write_and_call_permissions_do_not_grant_implicit_reads() {
     );
     let response = invoke_tool(&client, "act", call).await;
     assert_eq!(response.is_error, Some(true));
-    assert!(
-        response.structured_content.unwrap()["error"]
-            .as_str()
-            .unwrap()
-            .contains("version lookup is unavailable")
-    );
-    assert_eq!(fixture.dispatches(), "--alpha assistants get\n");
+    assert!(fixture.dispatches().is_empty());
     client.cancel().await.unwrap();
 }
 

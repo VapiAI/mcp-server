@@ -6,19 +6,22 @@ import { registerCallTools } from './call.js';
 import { registerCallHealthTools } from './call-health.js';
 import { registerLegacyKnowledgeTools } from './legacy-knowledge.js';
 import { registerPhoneNumberTools } from './phone-number.js';
+import { registerSkillTools } from './skill.js';
 import { registerKnowledgeTool } from './read-vapi/index.js';
 import { PublicSkills } from './read-vapi/modes/skills.js';
 import { registerSimulationTools } from './simulation.js';
 import { registerToolTools } from './tool.js';
 
-// options.callHealth lists the goal and Call Health issue tools. The caller
-// decides per connection (the hosted server from the org's `call-health`
-// flag); there is no environment default here, so one host setting cannot
-// list them on every connection it serves.
+// options.callHealth lists the goal and Call Health issue tools, and
+// options.skills the assistant skill tools plus skillIds/skillRefs on
+// create_assistant and update_assistant. The caller decides per connection
+// (the hosted server from the org's `call-health` and `enable-skills` flags);
+// there is no environment default here, so one host setting cannot list them
+// on every connection it serves.
 export const registerAllTools = (
   server: McpServer,
   vapiClient: VapiClient,
-  options: { callHealth?: boolean; legacyKnowledgeTools?: boolean } = {}
+  options: { callHealth?: boolean; skills?: boolean; legacyKnowledgeTools?: boolean } = {}
 ) => {
   const skills = new PublicSkills();
   registerKnowledgeTool(server, vapiClient, skills);
@@ -30,11 +33,12 @@ export const registerAllTools = (
     }
   };
   setLegacyKnowledgeToolsEnabled(options.legacyKnowledgeTools ?? true);
-  registerAssistantTools(server, vapiClient);
+  registerAssistantTools(server, vapiClient, { skills: options.skills });
   registerCallTools(server, vapiClient);
   registerPhoneNumberTools(server, vapiClient);
   registerToolTools(server, vapiClient);
   registerSimulationTools(server, vapiClient);
   if (options.callHealth) registerCallHealthTools(server, vapiClient);
+  if (options.skills) registerSkillTools(server, vapiClient);
   return { setLegacyKnowledgeToolsEnabled };
 };

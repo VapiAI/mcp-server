@@ -19,6 +19,8 @@ const movedFields: Record<string, string> = {
   'llm.toolIds': 'Pass saved tool IDs in toolIds instead.',
   'llm.tools': 'Create the tool with create_tool and pass its ID in toolIds instead.',
   'llm.toolRefs': 'Pass saved tool IDs in toolIds instead.',
+  'llm.skillIds': 'Pass skill IDs in skillIds instead.',
+  'llm.skillRefs': 'Pass version-pinned skills in skillRefs instead.',
 };
 const MAX_OPTIONS = 8;
 const at = (input: unknown, path: PropertyKey[]) => path.reduce<unknown>((value, key) =>

@@ -1,0 +1,230 @@
+{
+  "assistantSkillFields": {
+    "skillIds": {
+      "description": "[BETA] Skills the assistant can load during calls; each follows its latest version. Replaces the list; [] detaches all. Max 20 skills.",
+      "items": {
+        "description": "Skill ID.",
+        "format": "uuid",
+        "type": "string"
+      },
+      "maxItems": 20,
+      "type": "array"
+    },
+    "skillRefs": {
+      "description": "[BETA] Skills pinned to a version; needs assistant versioning. A pin wins over the same skill in skillIds. Replaces the list; [] unpins all.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "skillId": {
+            "description": "Skill ID.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "version": {
+            "description": "Version label, e.g. v2.",
+            "pattern": "^v[1-9]\\d*$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "skillId",
+          "version"
+        ],
+        "type": "object"
+      },
+      "maxItems": 20,
+      "type": "array"
+    }
+  },
+  "tools": [
+    {
+      "name": "create_assistant_skill",
+      "description": "[BETA] Creates an assistant skill: instructions a saved assistant loads during a call when the conversation matches its description. Pass a SKILL.md file's text in skillMd, or name, description and content. Then attach it to a saved assistant with update_assistant skillIds. Skills are in private beta.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "description": "Markdown instructions the assistant loads during the call (at most 20,000 characters). Supports call variables such as {{customer.number}}.",
+            "maxLength": 20000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "description": {
+            "description": "What the skill covers and when to use it. The assistant reads this to decide when to load it.",
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": "string"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": {},
+                "propertyNames": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Any JSON object, stored with the skill and not read by Vapi. null clears."
+          },
+          "name": {
+            "description": "Kebab-case name the assistant loads the skill by, e.g. refund-policy (at most 64 characters).",
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "skillMd": {
+            "description": "A whole SKILL.md: YAML frontmatter with name and description, then the Markdown instructions. Other frontmatter goes to metadata.",
+            "maxLength": 262144,
+            "minLength": 1,
+            "type": "string"
+          },
+          "toolNames": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+                  "type": "string"
+                },
+                "maxItems": 32,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Function names of the assistant tools this skill holds: the assistant can call them only after loading the skill. null clears."
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "get_assistant_skill",
+      "description": "Gets an assistant skill with its instructions (content), tool names and metadata.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "description": "Skill ID from list_assistant_skills.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      }
+    },
+    {
+      "name": "list_assistant_skills",
+      "description": "Lists the organization's assistant skills: instructions a saved assistant loads during a call when the conversation needs them. Pass assistantId to list only the skills attached to that assistant, with the version each uses. Returns summaries; get_assistant_skill returns a skill's instructions. These are Vapi assistant skills, not the coding-agent guides read_vapi serves.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "assistantId": {
+            "description": "Only the skills attached to this saved assistant, with the version each uses. Omit to list every skill in the organization.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "limit": {
+            "description": "Skills per page (1-100; default 50). Ignored with assistantId.",
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "page": {
+            "description": "Page number (default 1). Ignored with assistantId.",
+            "maximum": 9007199254740991,
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      }
+    },
+    {
+      "name": "update_assistant_skill",
+      "description": "[BETA] Updates an assistant skill; omitted fields keep their values. Pass skillMd to replace it from a SKILL.md file. Assistants that list the skill in skillIds use the change on their next call; skillRefs pins keep their version.",
+      "inputSchema": {
+        "$schema": "http://json-schema.org/draft-07/schema#",
+        "additionalProperties": false,
+        "properties": {
+          "content": {
+            "description": "Markdown instructions the assistant loads during the call (at most 20,000 characters). Supports call variables such as {{customer.number}}.",
+            "maxLength": 20000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "description": {
+            "description": "What the skill covers and when to use it. The assistant reads this to decide when to load it.",
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": "string"
+          },
+          "id": {
+            "description": "Skill ID from list_assistant_skills or create_assistant_skill.",
+            "format": "uuid",
+            "type": "string"
+          },
+          "metadata": {
+            "anyOf": [
+              {
+                "additionalProperties": {},
+                "propertyNames": {
+                  "type": "string"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Any JSON object, stored with the skill and not read by Vapi. null clears."
+          },
+          "name": {
+            "description": "Kebab-case name the assistant loads the skill by, e.g. refund-policy (at most 64 characters).",
+            "maxLength": 64,
+            "minLength": 1,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
+          "skillMd": {
+            "description": "A whole SKILL.md. Replaces name, description, content and metadata (cleared when the file has no other frontmatter).",
+            "maxLength": 262144,
+            "minLength": 1,
+            "type": "string"
+          },
+          "toolNames": {
+            "anyOf": [
+              {
+                "items": {
+                  "pattern": "^[a-zA-Z0-9_-]{1,64}$",
+                  "type": "string"
+                },
+                "maxItems": 32,
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Function names of the assistant tools this skill holds: the assistant can call them only after loading the skill. null clears."
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      }
+    }
+  ]
+}

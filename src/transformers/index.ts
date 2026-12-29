@@ -12,6 +12,7 @@ import {
   UpdateToolInputSchema,
 } from '../schemas/index.js';
 import { legacyToolReplacements } from '../schemas/tool-openapi.js';
+import type { AssistantSkillInput } from '../schemas/skill.js';
 import {
   isRedactedHeader,
   REDACTED,
@@ -22,7 +23,7 @@ import {
 // ===== Assistant Transformers =====
 
 export function transformAssistantInput(
-  input: z.infer<typeof CreateAssistantInputSchema>
+  input: z.infer<typeof CreateAssistantInputSchema> & AssistantSkillInput
 ): Vapi.CreateAssistantDto {
   const assistantDto: any = {
     name: input.name,
@@ -32,6 +33,16 @@ export function transformAssistantInput(
 
   if (input.toolIds && input.toolIds.length > 0) {
     assistantDto.model.toolIds = input.toolIds;
+  }
+
+  // The API stores skills under model, as it does tools. The server SDK
+  // predates these fields, so they are set on the untyped DTO.
+  if (input.skillIds && input.skillIds.length > 0) {
+    assistantDto.model.skillIds = input.skillIds;
+  }
+
+  if (input.skillRefs && input.skillRefs.length > 0) {
+    assistantDto.model.skillRefs = input.skillRefs;
   }
 
   if (input.instructions) {
@@ -59,7 +70,7 @@ export function transformAssistantInput(
 }
 
 export function transformUpdateAssistantInput(
-  input: z.infer<typeof UpdateAssistantInputSchema>,
+  input: z.infer<typeof UpdateAssistantInputSchema> & AssistantSkillInput,
   existing?: Vapi.Assistant
 ): Vapi.UpdateAssistantDto {
   const updateDto: any = {};
@@ -69,9 +80,11 @@ export function transformUpdateAssistantInput(
   }
 
   const hasToolIds = !!input.toolIds && input.toolIds.length > 0;
-  if (input.llm || hasToolIds || input.instructions) {
-    // The API replaces the model object. Prompts, knowledge and tools belong to
-    // the assistant even though the API stores them under model.
+  // An empty skill list is a change: it detaches every skill.
+  const hasSkills = input.skillIds !== undefined || input.skillRefs !== undefined;
+  if (input.llm || hasToolIds || hasSkills || input.instructions) {
+    // The API replaces the model object. Prompts, knowledge, tools and skills
+    // belong to the assistant even though the API stores them under model.
     const existingModel: any = existing?.model ?? {};
     const model: any = input.llm && changesProviderOrModel(existingModel, input.llm)
       ? {
@@ -80,6 +93,8 @@ export function transformUpdateAssistantInput(
           ...(existingModel.tools && { tools: existingModel.tools }),
           ...(existingModel.knowledgeBase && { knowledgeBase: existingModel.knowledgeBase }),
           ...(existingModel.toolRefs && { toolRefs: existingModel.toolRefs }),
+          ...(existingModel.skillIds && { skillIds: existingModel.skillIds }),
+          ...(existingModel.skillRefs && { skillRefs: existingModel.skillRefs }),
         }
       : { ...existingModel };
 
@@ -97,6 +112,14 @@ export function transformUpdateAssistantInput(
 
     if (hasToolIds) {
       model.toolIds = input.toolIds;
+    }
+
+    if (input.skillIds !== undefined) {
+      model.skillIds = input.skillIds;
+    }
+
+    if (input.skillRefs !== undefined) {
+      model.skillRefs = input.skillRefs;
     }
 
     if (input.instructions) {
@@ -176,6 +199,15 @@ export function transformAssistantOutput(
       ...(transcriberModel ? { model: transcriberModel } : {}),
     },
     toolIds: assistant.model?.toolIds || [],
+    // Present only when the assistant has skills. The server SDK predates them.
+    ...skillsOf(assistant.model as { skillIds?: string[] | null; skillRefs?: Array<{ skillId: string; version: string }> | null } | undefined),
+  };
+}
+
+function skillsOf(model?: { skillIds?: string[] | null; skillRefs?: Array<{ skillId: string; version: string }> | null }) {
+  return {
+    ...(model?.skillIds?.length ? { skillIds: model.skillIds } : {}),
+    ...(model?.skillRefs?.length ? { skillRefs: model.skillRefs.map(({ skillId, version }) => ({ skillId, version })) } : {}),
   };
 }
 

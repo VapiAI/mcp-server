@@ -1,0 +1,8 @@
+/snapshot/
+/generated
+/fern/generated/
+/fern/custom/
+/fern/overlay.yml
+/fern/openapi.json
+/fern/openapi-overrides.yml
+/fern/.fern/

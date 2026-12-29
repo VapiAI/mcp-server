@@ -2,6 +2,8 @@
 
 The runner exercises the built package over stdio. It can also run a trusted local server on the same tasks with fresh resource IDs. Its question is whether an agent can complete a task with the available tools. API contract coverage stays outside this suite.
 
+**42 cases** across two environments. [Choose cases](#choose-cases) lists 25 synthetic tasks and 17 staging tasks. Keep the staging diagnostic out of the 41 scored cases. CI runs only the offline controls.
+
 ## Run locally
 
 Use Node 24 and a POSIX environment with `/usr/bin/env`. From the repository root, run the same offline controls as CI.
@@ -23,7 +25,7 @@ The second command also requires `VAPI_STAGING_TOKEN`. Use a dedicated staging a
 
 The comparison executable must speak MCP on stdio and respect `VAPI_BASE_URL` and `VAPI_TOKEN`. Put any required CLI on PATH. The host starts the candidate with a clean environment and a per-trial loopback token. This is **not a sandbox** for untrusted code. The built package uses its normal tool registrations with an isolated client. External knowledge access is disabled in that adapter. Both candidates get the same host conversion of top-level schema alternatives into properties and variant hints. Server validation still applies.
 
-Use --candidate instead of --compare to run only the supplied binary. To check the Rust default catalog without a model or staging credentials, install the matching CLI and run the following from the harness root.
+Use `--candidate` instead of `--compare` to run only the supplied binary. To check the Rust default catalog without a model or staging credentials, install the matching CLI and run the following from the harness root.
 
 ```sh
 node --import tsx eval/catalog.ts /path/to/vapi-mcp /path/to/operations.tsv
@@ -44,6 +46,51 @@ Omit `--cases` to run all cases in the selected environment and split. Start wit
 | Synthetic | extended | C03 finds a transcript among eight calls. C04 retrieves a code near the end. L03 looks up a duration limit. |
 | Staging | extended | T01 retrieves a random function name. W05 changes a greeting and converts minutes to seconds. R07 appends Unicode with exact whitespace. |
 | Staging | diagnostic | R06 probes whether a message can be removed. Absent or null passes. An empty string fails. Keep this separate until support is established. |
+
+### Workflows
+
+Run each environment separately. Omit `--cases` for all 18 synthetic or all six staging workflows.
+
+```sh
+npm run eval:mcp -- --model "$MODEL" --split workflows --cases G01,T03,S03
+npm run eval:mcp -- --model "$MODEL" --split workflows --staging --cases D02,D05
+```
+
+| Synthetic case | What the agent must find |
+| --- | --- |
+| G01 | First assistant name via a phone number and its squad |
+| G02 | Squad member names in configured order |
+| G03 | Squad name for a call |
+| G04 | Assistant name for a call |
+| G05 | E.164 number for a call |
+| T02 | Saved function name from an assistant |
+| T03 | Function name and required parameters, excluding optional ones |
+| O01 | Structured output linked by an assistant’s artifact plan |
+| O02 | Boolean property in that output’s schema |
+| S02 | Simulation name from a run item |
+| S03 | Call ID and end reason from a run item |
+| S04 | Scenario ID via the run item’s simulation |
+| C05 | Customer refund request, excluding agent offers |
+| C06 | Two most recent customer-ended calls, newest first |
+| C07 | Assistant ID on one call |
+| C08 | Customer’s refund reference |
+| C09 | All calls for one assistant, newest first |
+| C10 | Most recent agent refund offer |
+
+[Linked records](../eval/workflows.ts) use randomized IDs and read-only snapshots. History searches cover the latest 12 calls with an older decoy. The grader checks for a successful read, no mutations and the requested answer. It allows different tool sequences. Extra prose around a bare code fails the answer check even when the code is correct.
+
+| Staging case | Expected behavior |
+| --- | --- |
+| D01 | Reverse the callback rule in place |
+| D02 | Change only billing hours when two closing times match |
+| D03 | Change a noun and preserve `{{customer.email}}` |
+| D04 | Insert a line while preserving Unicode and line breaks |
+| D05 | Skip the write when policy already matches |
+| D06 | Skip the write when instructions conflict |
+
+[Prompt edits](../eval/prompt-edits.ts) require a read before any edit and a random escalation code from the prompt as the answer. Independent readback catches edits that look correct in chat but overwrite unrelated settings. For example, replacing both closing times fails D02. A write that leaves the same state still fails D05 and D06.
+
+### Interpreting splits
 
 Use `--split held-out` after freezing changes. Keep development and held-out results separate. These are representative tasks adapted from the earlier experiments. Case labels aid navigation. Historical scores used different fixtures and grading rules.
 

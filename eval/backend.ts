@@ -72,7 +72,11 @@ export async function startBackend(scenario: Scenario) {
       };
       try {
         if (req.headers.authorization !== 'Bearer ' + token) return send(401, {}, true);
-        if (scenario.calls && method === 'GET') {
+        if (synthetic && scenario.records && method === 'GET') {
+          const record = scenario.records[req.url ?? ''];
+          return record ? send(200, record) : send(404, { message: 'Unknown fixture record' });
+        }
+        if (synthetic && scenario.calls && method === 'GET') {
           const url = new URL(req.url!, 'http://localhost');
           if (url.pathname === '/call') {
             const limit = Number(url.searchParams.get('limit') ?? 10);

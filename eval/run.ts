@@ -61,7 +61,7 @@ async function trial(scenario: Scenario, binary?: string) {
       } as ConstructorParameters<typeof HostRunner>[0]);
       const result = await runner.run(scenario.prompt(backend.id), { timeout: { totalMs: 120000 } });
       const after = await backend.snapshot();
-      const checks = grade(scenario, backend.before, after, result.text ?? '');
+      const checks = grade(scenario, backend.before, after, result.text ?? '', backend.events);
       if (scenario.id === 'L03') {
         checks.push({ name: 'looked up a reference', ok: trace.some(call =>
           !call.error && (call.operation === 'schema' || /schema|docs|reference/i.test(call.tool))) });
@@ -87,7 +87,7 @@ async function main() {
   if (!apiKey) throw new Error('Supply --model provider/model and the corresponding provider key');
   if (values.staging && !process.env.VAPI_STAGING_TOKEN) throw new Error('Missing VAPI_STAGING_TOKEN');
   if (!Number.isInteger(trials) || trials < 1 || trials > 5) throw new Error('Use 1–5 trials');
-  if (!['dev', 'held-out', 'diagnostic', 'extended'].includes(values.split)) throw new Error('Invalid split');
+  if (!['dev', 'held-out', 'diagnostic', 'extended', 'workflows'].includes(values.split)) throw new Error('Invalid split');
   const selected = scenarios().filter(s => Boolean(s.synthetic) !== Boolean(values.staging) && s.split === values.split);
   const ids = values.cases?.split(',') ?? selected.map(s => s.id);
   if (!ids.length || ids.some(id => !selected.some(s => s.id === id))) {

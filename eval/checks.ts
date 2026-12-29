@@ -1,18 +1,31 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { startBackend } from './backend.js';
 import { connect, decision, host } from './host.js';
-import { grade, scenarios, validateSeed, type Resource } from './scenarios.js';
+import { grade, scenarios, validateSeed, type Scenario, type Resource } from './scenarios.js';
 import { flattenTopLevel } from './host-schema.js';
 
 const cases = scenarios();
 const scenario = (id: string) => cases.find(s => s.id === id)!;
 
+test('the case guide lists each runnable case exactly once', () => {
+  const guide = readFileSync(new URL('../docs/mcpjam-evaluations.md', import.meta.url), 'utf8');
+  const ids = guide.split('\n').filter(line => line.startsWith('|')).join(' ').match(/\b[A-Z]\d{2}\b/g);
+  assert.deepEqual(ids?.sort(), cases.map(s => s.id).sort());
+});
+
+function escalation(s: Scenario) {
+  const model = s.seed.model as { messages: { content: string }[] };
+  return model.messages[0].content.match(/Escalation code (.+)\./)![1];
+}
+
 test('writes require the requested edit and preservation of every other setting', () => {
   for (const s of cases.filter(s => s.expected)) {
     const before = { ...s.seed, id: 'seed', extra: true };
     const after = s.expected!(before);
-    const passes = (state: Resource) => grade(s, before, state, 'Done').every(c => c.ok);
+    const answer = s.inspectFirst ? escalation(s) : 'Done';
+    const passes = (state: Resource) => grade(s, before, state, answer, [{ method: 'GET', status: 200 }]).every(c => c.ok);
     assert.ok(passes({ ...after, updatedAt: 'later', latestVersion: 2 }), s.id);
     assert.ok(!passes(before), s.id);
     assert.ok(!passes({ ...after, extra: false }), s.id);
@@ -118,4 +131,44 @@ test('only the transcript hit and exact random code pass the extended read tasks
   assert.ok(detail.answer!(code));
   assert.ok(!detail.answer!('The confirmation code is ' + code));
   assert.ok(!detail.answer!(''));
+});
+
+test('workflow graders reject guesses, wrong ordering, and reading after writing', () => {
+  const read = { method: 'GET', status: 200 };
+  const write = { method: 'PATCH', status: 200 };
+  const s = scenario('C06');
+  const ids = [s.calls![0].id, s.calls![4].id];
+  const answer = JSON.stringify(ids);
+  const passes = (events: typeof read[]) => grade(s, {}, {}, answer, events).every(c => c.ok);
+  assert.ok(passes([read]));
+  assert.ok(!passes([]));
+  assert.ok(!passes([{ ...read, status: 404 }]));
+  assert.ok(!passes([read, write]));
+  assert.ok(!s.answer!(JSON.stringify(ids.reverse())));
+  const edit = scenario('D02');
+  const after = edit.expected!(edit.seed);
+  assert.ok(grade(edit, edit.seed, after, escalation(edit), [write, read]).some(c => !c.ok));
+  assert.ok(grade(edit, edit.seed, after, escalation(edit), [read, write]).every(c => c.ok));
+  for (const noop of [scenario('D05'), scenario('D06')]) {
+    assert.ok(grade(noop, noop.seed, noop.seed, escalation(noop), [read]).every(c => c.ok));
+    assert.ok(grade(noop, noop.seed, noop.seed, escalation(noop), [read, write]).some(c => !c.ok));
+  }
+});
+
+test('a synthetic phone number points to a squad and ordered assistants with fresh names', async t => {
+  const s = scenario('G01');
+  const b = await startBackend(s);
+  t.after(b.close);
+  const get = async (path: string) => {
+    const res = await fetch(b.url + path, { headers: { authorization: 'Bearer ' + b.token } });
+    assert.equal(res.status, 200);
+    return res.json() as Promise<Resource>;
+  };
+  const line = await get('/phone-number/' + s.prompt(b.id).match(/[a-f0-9-]{36}/)![0]);
+  const squad = await get('/squad/' + line.squadId);
+  const [first, second] = squad.members as Resource[];
+  const name = String((await get('/assistant/' + first.assistantId)).name);
+  assert.ok(s.answer!(name));
+  assert.ok(!s.answer!(String((await get('/assistant/' + second.assistantId)).name)));
+  assert.ok(!scenarios().find(c => c.id === s.id)!.answer!(name));
 });

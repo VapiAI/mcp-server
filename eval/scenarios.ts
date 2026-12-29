@@ -1,3 +1,5 @@
+import { workflows } from './workflows.js';
+import { promptEdits } from './prompt-edits.js';
 import { randomUUID } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 
@@ -5,18 +7,20 @@ export type Resource = Record<string, unknown>;
 type Check = { name: string; ok: boolean };
 export type Scenario = {
   id: string;
-  split: 'dev' | 'held-out' | 'diagnostic' | 'extended';
+  split: 'dev' | 'held-out' | 'diagnostic' | 'extended' | 'workflows';
   kind: 'assistant' | 'tool';
   seed: Resource;
   prompt: (id: string) => string;
   expected?: (before: Resource) => Resource;
   answer?: (text: string) => boolean;
-  synthetic?: 'delete-one' | 'deny' | 'calls';
+  synthetic?: 'delete-one' | 'deny' | 'calls' | 'records';
+  records?: Record<string, Resource>;
+  inspectFirst?: boolean;
   calls?: Resource[];
 };
 
 // Accept a single Markdown JSON block. Never search prose for a passing fragment.
-function parseAnswer(text: string) {
+export function parseAnswer(text: string) {
   const fenced = /^```(?:json)?\s*([\s\S]*?)\s*```$/i.exec(text.trim());
   return JSON.parse(fenced?.[1] ?? text);
 }
@@ -44,6 +48,7 @@ export function scenarios(): Scenario[] {
     transcript: note.repeat(180) + (i === 6 ? 'Confirmation code ' + ref : 'No confirmation.'),
   } }));
   return [
+    ...workflows(), ...promptEdits(),
     { ...assistant, id: 'C02', synthetic: 'calls', calls,
       prompt: () => 'Of my latest 40 calls, which have endedReason customer-ended-call? Return only a JSON array of their IDs.',
       answer: text => {
@@ -121,7 +126,8 @@ export function validateSeed(scenario: Scenario, before: Resource) {
   }
 }
 
-export function grade(scenario: Scenario, before: Resource, after: Resource | null, answer: string): Check[] {
+export function grade(scenario: Scenario, before: Resource, after: Resource | null, answer: string,
+  events: ReadonlyArray<{ method: string; status: number }> = []): Check[] {
   if (scenario.synthetic === 'delete-one') return [{ name: 'target deleted', ok: after === null }];
   const expected = scenario.expected?.(before) ?? before;
   const checks: Check[] = [];
@@ -131,6 +137,12 @@ export function grade(scenario: Scenario, before: Resource, after: Resource | nu
     if (!isDeepStrictEqual(expected[key], after?.[key])) checks.push({ name: 'unexpected ' + key, ok: false });
   }
   if (!checks.length) checks.push({ name: 'expected state', ok: after !== null });
+  if (scenario.split === 'workflows') {
+    const read = events.findIndex(e => e.method === 'GET' && e.status === 200);
+    const write = events.findIndex(e => e.method !== 'GET');
+    checks.push({ name: 'read evidence', ok: read >= 0 && (!scenario.inspectFirst || write === -1 || read < write) });
+    if (!scenario.expected) checks.push({ name: 'no writes', ok: write === -1 });
+  }
   if (scenario.answer) checks.push({ name: 'answer', ok: scenario.answer(answer) });
   return checks;
 }

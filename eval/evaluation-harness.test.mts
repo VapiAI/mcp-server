@@ -13,6 +13,8 @@ import {
   type CaseName,
 } from './case-definitions.js';
 import { flattenTopLevel } from './normalize-tool-schemas.js';
+import type { CliOperation } from './cli-availability.js';
+import { readReviewedPolicies } from './reviewed-policies.js';
 
 const cases = scenarios();
 const scenario = (name: CaseName) => cases.find((s) => s.name === name)!;
@@ -43,6 +45,69 @@ test('the case guide lists each runnable case exactly once', () => {
     .join(' ')
     .match(/\b[A-Z]\d{2}\b/g);
   assert.deepEqual(ids?.sort(), cases.map((s) => s.id).sort());
+});
+
+const cliOperations = new Map<string, CliOperation>([
+  ['assistants.get', {
+    operation: 'assistants.get', httpMethod: 'GET', path: '/assistant/{id}', availability: 'beta',
+  }],
+  ['records.list', {
+    operation: 'records.list', httpMethod: 'GET', path: '/records', availability: 'preview',
+  }],
+  ['widgets.list', {
+    operation: 'widgets.list', httpMethod: 'GET', path: '/widgets', availability: 'alpha',
+    openApiOperationId: 'WidgetsController_list.v2',
+  }],
+]);
+const assistantRow = 'assistants.get\tGET\t/assistant/{id}\tfixture';
+const widgetRow = 'widgets.list\tGET\t/widgets\tfixture';
+const readPolicy = assistantRow + '\tread';
+
+test('reviewed policies accept ordinary and alpha rows from the inclusive CLI', () => {
+  const manifest = [
+    '# reviewed operations',
+    readPolicy,
+    'records.list\tGET\t/records\tfixture\tread',
+    widgetRow + '\talpha\tWidgetsController_list.v2\tblocked',
+  ].join('\r\n');
+  assert.deepEqual([...readReviewedPolicies(manifest, cliOperations)], [
+    ['assistants.get', 'read'],
+    ['records.list', 'read'],
+    ['widgets.list', 'blocked'],
+  ]);
+});
+
+test('alpha rows require exactly seven columns and a valid matching OpenAPI operation ID', () => {
+  const readAlpha = (columns: string) =>
+    readReviewedPolicies(widgetRow + '\talpha\t' + columns, cliOperations);
+
+  assert.throws(() => readAlpha('read'), /invalid column count/);
+  assert.throws(() => readAlpha('WidgetsController_list.v2\tread\textra'), /invalid column count/);
+  for (const id of ['', ' WidgetsController_list.v2', '.list', 'widgets/list']) {
+    assert.throws(() => readAlpha(id + '\tread'), /invalid OpenAPI operation ID/);
+  }
+  for (const id of ['widgets.list', 'WidgetsController_other']) {
+    assert.throws(() => readAlpha(id + '\tread'), /OpenAPI operation ID mismatch/);
+  }
+  assert.throws(() => readAlpha('WidgetsController_list.v2\treview'), /invalid operation name or policy/);
+});
+
+test('reviewed row maturity must match the CLI in both directions', () => {
+  assert.throws(() => readReviewedPolicies(widgetRow + '\tread', cliOperations), /alpha maturity mismatch/);
+  assert.throws(
+    () => readReviewedPolicies(assistantRow + '\talpha\tAssistantsController_get\tread', cliOperations),
+    /alpha maturity mismatch/,
+  );
+});
+
+test('ordinary reviewed rows still validate count, route, policy and unique name', () => {
+  const read = (row: string) => readReviewedPolicies(row, cliOperations);
+  assert.throws(() => read(readPolicy + '\textra'), /invalid column count/);
+  assert.throws(() => read(readPolicy.replace('GET', 'POST')), /HTTP method mismatch/);
+  assert.throws(() => read(readPolicy.replace('/assistant/', '/assistants/')), /route mismatch/);
+  assert.throws(() => read(assistantRow + '\treview'), /invalid operation name or policy/);
+  assert.throws(() => read(readPolicy.replace('assistants.get', 'assistants.unknown')), /absent from CLI/);
+  assert.throws(() => read(readPolicy + '\n' + readPolicy), /duplicate operation/);
 });
 
 function escalation(s: Scenario) {

@@ -7,7 +7,9 @@ type Operation = {
   path: string;
   availability?: string;
 };
-type Spec = { paths: Record<string, Record<string, { 'x-fern-availability'?: string }>> };
+export type CliOperation = Operation & { openApiOperationId?: string };
+type OpenApiOperation = { 'x-fern-availability'?: string; operationId?: string };
+type Spec = { paths: Record<string, Record<string, OpenApiOperation>> };
 
 function cliJson<T>(args: string[]): T {
   return JSON.parse(execFileSync('vapi', args, {
@@ -21,14 +23,14 @@ function cliJson<T>(args: string[]): T {
 function inventory(flags: string[]) {
   const { operations } = cliJson<{ operations: Operation[] }>([...flags, '--schema']);
   const spec = cliJson<Spec>([...flags, '--spec']);
-  const operationsByName = new Map<string, Operation>();
+  const operationsByName = new Map<string, CliOperation>();
   for (const op of operations) {
     assert.ok(op.operation && op.httpMethod && op.path, 'Invalid CLI schema operation');
     const definition = spec.paths[op.path]?.[op.httpMethod.toLowerCase()];
     assert.ok(definition, 'Missing CLI OpenAPI route for ' + op.operation);
     assert.equal(op.availability, definition['x-fern-availability'], op.operation);
     assert.ok(!operationsByName.has(op.operation), 'Duplicate CLI operation ' + op.operation);
-    operationsByName.set(op.operation, op);
+    operationsByName.set(op.operation, { ...op, openApiOperationId: definition.operationId });
   }
   assert.ok(operationsByName.size, 'Empty CLI inventory');
   return { operationsByName, spec };

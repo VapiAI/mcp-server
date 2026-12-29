@@ -7,6 +7,7 @@ import { connect, host } from './mcpjam-client.js';
 import { scenarios } from './build-scenarios.js';
 import type { Resource } from './case-definitions.js';
 import { checkCliAvailability } from './cli-availability.js';
+import { readReviewedPolicies } from './reviewed-policies.js';
 import { verifyResponseBudget } from './verify-response-budget.js';
 
 const localOperations = {
@@ -136,19 +137,7 @@ const [, , binaryPath, manifest] = process.argv;
 if (!binaryPath || !manifest) throw new Error('Supply a v3 binary and its operations.tsv');
 const binary = resolve(binaryPath);
 const inventory = checkCliAvailability();
-const policies = new Map<string, string>();
-for (const row of (await readFile(manifest, 'utf8')).split(/\r?\n/)) {
-  if (!row || row.startsWith('#')) continue;
-  const [name, method, path, , policy] = row.split('\t');
-  assert.ok(name && ['read', 'write', 'write-approved', 'act', 'blocked'].includes(policy), row);
-  assert.ok(!policies.has(name), 'Duplicate manifest operation ' + name);
-  const operation = inventory.inclusive.get(name);
-  assert.ok(operation, 'Manifest operation absent from CLI inventory: ' + name);
-  assert.equal(operation.httpMethod, method, name);
-  assert.equal(operation.path, path, name);
-  policies.set(name, policy);
-}
-assert.ok(policies.size, 'Manifest is empty');
+const policies = readReviewedPolicies(await readFile(manifest, 'utf8'), inventory.inclusive);
 
 for (const profile of [{}, { client: 'anthropic' }, { client: 'standard' }, {
   client: 'standard', readOnly: true,

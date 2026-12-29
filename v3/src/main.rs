@@ -373,7 +373,12 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .map(|s| read_only(&s.to_string_lossy()))
         .transpose()?
         .unwrap_or(false);
-    let catalog = tokio::time::timeout(Duration::from_secs(15), cli::Catalog::load()).await??;
+    // The preview has no verified capability source. Start with no alpha grants.
+    let catalog = tokio::time::timeout(
+        Duration::from_secs(15),
+        cli::Catalog::load(&Default::default()),
+    )
+    .await??;
     Server {
         snapshots: Default::default(),
         pending: Default::default(),

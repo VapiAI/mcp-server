@@ -6,19 +6,21 @@ import {createHash} from 'node:crypto';
 const table = new URL('./operations.tsv',import.meta.url);
 const previous = readFileSync(table,'utf8');
 const rows = new Map(previous.trim().split('\n').slice(1).map(line => {
-  const [name,method,path,hash,tool] = line.split('\t');
-  return [name,{method,path,hash,tool}];
+  const [name,method,path,hash,scopeOrTool,alphaTool] = line.split('\t');
+  const alpha = scopeOrTool === 'alpha';
+  return [name,{method,path,hash,alpha,tool:alpha ? alphaTool : scopeOrTool}];
 }));
-const cli = flag => execFileSync('vapi',[flag],{encoding:'utf8',maxBuffer:32*1024*1024});
-const spec = JSON.parse(cli('--spec'));
-const ops = JSON.parse(cli('--schema')).operations;
+const cli = (...args) => execFileSync('vapi',args,{encoding:'utf8',maxBuffer:32*1024*1024});
+const spec = JSON.parse(cli('--alpha','--spec'));
+const ops = JSON.parse(cli('--alpha','--schema')).operations;
 const lines = ['# '+cli('--version').trim()+' | operation method path request-fingerprint policy'];
 let pending = 0;
 const seen = new Set();
 for (const {operation:name,httpMethod:method,path} of ops.sort((a,b)=>a.operation.localeCompare(b.operation,'en'))) {
-  const def = spec.paths[path][method.toLowerCase()];
+  const def = spec.paths[path]?.[method.toLowerCase()];
   if (!def || seen.has(name)) throw Error('Missing or duplicate definition for '+name);
   seen.add(name);
+  const alpha = def['x-fern-availability'] === 'alpha';
   // Include referenced DTOs so a provider field change is visible in review.
   const refs = new Set();
   const hash = createHash('sha256');
@@ -33,13 +35,13 @@ for (const {operation:name,httpMethod:method,path} of ops.sort((a,b)=>a.operatio
   for (const ref of refs) add(spec.components.schemas[ref.split('/').pop()] ?? null);
   const fingerprint = hash.digest('hex').slice(0,16);
   const old = rows.get(name);
-  const same = old && old.method===method && old.path===path && old.hash===fingerprint;
+  const same = old && old.method===method && old.path===path && old.hash===fingerprint && old.alpha===alpha;
   const tool = same ? old.tool : 'review';
   if (!['read','write','write-approved','act','blocked'].includes(tool) || (method==='DELETE' && !['blocked','write-approved','act'].includes(tool))) {
     console.error(name,method,path,'needs review, previously',old?.tool ?? 'absent');
     pending++;
   }
-  lines.push([name,method,path,fingerprint,tool].join('\t'));
+  lines.push([name,method,path,fingerprint,...(alpha ? ['alpha'] : []),tool].join('\t'));
 }
 for (const name of rows.keys()) if (!seen.has(name)) console.error('Removed',name);
 const next = lines.join('\n')+'\n';

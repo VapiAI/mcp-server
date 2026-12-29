@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {spawn, spawnSync} from 'node:child_process';
-import {mkdtempSync, rmSync} from 'node:fs';
+import {randomUUID} from 'node:crypto';
+import {mkdirSync, mkdtempSync, rmSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {createInterface} from 'node:readline';
@@ -54,5 +55,67 @@ test('Local login uses PKCE and stdio reads the CLI credential without VAPI_TOKE
     await client.close();
     await fixture.close();
     rmSync(home,{recursive:true,force:true});
+  }
+});
+
+test('Explicit bearer isolates CLI dispatch from saved profiles', {timeout:20000}, async () => {
+  const directory = mkdtempSync(path.join(tmpdir(), 'vapi-mcp-bearer-'));
+  const explicit = await startFixture();
+  const saved = await startFixture();
+  const config = process.platform === 'darwin'
+    ? path.join(directory, 'Library', 'Application Support', 'vapi')
+    : path.join(directory, 'vapi');
+
+  try {
+    mkdirSync(config, {recursive:true});
+    writeFileSync(path.join(config, 'profiles.toml'),
+      `version = 1\nactive = "saved"\n[profiles.saved]\nbase_url = "${saved.url}"\n`);
+    writeFileSync(path.join(config, 'auth-keyring.json'),
+      JSON.stringify({'bearer#saved':saved.token}), {mode:0o600});
+    writeFileSync(path.join(directory, '.env'),
+      `HOME='${directory}'\nVAPI_PROFILE=saved\n`);
+    explicit.publishAssistantVersion('v1');
+
+    const blank = spawnSync(binary, [], {
+      env:{PATH:process.env.PATH!, VAPI_TOKEN:'  ', VAPI_BASE_URL:explicit.url},
+      cwd:directory, encoding:'utf8', timeout:5000,
+    });
+    assert.equal(blank.status, 1);
+    assert.match(blank.stderr, /VAPI_TOKEN is blank/);
+
+    for (const mode of ['explicit', 'saved']) {
+      const client = new Client({name:`credential-${mode}`,version:'1'});
+      const env = {PATH:process.env.PATH!, HOME:directory, USERPROFILE:directory, APPDATA:directory,
+        XDG_CONFIG_HOME:directory, FERN_CLI_CREDENTIAL_STORE:'file',
+        VAPI_BASE_URL:explicit.url, VAPI_PROFILE:'saved',
+        ...(mode === 'explicit' ? {VAPI_TOKEN:explicit.token} : {})};
+      try {
+        await client.connect(new StdioClientTransport({command:binary, env, cwd:directory}));
+        const reply = await client.callTool({name:'read',arguments:{operation:'assistants.list'}});
+        assert.equal(reply.isError,false,JSON.stringify(reply));
+        if (mode === 'explicit') {
+          const preflight = await client.callTool({name:'act',arguments:{
+            operation:'calls.create',body:{
+              assistantId:explicit.assistant.id,phoneNumberId:randomUUID(),
+              number:'+14155550166',callerName:'Local fixture',
+            },
+          }});
+          assert.equal(preflight.isError,true);
+          assert.match(JSON.stringify(preflight), /Explicit approval required/);
+          assert.deepEqual(explicit.log.map(({method,path}) => [method,path]), [
+            ['GET','/assistant'],
+            ['GET',`/assistant/${explicit.assistant.id}`],
+            ['GET',`/assistant/${explicit.assistant.id}/versions/v1`],
+          ]);
+          assert.equal(saved.log.length,0);
+        } else {
+          assert.equal(explicit.log.length,3);
+          assert.deepEqual(saved.log.map(({path}) => path), ['/assistant']);
+        }
+      } finally { await client.close(); }
+    }
+  } finally {
+    await Promise.all([explicit.close(), saved.close()]);
+    rmSync(directory,{recursive:true,force:true});
   }
 });

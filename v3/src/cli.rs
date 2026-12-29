@@ -1,4 +1,5 @@
 use crate::*;
+use env_bearer::EnvBearer;
 use std::{
     collections::{BTreeMap, BTreeSet},
     path::{Path, PathBuf},
@@ -11,6 +12,7 @@ use tokio::{
 
 #[cfg(all(test, unix))]
 mod alpha_tests;
+mod env_bearer;
 mod schema_scope;
 #[cfg(all(test, unix))]
 mod scoped_tests;
@@ -39,6 +41,7 @@ pub struct Catalog {
     read_only: bool,
     executable: PathBuf,
     assistant_versions: AssistantVersionLookup,
+    bearer: Option<EnvBearer>,
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -121,6 +124,7 @@ impl Catalog {
             standard,
             scope,
             read_only,
+            EnvBearer::load()?,
         )
         .await
     }
@@ -131,8 +135,17 @@ impl Catalog {
         standard: bool,
         scope: CatalogScope<'_>,
         read_only: bool,
+        bearer: Option<EnvBearer>,
     ) -> Result<Self, Failure> {
-        let version = invoke(&executable, false, &["--version"], None, false).await?;
+        let version = invoke(
+            &executable,
+            bearer.as_ref(),
+            false,
+            &["--version"],
+            None,
+            false,
+        )
+        .await?;
         if version != format!("vapi {}", catalog_cli_version(reviewed)) {
             return Err(format!("Incompatible CLI. {}", cli_install_hint()).into());
         }
@@ -147,7 +160,7 @@ impl Catalog {
             CatalogScope::Scoped(ids) if ids.is_none_or(BTreeSet::is_empty) => {
                 (json!({"operations": []}), Value::Null)
             }
-            _ => discovery(&executable, alpha).await?,
+            _ => discovery(&executable, bearer.as_ref(), alpha).await?,
         };
         let mut routes = discover_routes(reviewed, &schema, &spec, standard, scope, read_only)?;
         if !scoped && !routes.contains_key("assistants.list") {
@@ -175,6 +188,7 @@ impl Catalog {
             read_only,
             executable,
             assistant_versions,
+            bearer,
         })
     }
 
@@ -217,7 +231,13 @@ impl Catalog {
                     .send()
                     .await
             }
-            AssistantVersionLookup::LegacyHttp => legacy_assistant_version(id, version).await,
+            AssistantVersionLookup::LegacyHttp => {
+                let bearer = self
+                    .bearer
+                    .as_ref()
+                    .ok_or("Set VAPI_TOKEN to verify published assistant versions")?;
+                legacy_assistant_version(bearer, id, version).await
+            }
             AssistantVersionLookup::Unavailable => Err(
                 "Published assistant version lookup is unavailable in the reviewed CLI catalog"
                     .into(),
@@ -267,6 +287,7 @@ impl Catalog {
             // The command must run against the same CLI view that defined it.
             alpha: self.alpha,
             executable: &self.executable,
+            bearer: self.bearer.as_ref(),
         })
     }
 }
@@ -307,20 +328,19 @@ fn assistant_version_lookup(
     }
 }
 
-async fn legacy_assistant_version(id: &str, version: &str) -> Result<Value, Failure> {
-    let mut url = reqwest::Url::parse(
-        &std::env::var("VAPI_BASE_URL").unwrap_or_else(|_| "https://api.vapi.ai".into()),
-    )
-    .map_err(|_| "Invalid API URL")?;
+async fn legacy_assistant_version(
+    bearer: &EnvBearer,
+    id: &str,
+    version: &str,
+) -> Result<Value, Failure> {
+    let mut url = bearer.base_url.clone();
     url.path_segments_mut()
         .map_err(|_| "Invalid API URL")?
         .pop_if_empty()
         .extend(["assistant", id, "versions", version]);
-    let token = std::env::var("VAPI_TOKEN")
-        .map_err(|_| "Set VAPI_TOKEN to verify published assistant versions")?;
     Ok(http()
         .get(url)
-        .bearer_auth(token)
+        .bearer_auth(&bearer.token)
         .send()
         .await
         .and_then(|r| r.error_for_status())
@@ -330,9 +350,13 @@ async fn legacy_assistant_version(id: &str, version: &str) -> Result<Value, Fail
         .map_err(|_| "Invalid published version")?)
 }
 
-async fn discovery(executable: &Path, alpha: bool) -> Result<(Value, Value), Failure> {
-    let schema = invoke(executable, alpha, &["--schema"], None, false).await?;
-    let spec = invoke(executable, alpha, &["--spec"], None, false).await?;
+async fn discovery(
+    executable: &Path,
+    bearer: Option<&EnvBearer>,
+    alpha: bool,
+) -> Result<(Value, Value), Failure> {
+    let schema = invoke(executable, bearer, alpha, &["--schema"], None, false).await?;
+    let spec = invoke(executable, bearer, alpha, &["--spec"], None, false).await?;
     Ok((schema, spec))
 }
 
@@ -432,6 +456,7 @@ pub struct Request<'a> {
     pub approval: bool,
     alpha: bool,
     executable: &'a Path,
+    bearer: Option<&'a EnvBearer>,
 }
 
 impl Request<'_> {
@@ -443,6 +468,7 @@ impl Request<'_> {
             write,
             alpha,
             executable,
+            bearer,
             ..
         } = self;
         let (group, verb) = name.split_once('.').unwrap();
@@ -466,7 +492,7 @@ impl Request<'_> {
         if body.is_some() {
             args.extend(["--json", "-"])
         }
-        invoke(executable, alpha, &args, body, write).await
+        invoke(executable, bearer, alpha, &args, body, write).await
     }
 }
 
@@ -495,6 +521,7 @@ impl Drop for ProcessGroup {
 
 async fn invoke(
     executable: &Path,
+    bearer: Option<&EnvBearer>,
     alpha: bool,
     args: &[&str],
     body: Option<&Value>,
@@ -502,6 +529,9 @@ async fn invoke(
 ) -> Result<Value, Failure> {
     const MAX: u64 = 16 * 1024 * 1024;
     let mut command = Command::new(executable);
+    if let Some(bearer) = bearer {
+        bearer.configure(&mut command);
+    }
     #[cfg(unix)]
     command.process_group(0);
     let mut child = command

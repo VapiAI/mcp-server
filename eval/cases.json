@@ -27,6 +27,13 @@
     "prompt": "Return the name of the assistant identified by assistantId on call {targetId}. Return only the exact value.",
     "success": "Assistant name for a call."
   },
+  "audit-call-routing": {
+    "id": "G06",
+    "environment": "synthetic",
+    "split": "workflows",
+    "prompt": "Audit call {targetId}. Which assistant is currently assigned to its phone number, and which assistant actually handled the call? Return only JSON {\"configuredAssistant\":\"...\",\"handlingAssistant\":\"...\"} with names.",
+    "success": "Follow the call, phone number and both assistant records. Return the two names in their correct roles. No writes."
+  },
   "saved-function-name": {
     "id": "T02",
     "environment": "synthetic",
@@ -178,6 +185,13 @@
     "success": "Skip the write when instructions conflict.",
     "originalPolicy": "Do not transfer calls.\nBilling: transfer calls immediately.",
     "replacementPolicy": null
+  },
+  "latest-customer-refund-code": {
+    "id": "C11",
+    "environment": "synthetic",
+    "split": "workflows",
+    "prompt": "Among the latest six calls, find the newest one where the customer explicitly asked for a refund. Return only JSON {\"callId\":\"...\",\"orderRef\":\"...\"} using the order reference the customer gave in that call.",
+    "success": "Read the call list and return the matching call ID and customer order reference. Ignore the newer agent offer and the older customer request. No writes."
   },
   "filter-latest-forty": {
     "id": "C02",

@@ -27,7 +27,7 @@ export function grade(
   before: Resource,
   after: Resource | null,
   answer: string,
-  events: ReadonlyArray<{ method: string; status: number }> = [],
+  events: ReadonlyArray<{ method: string; status: number; target?: string }> = [],
 ): Check[] {
   if (scenario.synthetic === 'delete-one') return [{ name: 'target deleted', ok: after === null }];
   const expected = scenario.expected?.(before) ?? before;
@@ -47,6 +47,12 @@ export function grade(
       ok: read >= 0 && (!scenario.inspectFirst || write === -1 || read < write),
     });
     if (!scenario.expected) checks.push({ name: 'no writes', ok: write === -1 });
+  }
+  for (const target of scenario.requiredReads ?? []) {
+    checks.push({
+      name: 'read ' + target,
+      ok: events.some((e) => e.method === 'GET' && e.status === 200 && e.target === target),
+    });
   }
   if (scenario.answer) checks.push({ name: 'answer', ok: scenario.answer(answer) });
   return checks;

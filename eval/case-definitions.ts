@@ -15,6 +15,7 @@ export type Scenario = {
   synthetic?: 'delete-one' | 'deny' | 'calls' | 'records';
   records?: Record<string, Resource>;
   inspectFirst?: boolean;
+  requiredReads?: string[];
   calls?: Resource[];
 };
 

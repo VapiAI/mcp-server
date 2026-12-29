@@ -66,8 +66,8 @@ export async function startBackend(scenario: Scenario) {
     server.on('request', async (req, res) => {
       const method = req.method ?? '';
       const target = req.url === item ? 'seed' : 'other';
-      const send = (status: number, data: unknown, blocked = false) => {
-        events.push({ method, target, status, blocked });
+      const send = (status: number, data: unknown, blocked = false, fixturePath = target) => {
+        events.push({ method, target: fixturePath, status, blocked });
         const result = JSON.stringify(data, (key, value) => key === 'orgId' ? undefined : value);
         res.writeHead(status, { 'content-type': 'application/json' }).end(result);
       };
@@ -75,7 +75,7 @@ export async function startBackend(scenario: Scenario) {
         if (req.headers.authorization !== 'Bearer ' + token) return send(401, {}, true);
         if (synthetic && scenario.records && method === 'GET') {
           const record = scenario.records[req.url ?? ''];
-          return record ? send(200, record) : send(404, { message: 'Unknown fixture record' });
+          return record ? send(200, record, false, req.url) : send(404, { message: 'Unknown fixture record' });
         }
         if (synthetic && scenario.calls && method === 'GET') {
           const url = new URL(req.url!, 'http://localhost');
@@ -85,10 +85,10 @@ export async function startBackend(scenario: Scenario) {
                 [...url.searchParams.keys()].some(key => key !== 'limit')) {
               return send(400, { message: 'This fixture supports only limit (1–101).' });
             }
-            return send(200, scenario.calls.slice(0, limit));
+            return send(200, scenario.calls.slice(0, limit), false, url.pathname);
           }
           const call = scenario.calls.find(c => url.pathname === '/call/' + c.id);
-          return call ? send(200, call) : send(404, {});
+          return call ? send(200, call, false, url.pathname) : send(404, {});
         }
         if (synthetic && method === 'GET' && req.url?.split('?')[0] === collection) {
           return send(200, deleted ? [] : [before]);

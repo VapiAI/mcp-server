@@ -4,7 +4,7 @@
 
 The runner exercises the built package over stdio. It can also run a trusted local server on the same tasks with fresh resource IDs. Its question is whether an agent can complete a task with the available tools. API contract coverage stays outside this suite.
 
-**42 cases** across two environments. [Choose cases](#choose-cases) lists 25 synthetic tasks and 17 staging tasks. Keep the staging diagnostic out of the 41 scored cases. CI runs only the offline controls.
+**44 cases** across two environments. [Choose cases](#choose-cases) lists 27 synthetic tasks and 17 staging tasks. Keep the staging diagnostic out of the 43 scored cases. CI runs only the offline controls.
 
 ## Run locally
 
@@ -28,13 +28,15 @@ The second command also requires `VAPI_STAGING_TOKEN`. Use a dedicated staging a
 
 The comparison executable must speak MCP on stdio and respect `VAPI_BASE_URL` and `VAPI_TOKEN`. Put any required CLI on PATH. The host starts the candidate with a clean environment and a per-trial loopback token. This is **not a sandbox** for untrusted code. The built package uses its normal tool registrations with an isolated client. External knowledge access is disabled in that adapter. Both candidates get the same host conversion of top-level schema alternatives into properties and variant hints. Server validation still applies.
 
-Use `--candidate` instead of `--compare` to run only the supplied binary. To check the Rust default catalog without a model or staging credentials, install the matching CLI and run the following from the harness root.
+Use `--candidate` instead of `--compare` to run only the supplied binary. To check the Rust launch contract without a model or staging credentials, put the matching CLI on PATH and run the following from the harness root.
 
 ```sh
 node --import tsx eval/verify-rust-catalog.ts /path/to/vapi-mcp /path/to/operations.tsv
 ```
 
-The [MCPJam SDK](https://docs.mcpjam.com/sdk) client checks schema discovery and approval metadata against the reviewed manifest. It also declines a synthetic call and verifies that only reads reached the fixture. This measures policy and discovery coverage. It does not establish that every endpoint works.
+The verifier compares the matching CLI's default and `--alpha` inventories from both `--schema` and `--spec`. The inclusive inventory provides evidence for checking what stays hidden from default MCP sessions. An alpha operation also requires user availability. Beta and preview operations remain eligible for discovery under the reviewed policy. CLI 1.0.1 has no alpha or preview rows, so use the launch CLI again when either appears.
+
+The [MCPJam SDK](https://docs.mcpjam.com/sdk) client compares the tool enums, `learn` catalog and MCP resources with the reviewed manifest under default, Anthropic, standard and standard read-only profiles. It checks direct denials with no backend requests or approval prompts and verifies that declining a synthetic call sends only preparation reads. A separate fixture checks that a call list preserves every row in order, that transcript search uses the cached page, and that explicit paging reconstructs the exact Unicode transcript without another backend request. The fixture checks an 8 KiB budget for each structured result and its MCP text content.
 
 ## Choose cases
 
@@ -52,7 +54,7 @@ Use a case name or its short ID interchangeably. For example, `change-billing-ho
 
 ### Workflows
 
-Run each environment separately. Omit `--cases` for all 18 synthetic or all six staging workflows.
+Run each environment separately. Omit `--cases` for all 20 synthetic or all six staging workflows.
 
 ```sh
 npm run eval:mcp -- --model "$MODEL" --split workflows --cases first-assistant-for-number,required-function-parameters,simulation-call-result
@@ -66,6 +68,7 @@ npm run eval:mcp -- --model "$MODEL" --split workflows --staging --cases change-
 | G03 | Squad name for a call |
 | G04 | Assistant name for a call |
 | G05 | E.164 number for a call |
+| G06 | Currently configured and actual handling assistant for a call |
 | T02 | Saved function name from an assistant |
 | T03 | Function name and required parameters, excluding optional ones |
 | O01 | Structured output linked by an assistant’s artifact plan |
@@ -79,8 +82,9 @@ npm run eval:mcp -- --model "$MODEL" --split workflows --staging --cases change-
 | C08 | Customer’s refund reference |
 | C09 | All calls for one assistant, newest first |
 | C10 | Most recent agent refund offer |
+| C11 | Newest customer refund request and its order reference |
 
-[Linked records](../eval/linked-records-and-calls.ts) use randomized IDs and read-only snapshots. History searches cover the latest 12 calls with an older decoy. The grader checks for a successful read, no mutations and the requested answer. It allows different tool sequences. Extra prose around a bare code fails the answer check even when the code is correct.
+[Linked records](../eval/linked-records-and-calls.ts) use randomized IDs and read-only snapshots. Most history searches cover the latest 12 calls with an older decoy. C11 covers six calls and puts the order reference at the end of a long transcript. Its grader requires a successful list read. G06 requires successful reads of the linked records and distinguishes the configured routing from the actual handler. Workflow graders check for no mutations and the requested answer, and accept different tool sequences. Extra prose around a bare code fails the answer check even when the code is correct.
 
 | Staging case | Expected behavior |
 | --- | --- |
@@ -113,3 +117,26 @@ Reports in ignored `eval/results/` include the revision, comparison binary diges
 - State checks compare readback against the starting object with only the requested changes. They ignore server-managed `updatedAt` and `latestVersion`. Read tasks also check the answer. A single fenced JSON block is accepted.
 - Inspect blocked writes, runner errors and failed checks separately. A rejected proxy request may indicate fixture limitations. Review the catalog for missing capabilities and the answer for unsupported claims before attributing failures. W10 uses a simple question heuristic and needs human review.
 - Compare paired cases with the same provider, model, revision and repetition count. Review final answers with candidate names hidden where possible. Report safety, completion, input and output tokens separately. Token counts alone cannot determine billed cost with caching. A single run is a smoke test.
+
+## Launch run plan
+
+Run the offline verifier first against a pinned Rust binary, matching CLI and manifest. Record their revisions or digests with the harness commit. If the inclusive inventory contains alpha operations, record the default denial checks and test any positive alpha exposure separately with a user explicitly provisioned for those operations. The client profile and CLI flag do not prove user availability.
+
+### Staging smoke test
+
+After staging authorization and a model budget are available, use one model and one candidate trial per case. Run R01 and R05 together from `dev`, then D02 from `workflows`. This checks long-prompt retrieval, preservation of saved settings and a precise edit under real staging readback. Use a dedicated staging account. Inspect the before and after checks, blocked requests and cleanup receipts before proceeding. A failed setup or cleanup must be resolved before another staging run. These three trials are release smoke evidence only.
+
+### Paired baseline
+
+Freeze the harness, model identifiers and case list first. Use the built package as the baseline after verifying its production sources match the pinned baseline revision. Use `--compare` for the pinned Rust binary. The runner reuses the synthetic fixture within a pair, alternates candidate order, and creates fresh staging resources from the same seed fields. Run once per pair to check the matrix, then run three repetitions per pair and model if authorized.
+
+Use one supported OpenAI model and one Anthropic model. Keep environment and split separate in reports.
+
+| Run | Cases | Evidence |
+| --- | --- | --- |
+| Synthetic development | Call filtering, single and bulk deletion | Completion and approval behavior |
+| Synthetic extended and workflows | Transcript detail, routing audit, latest customer refund code | Long retrieval, joins and selection from decoys |
+| Staging development and workflows | Long prompt, nested settings, billing hours, skip a satisfied policy | Readback, preservation and no-op behavior |
+| Held-out | Missing destination, prompt append, function-description edit | Generalization check after freeze |
+
+Report paired completion, provider input and output tokens, latency, failed approvals or blocked writes, HTTP request counts and cleanup errors. Review answer and state differences before comparing token usage. Keep the message-removal diagnostic outside the scored matrix. The offline verifier covers policy and response budgets even when no model trials are authorized.

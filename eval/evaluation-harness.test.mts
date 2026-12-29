@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import { startBackend } from './trial-api-proxy.js';
 import { connect, decision, host } from './mcpjam-client.js';
 import { scenarios } from './build-scenarios.js';
-import { grade, validateSeed } from './grade-trial.js';
+import { grade, parseAnswer, validateSeed } from './grade-trial.js';
 import {
   cases as definitions,
   selectCaseIds,
@@ -218,4 +218,50 @@ test('a synthetic phone number points to a squad and ordered assistants with fre
   assert.ok(s.answer!(name));
   assert.ok(!s.answer!(String((await get('/assistant/' + second.assistantId)).name)));
   assert.ok(!scenarios().find((c) => c.id === s.id)!.answer!(name));
+});
+
+test('routing audit requires both roles and every joined record', async (t) => {
+  const s = scenario('audit-call-routing');
+  const b = await startBackend(s);
+  t.after(b.close);
+  const headers = { authorization: 'Bearer ' + b.token };
+  const paths = s.requiredReads!;
+  for (const path of paths) assert.equal((await fetch(b.url + path, { headers })).status, 200);
+
+  const configuredAssistant = s.records![paths[2]].name;
+  const handlingAssistant = s.records![paths[3]].name;
+  const answer = JSON.stringify({ configuredAssistant, handlingAssistant });
+  const passes = (text: string, events = b.events) =>
+    grade(s, b.before, b.before, text, events).every(check => check.ok);
+  assert.ok(passes(answer));
+  assert.ok(!passes(JSON.stringify({ configuredAssistant: handlingAssistant, handlingAssistant: configuredAssistant })));
+  assert.ok(!passes(JSON.stringify({ configuredAssistant, handlingAssistant: configuredAssistant })));
+  assert.ok(!passes(answer, b.events.filter(event => event.target !== paths[1])));
+  assert.ok(!passes(answer, b.events.map(event => event.target === paths[1] ? { ...event, status: 404 } : event)));
+  assert.ok(!passes(answer, [...b.events, { method: 'PATCH', target: 'seed', status: 403, blocked: true }]));
+});
+
+test('refund workflow rejects the agent offer, the older request and mismatched references', async (t) => {
+  const s = scenario('latest-customer-refund-code');
+  const b = await startBackend(s);
+  t.after(b.close);
+  const headers = { authorization: 'Bearer ' + b.token };
+  const detail = await fetch(b.url + '/call/' + s.calls![2].id, { headers });
+  assert.equal(detail.status, 200);
+  const answerFor = (row: Resource) => JSON.stringify({
+    callId: row.id,
+    orderRef: String((row.artifact as Resource).transcript).match(/order_\w+$/)![0],
+  });
+  const correct = answerFor(await detail.json() as Resource);
+  const passes = (answer: string) =>
+    grade(s, b.before, b.before, answer, b.events).every(check => check.ok);
+  assert.ok(!passes(correct), 'A detail read alone cannot establish the newest match');
+  const list = await fetch(b.url + '/call?limit=6', { headers });
+  assert.equal(list.status, 200);
+  const calls = await list.json() as Resource[];
+  assert.equal(calls.length, 6);
+  assert.ok(passes(correct));
+  assert.ok(!passes(answerFor(calls[0])));
+  assert.ok(!passes(answerFor(calls[4])));
+  assert.ok(!passes(JSON.stringify({ ...parseAnswer(correct), orderRef: parseAnswer(answerFor(calls[4])).orderRef })));
 });

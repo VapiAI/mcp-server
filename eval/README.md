@@ -25,7 +25,7 @@ npm run eval:mcp -- --model "$MODEL" --staging --split workflows --cases change-
 
 | File | Responsibility |
 | --- | --- |
-| [cases.json](cases.json) | All 42 user prompts, names, IDs, environments, splits and human-readable success criteria. Only the named placeholders are substituted. |
+| [cases.json](cases.json) | All 44 user prompts, names, IDs, environments, splits and human-readable success criteria. Only the named placeholders are substituted. |
 | [case-definitions.ts](case-definitions.ts) | Types and the link from a case name to its prompt, ID and split. |
 | [build-scenarios.ts](build-scenarios.ts) | Starting data and expected outcomes for the initial 18 tasks, plus the two groups below. |
 | [linked-records-and-calls.ts](linked-records-and-calls.ts) | Synthetic phone, squad, tool, simulation and call records. For example, `first-assistant-for-number` links a phone ID to a squad and expects the first member’s name. |
@@ -37,7 +37,9 @@ npm run eval:mcp -- --model "$MODEL" --staging --split workflows --cases change-
 | [isolated-package-server.mjs](isolated-package-server.mjs) | Starts the built package's tools with local credentials and restricts fetch to the proxy. A supplied comparison binary runs separately. |
 | [trial-api-proxy.ts](trial-api-proxy.ts) | Serves synthetic records or restricts staging requests, reads back state and removes disposable records. |
 | [evaluation-harness.test.mts](evaluation-harness.test.mts) | Offline tests of our graders, fixtures, approval rules and package connection. |
-| [verify-rust-catalog.ts](verify-rust-catalog.ts) | Optional standalone comparison of a Rust binary's discovery and approval policy with its reviewed manifest. |
+| [verify-rust-catalog.ts](verify-rust-catalog.ts) | Optional offline check of a Rust binary’s discovery and direct-call policy against its reviewed manifest. |
+| [cli-availability.ts](cli-availability.ts) | Compares default and inclusive CLI inventories with their OpenAPI routes. |
+| [verify-response-budget.ts](verify-response-budget.ts) | Checks compact call lists, cached search and exact transcript paging with a byte budget. |
 
 ## Add a case
 

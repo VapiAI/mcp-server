@@ -38,7 +38,12 @@ export function host(backend: Backend) {
   return { manager, approvals };
 }
 
-export async function connect(manager: MCPClientManager, backend: Backend, binary?: string) {
+export async function connect(
+  manager: MCPClientManager,
+  backend: Backend,
+  binary?: string,
+  profile?: { client?: 'standard' | 'anthropic'; readOnly?: boolean },
+) {
   // MCPJam merges process.env into stdio configuration. Start with an empty
   // environment so even an unrelated provider or staging key stays in the host.
   await manager.connectToServer('candidate', {
@@ -46,6 +51,8 @@ export async function connect(manager: MCPClientManager, backend: Backend, binar
     args: [
       '-i', 'PATH=' + (process.env.PATH ?? ''), 'VAPI_TOKEN=' + backend.token,
       'VAPI_BASE_URL=' + backend.url, 'KNOWLEDGE_MIRROR_URL=http://127.0.0.1:1',
+      ...(profile?.client ? ['VAPI_MCP_CLIENT=' + profile.client] : []),
+      ...(profile?.readOnly ? ['VAPI_MCP_READ_ONLY=true'] : []),
       ...(binary ? [binary] : [process.execPath, 'eval/isolated-package-server.mjs']),
     ],
   });

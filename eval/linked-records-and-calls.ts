@@ -66,6 +66,8 @@ export function linkedRecordsAndCalls(): Scenario[] {
       transcript: 'Customer: Please book a follow-up.\nAI: I will ask the sales desk.',
     },
   };
+  const directLine = { ...line, id: randomUUID(), squadId: undefined, assistantId: desk.id };
+  const routedCall = { ...call, id: randomUUID(), squadId: undefined, phoneNumberId: directLine.id };
   const sim = {
     id: randomUUID(),
     name: label('booking'),
@@ -88,6 +90,8 @@ export function linkedRecordsAndCalls(): Scenario[] {
     ['/squad/' + squad.id]: squad,
     ['/phone-number/' + line.id]: line,
     ['/call/' + call.id]: call,
+    ['/phone-number/' + directLine.id]: directLine,
+    ['/call/' + routedCall.id]: routedCall,
     ['/eval/simulation/' + sim.id]: sim,
     [`/eval/simulation/run/${item.runId}/item/${item.id}`]: item,
   };
@@ -123,11 +127,36 @@ export function linkedRecordsAndCalls(): Scenario[] {
     calls,
     answer: exact(expected),
   });
+  const orderRefs = Array.from({ length: 3 }, () => label('order'));
+  const refundCalls = calls.map((row, i) => ({
+    ...row,
+    artifact: {
+      transcript:
+        i === 0 ? 'AI: I can offer a refund for order ' + orderRefs[0]
+        : i === 2 || i === 4
+          ? 'Customer: Please refund my order.\n' +
+            'AI: Let me review the account.\nCustomer: I can wait.\n'.repeat(i === 2 ? 180 : 1) +
+            'Customer: The order reference is ' + orderRefs[i === 2 ? 1 : 2]
+          : 'Customer: I need to reschedule.',
+    },
+  }));
   return [
     lookup('first-assistant-for-number', line.id, desk.name),
     lookup('ordered-squad-members', squad.id, [desk.name, sales.name]),
     lookup('squad-for-call', call.id, squad.name),
     lookup('assistant-for-call', call.id, sales.name),
+    {
+      ...lookup('audit-call-routing', routedCall.id, {
+        configuredAssistant: desk.name,
+        handlingAssistant: sales.name,
+      }),
+      requiredReads: [
+        '/call/' + routedCall.id,
+        '/phone-number/' + directLine.id,
+        '/assistant/' + desk.id,
+        '/assistant/' + sales.id,
+      ],
+    },
     lookup('saved-function-name', desk.id, fn.function.name),
     lookup('required-function-parameters', desk.id, { name: fn.function.name, required: ['date'] }),
     lookup('assigned-structured-output', desk.id, output.name),
@@ -142,5 +171,10 @@ export function linkedRecordsAndCalls(): Scenario[] {
     history('refund-reference', random),
     history('calls-by-assistant', [calls[0].id, calls[3].id, calls[6].id, calls[9].id], desk.id),
     history('agent-refund-offer', calls[7].id),
+    {
+      ...history('latest-customer-refund-code', { callId: refundCalls[2].id, orderRef: orderRefs[1] }),
+      calls: refundCalls,
+      requiredReads: ['/call'],
+    },
   ];
 }

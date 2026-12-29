@@ -135,7 +135,7 @@ test('Rust act submits one disclosed call only after client confirmation', async
   } finally {await client.close();await fixture.close();}
 });
 
-test('Rust act rejects unpublished versions and unverified voicemail before approval', async (t) => {
+test('Rust act rejects invalid snapshots and unverified voicemail before approval', async (t) => {
   const fixture = await startFixture();
   const client = new Client({name:'voicemail-safety-test',version:'1'},{capabilities:{elicitation:{form:{}}}});
   let prompts = 0;
@@ -159,6 +159,24 @@ test('Rust act rejects unpublished versions and unverified voicemail before appr
       assert.match(JSON.stringify(unpublished.structuredContent),/published assistant version/i);
       assert.deepEqual(fixture.log.map(r=>r.method),['GET']);
     });
+
+    const invalidSnapshots = [
+      ['wrong assistant', {assistantId: 'another-assistant'}],
+      ['wrong organization', {orgId: 'another-org'}],
+      ['wrong version', {version: 'v99'}],
+      ['deleted version', {deletedAt: '2025-01-01T00:00:00Z'}],
+    ] as const;
+    for (const [name, snapshot] of invalidSnapshots) {
+      await t.test(name, async () => {
+        fixture.log.length = 0;
+        fixture.publishAssistantVersion('v10', snapshot);
+        const result = await dial();
+        assert.equal(result.isError, true);
+        assert.match(JSON.stringify(result.structuredContent), /mismatch or deleted/i);
+        assert.equal(prompts, 0);
+        assert.deepEqual(fixture.log.map(r => r.method), ['GET', 'GET']);
+      });
+    }
 
     const custom = {type:'voicemail', messages:[{type:'request-start', content:'Custom voicemail'}]};
     const model = fixture.assistant.model;

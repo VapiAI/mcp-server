@@ -148,8 +148,19 @@ pub async fn prepare(catalog: &cli::Catalog, body: Value) -> Result<Value, Failu
     }
     let version = saved["latestVersion"]
         .as_str()
-        .filter(|version| !version.trim().is_empty())
+        .filter(|version| {
+            version
+                .strip_prefix('v')
+                .and_then(|number| number.as_bytes().split_first())
+                .is_some_and(|(first, rest)| {
+                    (b'1'..=b'9').contains(first) && rest.iter().all(u8::is_ascii_digit)
+                })
+        })
         .ok_or("Calls require a published assistant version")?;
+    let org_id = saved["orgId"]
+        .as_str()
+        .filter(|id| !id.is_empty())
+        .ok_or("Published assistant version requires a verified organization")?;
     let mut url = reqwest::Url::parse(
         &std::env::var("VAPI_BASE_URL").unwrap_or_else(|_| "https://api.vapi.ai".into()),
     )
@@ -170,6 +181,13 @@ pub async fn prepare(catalog: &cli::Catalog, body: Value) -> Result<Value, Failu
         .json::<Value>()
         .await
         .map_err(|_| "Invalid published version")?;
+    if assistant["assistantId"] != dial.assistant_id
+        || assistant["version"] != version
+        || assistant["orgId"] != org_id
+        || !assistant["deletedAt"].is_null()
+    {
+        return Err("Published assistant version lookup mismatch or deleted version".into());
+    }
     dial.build(&assistant, version).map_err(Into::into)
 }
 

@@ -18,7 +18,7 @@ export async function startFixture() {
   function publishAssistantVersion(version: string, overrides: object = {}) {
     const snapshot = structuredClone(assistant);
     delete snapshot.latestVersion;
-    versions.set(version, {...snapshot, ...overrides, id: randomUUID(), assistantId: assistant.id, version});
+    versions.set(version, {...snapshot, id: randomUUID(), assistantId: assistant.id, version, ...overrides});
     assistant.latestVersion = version;
   }
   const tool = { id: randomUUID(), type: 'function', function: {

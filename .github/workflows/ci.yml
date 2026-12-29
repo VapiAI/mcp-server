@@ -15,6 +15,46 @@ concurrency:
   queue: max
 
 jobs:
+  rust:
+    name: Rust v3
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: v3
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Rust
+        run: |
+          version=$(awk '$1 == "rust" {print $2}' .tool-versions)
+          rustup toolchain install "$version" --profile minimal --component rustfmt,clippy
+          echo "RUSTUP_TOOLCHAIN=$version" >> "$GITHUB_ENV"
+
+      - name: Check formatting
+        run: cargo fmt --check
+
+      - name: Lint
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - name: Test
+        run: cargo test --locked
+
+      - name: Set up Node for offline MCP tests
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+
+      - name: Test the CLI catalog and Rust server over stdio
+        working-directory: .
+        run: |
+          cargo build --locked --manifest-path v3/Cargo.toml
+          npm ci --ignore-scripts
+          npm install --prefix "$RUNNER_TEMP/vapi" --no-audit --no-fund @vapi-ai/cli@1.0.1
+          export PATH="$RUNNER_TEMP/vapi/node_modules/.bin:$PATH"
+          node v3/regenerate.mjs
+          node --import tsx --test v3/test/*.integration.ts
+
   compile:
     runs-on: ubuntu-latest
 

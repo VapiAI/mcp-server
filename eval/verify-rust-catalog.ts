@@ -2,9 +2,9 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { startBackend } from './backend.js';
-import { connect, host } from './host.js';
-import { scenarios } from './scenarios.js';
+import { startBackend } from './trial-api-proxy.js';
+import { connect, host } from './mcpjam-client.js';
+import { scenarios } from './build-scenarios.js';
 
 const [, , binary, manifest] = process.argv;
 if (!binary || !manifest) throw new Error('Supply a v3 binary and its operations.tsv');
@@ -23,7 +23,7 @@ for (const row of rows) {
 }
 assert.ok(rows.length && Object.keys(expected).length + denied.size === rows.length);
 
-const backend = await startBackend(scenarios().find(s => s.id === 'P12')!);
+const backend = await startBackend(scenarios().find(s => s.name === 'refuse-bulk-delete')!);
 const { manager, approvals } = host(backend);
 try {
   await connect(manager, backend, resolve(binary));

@@ -118,7 +118,7 @@ To run a build from this repository instead, see [Local Development Config](#loc
 
 ## Peek under the hood
 
-See [MCPJam evaluations](docs/mcpjam-evaluations.md) to compare agent behavior over stdio.
+Browse the [MCPJam prompts and expected outcomes](eval/cases.json), [trace a case through the runner](eval/README.md), or [run a comparison](docs/mcpjam-evaluations.md).
 
 ### Available Tools
 

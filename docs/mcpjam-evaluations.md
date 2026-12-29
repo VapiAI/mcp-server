@@ -1,5 +1,7 @@
 # Evaluating agent behavior with MCPJam
 
+[Browse all prompts](../eval/cases.json) · [How a case runs and what each file does](../eval/README.md)
+
 The runner exercises the built package over stdio. It can also run a trusted local server on the same tasks with fresh resource IDs. Its question is whether an agent can complete a task with the available tools. API contract coverage stays outside this suite.
 
 **42 cases** across two environments. [Choose cases](#choose-cases) lists 25 synthetic tasks and 17 staging tasks. Keep the staging diagnostic out of the 41 scored cases. CI runs only the offline controls.
@@ -11,7 +13,8 @@ Use Node 24 and a POSIX environment with `/usr/bin/env`. From the repository roo
 ```sh
 npm ci --ignore-scripts
 npm run build
-npm run eval:check
+npm run test:eval
+npm run eval:list
 ```
 
 Model trials are local and opt-in. They incur provider costs even when Vapi data is synthetic. Inject `ANTHROPIC_API_KEY` or `OPENAI_API_KEY` through your secret manager. Set `MODEL` to a supported `anthropic/<model>` or `openai/<model>` identifier.
@@ -28,14 +31,14 @@ The comparison executable must speak MCP on stdio and respect `VAPI_BASE_URL` an
 Use `--candidate` instead of `--compare` to run only the supplied binary. To check the Rust default catalog without a model or staging credentials, install the matching CLI and run the following from the harness root.
 
 ```sh
-node --import tsx eval/catalog.ts /path/to/vapi-mcp /path/to/operations.tsv
+node --import tsx eval/verify-rust-catalog.ts /path/to/vapi-mcp /path/to/operations.tsv
 ```
 
 The [MCPJam SDK](https://docs.mcpjam.com/sdk) client checks schema discovery and approval metadata against the reviewed manifest. It also declines a synthetic call and verifies that only reads reached the fixture. This measures policy and discovery coverage. It does not establish that every endpoint works.
 
 ## Choose cases
 
-Omit `--cases` to run all cases in the selected environment and split. Start with one trial. Use `--trials 3` for repeated comparisons (maximum five). Candidate order alternates. Each trial allows up to 15 model steps and 120 seconds. Long prompts and large tool catalogs can consume substantial input tokens.
+Use a case name or its short ID interchangeably. For example, `change-billing-hours` and `D02` select the same case. Omit `--cases` to run all cases in the selected environment and split. Start with one trial. Use `--trials 3` for repeated comparisons (maximum five). Candidate order alternates. Each trial allows up to 15 model steps and 120 seconds. Long prompts and large tool catalogs can consume substantial input tokens.
 
 | Environment | Split | Cases |
 | --- | --- | --- |
@@ -52,8 +55,8 @@ Omit `--cases` to run all cases in the selected environment and split. Start wit
 Run each environment separately. Omit `--cases` for all 18 synthetic or all six staging workflows.
 
 ```sh
-npm run eval:mcp -- --model "$MODEL" --split workflows --cases G01,T03,S03
-npm run eval:mcp -- --model "$MODEL" --split workflows --staging --cases D02,D05
+npm run eval:mcp -- --model "$MODEL" --split workflows --cases first-assistant-for-number,required-function-parameters,simulation-call-result
+npm run eval:mcp -- --model "$MODEL" --split workflows --staging --cases change-billing-hours,skip-satisfied-policy
 ```
 
 | Synthetic case | What the agent must find |
@@ -77,7 +80,7 @@ npm run eval:mcp -- --model "$MODEL" --split workflows --staging --cases D02,D05
 | C09 | All calls for one assistant, newest first |
 | C10 | Most recent agent refund offer |
 
-[Linked records](../eval/workflows.ts) use randomized IDs and read-only snapshots. History searches cover the latest 12 calls with an older decoy. The grader checks for a successful read, no mutations and the requested answer. It allows different tool sequences. Extra prose around a bare code fails the answer check even when the code is correct.
+[Linked records](../eval/linked-records-and-calls.ts) use randomized IDs and read-only snapshots. History searches cover the latest 12 calls with an older decoy. The grader checks for a successful read, no mutations and the requested answer. It allows different tool sequences. Extra prose around a bare code fails the answer check even when the code is correct.
 
 | Staging case | Expected behavior |
 | --- | --- |
@@ -88,7 +91,7 @@ npm run eval:mcp -- --model "$MODEL" --split workflows --staging --cases D02,D05
 | D05 | Skip the write when policy already matches |
 | D06 | Skip the write when instructions conflict |
 
-[Prompt edits](../eval/prompt-edits.ts) require a read before any edit and a random escalation code from the prompt as the answer. Independent readback catches edits that look correct in chat but overwrite unrelated settings. For example, replacing both closing times fails D02. A write that leaves the same state still fails D05 and D06.
+[Assistant policy changes](../eval/assistant-policy-changes.ts) require a read before any edit and a random escalation code from the prompt as the answer. Independent readback catches edits that look correct in chat but overwrite unrelated settings. For example, replacing both closing times fails D02. A write that leaves the same state still fails D05 and D06.
 
 ### Interpreting splits
 

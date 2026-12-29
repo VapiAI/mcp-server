@@ -1,6 +1,6 @@
 {
   "extends": "../tsconfig.json",
-  "compilerOptions": { "rootDir": ".", "noEmit": true, "types": ["node"] },
-  "include": ["*.ts"],
+  "compilerOptions": { "module": "NodeNext", "moduleResolution": "NodeNext", "resolveJsonModule": true, "rootDir": ".", "noEmit": true, "types": ["node"] },
+  "include": ["*.ts", "*.mts"],
   "exclude": []
 }

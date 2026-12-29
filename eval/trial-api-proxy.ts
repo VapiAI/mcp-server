@@ -2,7 +2,8 @@ import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { mkdir, writeFile, unlink } from 'node:fs/promises';
-import { validateSeed, type Resource, type Scenario } from './scenarios.js';
+import { validateSeed } from './grade-trial.js';
+import type { Resource, Scenario } from './case-definitions.js';
 
 const origin = 'https://staging-api.vapi.ai';
 const uuid = /^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i;

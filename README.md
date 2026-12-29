@@ -4,7 +4,7 @@ Build AI voice assistants and phone agents with [Vapi](https://vapi.ai) from any
 
 ## Rust v3 preview
 
-Run `cd v3 && cargo build --locked` with Rust 1.99.1 and put the published `vapi` CLI 1.0.1 on PATH. Connect a stdio client to `v3/target/debug/vapi-mcp`. The hosted service and TypeScript package still use v2. See [setup, safety and evaluation](docs/rust-v3.md).
+Install `vapi-mcp` from this checkout with Rust 1.99.1 and give the stdio client a PATH containing the reviewed Vapi CLI 1.0.1. See the [local install and verification guide](docs/rust-v3.md#run-locally).
 
 | Tool | Purpose | Details |
 | --- | --- | --- |

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { spawn } from 'node:child_process';
+import { execFileSync, spawn } from 'node:child_process';
 import { createServer } from 'node:http';
 import { once } from 'node:events';
 import { createInterface } from 'node:readline';
@@ -17,6 +17,8 @@ test('Rust discovery, approval boundary, docs and skills', async () => {
       env:{PATH:process.env.PATH!,HOME:process.env.HOME!,VAPI_BASE_URL:fixture.url,
            VAPI_TOKEN:fixture.token, KNOWLEDGE_MIRROR_URL:fixture.url},
     }));
+    const [name, version] = execFileSync(binary, ['--version'], { encoding: 'utf8' }).trim().split(' ');
+    assert.deepEqual(client.getServerVersion(), { name, version });
     const call = (name:string, operation:string, params = {}) => client.callTool({name, arguments:{operation,params}});
     assert.deepEqual((await client.listTools()).tools.map(t=>t.name), ['read','write','act','learn']);
     for(const [tool,op] of [['act','calls.create'],['act','simulation-runs.create'],['read','calls.create'],['write','assistants.delete'],['write','simulation-runs.create'],['learn','ask_docs']] as const){

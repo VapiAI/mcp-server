@@ -4,17 +4,23 @@ The [Rust server](../v3/src/main.rs) runs one stdio process per client. The host
 
 ## Run locally
 
-Install the published CLI with `npm install -g @vapi-ai/cli@1.0.1` or use the matching native binary. On Unix, cancellation terminates the CLI process group, including the npm launcher and its native child. On Windows, use the native binary for direct cancellation. Use Rust 1.99.1 and Cargo.
+From the repository root, install the reviewed Vapi CLI and build the preview with Rust 1.99.1. This example gives both executables a dedicated install directory so they can be upgraded and rolled back together.
 
 ```sh
+preview_root="$HOME/.local/share/vapi-mcp-preview"
+npm install --prefix "$preview_root/cli" @vapi-ai/cli@1.0.1
+(cd v3 && cargo install --path . --locked --root "$preview_root")
+export PATH="$preview_root/cli/node_modules/.bin:$PATH"
+vapi --version
+"$preview_root/bin/vapi-mcp" --version
 vapi auth login
-cd v3
-cargo build --locked
-cargo test --locked
-cargo clippy --locked --all-targets -- -D warnings
 ```
 
-Set the client's command to the absolute path of `v3/target/debug/vapi-mcp`. Pass a PATH containing `vapi`. For automation, pass `VAPI_TOKEN` through the client environment. Published assistant version reads require that environment variable because the CLI lacks a version endpoint. Use the same API host for both clients. The version read uses `VAPI_BASE_URL` or https://api.vapi.ai. Only configure trusted endpoints. Set `VAPI_MCP_READ_ONLY=true` to hide and deny write and act. Accepted values are `true/false`, `1/0`, `yes/no` and `on/off`, ignoring case. Leaving it unset enables writes. Unknown values prevent startup.
+Keep npm optional dependencies enabled so the launcher installs the platform's native CLI. On Unix, cancellation terminates the CLI process group, including the npm launcher and its native child. On Windows x64, add the directory containing the installed `vapi.exe` under `cli/node_modules/@vapi-ai/cli-win32-x64` to PATH and use `bin/vapi-mcp.exe` as the server command. The native CLI allows direct cancellation there.
+
+Set the client's command to the absolute path of the installed server and configure its PATH to find the matching `vapi` first. `vapi --version` should print `vapi 1.0.1`. The server's `--version` prints the Cargo version reported over MCP and works before the CLI is installed. Use a new install directory for each upgrade. To roll back the preview, point the client at the previous server and its matching CLI directory, then restart the client. To return to the TypeScript server, restore the previous `npx` command and pin its known-good npm version, for example `npx -y @vapi-ai/mcp-server@0.5.2`.
+
+For automation, pass `VAPI_TOKEN` through the client environment. Published assistant version reads require that environment variable because the CLI lacks a version endpoint. Use the same API host for both clients. The version read uses `VAPI_BASE_URL` or https://api.vapi.ai. Only configure trusted endpoints. Set `VAPI_MCP_READ_ONLY=true` to hide and deny write and act. Accepted values are `true/false`, `1/0`, `yes/no` and `on/off`, ignoring case. Leaving it unset enables writes. Unknown values prevent startup.
 
 The server checks the CLI version against the reviewed catalog before it loads `vapi --schema` and `vapi --spec` at startup. The [reviewed catalog](../v3/operations.tsv) binds each CLI command to its HTTP method, path, tool and approval requirement. Use the [regenerate skill](../.agents/skills/regenerate/SKILL.md) to review a CLI release. CI checks fingerprints of request schemas, parameters and security declarations with `node v3/regenerate.mjs`. Unreviewed rows are unavailable. See the [permission and feature discovery plan](discovery-plan.md). Requests use CLI parameters and JSON on stdin with retries disabled. Preparation, confirmation and submission each have a separate 90-second deadline. A timeout while awaiting approval sends no mutation. CLI output is limited to 16 MiB. After cancellation or timeout verify state before retrying. A submitted action may still complete.
 

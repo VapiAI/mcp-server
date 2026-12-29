@@ -18,6 +18,21 @@ pub struct Catalog {
 
 const OPERATIONS: &str = include_str!("../operations.tsv");
 
+fn catalog_cli_version() -> &'static str {
+    OPERATIONS
+        .strip_prefix("# vapi ")
+        .and_then(|header| header.split_once(" | "))
+        .expect("expected a CLI version in the reviewed catalog header")
+        .0
+}
+
+fn cli_install_hint() -> String {
+    format!(
+        "Install @vapi-ai/cli@{} or put the matching native vapi on PATH.",
+        catalog_cli_version()
+    )
+}
+
 // Unknown operations and changed routes stay unavailable until regeneration.
 fn policy(name: &str, method: &str, path: &str, standard: bool) -> Option<(&'static str, bool)> {
     if !standard && name.starts_with("campaigns.") {
@@ -49,13 +64,8 @@ pub fn is_list(operation: &str) -> bool {
 impl Catalog {
     pub async fn load() -> Result<Self, Failure> {
         let version = invoke(&["--version"], None, false).await?;
-        let expected = OPERATIONS
-            .split_once(" | ")
-            .unwrap()
-            .0
-            .trim_start_matches("# ");
-        if version != expected {
-            return Err(format!("Incompatible CLI. Install {expected} for this catalog.").into());
+        if version != format!("vapi {}", catalog_cli_version()) {
+            return Err(format!("Incompatible CLI. {}", cli_install_hint()).into());
         }
         let schema = invoke(&["--schema"], None, false).await?;
         let spec = invoke(&["--spec"], None, false).await?;
@@ -63,7 +73,7 @@ impl Catalog {
         let standard = std::env::var("VAPI_MCP_CLIENT").as_deref() == Ok("standard");
         for op in schema["operations"]
             .as_array()
-            .ok_or("Expected Vapi CLI 1.0.1 --schema")?
+            .ok_or("Expected an operation list from vapi --schema")?
         {
             let (Some(name), Some(method), Some(path)) = (
                 op["operation"].as_str(),
@@ -217,7 +227,7 @@ async fn invoke(args: &[&str], body: Option<&Value>, write: bool) -> Result<Valu
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
         .spawn()
-        .map_err(|_| "Install @vapi-ai/cli@1.0.1 and put vapi on PATH")?;
+        .map_err(|_| cli_install_hint())?;
     #[cfg(unix)]
     let mut group = ProcessGroup(child.id());
     let mut stdin = child.stdin.take().unwrap();

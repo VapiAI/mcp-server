@@ -217,6 +217,9 @@ try {
   if (!Array.isArray(packed) || packed.length !== 1 || !packed[0].filename) {
     throw new Error(`Unexpected npm pack output: ${packResult.stdout}`);
   }
+  if (packed[0].files.some(({ path }) => path.startsWith('v3/'))) {
+    throw new Error('The TypeScript npm package must exclude the Rust preview');
+  }
 
   const tarballPath = join(temporaryRoot, packed[0].filename);
   const consumerDirectory = join(temporaryRoot, 'consumer');
@@ -248,6 +251,26 @@ try {
   const installedMetadata = JSON.parse(
     await readFile(join(installedPackageRoot, 'package.json'), 'utf8')
   );
+
+  // Hosted v2 resolves these modules directly from the installed package.
+  await run(process.execPath, ['--input-type=module', '--eval', `
+    import assert from 'node:assert/strict';
+    import metadata from '@vapi-ai/mcp-server/package.json' with { type: 'json' };
+    import { createVapiClient } from '@vapi-ai/mcp-server/dist/client.js';
+    import { CallInputSchema } from '@vapi-ai/mcp-server/dist/schemas/index.js';
+    import { registerAllTools } from '@vapi-ai/mcp-server/dist/tools/index.js';
+    import { createErrorResponse, createSuccessResponse, omitValidationDetails } from '@vapi-ai/mcp-server/dist/tools/utils.js';
+    import { registerValidatedTool } from '@vapi-ai/mcp-server/dist/tools/validation.js';
+    import { transformCallInput, transformCallOutput } from '@vapi-ai/mcp-server/dist/transformers/index.js';
+
+    assert.equal(metadata.version, ${JSON.stringify(packageMetadata.version)});
+    assert.equal(typeof CallInputSchema.parse, 'function');
+    for (const fn of [createVapiClient, registerAllTools, createErrorResponse, createSuccessResponse,
+      omitValidationDetails, registerValidatedTool, transformCallInput, transformCallOutput]) {
+      assert.equal(typeof fn, 'function');
+    }
+  `], { cwd: consumerDirectory });
+
   const declaredBins = Object.keys(installedMetadata.bin ?? {});
   if (declaredBins.length !== 1) {
     throw new Error(

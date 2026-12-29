@@ -3,7 +3,8 @@ import { once } from 'node:events';
 import { createServer } from 'node:http';
 import { fileURLToPath } from 'node:url';
 
-export const binary = fileURLToPath(new URL('../target/debug/vapi-mcp', import.meta.url));
+const executable = process.platform === 'win32' ? 'vapi-mcp.exe' : 'vapi-mcp';
+export const binary = fileURLToPath(new URL(`../target/debug/${executable}`, import.meta.url));
 
 // A private loopback target for the real CLI and the two public reference clients.
 export async function startFixture() {

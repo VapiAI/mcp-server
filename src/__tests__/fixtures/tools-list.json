@@ -374,7 +374,7 @@
           "type": "object"
         },
         "evaluations": {
-          "description": "This is the structured output-based evaluation plan for the simulation.\nEach item defines a structured output to extract and evaluate against an expected value.",
+          "description": "This is the evaluation plan for the simulation. At least one is required. With `transcriptReplay`, only `metric` evaluations are allowed, and none are required.",
           "items": {
             "properties": {
               "comparator": {
@@ -385,6 +385,12 @@
                   "<",
                   ">=",
                   "<="
+                ],
+                "type": "string"
+              },
+              "metric": {
+                "enum": [
+                  "wer"
                 ],
                 "type": "string"
               },
@@ -430,7 +436,7 @@
           "type": "array"
         },
         "instructions": {
-          "description": "This is the script/instructions for the tester to follow during the simulation.",
+          "description": "This is the script/instructions for the tester to follow during the simulation. Optional when `transcriptReplay` is set, which has no tester.",
           "maxLength": 10000,
           "type": "string"
         },
@@ -547,7 +553,14 @@
               "type": "string"
             },
             "name": {
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "parameters": {
               "items": {
@@ -1384,7 +1397,10 @@
         },
         "name": {
           "description": "The tool name for tool types that take it at the top level. For a function tool, use function.name.",
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "parameters": {
           "items": {
@@ -2519,7 +2535,14 @@
               "type": "string"
             },
             "name": {
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ]
             },
             "parameters": {
               "items": {
@@ -3320,7 +3343,10 @@
         },
         "name": {
           "description": "The tool name for tool types that take it at the top level. For a function tool, use function.name.",
-          "type": "string"
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "parameters": {
           "items": {

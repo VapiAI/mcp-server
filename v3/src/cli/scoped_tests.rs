@@ -1,6 +1,6 @@
 use super::*;
 use rmcp::{RoleClient, service::RunningService};
-use std::{fs, os::unix::fs::PermissionsExt};
+use std::{fs, os::unix::fs::symlink};
 
 const REVIEWED: &str = "\
 # vapi 1.0.1 | operation method path request-fingerprint policy
@@ -65,30 +65,12 @@ impl Fixture {
             "FixtureShared":{"type":"string"},
             "HiddenUpdate":{"type":"object"}
         }}});
-        let script = format!(
-            r#"#!/bin/sh
-case "$*" in
-  --version) printf '%s\n' 'vapi 1.0.1'; exit ;;
-  --schema|'--alpha --schema') printf '%s\n' '{operations}'; exit ;;
-  --spec|'--alpha --spec') printf '%s\n' '{spec}'; exit ;;
-esac
-prefix=''
-if [ "$1" = '--alpha' ]; then
-  prefix='--alpha '
-  shift
-fi
-printf '%s%s %s\n' "$prefix" "$1" "$2" >> "$0.log"
-case "$1 $2" in
-  'skills list') printf '%s\n' '[{{"id":"fixture-skill"}}]' ;;
-  'widgets list') printf '%s\n' '[]' ;;
-  'assistants get') printf '%s\n' '{{"id":"fixture-assistant","orgId":"fixture-org","latestVersion":"v1"}}' ;;
-  'assistants get-version') printf '%s\n' '{{"assistantId":"fixture-assistant","orgId":"fixture-org","version":"v1"}}' ;;
-  *) exit 2 ;;
-esac
-"#
-        );
-        fs::write(&executable, script).unwrap();
-        fs::set_permissions(&executable, fs::Permissions::from_mode(0o700)).unwrap();
+        // Parallel tests launch subprocesses while other fixtures are being written.
+        // Keep the executable immutable and give each symlink its own data and log.
+        fs::write(directory.join("vapi.schema"), operations.to_string()).unwrap();
+        fs::write(directory.join("vapi.spec"), spec.to_string()).unwrap();
+        let script = Path::new(env!("CARGO_MANIFEST_DIR")).join("test/fixtures/scoped-cli.sh");
+        symlink(script, &executable).unwrap();
         Self {
             directory,
             executable,

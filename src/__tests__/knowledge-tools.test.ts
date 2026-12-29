@@ -196,7 +196,13 @@ const migrationNotice = (name: string) => ({
   text: `${name} is deprecated and will be removed after 2027-04-09. Use read_vapi instead.`,
 });
 
-test('deprecated names retain their arguments, defaults, and original payloads', async () => {
+test('deprecated names are hidden from discovery and retain their arguments, defaults, and payloads', async () => {
+  const names = (await client.listTools()).tools.map(({ name }) => name);
+  expect(names).toContain('read_vapi');
+  for (const name of ['ask_vapi_docs', 'get_api_schema', 'load_skill', 'search_skills']) {
+    expect(names).not.toContain(name);
+  }
+
   const hit = { url: page, title: 'Transfers', excerpt: 'Set up the destination.' };
   docsResponse = { content: [{ type: 'text', text: 'Transfers' }], structuredContent: { results: [hit] } };
   const legacyDocs = await client.callTool({ name: 'ask_vapi_docs', arguments: { question: 'Transfers?' } });
@@ -219,19 +225,8 @@ test('deprecated names retain their arguments, defaults, and original payloads',
   expect(vapiFetch).toHaveBeenCalledTimes(1);
 });
 
-test('notifies connected clients when the deprecated tools are disabled or restored', async () => {
-  const legacy = ['ask_vapi_docs', 'get_api_schema', 'load_skill', 'search_skills'];
+test('allows embedders to disable and restore direct calls to deprecated tools', async () => {
   expect(client.getServerCapabilities()?.tools?.listChanged).toBe(true);
-  const listed = (await client.listTools()).tools;
-  const initial = listed.filter(tool => legacy.includes(tool.name));
-  expect(initial.map(tool => tool.name).sort()).toEqual(legacy);
-  expect(listed.filter(tool => tool._meta?.['ai.vapi/deprecated']).map(tool => tool.name).sort()).toEqual(legacy);
-  for (const tool of initial) {
-    expect(tool.description).toMatch(/^DEPRECATED: use read_vapi instead\. Removed after 2027-04-09\./);
-    expect(tool._meta?.['ai.vapi/deprecated']).toMatchObject({
-      since: '2026-12-09', removeAfter: '2027-04-09', replacement: 'read_vapi', reason: expect.any(String),
-    });
-  }
 
   const nextNotification = () => new Promise<void>(resolve => {
     client.setNotificationHandler(ToolListChangedNotificationSchema, () => resolve());
@@ -239,14 +234,11 @@ test('notifies connected clients when the deprecated tools are disabled or resto
   const removed = nextNotification();
   registration.setLegacyKnowledgeToolsEnabled(false);
   await removed;
-  const clean = (await client.listTools()).tools.map(tool => tool.name);
-  expect(clean).toContain('read_vapi');
-  expect(clean.filter(name => legacy.includes(name))).toEqual([]);
   expect((await client.callTool({ name: 'get_api_schema', arguments: {} })).isError).toBe(true);
 
   const restored = nextNotification();
   registration.setLegacyKnowledgeToolsEnabled(true);
   await restored;
-  expect((await client.listTools()).tools.map(tool => tool.name).filter(name => legacy.includes(name)).sort()).toEqual(legacy);
+  expect((await client.listTools()).tools.map(({ name }) => name)).not.toContain('get_api_schema');
   expect((await client.callTool({ name: 'get_api_schema', arguments: {} })).isError).toBeUndefined();
 });

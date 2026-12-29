@@ -1,4 +1,5 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { ListToolsRequestSchema, type ListToolsResult } from '@modelcontextprotocol/sdk/types.js';
 import { VapiClient } from '@vapi-ai/server-sdk';
 
 import { registerAssistantTools } from './assistant.js';
@@ -25,7 +26,7 @@ export const registerAllTools = (
   const legacyTools = registerLegacyKnowledgeTools(server, vapiClient, skills);
   const setLegacyKnowledgeToolsEnabled = (enabled: boolean) => {
     // The SDK sends notifications/tools/list_changed when a registered tool changes.
-    for (const tool of legacyTools) {
+    for (const { tool } of legacyTools) {
       if (tool.enabled !== enabled) tool.update({ enabled });
     }
   };
@@ -36,5 +37,20 @@ export const registerAllTools = (
   registerToolTools(server, vapiClient);
   registerSimulationTools(server, vapiClient);
   if (options.callHealth) registerCallHealthTools(server, vapiClient);
+  hideLegacyKnowledgeTools(server, new Set(legacyTools.map(({ name }) => name)));
   return { setLegacyKnowledgeToolsEnabled };
 };
+
+function hideLegacyKnowledgeTools(server: McpServer, legacyNames: ReadonlySet<string>): void {
+  // The pinned SDK uses the same enabled flag for listing and execution. Wrap
+  // its list handler so calls still use the SDK's dispatch and validation.
+  type ListToolsHandler = (request: unknown, extra: unknown) => ListToolsResult | Promise<ListToolsResult>;
+  const handlers = (server.server as unknown as { _requestHandlers?: Map<string, ListToolsHandler> })._requestHandlers;
+  const listTools = handlers?.get('tools/list');
+  if (!listTools) throw new Error('Register tools before filtering tools/list.');
+
+  server.server.setRequestHandler(ListToolsRequestSchema, async (request, extra) => {
+    const result = await listTools(request, extra);
+    return { ...result, tools: result.tools.filter(({ name }) => !legacyNames.has(name)) };
+  });
+}

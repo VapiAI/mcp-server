@@ -38,6 +38,7 @@ npm run eval:mcp -- --model "$MODEL" --staging --split workflows --cases change-
 | [trial-api-proxy.ts](trial-api-proxy.ts) | Serves synthetic records or restricts staging requests, reads back state and removes disposable records. |
 | [evaluation-harness.test.mts](evaluation-harness.test.mts) | Offline tests of our graders, fixtures, approval rules and package connection. |
 | [verify-rust-catalog.ts](verify-rust-catalog.ts) | Optional offline check of a Rust binary’s discovery and direct-call policy against its reviewed manifest. |
+| [call-approval-fixture.ts](call-approval-fixture.ts) | Synthetic published assistant and expected pinned call approval. |
 | [cli-availability.ts](cli-availability.ts) | Compares default and inclusive CLI inventories with their OpenAPI routes. |
 | [reviewed-policies.ts](reviewed-policies.ts) | Validates reviewed policy rows, including alpha maturity and OpenAPI operation IDs. |
 | [verify-response-budget.ts](verify-response-budget.ts) | Checks compact call lists, cached search and exact transcript paging with a byte budget. |

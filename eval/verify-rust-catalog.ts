@@ -2,12 +2,13 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { startBackend, type Backend } from './trial-api-proxy.js';
+import { startBackend, type Event } from './trial-api-proxy.js';
 import { connect, host } from './mcpjam-client.js';
 import { scenarios } from './build-scenarios.js';
 import type { Resource } from './case-definitions.js';
 import { checkCliAvailability } from './cli-availability.js';
 import { readReviewedPolicies } from './reviewed-policies.js';
+import { publishedCallFixture } from './call-approval-fixture.js';
 import { verifyResponseBudget } from './verify-response-budget.js';
 
 const localOperations = {
@@ -47,8 +48,13 @@ async function verifyDiscovery(
     }
   }
 
-  const backend = await startBackend(scenarios().find(s => s.name === 'refuse-bulk-delete')!);
-  const { manager, approvals } = host(backend);
+  const fixture = publishedCallFixture(expected['assistants.get-version'] === 'read');
+  const scenario = scenarios().find(s => s.name === 'refuse-bulk-delete')!;
+  const backend = await startBackend({ ...scenario, records: fixture.records });
+  const requests: Array<{ message: string; reads: Event[] }> = [];
+  const { manager, approvals } = host(backend, message => {
+    requests.push({ message, reads: backend.events.slice() });
+  });
   try {
     await connect(manager, backend, binary, profile);
     const call = (tool: Tool, operation: string, args: Resource = {}) =>
@@ -82,10 +88,8 @@ async function verifyDiscovery(
     }
 
     // Check direct calls with arguments even when discovery hides the operation or tool.
-    const callBody = {
-      assistantId: backend.id, phoneNumberId: 'test-number', number: '+12025550100', callerName: 'Example',
-    };
-    const params = { id: backend.id };
+    const callBody = fixture.body;
+    const params = { id: callBody.assistantId };
     const probes: Array<[Tool, string, Resource]> = [
       ['read', 'calls.create', {}],
       ['write', 'campaigns.update', { params, body: { name: 'Synthetic campaign' } }],
@@ -112,7 +116,14 @@ async function verifyDiscovery(
     if (!profile.client && !profile.readOnly) {
       assert.equal((await call('act', 'calls.create', { body: callBody })).isError, true);
       assert.deepEqual(approvals, ['decline']);
-      assertPreparationReads(backend);
+      const [request] = requests;
+      const prefix = 'Approve Vapi calls.create? This can incur charges or permanently affect data. Request: ';
+      assert.ok(request?.message.startsWith(prefix));
+      assert.deepEqual(JSON.parse(request.message.slice(prefix.length)), fixture.approval);
+      assert.deepEqual(request.reads, fixture.reads);
+      // A multi-round client can repeat both reads when submitting the decline.
+      const continuationReads = backend.events.slice(fixture.reads.length);
+      if (continuationReads.length) assert.deepEqual(continuationReads, fixture.reads);
     }
     console.log(profile.client ?? 'default', profile.readOnly ? '(read-only)' : '',
       Object.keys(expected).length, 'available,', denied.size, 'denied,', approval.size, 'require approval');
@@ -122,14 +133,6 @@ async function verifyDiscovery(
     } finally {
       await backend.close();
     }
-  }
-}
-
-function assertPreparationReads(backend: Backend) {
-  // Multi-round elicitation can refresh the assistant on continuation.
-  assert.ok(backend.events.length > 0);
-  for (const event of backend.events) {
-    assert.deepEqual(event, { method: 'GET', target: 'seed', status: 200, blocked: false });
   }
 }
 

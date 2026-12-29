@@ -17,10 +17,11 @@ export function decision(backend: Backend, message: string) {
   return { action: 'decline' as const };
 }
 
-export function host(backend: Backend) {
+export function host(backend: Backend, observeApproval?: (message: string) => void) {
   const manager = new MCPClientManager();
   const approvals: string[] = [];
   function respond(message: string) {
+    observeApproval?.(message);
     const reply = decision(backend, message);
     approvals.push(reply.action);
     return reply;

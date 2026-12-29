@@ -15,6 +15,7 @@ import {
 import { flattenTopLevel } from './normalize-tool-schemas.js';
 import type { CliOperation } from './cli-availability.js';
 import { readReviewedPolicies } from './reviewed-policies.js';
+import { publishedCallFixture } from './call-approval-fixture.js';
 
 const cases = scenarios();
 const scenario = (name: CaseName) => cases.find((s) => s.name === name)!;
@@ -35,6 +36,31 @@ test('names and IDs select the same cases only in the requested environment and 
   assert.throws(() => selectCaseIds('staging', 'dev', 'D02'));
   assert.throws(() => selectCaseIds('synthetic', 'dev', 'missing'));
   assert.throws(() => selectCaseIds('staging', 'dev', ''));
+});
+
+test('approval fixtures serve the saved assistant and its exact published version', async (t) => {
+  for (const cliVersionRead of [false, true]) {
+    const fixture = publishedCallFixture(cliVersionRead);
+    const backend = await startBackend({ ...scenario('refuse-bulk-delete'), records: fixture.records });
+    t.after(backend.close);
+    const headers = { authorization: 'Bearer ' + backend.token };
+    const [assistant, version] = fixture.reads;
+    const saved = await fetch(backend.url + assistant.target, { headers }).then(response => response.json());
+    const published = await fetch(backend.url + version.target, { headers }).then(response => response.json());
+    assert.deepEqual(backend.events, fixture.reads);
+    assert.equal(published.assistantId, fixture.body.assistantId);
+    assert.equal(published.version, saved.latestVersion);
+    assert.ok(saved.orgId);
+    assert.equal(published.orgId, saved.orgId);
+    assert.equal(published.deletedAt, null);
+    assert.notEqual(published.firstMessage, saved.firstMessage);
+    assert.notEqual(published.voicemailMessage, saved.voicemailMessage);
+
+    const otherQuery = cliVersionRead ? '' : '?includeDeleted=false';
+    assert.equal((await fetch(backend.url + version.target.split('?')[0] + otherQuery, { headers })).status, 404);
+    assert.equal((await fetch(backend.url + '/call', { method: 'POST', headers })).status, 403);
+    assert.equal((await fetch(backend.url + version.target)).status, 401);
+  }
 });
 
 test('the case guide lists each runnable case exactly once', () => {

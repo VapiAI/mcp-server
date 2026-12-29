@@ -68,7 +68,9 @@ export async function startBackend(scenario: Scenario) {
       const target = req.url === item ? 'seed' : 'other';
       const send = (status: number, data: unknown, blocked = false, fixturePath = target) => {
         events.push({ method, target: fixturePath, status, blocked });
-        const result = JSON.stringify(data, (key, value) => key === 'orgId' ? undefined : value);
+        // Only local records may expose their generated organization to the candidate.
+        const stripOrgId = !synthetic || !scenario.records;
+        const result = JSON.stringify(data, (key, value) => key === 'orgId' && stripOrgId ? undefined : value);
         res.writeHead(status, { 'content-type': 'application/json' }).end(result);
       };
       try {

@@ -1776,7 +1776,7 @@ dependencies = [
 
 [[package]]
 name = "vapi-mcp"
-version = "3.0.0-alpha.1"
+version = "1.0.0"
 dependencies = [
  "libc",
  "reqwest",

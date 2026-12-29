@@ -11,18 +11,31 @@ use tokio::{
 
 #[cfg(all(test, unix))]
 mod alpha_tests;
+mod schema_scope;
+#[cfg(all(test, unix))]
+mod scoped_tests;
+
+#[derive(Clone, Copy)]
+pub enum CatalogScope<'a> {
+    Legacy,
+    #[allow(
+        dead_code,
+        reason = "The preview has no verified capability source yet"
+    )]
+    Scoped(Option<&'a BTreeSet<String>>),
+}
 
 pub struct Route {
     pub tool: &'static str,
     pub approval: bool,
     pub def: Value,
-    alpha: bool,
 }
 
 pub struct Catalog {
     pub spec: Value,
     pub routes: BTreeMap<String, Route>,
-    alpha_spec: Value,
+    scoped: bool,
+    read_only: bool,
     executable: PathBuf,
     assistant_versions: AssistantVersionLookup,
 }
@@ -98,58 +111,85 @@ pub fn is_list(operation: &str) -> bool {
 }
 
 impl Catalog {
-    /// Only the server's verified capability lookup may supply OpenAPI operation IDs.
-    pub async fn load(verified_alpha: &BTreeSet<String>) -> Result<Self, Failure> {
+    /// The server selects scope once at startup. Only verified capabilities may populate it.
+    pub async fn load(scope: CatalogScope<'_>, read_only: bool) -> Result<Self, Failure> {
         let standard = std::env::var("VAPI_MCP_CLIENT").as_deref() == Ok("standard");
-        Self::load_with(PathBuf::from("vapi"), OPERATIONS, standard, verified_alpha).await
+        Self::load_with(
+            PathBuf::from("vapi"),
+            OPERATIONS,
+            standard,
+            scope,
+            read_only,
+        )
+        .await
     }
 
     async fn load_with(
         executable: PathBuf,
         reviewed: &str,
         standard: bool,
-        verified_alpha: &BTreeSet<String>,
+        scope: CatalogScope<'_>,
+        read_only: bool,
     ) -> Result<Self, Failure> {
         let version = invoke(&executable, false, &["--version"], None, false).await?;
         if version != format!("vapi {}", catalog_cli_version(reviewed)) {
             return Err(format!("Incompatible CLI. {}", cli_install_hint()).into());
         }
-        let (schema, spec) = discovery(&executable, false).await?;
-        let mut routes = discover_routes(reviewed, &schema, &spec, standard, None)?;
-        if !routes.contains_key("assistants.list") {
+        let scoped = matches!(scope, CatalogScope::Scoped(_));
+        let (schema, spec) = match scope {
+            CatalogScope::Legacy => discovery(&executable, false).await?,
+            CatalogScope::Scoped(Some(ids)) if !ids.is_empty() => {
+                discovery(&executable, true).await?
+            }
+            CatalogScope::Scoped(_) => (json!({"operations": []}), Value::Null),
+        };
+        let routes = discover_routes(reviewed, &schema, &spec, standard, scope, read_only)?;
+        if !scoped && !routes.contains_key("assistants.list") {
             return Err("Incompatible CLI catalog".into());
         }
-        let assistant_versions = assistant_version_lookup(reviewed, &schema, &routes);
-        let mut alpha_spec = Value::Null;
-        if !verified_alpha.is_empty() {
-            let (schema, spec) = discovery(&executable, true).await?;
-            routes.extend(discover_routes(
-                reviewed,
-                &schema,
-                &spec,
-                standard,
-                Some(verified_alpha),
-            )?);
-            alpha_spec = spec;
-        }
+        let assistant_versions = assistant_version_lookup(reviewed, &schema, &routes, scoped);
+        let spec = if scoped {
+            schema_scope::project(&spec, routes.values())
+        } else {
+            spec
+        };
         Ok(Self {
             spec,
             routes,
-            alpha_spec,
+            scoped,
+            read_only,
             executable,
             assistant_versions,
         })
     }
 
-    pub fn operation_spec(&self, route: &Route) -> &Value {
-        if route.alpha {
-            &self.alpha_spec
-        } else {
-            &self.spec
-        }
+    pub fn is_scoped(&self) -> bool {
+        self.scoped
     }
+
+    pub fn is_read_only(&self) -> bool {
+        self.read_only
+    }
+
+    pub fn allows(&self, name: &str, tool: &str) -> bool {
+        self.routes
+            .get(name)
+            .is_some_and(|route| route.tool == tool)
+    }
+
+    pub fn prepare_read<'a>(
+        &'a self,
+        name: &'a str,
+        params: &'a Value,
+    ) -> Result<Request<'a>, Failure> {
+        if self.scoped && !self.allows(name, "read") {
+            return Err("Unknown operation".into());
+        }
+        self.prepare(name, params, None)
+    }
+
     pub async fn assistant(&self, id: &str) -> Result<Value, Failure> {
-        self.prepare("assistants.get", &json!({"id":id}), None)?
+        self.prepare_read("assistants.get", &json!({"id":id}))?
             .send()
             .await
     }
@@ -209,7 +249,8 @@ impl Catalog {
             body,
             write: route.tool != "read",
             approval: route.approval,
-            alpha: route.alpha,
+            // The command must run against the same CLI view that defined it.
+            alpha: self.scoped,
             executable: &self.executable,
         })
     }
@@ -219,6 +260,7 @@ fn assistant_version_lookup(
     reviewed: &str,
     schema: &Value,
     routes: &BTreeMap<String, Route>,
+    scoped: bool,
 ) -> AssistantVersionLookup {
     let advertised = schema["operations"]
         .as_array()
@@ -231,13 +273,14 @@ fn assistant_version_lookup(
                 && operation["path"] == ASSISTANT_VERSION_PATH
                 && routes
                     .get(ASSISTANT_VERSION_READ)
-                    .is_some_and(|route| route.tool == "read" && !route.alpha) =>
+                    .is_some_and(|route| route.tool == "read") =>
         {
             AssistantVersionLookup::Cli
         }
         // 1.0.1 predates the CLI operation. A reviewed entry that is missing or
         // blocked at runtime must never activate the compatibility path.
-        None if catalog_cli_version(reviewed) == "1.0.1"
+        None if !scoped
+            && catalog_cli_version(reviewed) == "1.0.1"
             && !reviewed.lines().any(|row| {
                 row.split_once('\t')
                     .is_some_and(|(name, _)| name == ASSISTANT_VERSION_READ)
@@ -311,10 +354,16 @@ fn discover_routes(
     schema: &Value,
     spec: &Value,
     standard: bool,
-    verified_alpha: Option<&BTreeSet<String>>,
+    scope: CatalogScope<'_>,
+    read_only: bool,
 ) -> Result<BTreeMap<String, Route>, Failure> {
     let mut routes = BTreeMap::new();
-    let id_counts = verified_alpha.map_or_else(BTreeMap::new, |_| operation_id_counts(spec));
+    let scoped = matches!(scope, CatalogScope::Scoped(_));
+    let id_counts = if scoped {
+        operation_id_counts(spec)
+    } else {
+        BTreeMap::new()
+    };
     for op in schema["operations"]
         .as_array()
         .ok_or("Expected an operation list from vapi --schema")?
@@ -328,28 +377,31 @@ fn discover_routes(
         };
         let def = &spec["paths"][path][method.to_lowercase()];
         let alpha = def["x-fern-availability"] == "alpha";
-        if !def.is_object() || alpha != verified_alpha.is_some() {
+        if !def.is_object() {
             continue;
         }
-        let alpha_id = match verified_alpha {
-            Some(grants) => {
+        let alpha_id = match scope {
+            CatalogScope::Legacy if !alpha => None,
+            CatalogScope::Scoped(Some(grants)) => {
                 let Some(id) = def["operationId"].as_str().filter(|id| {
                     valid_operation_id(id) && grants.contains(*id) && id_counts.get(id) == Some(&1)
                 }) else {
                     continue;
                 };
-                Some(id)
+                alpha.then_some(id)
             }
-            None => None,
+            _ => continue,
         };
         if let Some((tool, approval)) = policy(reviewed, name, method, path, standard, alpha_id) {
+            if scoped && read_only && tool != "read" {
+                continue;
+            }
             routes.insert(
                 name.to_owned(),
                 Route {
                     tool,
                     approval,
                     def: def.clone(),
-                    alpha,
                 },
             );
         }
@@ -590,14 +642,32 @@ assistants.list\tGET\t/assistant\tlist-fixture\tread
         (&upgraded, &missing, AssistantVersionLookup::Unavailable),
         (&upgraded, &preview, AssistantVersionLookup::Cli),
     ] {
-        let routes = discover_routes(catalog, schema, &spec, false, None).unwrap();
-        assert_eq!(assistant_version_lookup(catalog, schema, &routes), expected);
+        let routes =
+            discover_routes(catalog, schema, &spec, false, CatalogScope::Legacy, false).unwrap();
+        assert_eq!(
+            assistant_version_lookup(catalog, schema, &routes, false),
+            expected
+        );
+        if expected == AssistantVersionLookup::LegacyHttp {
+            assert_eq!(
+                assistant_version_lookup(catalog, schema, &routes, true),
+                AssistantVersionLookup::Unavailable
+            );
+        }
     }
 
     let blocked = reviewed.replace("version-fixture\tread", "version-fixture\tblocked");
-    let routes = discover_routes(&blocked, &preview, &spec, false, None).unwrap();
+    let routes = discover_routes(
+        &blocked,
+        &preview,
+        &spec,
+        false,
+        CatalogScope::Legacy,
+        false,
+    )
+    .unwrap();
     assert_eq!(
-        assistant_version_lookup(&blocked, &preview, &routes),
+        assistant_version_lookup(&blocked, &preview, &routes, false),
         AssistantVersionLookup::Unavailable,
     );
 }

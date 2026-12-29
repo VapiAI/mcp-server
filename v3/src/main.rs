@@ -38,11 +38,11 @@ struct Server {
     snapshots: output::Snapshots,
     pending: approval::Pending,
     catalog: cli::Catalog,
-    read_only: bool,
 }
 impl Server {
     fn tools(&self) -> Vec<Tool> {
         let mut tools = vec![];
+        let scoped = self.catalog.is_scoped();
         for (name, desc) in [
             (
                 "read",
@@ -62,7 +62,7 @@ impl Server {
             ),
         ] {
             let safe = matches!(name, "read" | "learn");
-            if self.read_only && !safe {
+            if self.catalog.is_read_only() && !safe {
                 continue;
             }
             let mut names: Vec<_> = self
@@ -73,22 +73,40 @@ impl Server {
                 .map(|(n, _)| n.as_str())
                 .collect();
             if name == "learn" {
-                names = vec![
-                    "catalog",
-                    "schema",
-                    "search_docs",
-                    "keyword_search",
-                    "fetch_page",
-                    "search_skills",
-                    "load_skill",
-                ]
+                names = vec!["catalog", "schema"];
+                if !scoped {
+                    names.extend([
+                        "search_docs",
+                        "keyword_search",
+                        "fetch_page",
+                        "search_skills",
+                        "load_skill",
+                    ]);
+                }
             }
             if name == "read" {
                 names.extend(["result.page", "result.search"])
             }
-            if name == "act" {
+            if name == "act" && !scoped {
                 names.push("ask_docs")
             }
+            if scoped && names.is_empty() {
+                continue;
+            }
+            let desc = if scoped {
+                match name {
+                    "read" => {
+                        "Read available Vapi resources and page through results from this session."
+                    }
+                    "write" => {
+                        "Inspect the selected operation's schema and send only the intended changes. Omit body.model when it is unchanged. Replacing a model can erase the system prompt and other settings. Supply all messages and settings you intend to keep. Confirm the target before destructive changes."
+                    }
+                    "act" => "Request approval for an available Vapi action.",
+                    _ => "Inspect available Vapi operations and their schemas.",
+                }
+            } else {
+                desc
+            };
             let mut props = json!({"operation":{"type":"string","enum":names},"params":{"type":"object","description":"Path and query parameters, e.g. {id} or {limit}. Use API camelCase."}});
             if safe {
                 props["pointer"] = json!({"type":"string"});
@@ -98,8 +116,12 @@ impl Server {
                     json!({"type":"object","description":"JSON request body in API camelCase"})
             }
             if name == "write" {
-                props["edit"] = json!(schemars::schema_for!(edit::Edit));
-                props["preserveMessages"] = json!({"type":"boolean","description":"Copy saved messages when replacing body.model. Omit body.model.messages. Other model fields must be supplied."});
+                if let Some(schema) = edit::schema(&self.catalog) {
+                    props["edit"] = schema;
+                }
+                if assistant::can_preserve_messages(&self.catalog) {
+                    props["preserveMessages"] = json!({"type":"boolean","description":"Copy saved messages when replacing body.model. Omit body.model.messages. Other model fields must be supplied."});
+                }
             }
             let schema = json!({"type":"object","properties":props,"required":["operation"],"additionalProperties":false});
             let mut tool = Tool::new(name, desc, schema.as_object().unwrap().clone())
@@ -167,7 +189,7 @@ impl Server {
         if !params.is_object()
             || body.as_ref().is_some_and(|v| !v.is_object())
             || (safe && body.is_some())
-            || (!safe && (self.read_only || pointer.is_some() || offset.is_some()))
+            || (!safe && (self.catalog.is_read_only() || pointer.is_some() || offset.is_some()))
         {
             return Err("Invalid input or read-only policy".into());
         }
@@ -190,15 +212,9 @@ impl Server {
             };
             return Ok(CallToolResult::structured(result).into());
         }
-        let docs = tool == "act" && op == "ask_docs";
+        let docs = !self.catalog.is_scoped() && tool == "act" && op == "ask_docs";
         if (tool == "learn" && op == "ask_docs")
-            || tool != "learn"
-                && !docs
-                && !self
-                    .catalog
-                    .routes
-                    .get(op)
-                    .is_some_and(|route| route.tool == tool)
+            || tool != "learn" && !docs && !self.catalog.allows(op, tool)
         {
             return Err("Use learn catalog to select the correct tool and operation".into());
         }
@@ -241,14 +257,7 @@ impl Server {
         }
         let result = match prepared {
             Some(req) => stage(ctx, req.write, req.send()).await?,
-            None => {
-                stage(
-                    ctx,
-                    docs,
-                    learn::run(&self.catalog, op, &params, self.read_only),
-                )
-                .await?
-            }
+            None => stage(ctx, docs, learn::run(&self.catalog, op, &params)).await?,
         };
         let kind = if tool == "learn" && op == "schema" {
             output::Kind::Schema
@@ -309,7 +318,7 @@ impl ServerHandler for Server {
         _: Option<PaginatedRequestParams>,
         _: RequestContext<RoleServer>,
     ) -> Result<ListResourceTemplatesResult, rmcp::ErrorData> {
-        Ok(resources::templates())
+        Ok(resources::templates(&self.catalog))
     }
 
     async fn read_resource(
@@ -373,17 +382,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .map(|s| read_only(&s.to_string_lossy()))
         .transpose()?
         .unwrap_or(false);
-    // The preview has no verified capability source. Start with no alpha grants.
+    // The preview has no verified capability source. Use the legacy public CLI surface.
     let catalog = tokio::time::timeout(
         Duration::from_secs(15),
-        cli::Catalog::load(&Default::default()),
+        cli::Catalog::load(cli::CatalogScope::Legacy, read_only),
     )
     .await??;
     Server {
         snapshots: Default::default(),
         pending: Default::default(),
         catalog,
-        read_only,
     }
     .serve(rmcp::transport::stdio())
     .await?

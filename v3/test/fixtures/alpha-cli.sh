@@ -4,7 +4,7 @@ stable='{"operation":"assistants.list","httpMethod":"GET","path":"/assistant"}'
 create='{"operation":"widgets.create","httpMethod":"POST","path":"/widgets"}'
 list='{"operation":"widgets.list","httpMethod":"GET","path":"/widgets"}'
 inspect='{"operation":"widgets.inspect","httpMethod":"GET","path":"/widgets/inspect"}'
-stable_paths='"/assistant":{"get":{"summary":"List assistants","x-fern-availability":"beta"}}'
+stable_paths='"/assistant":{"get":{"summary":"List assistants","operationId":"listFixtureAssistants","x-fern-availability":"beta"}}'
 alpha_list='{"operationId":"listFixtureWidgets","x-fern-availability":"alpha"}'
 alpha_inspect='{"operationId":"inspectFixtureWidget","x-fern-availability":"alpha"}'
 alpha_body='{"operationId":"createFixtureWidget","x-fern-availability":"alpha","requestBody":{"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/FixtureWidget"}}}}}'
@@ -22,7 +22,7 @@ case "$*" in
 esac
 
 case "$1 $2 $3" in
-  'assistants list --format') printf '%s\n' '[]' ;;
+  '--alpha assistants list') printf '%s\n' '[]' ;;
   '--alpha widgets create') /bin/cat >/dev/null; printf '%s\n' '{"id":"fixture-widget"}' ;;
   *) exit 2 ;;
 esac

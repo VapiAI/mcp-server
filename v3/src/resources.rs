@@ -10,13 +10,25 @@ pub fn list() -> ListResourcesResult {
     ])
 }
 
-pub fn templates() -> ListResourceTemplatesResult {
-    ListResourceTemplatesResult::with_all_items(vec![
-        ResourceTemplate::new("vapi://operations/{operation}", "Operation schema")
-            .with_mime_type(JSON),
-        ResourceTemplate::new("vapi://schemas/{component}", "Schema component")
-            .with_mime_type(JSON),
-    ])
+pub fn templates(catalog: &cli::Catalog) -> ListResourceTemplatesResult {
+    let mut templates = Vec::new();
+    if !catalog.is_scoped() || !catalog.routes.is_empty() {
+        templates.push(
+            ResourceTemplate::new("vapi://operations/{operation}", "Operation schema")
+                .with_mime_type(JSON),
+        );
+    }
+    if !catalog.is_scoped()
+        || catalog.spec["components"]["schemas"]
+            .as_object()
+            .is_some_and(|schemas| !schemas.is_empty())
+    {
+        templates.push(
+            ResourceTemplate::new("vapi://schemas/{component}", "Schema component")
+                .with_mime_type(JSON),
+        );
+    }
+    ListResourceTemplatesResult::with_all_items(templates)
 }
 
 pub fn read(server: &Server, uri: String) -> Result<ReadResourceResponse, ErrorData> {
@@ -30,8 +42,7 @@ pub fn read(server: &Server, uri: String) -> Result<ReadResourceResponse, ErrorD
     } else {
         return Err(missing());
     };
-    let value =
-        learn::reference(&server.catalog, op, &params, server.read_only).map_err(|_| missing())?;
+    let value = learn::reference(&server.catalog, op, &params).map_err(|_| missing())?;
     let result = server
         .snapshots
         .render(value, output::Kind::Schema, None, None)

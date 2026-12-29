@@ -32,8 +32,52 @@ fn text(v: &Value) -> Result<String, String> {
     Ok(out.join(" "))
 }
 
+const UNVERIFIED_VOICEMAIL: &str = "Cannot verify voicemail for this assistant version. Choose a published version with verifiable voicemail.";
+
+fn voicemail_items(value: &Value) -> Result<&[Value], &'static str> {
+    match value {
+        Value::Null => Ok(&[]),
+        Value::Array(items) => Ok(items),
+        _ => Err(UNVERIFIED_VOICEMAIL),
+    }
+}
+
+fn inline_tool_allows_voicemail_check(tool: &Value) -> bool {
+    tool["type"]
+        .as_str()
+        .is_some_and(|kind| !matches!(kind, "" | "voicemail" | "mcp"))
+}
+
+fn voicemail_text(assistant: &Value) -> Result<String, String> {
+    let model = &assistant["model"];
+    if (!model.is_null() && !model.is_object())
+        || !voicemail_items(&model["toolIds"])?.is_empty()
+        || !voicemail_items(&model["toolRefs"])?.is_empty()
+        || !voicemail_items(&model["tools"])?
+            .iter()
+            .all(inline_tool_allows_voicemail_check)
+    {
+        return Err(UNVERIFIED_VOICEMAIL.into());
+    }
+    for hook in voicemail_items(&assistant["hooks"])? {
+        if !hook.is_object() {
+            return Err(UNVERIFIED_VOICEMAIL.into());
+        }
+        for action in voicemail_items(&hook["do"])? {
+            if !action.is_object()
+                || !action["toolId"].is_null()
+                || (!action["tool"].is_null()
+                    && !inline_tool_allows_voicemail_check(&action["tool"]))
+            {
+                return Err(UNVERIFIED_VOICEMAIL.into());
+            }
+        }
+    }
+    text(&assistant["voicemailMessage"])
+}
+
 impl Dial {
-    fn build(self, assistant: &Value, version: Option<&str>) -> Result<Value, String> {
+    fn build(self, assistant: &Value, version: &str) -> Result<Value, String> {
         if !assistant.is_object() {
             return Err("Could not verify assistant".into());
         }
@@ -71,18 +115,18 @@ impl Dial {
             overrides["firstMessage"] = json!(greeting);
             overrides["compliancePlan"] = json!({"recordingConsentPlan":{"type":kind,"message":disclose(text(&consent["message"])?)?}});
         }
-        let voicemail = text(&assistant["voicemailMessage"])?;
+        let voicemail = voicemail_text(assistant)?;
         if !voicemail.is_empty() {
             overrides["voicemailMessage"] = json!(disclose(voicemail)?);
         }
-        let mut dto = json!({"assistantId":self.assistant_id,"phoneNumberId":self.phone_number_id,"customer":{"number":self.number},"assistantOverrides":overrides});
-        if let Some(version) = version {
-            dto["assistantVersion"] = json!(version)
-        }
+        let mut dto = json!({
+            "assistantId": self.assistant_id,
+            "assistantVersion": version,
+            "phoneNumberId": self.phone_number_id,
+            "customer": {"number": self.number},
+            "assistantOverrides": overrides,
+        });
         if let Some(at) = self.scheduled_at {
-            if version.is_none() {
-                return Err("Scheduled calls require a published assistant version".into());
-            }
             dto["schedulePlan"] = json!({"earliestAt":at});
         }
         Ok(dto)
@@ -102,12 +146,10 @@ pub async fn prepare(catalog: &cli::Catalog, body: Value) -> Result<Value, Failu
     if saved["id"] != dial.assistant_id {
         return Err("Assistant lookup mismatch".into());
     }
-    if saved["latestVersion"].is_null() {
-        return dial.build(&saved, None).map_err(Into::into);
-    }
     let version = saved["latestVersion"]
         .as_str()
-        .ok_or("Invalid assistant version")?;
+        .filter(|version| !version.trim().is_empty())
+        .ok_or("Calls require a published assistant version")?;
     let mut url = reqwest::Url::parse(
         &std::env::var("VAPI_BASE_URL").unwrap_or_else(|_| "https://api.vapi.ai".into()),
     )
@@ -128,7 +170,7 @@ pub async fn prepare(catalog: &cli::Catalog, body: Value) -> Result<Value, Failu
         .json::<Value>()
         .await
         .map_err(|_| "Invalid published version")?;
-    dial.build(&assistant, Some(version)).map_err(Into::into)
+    dial.build(&assistant, version).map_err(Into::into)
 }
 
 #[cfg(test)]
@@ -147,8 +189,7 @@ mod tests {
     #[test]
     fn pinned_consent_precedes_greeting() {
         let saved = json!({"firstMessage":["Hello","there"],"voicemailMessage":"Call back.","compliancePlan":{"recordingConsentPlan":{"type":"stay-on-line","message":"Recording."}}});
-        assert!(dial().build(&saved, None).is_err());
-        let dto = dial().build(&saved, Some("v1")).unwrap();
+        let dto = dial().build(&saved, "v1").unwrap();
         assert_eq!(dto["assistantVersion"], "v1");
         let overrides = &dto["assistantOverrides"];
         assert_eq!(
@@ -166,17 +207,17 @@ mod tests {
         for message in [" HTTPS://example.org/audio".into(), "x".repeat(990)] {
             assert!(
                 dial()
-                    .build(&json!({"voicemailMessage":message}), Some("v1"))
+                    .build(&json!({"voicemailMessage":message}), "v1")
                     .is_err()
             );
             assert!(
                 dial()
-                    .build(&json!({"firstMessage":message}), Some("v1"))
+                    .build(&json!({"firstMessage":message}), "v1")
                     .is_err()
             );
         }
         let mut d = dial();
         d.caller_name = "{{user}}".into();
-        assert!(d.build(&json!({}), Some("v1")).is_err());
+        assert!(d.build(&json!({}), "v1").is_err());
     }
 }

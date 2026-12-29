@@ -89,6 +89,12 @@ test('Rust act submits one disclosed call only after client confirmation', async
   client.setRequestHandler(ElicitRequestSchema, async request => {
     prompts.push(request.params.message);
     assert.match(request.params.message,/14155550166/);
+    if (approve) {
+      fixture.assistant.firstMessage = 'Changed while awaiting approval';
+      fixture.publishAssistantVersion('v2', {
+        model: {...fixture.assistant.model, tools:[{type:'voicemail', messages:[{type:'request-start', content:'Unreviewed voicemail'}]}]},
+      });
+    }
     return {action:'accept',content:{approve}};
   });
   try {
@@ -98,24 +104,88 @@ test('Rust act submits one disclosed call only after client confirmation', async
     }));
     const numberId = '00000000-0000-4000-8000-000000000001';
     fixture.assistant.voicemailMessage = 'Please call back.';
+    fixture.publishAssistantVersion('v1');
     const body = {assistantId:fixture.assistant.id,phoneNumberId:numberId,callerName:'Ava',number:'+14155550166'};
     const dial = (extra = {}) => client.callTool({name:'act',arguments:{operation:'calls.create',body:{...body,...extra}}});
     assert.equal((await dial()).isError,true);
     approve = true;
     assert.equal((await dial({assistantOverrides:{firstMessage:'bypass'}})).isError,true);
-    assert.deepEqual(fixture.log.map(r=>r.method),['GET']);
+    assert.deepEqual(fixture.log.map(r=>r.path),[
+      `/assistant/${fixture.assistant.id}`, `/assistant/${fixture.assistant.id}/versions/v1`,
+    ]);
     assert.equal(prompts.length,1);
     assert.match(prompts[0],/AI assistant calling on behalf of Ava/);
     const result = await dial();
     assert.equal(result.isError,false,JSON.stringify({result,log:fixture.log}));
     const posts = fixture.log.filter(r=>r.method==='POST');
     assert.equal(posts.length,1);
-    const overrides = (posts[0]!.body as any).assistantOverrides;
+    const {assistantVersion, assistantOverrides:overrides} = posts[0]!.body as {
+      assistantVersion:string; assistantOverrides:{
+        firstMessage:string; voicemailMessage:string; firstMessageInterruptionsEnabled:boolean; firstMessageMode:string;
+      };
+    };
+    assert.equal(fixture.assistant.latestVersion,'v2');
+    assert.equal(assistantVersion,'v1');
+    assert.doesNotMatch(overrides.firstMessage,/Changed while awaiting approval/);
     assert.match(overrides.firstMessage,/^This is an AI assistant calling on behalf of Ava\./);
     assert.equal(overrides.voicemailMessage,'This is an AI assistant calling on behalf of Ava. Please call back.');
     assert.deepEqual(JSON.parse(prompts[1].split('Request: ')[1]).body, posts[0]!.body);
     assert.equal(overrides.firstMessageInterruptionsEnabled,false);
     assert.equal(overrides.firstMessageMode,'assistant-speaks-first');
+  } finally {await client.close();await fixture.close();}
+});
+
+test('Rust act rejects unpublished versions and unverified voicemail before approval', async (t) => {
+  const fixture = await startFixture();
+  const client = new Client({name:'voicemail-safety-test',version:'1'},{capabilities:{elicitation:{form:{}}}});
+  let prompts = 0;
+  client.setRequestHandler(ElicitRequestSchema, async () => {
+    prompts++;
+    return {action:'accept',content:{approve:true}};
+  });
+  try {
+    await client.connect(new StdioClientTransport({
+      command:binary,
+      env:{PATH:process.env.PATH!,HOME:process.env.HOME!,VAPI_BASE_URL:fixture.url,VAPI_TOKEN:fixture.token},
+    }));
+    const dial = () => client.callTool({name:'act',arguments:{operation:'calls.create',body:{
+      assistantId:fixture.assistant.id,phoneNumberId:'00000000-0000-4000-8000-000000000001',
+      callerName:'Ava',number:'+14155550166',
+    }}});
+    await t.test('missing published version', async () => {
+      const unpublished = await dial();
+      assert.equal(unpublished.isError,true);
+      assert.equal(prompts,0);
+      assert.match(JSON.stringify(unpublished.structuredContent),/published assistant version/i);
+      assert.deepEqual(fixture.log.map(r=>r.method),['GET']);
+    });
+
+    const custom = {type:'voicemail', messages:[{type:'request-start', content:'Custom voicemail'}]};
+    const model = fixture.assistant.model;
+    const cases = [
+      ['inline voicemail tool', {model:{...model, tools:[custom]}}],
+      ['saved tool ID', {model:{...model, toolIds:[fixture.tool.id]}}],
+      ['pinned tool reference', {model:{...model, toolRefs:[{toolId:fixture.tool.id, version:'v1'}]}}],
+      ['remote tool', {model:{...model, tools:[{type:'mcp'}]}}],
+      ['inline voicemail hook tool', {hooks:[{on:'call.ending', do:[{type:'tool', tool:custom}]}]}],
+      ['referenced hook tool', {hooks:[{on:'call.ending', do:[{type:'tool', toolId:fixture.tool.id}]}]}],
+    ] as const;
+    for (const [index, [name, snapshot]] of cases.entries()) {
+      await t.test(name, async () => {
+        fixture.log.length = 0;
+        const before = prompts;
+        const version = `v${index + 1}`;
+        fixture.publishAssistantVersion(version, snapshot);
+        const rejected = await dial();
+        assert.equal(rejected.isError,true,JSON.stringify(rejected));
+        assert.equal(prompts,before);
+        assert.match(JSON.stringify(rejected.structuredContent),/voicemail/i);
+        assert.deepEqual(fixture.log.map(r=>[r.method, r.path]), [
+          ['GET', `/assistant/${fixture.assistant.id}`],
+          ['GET', `/assistant/${fixture.assistant.id}/versions/${version}`],
+        ]);
+      });
+    }
   } finally {await client.close();await fixture.close();}
 });
 
@@ -297,16 +367,20 @@ test('Rust consumes a 2026 approval once and binds it to the final greeting', {t
     return reply.result;
   }
   try {
+    fixture.publishAssistantVersion('v1');
     const first = await dial();
     assert.ok(first.requestState,JSON.stringify(first).slice(0,350));
     fixture.assistant.firstMessage='Changed since approval';
+    fixture.publishAssistantVersion('v2');
     assert.equal((await dial(first.requestState)).isError,true);
     const next = await dial();
     assert.match(JSON.stringify(next.inputRequests),/Changed since approval/);
     assert.equal(fixture.log.filter(r=>r.method==='POST').length,0);
     assert.ok((await dial(next.requestState)).structuredContent?.data);
     assert.equal((await dial(next.requestState)).isError,true);
-    assert.equal(fixture.log.filter(r=>r.method==='POST').length,1);
+    const posts = fixture.log.filter(r=>r.method==='POST');
+    assert.equal(posts.length,1);
+    assert.equal((posts[0]!.body as {assistantVersion:string}).assistantVersion,'v2');
   } finally {child.kill(); await fixture.close();}
 });
 

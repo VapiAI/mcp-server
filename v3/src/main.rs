@@ -54,7 +54,7 @@ impl Server {
             ),
             (
                 "act",
-                "Requires explicit user approval. Spend credits, run simulations or place a real call. Ask who the call is on behalf of. calls.create body requires assistantId, phoneNumberId, number (+E.164), callerName and optionally firstMessage or scheduledAt.",
+                "Requires explicit user approval. Spend credits, run simulations or place a real call. Ask who the call is on behalf of and use a saved assistant with a published version. calls.create body requires assistantId, phoneNumberId, number (+E.164), callerName and optionally firstMessage or scheduledAt.",
             ),
             (
                 "learn",

@@ -14,15 +14,21 @@ async fn alpha_requires_both_review_and_a_verified_operation_grant() {
         "createFixtureWidget".to_owned(),
         "widgets.list".to_owned(),
         "inspectFixtureWidget".to_owned(),
+        "listFixtureAssistants".to_owned(),
     ]);
-    let catalog = Catalog::load_with(executable, REVIEWED, false, &grants)
-        .await
-        .unwrap();
+    let catalog = Catalog::load_with(
+        executable,
+        REVIEWED,
+        false,
+        CatalogScope::Scoped(Some(&grants)),
+        false,
+    )
+    .await
+    .unwrap();
     let server = Server {
         catalog,
         snapshots: Default::default(),
         pending: Default::default(),
-        read_only: false,
     };
     let catalog = &server.catalog;
     for hidden in ["widgets.list", "widgets.inspect"] {
@@ -34,20 +40,16 @@ async fn alpha_requires_both_review_and_a_verified_operation_grant() {
     assert!(tools.contains("widgets.create"));
     assert!(!tools.contains("widgets.list"));
     assert!(!tools.contains("widgets.inspect"));
-    let available = learn::reference(catalog, "catalog", &json!({}), false).unwrap();
+    let available = learn::reference(catalog, "catalog", &json!({})).unwrap();
     assert_eq!(
         available,
         json!({"assistants.list":"read","widgets.create":"write"})
     );
-    let read_only = learn::reference(catalog, "catalog", &json!({}), true).unwrap();
-    assert_eq!(read_only, json!({"assistants.list":"read"}));
-
     let params = json!({"operation":"widgets.create","field":"label"});
-    let schema = learn::reference(catalog, "schema", &params, false).unwrap();
+    let schema = learn::reference(catalog, "schema", &params).unwrap();
     assert_eq!(schema, json!({"type":"string"}));
-    assert!(learn::reference(catalog, "schema", &params, true).is_err());
     assert!(resources::read(&server, "vapi://operations/widgets.create".into()).is_ok());
-    assert!(resources::read(&server, "vapi://schemas/FixtureWidget".into()).is_err());
+    assert!(resources::read(&server, "vapi://schemas/FixtureWidget".into()).is_ok());
 
     let result = catalog
         .prepare(
@@ -76,8 +78,17 @@ fn alpha_rejects_changed_or_unusable_openapi_ids() {
     let mut spec = json!({"paths":{"/widgets":{"post":{
         "x-fern-availability":"alpha", "operationId":"createFixtureWidget"
     }}}});
-    let discover =
-        |spec: &Value| discover_routes(REVIEWED, &schema, spec, false, Some(&grants)).unwrap();
+    let discover = |spec: &Value| {
+        discover_routes(
+            REVIEWED,
+            &schema,
+            spec,
+            false,
+            CatalogScope::Scoped(Some(&grants)),
+            false,
+        )
+        .unwrap()
+    };
     assert_eq!(discover(&spec).len(), 1);
 
     spec["paths"]["/different"]["get"]["operationId"] = json!("createFixtureWidget");
@@ -91,9 +102,16 @@ fn alpha_rejects_changed_or_unusable_openapi_ids() {
         let reviewed = REVIEWED.replace("createFixtureWidget", id);
         let grants = BTreeSet::from([id.to_owned()]);
         assert!(
-            discover_routes(&reviewed, &schema, &spec, false, Some(&grants))
-                .unwrap()
-                .is_empty()
+            discover_routes(
+                &reviewed,
+                &schema,
+                &spec,
+                false,
+                CatalogScope::Scoped(Some(&grants)),
+                false
+            )
+            .unwrap()
+            .is_empty()
         );
     }
     spec["paths"]["/widgets"]["post"]

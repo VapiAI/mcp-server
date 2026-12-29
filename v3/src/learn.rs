@@ -158,12 +158,12 @@ fn select<'a>(spec: &'a Value, mut schema: &'a Value, p: &Value) -> Result<&'a V
     Ok(schema)
 }
 
-pub fn reference(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Result<Value, String> {
+pub fn reference(c: &cli::Catalog, op: &str, p: &Value) -> Result<Value, String> {
     match op {
         "catalog" => Ok(json!(
             c.routes
                 .iter()
-                .filter(|(_, route)| !read_only || route.tool == "read")
+                .filter(|(_, route)| !c.is_read_only() || route.tool == "read")
                 .map(|(n, route)| (n, route.tool))
                 .collect::<std::collections::BTreeMap<_, _>>()
         )),
@@ -181,7 +181,7 @@ pub fn reference(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Resu
             let route = c.routes.get(name).ok_or("Unknown operation")?;
             let tool = route.tool;
             let def = &route.def;
-            if read_only && tool != "read" {
+            if c.is_read_only() && tool != "read" {
                 return Err("Operation unavailable in read-only mode".into());
             }
             if name == "calls.create" {
@@ -190,7 +190,7 @@ pub fn reference(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Resu
                 );
             }
             let schema = &def["requestBody"]["content"]["application/json"]["schema"];
-            let spec = c.operation_spec(route);
+            let spec = &c.spec;
             let body = schema["$ref"]
                 .as_str()
                 .and_then(|r| spec.pointer(r.trim_start_matches('#')))
@@ -206,7 +206,7 @@ pub fn reference(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Resu
                 info["variants"] = json!(variants.keys().collect::<Vec<_>>());
             }
             if name == "assistants.update" {
-                info["warning"] = json!(assistant::MODEL_WARNING);
+                info["warning"] = json!(assistant::model_warning(c));
             }
             Ok(info)
         }
@@ -214,9 +214,10 @@ pub fn reference(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Resu
     }
 }
 
-pub async fn run(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Result<Value, String> {
+pub async fn run(c: &cli::Catalog, op: &str, p: &Value) -> Result<Value, String> {
     match op {
-        "catalog" | "schema" => reference(c, op, p, read_only),
+        "catalog" | "schema" => reference(c, op, p),
+        _ if c.is_scoped() => Err("Unknown learn operation".into()),
         "search_skills" | "load_skill" => skills(op, p).await,
         _ => docs(op, p).await,
     }

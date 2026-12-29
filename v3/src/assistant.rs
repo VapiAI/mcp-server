@@ -1,6 +1,22 @@
 use crate::*;
 
-pub const MODEL_WARNING: &str = r#"assistants.update replaces body.model. To keep the system prompt, set top-level "preserveMessages":true and omit body.model.messages. Include all other model settings you want to keep. To edit the system prompt, use read with {"operation":"assistants.get","params":{"id":"ASSISTANT_ID"},"pointer":"/model/messages","offset":0}. Continue via result.page with resultId as params.id, same pointer and offset=nextOffset until null. Join data chunks, parse JSON and send all edited messages, keeping other roles."#;
+const MODEL_WARNING: &str = r#"assistants.update replaces body.model. To keep the system prompt, set top-level "preserveMessages":true and omit body.model.messages. Include all other model settings you want to keep. To edit the system prompt, use read with {"operation":"assistants.get","params":{"id":"ASSISTANT_ID"},"pointer":"/model/messages","offset":0}. Continue via result.page with resultId as params.id, same pointer and offset=nextOffset until null. Join data chunks, parse JSON and send all edited messages, keeping other roles."#;
+
+pub fn can_preserve_messages(catalog: &cli::Catalog) -> bool {
+    !catalog.is_scoped()
+        || (catalog.allows("assistants.update", "write")
+            && catalog.allows("assistants.get", "read"))
+}
+
+pub fn model_warning(catalog: &cli::Catalog) -> &'static str {
+    if !catalog.is_scoped() {
+        MODEL_WARNING
+    } else if can_preserve_messages(catalog) {
+        "Replacing body.model can erase the system prompt and other settings. To keep saved messages, set preserveMessages to true and omit body.model.messages. Supply every other model setting you want to keep."
+    } else {
+        "Replacing body.model can erase the system prompt and other settings. Omit body.model if it is unchanged. When replacing it, supply all messages and settings you want to keep."
+    }
+}
 
 /// Only pass through messages. All other model fields retain API replacement semantics.
 pub async fn prepare_update(
@@ -21,7 +37,7 @@ pub async fn prepare_update(
         return Err(Failure::new(
             "MESSAGES_REQUIRED",
             None,
-            MODEL_WARNING,
+            model_warning(catalog),
             false,
         ));
     }

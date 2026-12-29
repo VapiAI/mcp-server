@@ -19,6 +19,24 @@ pub enum Edit {
     FunctionDescription(String),
 }
 
+pub fn schema(catalog: &cli::Catalog) -> Option<Value> {
+    let mut schema = json!(schemars::schema_for!(Edit));
+    if !catalog.is_scoped() {
+        return Some(schema);
+    }
+    let model_edit = assistant::can_preserve_messages(catalog);
+    let function_edit =
+        catalog.allows("tools.update", "write") && catalog.allows("tools.get", "read");
+    let variants = schema.get_mut("oneOf")?.as_array_mut()?;
+    variants.retain(|variant| {
+        let props = &variant["properties"];
+        (model_edit
+            && (props.get("appendSystemPrompt").is_some() || props.get("modelSettings").is_some()))
+            || (function_edit && props.get("functionDescription").is_some())
+    });
+    (!variants.is_empty()).then_some(schema)
+}
+
 impl Edit {
     pub async fn prepare(
         self,
@@ -49,7 +67,7 @@ impl Edit {
         if params.as_object().is_none_or(|p| p.len() != 1) || !params["id"].is_string() {
             return Err("Provide only params.id for an edit".into());
         }
-        let mut saved = catalog.prepare(get, params, None)?.send().await?;
+        let mut saved = catalog.prepare_read(get, params)?.send().await?;
         if saved["id"] != params["id"]
             || !saved[field].is_object()
             || (field == "function" && saved["type"] != "function")

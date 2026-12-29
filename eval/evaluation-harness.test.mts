@@ -38,6 +38,23 @@ test('names and IDs select the same cases only in the requested environment and 
   assert.throws(() => selectCaseIds('staging', 'dev', ''));
 });
 
+test('O02 classifies missed reads without saving supplied paths or query values', async (t) => {
+  const task = scenario('boolean-output-property');
+  const backend = await startBackend(task);
+  t.after(backend.close);
+  const headers = { authorization: 'Bearer ' + backend.token };
+  const known = Object.keys(task.records!).find(path => path.startsWith('/assistant/'))!;
+  for (const path of [known + '?extra=private', '/assistant/private', '/assistant?name=private', '/private']) {
+    const response = await fetch(backend.url + path, { headers });
+    assert.equal(response.status, 404);
+    assert.deepEqual(await response.json(), { message: 'Unknown fixture record' });
+  }
+  assert.deepEqual(backend.events.map(event => event.target), [
+    'query-mismatch', 'unknown-record', 'unsupported-list', 'other',
+  ]);
+  assert.doesNotMatch(JSON.stringify(backend.events), /private/);
+});
+
 test('approval fixtures serve the saved assistant and its exact published version', async (t) => {
   for (const cliVersionRead of [false, true]) {
     const fixture = publishedCallFixture(cliVersionRead);

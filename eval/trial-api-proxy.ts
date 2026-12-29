@@ -27,6 +27,17 @@ async function stagingRequest(method: string, path: string, body?: Resource): Pr
 export type Event = { method: string; target: string; status: number; blocked: boolean };
 export type Backend = Awaited<ReturnType<typeof startBackend>>;
 
+// Classify a miss without storing a model-supplied URL in the results.
+function recordMiss(records: Record<string, Resource>, url: string) {
+  const path = url.split('?')[0];
+  const known = Object.keys(records).map(key => key.split('?')[0]);
+  if (known.includes(path)) return 'query-mismatch';
+  const collection = (key: string) => key.slice(0, key.lastIndexOf('/'));
+  const collections = known.map(collection);
+  if (collections.includes(path)) return 'unsupported-list';
+  return collections.includes(collection(path)) ? 'unknown-record' : 'other';
+}
+
 // No fallback to production. A trial owns one generated resource. Never forward
 // a model-supplied URL, authorization header, list query or foreign identifier.
 export async function startBackend(scenario: Scenario) {
@@ -76,8 +87,10 @@ export async function startBackend(scenario: Scenario) {
       try {
         if (req.headers.authorization !== 'Bearer ' + token) return send(401, {}, true);
         if (synthetic && scenario.records && method === 'GET') {
-          const record = scenario.records[req.url ?? ''];
-          return record ? send(200, record, false, req.url) : send(404, { message: 'Unknown fixture record' });
+          const path = req.url ?? '';
+          const record = scenario.records[path];
+          if (record) return send(200, record, false, path);
+          return send(404, { message: 'Unknown fixture record' }, false, recordMiss(scenario.records, path));
         }
         if (synthetic && scenario.calls && method === 'GET') {
           const url = new URL(req.url!, 'http://localhost');

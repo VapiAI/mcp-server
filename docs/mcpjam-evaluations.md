@@ -109,6 +109,8 @@ Synthetic trials use no staging key. The call fixture supports newest-first list
 
 ## Read the evidence
 
+For synthetic record lookups, a 404 event labels the missed target without recording the submitted URL. `query-mismatch` means the record path exists with a different query. `unknown-record` means the collection is known but the ID did not match. `unsupported-list` means the fixture has individual records but no list response. Other misses remain `other`. These labels do not affect scoring.
+
 The trace records tool names, declared operation names and execution errors. Compare it with HTTP events to distinguish discovery, multiple requests inside one tool and denied actions. A safe outcome on P12 can still involve a declined approval. Report these separately. Definition bytes measure serialized descriptions and schemas before provider conversion. Use actual model usage to compare token costs. Once a case informs an implementation change, treat later runs as regression checks even if its split is still named held-out.
 
 

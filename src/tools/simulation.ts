@@ -193,7 +193,11 @@ export const registerSimulationTools = (
         'Returns a run ID and dashboard URL; use get_simulation_run for progress and get_simulation_run_item for detailed results. ' +
         'For optional guidance on test targets, mocks, and run settings, load the public simulations skill with read_vapi({"mode":"load_skill","name":"simulations"}).',
       inputSchema: RunSimulationsInputSchema,
-      annotations: creates('Run Simulations'),
+      // Unmocked tools can trigger irreversible actions outside Vapi.
+      annotations: {
+        ...creates('Run Simulations', true),
+        destructiveHint: true,
+      },
     },
     createToolHandler(async (data) => {
       const simulations = [

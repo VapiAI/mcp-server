@@ -137,13 +137,13 @@ async fn docs(op: &str, p: &Value) -> Result<Value, String> {
 }
 
 // Select one field or discriminator branch without expanding recursive DTOs.
-fn select<'a>(c: &'a cli::Catalog, mut schema: &'a Value, p: &Value) -> Result<&'a Value, String> {
+fn select<'a>(spec: &'a Value, mut schema: &'a Value, p: &Value) -> Result<&'a Value, String> {
     if let Some(field) = p.get("field") {
         schema = schema["properties"]
             .get(field.as_str().ok_or("Expected a field name")?)
             .ok_or("Unknown field")?;
         if let Some(reference) = schema["$ref"].as_str().and_then(|s| s.strip_prefix('#')) {
-            schema = c.spec.pointer(reference).ok_or("Unknown field reference")?;
+            schema = spec.pointer(reference).ok_or("Unknown field reference")?;
         }
     }
     if let Some(variant) = p.get("variant") {
@@ -153,10 +153,7 @@ fn select<'a>(c: &'a cli::Catalog, mut schema: &'a Value, p: &Value) -> Result<&
             .and_then(Value::as_str)
             .and_then(|s| s.strip_prefix('#'))
             .ok_or("Unknown variant. Inspect the discriminator mapping.")?;
-        schema = c
-            .spec
-            .pointer(reference)
-            .ok_or("Unknown variant reference")?;
+        schema = spec.pointer(reference).ok_or("Unknown variant reference")?;
     }
     Ok(schema)
 }
@@ -178,7 +175,7 @@ pub fn reference(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Resu
                 let component = c.spec["components"]["schemas"]
                     .get(key)
                     .ok_or("Unknown component")?;
-                return select(c, component, p).cloned();
+                return select(&c.spec, component, p).cloned();
             }
             let name = p["operation"].as_str().ok_or("Supply params.operation")?;
             let route = c.routes.get(name).ok_or("Unknown operation")?;
@@ -193,12 +190,13 @@ pub fn reference(c: &cli::Catalog, op: &str, p: &Value, read_only: bool) -> Resu
                 );
             }
             let schema = &def["requestBody"]["content"]["application/json"]["schema"];
+            let spec = c.operation_spec(route);
             let body = schema["$ref"]
                 .as_str()
-                .and_then(|r| c.spec.pointer(r.trim_start_matches('#')))
+                .and_then(|r| spec.pointer(r.trim_start_matches('#')))
                 .unwrap_or(schema);
             if p.get("field").is_some() || p.get("variant").is_some() {
-                return select(c, body, p).cloned();
+                return select(spec, body, p).cloned();
             }
             let fields = body["properties"]
                 .as_object()

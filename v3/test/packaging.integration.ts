@@ -51,12 +51,15 @@ esac
     await client.connect(new StdioClientTransport({
       command: binary,
       cwd: directory,
-      env: { PATH: directory },
+      env: { PATH: directory, VAPI_MCP_ALPHA: 'true', VAPI_MCP_ALPHA_OPERATIONS: 'tools.list' },
     }));
     const result = await client.callTool({ name: 'learn', arguments: { operation: 'catalog' } });
     assert.equal(result.isError, false);
     assert.match(JSON.stringify(result.structuredContent), /assistants\.list/);
     assert.doesNotMatch(JSON.stringify(result.structuredContent), /tools\.list/);
+    const direct = await client.callTool({ name: 'read', arguments: { operation: 'tools.list' } });
+    assert.equal(direct.isError, true);
+    await assert.rejects(client.readResource({ uri: 'vapi://operations/tools.list' }));
     assert.equal(readFileSync(join(directory, 'cli.log'), 'utf8'), '--version\n--schema\n--spec\n');
   } finally {
     await client.close();

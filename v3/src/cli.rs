@@ -1,25 +1,35 @@
 use crate::*;
-use std::{collections::BTreeMap, process::Stdio};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    path::{Path, PathBuf},
+    process::Stdio,
+};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     process::Command,
 };
 
+#[cfg(all(test, unix))]
+mod alpha_tests;
+
 pub struct Route {
     pub tool: &'static str,
     pub approval: bool,
     pub def: Value,
+    alpha: bool,
 }
 
 pub struct Catalog {
     pub spec: Value,
     pub routes: BTreeMap<String, Route>,
+    alpha_spec: Value,
+    executable: PathBuf,
 }
 
 const OPERATIONS: &str = include_str!("../operations.tsv");
 
-fn catalog_cli_version() -> &'static str {
-    OPERATIONS
+fn catalog_cli_version(reviewed: &str) -> &str {
+    reviewed
         .strip_prefix("# vapi ")
         .and_then(|header| header.split_once(" | "))
         .expect("expected a CLI version in the reviewed catalog header")
@@ -29,16 +39,23 @@ fn catalog_cli_version() -> &'static str {
 fn cli_install_hint() -> String {
     format!(
         "Install @vapi-ai/cli@{} or put the matching native vapi on PATH.",
-        catalog_cli_version()
+        catalog_cli_version(OPERATIONS)
     )
 }
 
 // Unknown operations and changed routes stay unavailable until regeneration.
-fn policy(name: &str, method: &str, path: &str, standard: bool) -> Option<(&'static str, bool)> {
+fn policy(
+    reviewed: &str,
+    name: &str,
+    method: &str,
+    path: &str,
+    standard: bool,
+    alpha_id: Option<&str>,
+) -> Option<(&'static str, bool)> {
     if !standard && name.starts_with("campaigns.") {
         return None;
     }
-    let row = OPERATIONS
+    let row = reviewed
         .lines()
         .skip(1)
         .find(|row| row.split_once('\t').is_some_and(|(op, _)| op == name))?;
@@ -46,7 +63,16 @@ fn policy(name: &str, method: &str, path: &str, standard: bool) -> Option<(&'sta
     if fields.next()? != method || fields.next()? != path {
         return None;
     }
-    match fields.nth(1)? {
+    let scope_or_tool = fields.nth(1)?;
+    let policy = match (scope_or_tool, alpha_id) {
+        ("alpha", Some(id)) if fields.next() == Some(id) => fields.next()?,
+        (tool, None) => tool,
+        _ => return None,
+    };
+    if fields.next().is_some() {
+        return None;
+    }
+    match policy {
         "read" if method == "GET" => Some(("read", false)),
         "write" if method != "DELETE" => Some(("write", false)),
         "write-approved" => Some(("write", true)),
@@ -62,44 +88,53 @@ pub fn is_list(operation: &str) -> bool {
 }
 
 impl Catalog {
-    pub async fn load() -> Result<Self, Failure> {
-        let version = invoke(&["--version"], None, false).await?;
-        if version != format!("vapi {}", catalog_cli_version()) {
+    /// Only the server's verified capability lookup may supply OpenAPI operation IDs.
+    pub async fn load(verified_alpha: &BTreeSet<String>) -> Result<Self, Failure> {
+        let standard = std::env::var("VAPI_MCP_CLIENT").as_deref() == Ok("standard");
+        Self::load_with(PathBuf::from("vapi"), OPERATIONS, standard, verified_alpha).await
+    }
+
+    async fn load_with(
+        executable: PathBuf,
+        reviewed: &str,
+        standard: bool,
+        verified_alpha: &BTreeSet<String>,
+    ) -> Result<Self, Failure> {
+        let version = invoke(&executable, false, &["--version"], None, false).await?;
+        if version != format!("vapi {}", catalog_cli_version(reviewed)) {
             return Err(format!("Incompatible CLI. {}", cli_install_hint()).into());
         }
-        let schema = invoke(&["--schema"], None, false).await?;
-        let spec = invoke(&["--spec"], None, false).await?;
-        let mut routes = BTreeMap::new();
-        let standard = std::env::var("VAPI_MCP_CLIENT").as_deref() == Ok("standard");
-        for op in schema["operations"]
-            .as_array()
-            .ok_or("Expected an operation list from vapi --schema")?
-        {
-            let (Some(name), Some(method), Some(path)) = (
-                op["operation"].as_str(),
-                op["httpMethod"].as_str(),
-                op["path"].as_str(),
-            ) else {
-                continue;
-            };
-            if let Some((tool, approval)) = policy(name, method, path, standard) {
-                let def = &spec["paths"][path][method.to_lowercase()];
-                if def.is_object() {
-                    routes.insert(
-                        name.to_owned(),
-                        Route {
-                            tool,
-                            approval,
-                            def: def.clone(),
-                        },
-                    );
-                }
-            }
-        }
+        let (schema, spec) = discovery(&executable, false).await?;
+        let mut routes = discover_routes(reviewed, &schema, &spec, standard, None)?;
         if !routes.contains_key("assistants.list") {
             return Err("Incompatible CLI catalog".into());
         }
-        Ok(Self { spec, routes })
+        let mut alpha_spec = Value::Null;
+        if !verified_alpha.is_empty() {
+            let (schema, spec) = discovery(&executable, true).await?;
+            routes.extend(discover_routes(
+                reviewed,
+                &schema,
+                &spec,
+                standard,
+                Some(verified_alpha),
+            )?);
+            alpha_spec = spec;
+        }
+        Ok(Self {
+            spec,
+            routes,
+            alpha_spec,
+            executable,
+        })
+    }
+
+    pub fn operation_spec(&self, route: &Route) -> &Value {
+        if route.alpha {
+            &self.alpha_spec
+        } else {
+            &self.spec
+        }
     }
     pub async fn assistant(&self, id: &str) -> Result<Value, Failure> {
         self.prepare("assistants.get", &json!({"id":id}), None)?
@@ -108,7 +143,7 @@ impl Catalog {
     }
 
     pub fn prepare<'a>(
-        &self,
+        &'a self,
         name: &'a str,
         params: &'a Value,
         body: Option<&'a Value>,
@@ -146,8 +181,95 @@ impl Catalog {
             body,
             write: route.tool != "read",
             approval: route.approval,
+            alpha: route.alpha,
+            executable: &self.executable,
         })
     }
+}
+
+async fn discovery(executable: &Path, alpha: bool) -> Result<(Value, Value), Failure> {
+    let schema = invoke(executable, alpha, &["--schema"], None, false).await?;
+    let spec = invoke(executable, alpha, &["--spec"], None, false).await?;
+    Ok((schema, spec))
+}
+
+fn operation_id_counts(spec: &Value) -> BTreeMap<&str, usize> {
+    const METHODS: [&str; 8] = [
+        "get", "put", "post", "delete", "options", "head", "patch", "trace",
+    ];
+    let mut counts = BTreeMap::new();
+    for section in ["paths", "webhooks"] {
+        for path in spec[section]
+            .as_object()
+            .into_iter()
+            .flat_map(|paths| paths.values())
+        {
+            for method in METHODS {
+                if let Some(id) = path[method]["operationId"].as_str() {
+                    *counts.entry(id).or_default() += 1;
+                }
+            }
+        }
+    }
+    counts
+}
+
+fn valid_operation_id(id: &str) -> bool {
+    id.as_bytes().first().is_some_and(u8::is_ascii_alphanumeric)
+        && id
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b"_.-".contains(&b))
+}
+
+fn discover_routes(
+    reviewed: &str,
+    schema: &Value,
+    spec: &Value,
+    standard: bool,
+    verified_alpha: Option<&BTreeSet<String>>,
+) -> Result<BTreeMap<String, Route>, Failure> {
+    let mut routes = BTreeMap::new();
+    let id_counts = verified_alpha.map_or_else(BTreeMap::new, |_| operation_id_counts(spec));
+    for op in schema["operations"]
+        .as_array()
+        .ok_or("Expected an operation list from vapi --schema")?
+    {
+        let (Some(name), Some(method), Some(path)) = (
+            op["operation"].as_str(),
+            op["httpMethod"].as_str(),
+            op["path"].as_str(),
+        ) else {
+            continue;
+        };
+        let def = &spec["paths"][path][method.to_lowercase()];
+        let alpha = def["x-fern-availability"] == "alpha";
+        if !def.is_object() || alpha != verified_alpha.is_some() {
+            continue;
+        }
+        let alpha_id = match verified_alpha {
+            Some(grants) => {
+                let Some(id) = def["operationId"].as_str().filter(|id| {
+                    valid_operation_id(id) && grants.contains(*id) && id_counts.get(id) == Some(&1)
+                }) else {
+                    continue;
+                };
+                Some(id)
+            }
+            None => None,
+        };
+        if let Some((tool, approval)) = policy(reviewed, name, method, path, standard, alpha_id) {
+            routes.insert(
+                name.to_owned(),
+                Route {
+                    tool,
+                    approval,
+                    def: def.clone(),
+                    alpha,
+                },
+            );
+        }
+    }
+    Ok(routes)
 }
 
 pub struct Request<'a> {
@@ -156,6 +278,8 @@ pub struct Request<'a> {
     body: Option<&'a Value>,
     pub write: bool,
     pub approval: bool,
+    alpha: bool,
+    executable: &'a Path,
 }
 
 impl Request<'_> {
@@ -165,6 +289,8 @@ impl Request<'_> {
             params,
             body,
             write,
+            alpha,
+            executable,
             ..
         } = self;
         let (group, verb) = name.split_once('.').unwrap();
@@ -188,7 +314,7 @@ impl Request<'_> {
         if body.is_some() {
             args.extend(["--json", "-"])
         }
-        invoke(&args, body, write).await
+        invoke(executable, alpha, &args, body, write).await
     }
 }
 
@@ -215,12 +341,19 @@ impl Drop for ProcessGroup {
     }
 }
 
-async fn invoke(args: &[&str], body: Option<&Value>, write: bool) -> Result<Value, Failure> {
+async fn invoke(
+    executable: &Path,
+    alpha: bool,
+    args: &[&str],
+    body: Option<&Value>,
+    write: bool,
+) -> Result<Value, Failure> {
     const MAX: u64 = 16 * 1024 * 1024;
-    let mut command = Command::new("vapi");
+    let mut command = Command::new(executable);
     #[cfg(unix)]
     command.process_group(0);
     let mut child = command
+        .args(alpha.then_some("--alpha"))
         .args(args)
         .kill_on_drop(true)
         .stdin(Stdio::piped())
@@ -316,6 +449,8 @@ async fn invoke(args: &[&str], body: Option<&Value>, write: bool) -> Result<Valu
 
 #[test]
 fn only_reviewed_routes_are_exposed() {
+    let policy =
+        |name, method, path, standard| policy(OPERATIONS, name, method, path, standard, None);
     assert_eq!(
         policy("assistants.delete", "DELETE", "/assistant/{id}", true),
         Some(("write", true))

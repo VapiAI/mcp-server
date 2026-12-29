@@ -22,6 +22,7 @@ async fn alpha_requires_both_review_and_a_verified_operation_grant() {
         false,
         CatalogScope::Scoped(Some(&grants)),
         false,
+        None,
     )
     .await
     .unwrap();

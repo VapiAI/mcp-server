@@ -78,10 +78,16 @@ impl Fixture {
     }
 
     async fn server(&self, scope: CatalogScope<'_>, read_only: bool) -> Server {
-        let catalog =
-            Catalog::load_with(self.executable.clone(), REVIEWED, false, scope, read_only)
-                .await
-                .unwrap();
+        let catalog = Catalog::load_with(
+            self.executable.clone(),
+            REVIEWED,
+            false,
+            scope,
+            read_only,
+            None,
+        )
+        .await
+        .unwrap();
         Server {
             catalog,
             snapshots: Default::default(),
@@ -280,6 +286,7 @@ async fn scoped_pinned_cli_lists_assistants() {
         false,
         CatalogScope::Scoped(Some(&grants)),
         true,
+        None,
     )
     .await
     .unwrap();

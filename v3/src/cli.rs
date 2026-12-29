@@ -24,9 +24,19 @@ pub struct Catalog {
     pub routes: BTreeMap<String, Route>,
     alpha_spec: Value,
     executable: PathBuf,
+    assistant_versions: AssistantVersionLookup,
+}
+
+#[derive(Debug, PartialEq, Eq)]
+enum AssistantVersionLookup {
+    Cli,
+    LegacyHttp,
+    Unavailable,
 }
 
 const OPERATIONS: &str = include_str!("../operations.tsv");
+const ASSISTANT_VERSION_READ: &str = "assistants.get-version";
+const ASSISTANT_VERSION_PATH: &str = "/assistant/{id}/versions/{version}";
 
 fn catalog_cli_version(reviewed: &str) -> &str {
     reviewed
@@ -109,6 +119,7 @@ impl Catalog {
         if !routes.contains_key("assistants.list") {
             return Err("Incompatible CLI catalog".into());
         }
+        let assistant_versions = assistant_version_lookup(reviewed, &schema, &routes);
         let mut alpha_spec = Value::Null;
         if !verified_alpha.is_empty() {
             let (schema, spec) = discovery(&executable, true).await?;
@@ -126,6 +137,7 @@ impl Catalog {
             routes,
             alpha_spec,
             executable,
+            assistant_versions,
         })
     }
 
@@ -140,6 +152,22 @@ impl Catalog {
         self.prepare("assistants.get", &json!({"id":id}), None)?
             .send()
             .await
+    }
+
+    pub async fn assistant_version(&self, id: &str, version: &str) -> Result<Value, Failure> {
+        match self.assistant_versions {
+            AssistantVersionLookup::Cli => {
+                let params = json!({"id": id, "version": version, "includeDeleted": false});
+                self.prepare(ASSISTANT_VERSION_READ, &params, None)?
+                    .send()
+                    .await
+            }
+            AssistantVersionLookup::LegacyHttp => legacy_assistant_version(id, version).await,
+            AssistantVersionLookup::Unavailable => Err(
+                "Published assistant version lookup is unavailable in the reviewed CLI catalog"
+                    .into(),
+            ),
+        }
     }
 
     pub fn prepare<'a>(
@@ -185,6 +213,63 @@ impl Catalog {
             executable: &self.executable,
         })
     }
+}
+
+fn assistant_version_lookup(
+    reviewed: &str,
+    schema: &Value,
+    routes: &BTreeMap<String, Route>,
+) -> AssistantVersionLookup {
+    let advertised = schema["operations"]
+        .as_array()
+        .into_iter()
+        .flatten()
+        .find(|operation| operation["operation"] == ASSISTANT_VERSION_READ);
+    match advertised {
+        Some(operation)
+            if operation["httpMethod"] == "GET"
+                && operation["path"] == ASSISTANT_VERSION_PATH
+                && routes
+                    .get(ASSISTANT_VERSION_READ)
+                    .is_some_and(|route| route.tool == "read" && !route.alpha) =>
+        {
+            AssistantVersionLookup::Cli
+        }
+        // 1.0.1 predates the CLI operation. A reviewed entry that is missing or
+        // blocked at runtime must never activate the compatibility path.
+        None if catalog_cli_version(reviewed) == "1.0.1"
+            && !reviewed.lines().any(|row| {
+                row.split_once('\t')
+                    .is_some_and(|(name, _)| name == ASSISTANT_VERSION_READ)
+            }) =>
+        {
+            AssistantVersionLookup::LegacyHttp
+        }
+        _ => AssistantVersionLookup::Unavailable,
+    }
+}
+
+async fn legacy_assistant_version(id: &str, version: &str) -> Result<Value, Failure> {
+    let mut url = reqwest::Url::parse(
+        &std::env::var("VAPI_BASE_URL").unwrap_or_else(|_| "https://api.vapi.ai".into()),
+    )
+    .map_err(|_| "Invalid API URL")?;
+    url.path_segments_mut()
+        .map_err(|_| "Invalid API URL")?
+        .pop_if_empty()
+        .extend(["assistant", id, "versions", version]);
+    let token = std::env::var("VAPI_TOKEN")
+        .map_err(|_| "Set VAPI_TOKEN to verify published assistant versions")?;
+    Ok(http()
+        .get(url)
+        .bearer_auth(token)
+        .send()
+        .await
+        .and_then(|r| r.error_for_status())
+        .map_err(|_| "Cannot read published version")?
+        .json::<Value>()
+        .await
+        .map_err(|_| "Invalid published version")?)
 }
 
 async fn discovery(executable: &Path, alpha: bool) -> Result<(Value, Value), Failure> {
@@ -304,8 +389,8 @@ impl Request<'_> {
             "--user-agent-suffix",
             "vapi-mcp/3",
         ];
-        if is_list(name) {
-            // The CLI can extract just the rows and discard native pagination metadata.
+        if is_list(name) || name == ASSISTANT_VERSION_READ {
+            // Keep pagination metadata and the identity fields used to verify a version.
             args.push("--no-extract");
         }
         if params != "{}" {
@@ -478,4 +563,41 @@ fn only_reviewed_routes_are_exposed() {
         Some(("read", false))
     );
     assert_eq!(policy("campaigns.create", "POST", "/campaign", true), None);
+}
+
+#[test]
+fn assistant_version_lookup_requires_the_reviewed_get_route() {
+    const LEGACY: &str = "\
+# vapi 1.0.1 | operation method path request-fingerprint policy
+assistants.list\tGET\t/assistant\tlist-fixture\tread
+";
+    let reviewed = format!(
+        "{LEGACY}{ASSISTANT_VERSION_READ}\tGET\t{ASSISTANT_VERSION_PATH}\tversion-fixture\tread\n"
+    );
+    let upgraded = reviewed.replacen("# vapi 1.0.1", "# vapi 2.0.0-fixture", 1);
+    let preview = json!({"operations": [{
+        "operation": ASSISTANT_VERSION_READ,
+        "httpMethod": "GET",
+        "path": ASSISTANT_VERSION_PATH
+    }]});
+    let missing = json!({"operations": []});
+    let spec =
+        json!({"paths": {ASSISTANT_VERSION_PATH: {"get": {"x-fern-availability": "preview"}}}});
+    for (catalog, schema, expected) in [
+        (LEGACY, &missing, AssistantVersionLookup::LegacyHttp),
+        (LEGACY, &preview, AssistantVersionLookup::Unavailable),
+        (&reviewed, &missing, AssistantVersionLookup::Unavailable),
+        (&upgraded, &missing, AssistantVersionLookup::Unavailable),
+        (&upgraded, &preview, AssistantVersionLookup::Cli),
+    ] {
+        let routes = discover_routes(catalog, schema, &spec, false, None).unwrap();
+        assert_eq!(assistant_version_lookup(catalog, schema, &routes), expected);
+    }
+
+    let blocked = reviewed.replace("version-fixture\tread", "version-fixture\tblocked");
+    let routes = discover_routes(&blocked, &preview, &spec, false, None).unwrap();
+    assert_eq!(
+        assistant_version_lookup(&blocked, &preview, &routes),
+        AssistantVersionLookup::Unavailable,
+    );
 }

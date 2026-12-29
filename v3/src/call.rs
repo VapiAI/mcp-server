@@ -161,26 +161,9 @@ pub async fn prepare(catalog: &cli::Catalog, body: Value) -> Result<Value, Failu
         .as_str()
         .filter(|id| !id.is_empty())
         .ok_or("Published assistant version requires a verified organization")?;
-    let mut url = reqwest::Url::parse(
-        &std::env::var("VAPI_BASE_URL").unwrap_or_else(|_| "https://api.vapi.ai".into()),
-    )
-    .map_err(|_| "Invalid API URL")?;
-    url.path_segments_mut()
-        .map_err(|_| "Invalid API URL")?
-        .pop_if_empty()
-        .extend(["assistant", &dial.assistant_id, "versions", version]);
-    let token = std::env::var("VAPI_TOKEN")
-        .map_err(|_| "Set VAPI_TOKEN to verify published assistant versions")?;
-    let assistant = http()
-        .get(url)
-        .bearer_auth(token)
-        .send()
-        .await
-        .and_then(|r| r.error_for_status())
-        .map_err(|_| "Cannot read published version")?
-        .json::<Value>()
-        .await
-        .map_err(|_| "Invalid published version")?;
+    let assistant = catalog
+        .assistant_version(&dial.assistant_id, version)
+        .await?;
     if assistant["assistantId"] != dial.assistant_id
         || assistant["version"] != version
         || assistant["orgId"] != org_id

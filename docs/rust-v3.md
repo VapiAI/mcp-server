@@ -8,17 +8,22 @@ From the repository root, install the reviewed Vapi CLI and build the preview wi
 
 ```sh
 preview_root="$HOME/.local/share/vapi-mcp-preview"
-npm install --prefix "$preview_root/cli" @vapi-ai/cli@1.0.1
+npm install --prefix "$preview_root/cli" --include=optional @vapi-ai/cli@1.0.1
 (cd v3 && cargo install --path . --locked --root "$preview_root")
-export PATH="$preview_root/cli/node_modules/.bin:$PATH"
-vapi --version
+platform=$(node -p 'process.platform + "-" + process.arch')
+cli_dir="$preview_root/cli/node_modules/@vapi-ai/cli-$platform"
+export PATH="$cli_dir:$PATH"
+"$cli_dir/vapi" --version
 "$preview_root/bin/vapi-mcp" --version
-vapi auth login
 ```
 
-Keep npm optional dependencies enabled so the launcher installs the platform's native CLI. On Unix, cancellation terminates the CLI process group, including the npm launcher and its native child. On Windows x64, add the directory containing the installed `vapi.exe` under `cli/node_modules/@vapi-ai/cli-win32-x64` to PATH and use `bin/vapi-mcp.exe` as the server command. The native CLI allows direct cancellation there.
+For browser login, run `vapi auth login` in the same shell. Skip login if you supply `VAPI_TOKEN` to the MCP client.
 
-Set the client's command to the absolute path of the installed server and configure its PATH to find the matching `vapi` first. `vapi --version` should print `vapi 1.0.1`. The server's `--version` prints the Cargo version reported over MCP and works before the CLI is installed. Use a new install directory for each upgrade. To roll back the preview, point the client at the previous server and its matching CLI directory, then restart the client. To return to the TypeScript server, restore the previous `npx` command and pin its known-good npm version, for example `npx -y @vapi-ai/mcp-server@0.5.2`.
+Set the client's command to the absolute path of the installed server. Put the directory printed by `echo "$cli_dir"` first in the client's `PATH`. This runs the native CLI installed by npm. With an explicit token the server clears the CLI process's home directory setting to isolate saved credentials. Node version managers such as `asdf` can fail to start the npm launcher in that environment.
+
+On Windows x64, use `cli/node_modules/@vapi-ai/cli-win32-x64` for the CLI directory and `bin/vapi-mcp.exe` for the server command. The native CLI allows direct cancellation there. On Unix, cancellation terminates the CLI process group.
+
+`vapi --version` should print `vapi 1.0.1`. The server's `--version` prints the Cargo version reported over MCP and works before the CLI is installed. Use a new install directory for each upgrade. To roll back the preview, point the client at the previous server and its matching CLI directory, then restart the client. To return to the TypeScript server, restore the previous `npx` command and pin its known-good npm version, for example `npx -y @vapi-ai/mcp-server@0.5.2`.
 
 For automation, pass `VAPI_TOKEN` through the client environment. When set, the token and API URL take precedence over saved CLI profiles for this server process. A blank token prevents startup. Unset it to use CLI login. Restart the server when changing credentials or organizations. Published assistant version reads require that environment variable because the CLI lacks a version endpoint. Use the same API host for both clients. The version read uses `VAPI_BASE_URL` or https://api.vapi.ai. Only configure trusted endpoints. Set `VAPI_MCP_READ_ONLY=true` to hide and deny write and act. Accepted values are `true/false`, `1/0`, `yes/no` and `on/off`, ignoring case. Leaving it unset enables writes. Unknown values prevent startup.
 

@@ -1,0 +1,43 @@
+name: Standalone MCP install (Windows)
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/standalone-mcp-windows.yml'
+      - 'v3/**'
+      - 'docs/rust-v3.md'
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+      - name: Install the preview and smoke-test stdio
+        shell: pwsh
+        run: |
+          $PSNativeCommandUseErrorActionPreference = $true
+          $rustPin = Select-String '^rust (\S+)$' v3/.tool-versions
+          $cliPin = Select-String '^# vapi (\S+) \|' v3/operations.tsv
+          if (!$rustPin -or !$cliPin) { throw 'Missing Rust or Vapi CLI pin' }
+          $rustVersion = $rustPin.Matches[0].Groups[1].Value
+          $cliVersion = $cliPin.Matches[0].Groups[1].Value
+          $preview = Join-Path $env:RUNNER_TEMP 'vapi-mcp-preview'
+          $cli = Join-Path $preview 'cli'
+
+          rustup toolchain install $rustVersion --profile minimal
+          cargo "+$rustVersion" install --path v3 --locked --root $preview
+          npm.cmd install --prefix $cli --ignore-scripts --include=optional --no-audit --no-fund "@vapi-ai/cli@$cliVersion"
+
+          # The Rust server spawns the native executable on Windows.
+          $nativeCli = Join-Path $cli 'node_modules/@vapi-ai/cli-win32-x64/vapi.exe'
+          $server = Join-Path $preview 'bin/vapi-mcp.exe'
+          node v3/test/standalone-install.mjs $server $nativeCli

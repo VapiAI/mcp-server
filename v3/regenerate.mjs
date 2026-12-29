@@ -1,4 +1,4 @@
-// Run from the harness npm scripts so PATH resolves the pinned release.
+// Use the reviewed CLI on PATH. See docs/rust-v3.md.
 import {execFileSync} from 'node:child_process';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';

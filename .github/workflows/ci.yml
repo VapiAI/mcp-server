@@ -46,12 +46,14 @@ jobs:
           node-version: 24.x
 
       - name: Test the CLI catalog and Rust server over stdio
-        working-directory: experiments/mcp-arch/harness
+        working-directory: .
         run: |
-          cargo build --locked --manifest-path ../../../v3/Cargo.toml
+          cargo build --locked --manifest-path v3/Cargo.toml
           npm ci --ignore-scripts
-          npm run catalog
-          npm run test:rust
+          npm install --prefix "$RUNNER_TEMP/vapi" --no-audit --no-fund @vapi-ai/cli@1.0.1
+          export PATH="$RUNNER_TEMP/vapi/node_modules/.bin:$PATH"
+          node v3/regenerate.mjs
+          node --import tsx --test v3/test/*.integration.ts
 
   compile:
     runs-on: ubuntu-latest

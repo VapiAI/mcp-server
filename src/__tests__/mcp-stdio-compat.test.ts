@@ -120,8 +120,8 @@ const supportedProtocolVersions = [
 ];
 
 describe('stdio MCP protocol compatibility', () => {
-  test('supports a read_vapi-only knowledge catalog on a separate connection', async () => {
-    const server = startServer(false);
+  test.each([true, false])('hides legacy knowledge tools when direct calls are enabled=%s', async (legacyEnabled) => {
+    const server = startServer(legacyEnabled);
     try {
       const init = await server.request('initialize', {
         protocolVersion: '2025-11-25', capabilities: {}, clientInfo: { name: 'clean-catalog-test', version: '1' },
@@ -129,11 +129,18 @@ describe('stdio MCP protocol compatibility', () => {
       expect(init.result?.capabilities.tools).toMatchObject({ listChanged: true });
       server.notify('notifications/initialized');
       const { result } = await server.request('tools/list', {});
-      const legacy = new Set(['ask_vapi_docs', 'get_api_schema', 'load_skill', 'search_skills']);
       expect(result?.tools.map((tool: { name: string }) => tool.name).sort())
-        .toEqual(expectedToolNames.filter(name => !legacy.has(name)));
-      const call = await server.request('tools/call', { name: 'get_api_schema', arguments: {} });
-      expect(call.result?.isError).toBe(true);
+        .toEqual(expectedToolNames);
+      const call = await server.request('tools/call', {
+        name: 'get_api_schema', arguments: { tool: 'create_tool' },
+      });
+      expect(call.error).toBeUndefined();
+      if (legacyEnabled) {
+        expect(call.result?.isError).toBeUndefined();
+        expect(call.result?.content.at(-1)?.text).toContain('Use read_vapi instead.');
+      } else {
+        expect(call.result?.isError).toBe(true);
+      }
     } finally {
       await server.close();
     }

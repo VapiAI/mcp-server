@@ -35,11 +35,12 @@ function registerDeprecated<Input extends z.ZodRawShape>(
   handler: ToolCallback<Input>,
 ) {
   const deprecation = { ...knowledgeDeprecation, reason };
-  return server.registerTool<z.ZodRawShape, Input>(
+  const tool = server.registerTool<z.ZodRawShape, Input>(
     name,
     deprecateTool(name, { ...config, description: '' }, deprecation),
     withDeprecationNotice(name, handler, deprecation) as ToolCallback<Input>,
   );
+  return { name, tool };
 }
 
 export function registerLegacyKnowledgeTools(server: McpServer, vapiClient: VapiClient, skills: PublicSkills) {

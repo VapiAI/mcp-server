@@ -205,7 +205,7 @@ in the US region only.
 
 #### Deprecated knowledge tools
 
-Existing connections can keep calling these tools during the migration. Use `read_vapi` for new workflows. Each legacy entry in `tools/list` has `ai.vapi/deprecated` metadata and each call includes a migration notice. The earliest removal date is April 9, 2027, subject to the release window and usage review.
+`tools/list` advertises `read_vapi` for knowledge tasks. Saved workflows that call the legacy names directly can keep using them during the migration. Each legacy call includes a migration notice. Clients that require a tool to appear in discovery should switch to `read_vapi` now. The earliest removal date is April 9, 2027, subject to the release window and usage review.
 
 | Tool | Replacement mode |
 | --- | --- |
@@ -214,7 +214,7 @@ Existing connections can keep calling these tools during the migration. Use `rea
 | `load_skill` | `load_skill` |
 | `search_skills` | `search_skills` |
 
-For a local connection with only `read_vapi` for knowledge, set `VAPI_MCP_LEGACY_KNOWLEDGE_TOOLS=false` in the server environment and reconnect. Embedders can pass `{ legacyKnowledgeTools: false }` to `registerAllTools`, for example on a separate endpoint. To change a running server's catalog, call the returned `setLegacyKnowledgeToolsEnabled` function. The SDK emits `notifications/tools/list_changed` to connected clients so those that handle it can refresh.
+To disable direct calls to the legacy names on a local connection, set `VAPI_MCP_LEGACY_KNOWLEDGE_TOOLS=false` in the server environment and reconnect. Embedders can pass `{ legacyKnowledgeTools: false }` to `registerAllTools` or use its returned `setLegacyKnowledgeToolsEnabled` function on a running server.
 
 ### Development
 

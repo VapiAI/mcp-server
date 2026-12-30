@@ -1,0 +1,26 @@
+name: MCPJam evaluation harness
+
+on:
+  pull_request:
+    paths:
+      - 'eval/**'
+      - 'docs/mcpjam-evaluations.md'
+      - '.github/workflows/mcpjam.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-harness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - name: Test scenario grading, approvals and local stdio
+        run: npm run test:eval

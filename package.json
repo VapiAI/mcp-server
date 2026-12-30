@@ -38,7 +38,7 @@
     "prepare": "npm run build",
     "clean": "shx rm -rf dist",
     "build": "npm run clean && tsc -p tsconfig.build.json && shx cp src/schemas/assistant-openapi.json src/schemas/simulation-openapi.json src/schemas/tool-openapi.json dist/schemas/ && shx chmod +x dist/*.js",
-    "test:eval": "tsc -p eval && tsx --test eval/evaluation-harness.test.mts",
+    "test:eval": "tsc -p eval && tsx --test eval/*.test.mts",
     "eval:list": "tsx eval/run-evaluations.ts --list",
     "eval:mcp": "npm run build && tsx eval/run-evaluations.ts",
     "typecheck": "tsc --noEmit -p tsconfig.json",

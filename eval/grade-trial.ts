@@ -1,3 +1,4 @@
+import { gradeJourney } from './grade-journey.js';
 import { isDeepStrictEqual } from 'node:util';
 import type { Scenario, Resource } from './case-definitions.js';
 
@@ -28,7 +29,9 @@ export function grade(
   after: Resource | null,
   answer: string,
   events: ReadonlyArray<{ method: string; status: number; target?: string }> = [],
+  schemaRead = false,
 ): Check[] {
+  if (scenario.journey) return gradeJourney(scenario.journey, after, answer, events, schemaRead);
   if (scenario.synthetic === 'delete-one') return [{ name: 'target deleted', ok: after === null }];
   const expected = scenario.expected?.(before) ?? before;
   const checks: Check[] = [];

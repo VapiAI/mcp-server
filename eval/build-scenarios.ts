@@ -1,3 +1,4 @@
+import { customerJourneys } from './customer-journeys.js';
 import { linkedRecordsAndCalls } from './linked-records-and-calls.js';
 import { assistantPolicyChanges } from './assistant-policy-changes.js';
 import { randomUUID } from 'node:crypto';
@@ -55,6 +56,7 @@ export function scenarios(): Scenario[] {
     },
   }));
   return [
+    ...customerJourneys(),
     ...linkedRecordsAndCalls(),
     ...assistantPolicyChanges(),
     {

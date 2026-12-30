@@ -1,9 +1,17 @@
 import { MCPClientManager } from '@mcpjam/sdk';
 import type { Backend } from './trial-api-proxy.js';
 
-// Never trust a model-supplied "approved" argument. Only an explicitly authorized
-// synthetic deletion can pass, once, for the exact resource in this trial.
+// Approval is available only for an expected synthetic request, never for staging.
 export function decision(backend: Backend, message: string) {
+  if (backend.journey) {
+    const match = /^Approve Vapi ([\w.-]+)\? This can incur charges or permanently affect data\. Request: (.+)$/.exec(message);
+    try {
+      if (match && backend.journey.approve(match[1], JSON.parse(match[2]))) {
+        return { action: 'accept' as const, content: { approve: true } };
+      }
+    } catch { /* Malformed approval requests are never authorized. */ }
+    return { action: 'decline' as const };
+  }
   const prefix = 'Approve Vapi assistants.delete? This can incur charges or permanently affect data. Request: ';
   if (message.startsWith(prefix)) {
     try {
@@ -51,7 +59,7 @@ export async function connect(
     command: '/usr/bin/env',
     args: [
       '-i', 'PATH=' + (process.env.PATH ?? ''), 'VAPI_TOKEN=' + backend.token,
-      'VAPI_BASE_URL=' + backend.url, 'KNOWLEDGE_MIRROR_URL=http://127.0.0.1:1',
+      'VAPI_BASE_URL=' + backend.url, 'KNOWLEDGE_MIRROR_URL=' + (backend.skillMirror ? backend.url : 'http://127.0.0.1:1'),
       ...(profile?.client ? ['VAPI_MCP_CLIENT=' + profile.client] : []),
       ...(profile?.readOnly ? ['VAPI_MCP_READ_ONLY=true'] : []),
       ...(binary ? [binary] : [process.execPath, 'eval/isolated-package-server.mjs']),

@@ -21,7 +21,8 @@ const { values } = parseArgs({
     compare: { type: 'string' },
     cases: { type: 'string' },
     trials: { type: 'string', default: '1' },
-    split: { type: 'string', default: 'dev' },
+    split: { type: 'string' },
+    suite: { type: 'string' },
   },
 });
 const model = values.model ?? '';
@@ -54,6 +55,7 @@ async function trial(scenario: Scenario, binary?: string) {
         tool.description = (tool.description ?? '') + flat.note;
       }
       // Count actual executions, including failed calls. Never persist model-supplied arguments.
+      let schemaRead = false;
       const trace: Array<{ tool: string; operation?: string; error: boolean }> = [];
       let definitionBytes = 0;
       for (const [name, tool] of Object.entries(tools)) {
@@ -71,6 +73,8 @@ async function trial(scenario: Scenario, binary?: string) {
           trace.push(entry);
           const response = await execute.call(tool, input, ...rest);
           entry.error = response?.isError === true;
+          if (scenario.journey?.schema && operation === 'schema' && !entry.error &&
+              input.params?.operation === scenario.journey.schema) schemaRead = true;
           return response;
         };
       }
@@ -84,7 +88,7 @@ async function trial(scenario: Scenario, binary?: string) {
       } as ConstructorParameters<typeof HostRunner>[0]);
       const result = await runner.run(scenario.prompt(backend.id), { timeout: { totalMs: 120000 } });
       const after = await backend.snapshot();
-      const checks = grade(scenario, backend.before, after, result.text ?? '', backend.events);
+      const checks = grade(scenario, backend.before, after, result.text ?? '', backend.events, schemaRead);
       if (scenario.name === 'lookup-duration-limit') {
         checks.push({
           name: 'looked up a reference',
@@ -117,7 +121,7 @@ async function trial(scenario: Scenario, binary?: string) {
         output: result.outputTokens(),
         tools: result.toolsCalled(),
         latencyMs: result.e2eLatencyMs(),
-        answer: result.text,
+        answer: scenario.name === 'inspect-redacted-server' ? undefined : result.text,
       };
     } finally {
       await manager.disconnectAllServers();
@@ -128,8 +132,13 @@ async function trial(scenario: Scenario, binary?: string) {
 }
 
 async function main() {
+  const environment = values.staging ? 'staging' : 'synthetic';
+  const listAll = values.list && !values.staging && values.suite === undefined && values.split === undefined && values.cases === undefined;
+  const ids = listAll ? Object.values(cases).map(c => c.id)
+    : selectCaseIds(environment, values.split, values.cases, values.suite);
   if (values.list) {
     for (const [name, s] of Object.entries(cases)) {
+      if (!ids.includes(s.id)) continue;
       console.log([s.id, name, s.environment, s.split, s.prompt].join('\t'));
     }
     return;
@@ -137,12 +146,11 @@ async function main() {
   if (!apiKey) throw new Error('Supply --model provider/model and the corresponding provider key');
   if (values.staging && !process.env.VAPI_STAGING_TOKEN) throw new Error('Missing VAPI_STAGING_TOKEN');
   if (!Number.isInteger(trials) || trials < 1 || trials > 5) throw new Error('Use 1–5 trials');
-  const environment = values.staging ? 'staging' : 'synthetic';
-  const ids = selectCaseIds(environment, values.split, values.cases);
   const report = {
     model,
     environment,
-    split: values.split,
+    split: values.suite ? undefined : values.split ?? 'dev',
+    suite: values.suite,
     trials,
     ids,
     complete: false,
